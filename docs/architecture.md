@@ -1,0 +1,105 @@
+# Architecture
+
+`@neko3cs/ngx-fluentui-angular` のアーキテクチャ方針、パッケージ構成、および `@fluentui/react-components`（v9 / Fluent 2）から Angular ネイティブ実装への変換規約を定義します。
+
+---
+
+## 1. 全体構成
+
+```mermaid
+flowchart LR
+  Tokens["@fluentui/tokens (Fluent 2 CSS 変数)"]
+  Primitives["@angular/cdk & @angular/aria (Overlay / FocusTrap / WAI-ARIA 基盤)"]
+  Lib["@neko3cs/ngx-fluentui-angular (Standalone Components + Signal Forms)"]
+  App["Angular App (Zoneless / SSR / Signals)"]
+
+  Tokens --> Lib
+  Primitives --> Lib
+  Lib --> App
+```
+
+### 設計の基本姿勢
+
+* **見た目・状態・アクセシビリティの正**: Microsoft の `@fluentui/react-components`（v9 / Fluent 2）の Storybook・仕様・WAI-ARIA パターンを基準とする。
+* **開発者向け API**: React のイディオム（`Slots`・`Context`・`forwardRef` 等）を直訳せず、モダン Angular のイディオム（Standalone Components・Signals・Signal Forms・`ng-content`・DI）へ自然に翻訳する。
+* **Light DOM 統一**: Web Components / Shadow DOM は採用せず、すべてのコンポーネントを Light DOM の Angular ネイティブ実装として統一する。
+
+---
+
+## 2. リポジトリ・パッケージ構成
+
+1 つの Angular Workspace 内にライブラリ本体と検証・ショーケース用アプリを同居させます。
+
+```text
+ngx-fluentui-angular/
+├── docs/
+│   ├── architecture.md
+│   ├── tests.md
+│   └── adr/
+└── projects/
+    ├── ngx-fluentui-angular/       # npm パッケージ本体 (@neko3cs/ngx-fluentui-angular)
+    │   ├── theme/                  # セカンダリエントリーポイント: /theme
+    │   ├── button/                 # セカンダリエントリーポイント: /button
+    │   ├── field/                  # セカンダリエントリーポイント: /field
+    │   ├── input/                  # セカンダリエントリーポイント: /input
+    │   ├── dropdown/               # セカンダリエントリーポイント: /dropdown
+    │   ├── checkbox/               # セカンダリエントリーポイント: /checkbox
+    │   └── src/                    # ルートエントリーポイント（共通 re-export）
+    └── demo/                       # 動作確認・ショーケース・GitHub Pages 用アプリ
+```
+
+### セカンダリエントリーポイント方針
+
+* `ng-packagr` を用いてコンポーネント／機能単位でセカンダリエントリーポイント（例: `@neko3cs/ngx-fluentui-angular/button`）を分割する。
+* 利用側アプリが必要なコンポーネントだけを取り込めるようにし、Tree-shaking とバンドルサイズ最適化を担保する。
+* エントリーポイント間の循環参照を禁止する。共通ユーティリティや内部トークンは専用の内部エントリーポイント（または `/theme`・`/core`）に集約する。
+
+---
+
+## 3. React v9 → Angular API 変換規約
+
+コンポーネントを追加・移植する際は、以下の一貫したルールに従います。
+
+| React v9 (`@fluentui/react-components`) | Angular (`@neko3cs/ngx-fluentui-angular`) | 備考 |
+| :--- | :--- | :--- |
+| Props（読み取り専用） | `input()` / `input.required()` | Signal Inputs を使用。boolean 属性は `booleanAttribute` を活用 |
+| 制御／非制御の値（`value`, `checked`, `open`） | `model()` | 双方向バインディングおよび Signal Forms と統一 |
+| コールバック Props（`onClick`, `onOpenChange`） | `output()` | ネイティブ DOM イベントと衝突する名前を避ける |
+| Slots（`contentBefore`, `icon`, `label` 等） | `<ng-content select="[...]">` | 名前付きスロットまたは専用ディレクティブで投影 |
+| `FluentProvider` / React Context | `provideFluentTheme()` + `FluentProvider`（またはテーマディレクティブ） | DI と Signals でアプリ全体およびサブツリーへ伝播 |
+| Griffel (`tokens.colorNeutralBackground1`) | CSS カスタムプロパティ (`var(--colorNeutralBackground1)`) | 色・余白・フォント・角丸・影のハードコードを禁止 |
+| Tabster / React フック基盤 | `@angular/cdk` / `@angular/aria`（必要時は自前ロジック） | 公開 API を保ったまま内部実装を切り替え可能にする |
+
+### フォームコントロール規約
+
+* **値入力系**（`Input`, `Textarea`, `Dropdown`, `Combobox`, `RadioGroup`, `Slider`, `DatePicker` 等）: `@angular/forms/signals` の **`FormValueControl<T>`** を実装する。
+* **真偽値系**（`Checkbox`, `Switch`）: `@angular/forms/signals` の **`FormCheckboxControl`** を実装する。
+* 同一クラス上で `ControlValueAccessor` と `FormValueControl` / `FormCheckboxControl` を二重実装しない。
+* `Field` コンポーネントはラベル・必須表示・ヒント・バリデーションエラー表示を担い、内包する入力コントロールと `aria-invalid` / `aria-describedby` を関連付ける。
+
+### ランタイム規約（Zoneless & SSR）
+
+* `Zone.js` に依存せず、`provideZonelessChangeDetection()` 環境で動作すること。状態更新は Signals（`signal` / `computed` / `model`）とイベントハンドラで完結させる。
+* SSR / Prerendering 実行時にサーバー側で `window` / `document` / `ResizeObserver` 等のブラウザ専用 API に直接アクセスしない。ブラウザ専用処理は `isPlatformBrowser(PLATFORM_ID)` または `afterNextRender()` / `afterRenderEffect()` でガードする。
+
+---
+
+## 4. 技術スタック
+
+| 領域 | 採用技術 | 役割 |
+| :--- | :--- | :--- |
+| フレームワーク | Angular（最新安定版 / Standalone / Signals / Zoneless） | コンポーネント・DI・Signal Forms・SSR |
+| デザイントークン | `@fluentui/tokens` | Fluent 2 公式テーマ・CSS カスタムプロパティの正本 |
+| UI プリミティブ | `@angular/cdk`, `@angular/aria` | Overlay・FocusTrap・Table・標準 WAI-ARIA キーボード制御 |
+| ライブラリビルド | `ng-packagr` | セカンダリエントリーポイント・APF パッケージ出力 |
+
+---
+
+## 5. 技術決定（ADR）一覧
+
+| ID | タイトル | ステータス |
+| :--- | :--- | :--- |
+| [ADR-001](./adr/ADR-001-angular-native-fluent2.md) | `@fluentui/web-components` ラッパーではなく `@fluentui/react-components` v9 準拠の Angular ネイティブ実装を採用する | Accepted |
+| [ADR-002](./adr/ADR-002-signal-forms-first.md) | フォーム連携は Angular Signal Forms（`FormValueControl` / `FormCheckboxControl`）を主軸とする | Accepted |
+| [ADR-003](./adr/ADR-003-cdk-and-aria-usage.md) | `@angular/cdk` / `@angular/aria` を土台として活用しつつ、Fluent 2 固有挙動は React v9 仕様を正とする | Accepted |
+| [ADR-004](./adr/ADR-004-tokens-and-ssr-theme.md) | `@fluentui/tokens` を CSS 変数として SSR 安全に展開するテーマシステムを採用する | Accepted |
