@@ -59,6 +59,7 @@ export class FuiButtonIcon {}
   changeDetection: ChangeDetectionStrategy.OnPush,
   encapsulation: ViewEncapsulation.None,
   styleUrl: './button.css',
+  templateUrl: './button.html',
   host: {
     class: 'fui-button',
     '[class.fui-button--primary]': "appearance() === 'primary'",
@@ -75,10 +76,6 @@ export class FuiButtonIcon {}
     '[attr.disabled]': "isNativeDisabled() ? '' : null",
     '[style.pointer-events]': "isPreHydrationDisabledAnchor() ? 'none' : null",
   },
-  template: `
-    <span class="fui-button__icon"><ng-content select="[fuiButtonIcon]" /></span>
-    <ng-content />
-  `,
 })
 export class FuiButton implements AfterViewChecked {
   private readonly hostElement = inject<ElementRef<HTMLElement>>(ElementRef).nativeElement;
