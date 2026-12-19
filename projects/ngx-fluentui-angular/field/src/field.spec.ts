@@ -293,6 +293,37 @@ describe('FuiField', () => {
     expect(input.getAttribute('aria-invalid')).toBeNull();
   });
 
+  it('keeps label[for] pointing to the first registered control when a secondary control is added and removed', async () => {
+    @Component({
+      imports: [FuiField, FuiFieldControl],
+      template: `
+        <fui-field label="Multi">
+          <input fuiFieldControl id="first-input" />
+          @if (showSecond()) {
+            <input fuiFieldControl id="second-input" />
+          }
+        </fui-field>
+      `,
+    })
+    class HostComponent {
+      readonly showSecond = signal(false);
+    }
+
+    const fixture = TestBed.createComponent(HostComponent);
+    await fixture.whenStable();
+
+    const label = fixture.nativeElement.querySelector('label') as HTMLLabelElement;
+    expect(label.getAttribute('for')).toBe('first-input');
+
+    fixture.componentInstance.showSecond.set(true);
+    await fixture.whenStable();
+    expect(label.getAttribute('for')).toBe('first-input');
+
+    fixture.componentInstance.showSecond.set(false);
+    await fixture.whenStable();
+    expect(label.getAttribute('for')).toBe('first-input');
+  });
+
   it('projects custom label, hint, validationMessage, and validationIcon slots', async () => {
     @Component({
       imports: [

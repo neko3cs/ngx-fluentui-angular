@@ -52,7 +52,6 @@
 .fui-field--horizontal .fui-field__label {
   grid-column: 1;
   grid-row: 1 / -1;
-  max-width: none;
   padding-inline-end: var(--spacingHorizontalM);
   padding-top: var(--spacingVerticalSNudge);
   padding-bottom: var(--spacingVerticalSNudge);

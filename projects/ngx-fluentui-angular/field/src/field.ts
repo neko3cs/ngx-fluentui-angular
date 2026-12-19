@@ -90,7 +90,7 @@ export class FuiField {
     descendants: false,
   });
 
-  private readonly registeredControlId = signal<Signal<string | null> | null>(null);
+  private readonly registeredControlIds = signal<readonly Signal<string | null>[]>([]);
 
   /** Plain text label displayed for the form control. */
   readonly label = input<string | undefined>(undefined);
@@ -141,9 +141,19 @@ export class FuiField {
     () => this.controlId() ?? `${this.baseId}-control`,
   );
 
-  protected readonly resolvedControlId = computed(
-    () => this.controlId() ?? this.registeredControlId()?.() ?? `${this.baseId}-control`,
-  );
+  protected readonly resolvedControlId = computed(() => {
+    const explicit = this.controlId();
+    if (explicit !== undefined) {
+      return explicit;
+    }
+    for (const idSignal of this.registeredControlIds()) {
+      const value = idSignal();
+      if (value !== null) {
+        return value;
+      }
+    }
+    return `${this.baseId}-control`;
+  });
 
   protected readonly labelElementId = computed(() =>
     this.hasLabel() ? `${this.baseId}-label` : null,
@@ -188,11 +198,9 @@ export class FuiField {
     size: this.size,
     orientation: this.orientation,
     registerControlId: (controlId: Signal<string | null>): (() => void) => {
-      this.registeredControlId.set(controlId);
+      this.registeredControlIds.update((list) => [...list, controlId]);
       return () => {
-        if (this.registeredControlId() === controlId) {
-          this.registeredControlId.set(null);
-        }
+        this.registeredControlIds.update((list) => list.filter((item) => item !== controlId));
       };
     },
   };
