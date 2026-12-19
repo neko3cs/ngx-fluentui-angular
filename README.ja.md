@@ -2,6 +2,8 @@
 
 [English](./README.md) | 日本語
 
+> **Status (Work in Progress):** 本プロジェクトは現在開発中（Pre-alpha / `v0.1.0` MVP 準備中）です。API・パッケージ構成・ドキュメントは予告なく変更される可能性があります。
+
 > **Note:** 本プロジェクトは非公式のコミュニティプロジェクトであり、Microsoft または Google と提携・承認・後援関係にはありません。
 
 Microsoft の **Fluent 2 Design System（`@fluentui/react-components` v9）** に準拠した、Angular ネイティブ実装の UI コンポーネントライブラリ（`@neko3cs/ngx-fluentui-angular`）です。
