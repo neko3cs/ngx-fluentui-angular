@@ -6,8 +6,14 @@ import { FUI_VERSION } from '@neko3cs/ngx-fluentui-angular/core';
   changeDetection: ChangeDetectionStrategy.OnPush,
   imports: [RouterOutlet],
   selector: 'app-root',
-  styleUrl: './app.css',
-  templateUrl: './app.html',
+  styles: ``,
+  template: `
+    <main>
+      <h1>{{ title() }}</h1>
+      <p>Version: {{ version }}</p>
+      <router-outlet />
+    </main>
+  `,
 })
 export class App {
   protected readonly title = signal('@neko3cs/ngx-fluentui-angular');
