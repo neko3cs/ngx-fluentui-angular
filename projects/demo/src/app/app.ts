@@ -7,6 +7,7 @@ import {
   webDarkTheme,
   webLightTheme,
 } from '@fluentui/tokens';
+import { FuiButton, FuiButtonIcon } from '@neko3cs/ngx-fluentui-angular/button';
 import { FUI_VERSION } from '@neko3cs/ngx-fluentui-angular/core';
 import { FluentProvider, FluentThemeService } from '@neko3cs/ngx-fluentui-angular/theme';
 
@@ -21,7 +22,7 @@ const CUSTOM_BRAND_THEME: Theme = {
 
 @Component({
   changeDetection: ChangeDetectionStrategy.OnPush,
-  imports: [RouterOutlet, FluentProvider],
+  imports: [RouterOutlet, FluentProvider, FuiButton, FuiButtonIcon],
   selector: 'app-root',
   styles: `
     .demo-shell {
@@ -90,6 +91,26 @@ const CUSTOM_BRAND_THEME: Theme = {
       padding: var(--spacingVerticalL) var(--spacingHorizontalL);
       border-radius: var(--borderRadiusLarge);
       border: 1px solid var(--colorNeutralStroke1);
+      margin-bottom: var(--spacingVerticalL);
+    }
+
+    .demo-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--spacingHorizontalM);
+      margin-bottom: var(--spacingVerticalM);
+    }
+
+    .demo-row:last-child {
+      margin-bottom: 0;
+    }
+
+    .demo-subheading {
+      margin: var(--spacingVerticalM) 0 var(--spacingVerticalS);
+      font-size: var(--fontSizeBase300);
+      font-weight: var(--fontWeightSemibold);
+      color: var(--colorNeutralForeground2);
     }
   `,
   template: `
@@ -145,8 +166,108 @@ const CUSTOM_BRAND_THEME: Theme = {
       <fui-fluent-provider class="demo-nested" [theme]="nestedTheme()">
         <h2>Nested FluentProvider ({{ nestedThemeLabel() }})</h2>
         <p>Overrides the parent theme for this DOM subtree only.</p>
-        <span class="demo-swatch">Nested colorBrandBackground</span>
+        <div class="demo-row">
+          <span class="demo-swatch">Nested colorBrandBackground</span>
+          <button fuiButton type="button" appearance="primary" (click)="incrementClicks()">
+            Nested Primary
+          </button>
+          <button fuiButton type="button" (click)="incrementClicks()">Nested Secondary</button>
+        </div>
       </fui-fluent-provider>
+
+      <section class="demo-card" aria-label="Button showcase">
+        <h2>Button (<code>@neko3cs/ngx-fluentui-angular/button</code>)</h2>
+        <p class="demo-meta">Action count: {{ buttonClicks() }}</p>
+
+        <h3 class="demo-subheading">Appearance</h3>
+        <div class="demo-row">
+          <button fuiButton type="button" (click)="incrementClicks()">Secondary</button>
+          <button fuiButton type="button" appearance="primary" (click)="incrementClicks()">
+            Primary
+          </button>
+          <button fuiButton type="button" appearance="outline" (click)="incrementClicks()">
+            Outline
+          </button>
+          <button fuiButton type="button" appearance="subtle" (click)="incrementClicks()">
+            Subtle
+          </button>
+          <button fuiButton type="button" appearance="transparent" (click)="incrementClicks()">
+            Transparent
+          </button>
+        </div>
+
+        <h3 class="demo-subheading">Size</h3>
+        <div class="demo-row">
+          <button fuiButton type="button" size="small" (click)="incrementClicks()">Small</button>
+          <button fuiButton type="button" size="medium" (click)="incrementClicks()">Medium</button>
+          <button fuiButton type="button" size="large" (click)="incrementClicks()">Large</button>
+        </div>
+
+        <h3 class="demo-subheading">Shape</h3>
+        <div class="demo-row">
+          <button fuiButton type="button" shape="rounded" (click)="incrementClicks()">
+            Rounded
+          </button>
+          <button fuiButton type="button" shape="circular" (click)="incrementClicks()">
+            Circular
+          </button>
+          <button fuiButton type="button" shape="square" (click)="incrementClicks()">Square</button>
+        </div>
+
+        <h3 class="demo-subheading">Icon</h3>
+        <div class="demo-row">
+          <button fuiButton type="button" appearance="primary" (click)="incrementClicks()">
+            <svg fuiButtonIcon viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+              <path
+                d="M10 3a.75.75 0 0 1 .75.75v5.5h5.5a.75.75 0 0 1 0 1.5h-5.5v5.5a.75.75 0 0 1-1.5 0v-5.5h-5.5a.75.75 0 0 1 0-1.5h5.5v-5.5A.75.75 0 0 1 10 3Z"
+              />
+            </svg>
+            Icon Before
+          </button>
+          <button fuiButton type="button" iconPosition="after" (click)="incrementClicks()">
+            <svg fuiButtonIcon viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+              <path
+                d="M10.22 4.22a.75.75 0 0 1 1.06 0l5.25 5.25a.75.75 0 0 1 0 1.06l-5.25 5.25a.75.75 0 1 1-1.06-1.06l3.97-3.97H4a.75.75 0 0 1 0-1.5h10.19l-3.97-3.97a.75.75 0 0 1 0-1.06Z"
+              />
+            </svg>
+            Icon After
+          </button>
+          <button
+            fuiButton
+            type="button"
+            iconOnly
+            aria-label="Add item"
+            (click)="incrementClicks()"
+          >
+            <svg fuiButtonIcon viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+              <path
+                d="M10 3a.75.75 0 0 1 .75.75v5.5h5.5a.75.75 0 0 1 0 1.5h-5.5v5.5a.75.75 0 0 1-1.5 0v-5.5h-5.5a.75.75 0 0 1 0-1.5h5.5v-5.5A.75.75 0 0 1 10 3Z"
+              />
+            </svg>
+          </button>
+        </div>
+
+        <h3 class="demo-subheading">Disabled &amp; Anchor</h3>
+        <div class="demo-row">
+          <button fuiButton type="button" disabled (click)="incrementClicks()">Disabled</button>
+          <button fuiButton type="button" disabledFocusable (click)="incrementClicks()">
+            Disabled Focusable
+          </button>
+          <button
+            fuiButton
+            type="button"
+            appearance="primary"
+            disabledFocusable
+            (click)="incrementClicks()"
+          >
+            Primary Disabled Focusable
+          </button>
+          <a fuiButton href="#button-link" (click)="onAnchorDemoClick($event)">Anchor Button</a>
+          <a fuiButton href="#button-link-disabled" disabled (click)="incrementClicks()">
+            Disabled Anchor
+          </a>
+        </div>
+      </section>
 
       <router-outlet />
     </fui-fluent-provider>
@@ -158,6 +279,7 @@ export class App {
   protected readonly title = signal('@neko3cs/ngx-fluentui-angular');
   protected readonly version = FUI_VERSION;
   protected readonly activeThemeKey = signal<DemoThemeKey>('webLight');
+  protected readonly buttonClicks = signal(0);
 
   protected readonly nestedTheme = computed<PartialTheme>(() =>
     this.activeThemeKey() === 'webDark' ? webLightTheme : webDarkTheme,
@@ -183,5 +305,14 @@ export class App {
         this.themeService.setTheme(CUSTOM_BRAND_THEME);
         break;
     }
+  }
+
+  protected incrementClicks(): void {
+    this.buttonClicks.update((count) => count + 1);
+  }
+
+  protected onAnchorDemoClick(event: MouseEvent): void {
+    event.preventDefault();
+    this.incrementClicks();
   }
 }

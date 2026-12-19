@@ -1,0 +1,450 @@
+/* Fluent 2 Button styles based on @fluentui/react-components v9 & @fluentui/tokens */
+
+:where(.fui-button) {
+  box-sizing: border-box;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  vertical-align: middle;
+  margin: 0;
+  min-width: 96px;
+  padding: 5px var(--spacingHorizontalM);
+  border: var(--strokeWidthThin) solid var(--colorNeutralStroke1);
+  border-radius: var(--borderRadiusMedium);
+  background-color: var(--colorNeutralBackground1);
+  color: var(--colorNeutralForeground1);
+  font-family: var(--fontFamilyBase);
+  font-size: var(--fontSizeBase300);
+  font-weight: var(--fontWeightSemibold);
+  line-height: var(--lineHeightBase300);
+  text-decoration: none;
+  overflow: hidden;
+  outline-style: none;
+  user-select: none;
+  cursor: pointer;
+  transition-duration: var(--durationFaster);
+  transition-property: background, border, color;
+  transition-timing-function: var(--curveEasyEase);
+}
+
+:where(.fui-button):hover {
+  background-color: var(--colorNeutralBackground1Hover);
+  border-color: var(--colorNeutralStroke1Hover);
+  color: var(--colorNeutralForeground1Hover);
+}
+
+:where(.fui-button):hover:active,
+:where(.fui-button):active {
+  background-color: var(--colorNeutralBackground1Pressed);
+  border-color: var(--colorNeutralStroke1Pressed);
+  color: var(--colorNeutralForeground1Pressed);
+}
+
+/* Icon slot */
+
+:where(.fui-button__icon) {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  font-size: 20px;
+  width: 20px;
+  height: 20px;
+  margin-inline-end: var(--spacingHorizontalSNudge);
+}
+
+.fui-button__icon:empty {
+  display: none;
+}
+
+.fui-button__icon > svg {
+  width: 1em;
+  height: 1em;
+}
+
+.fui-button--icon-after .fui-button__icon {
+  order: 1;
+  margin-inline-end: 0;
+  margin-inline-start: var(--spacingHorizontalSNudge);
+}
+
+.fui-button--icon-only .fui-button__icon {
+  margin-inline: 0;
+}
+
+/* Sizes */
+
+.fui-button--small {
+  min-width: 64px;
+  padding: 3px var(--spacingHorizontalS);
+  border-radius: var(--borderRadiusMedium);
+  font-size: var(--fontSizeBase200);
+  font-weight: var(--fontWeightRegular);
+  line-height: var(--lineHeightBase200);
+}
+
+.fui-button--small:has(> .fui-button__icon:not(:empty)) {
+  padding-top: 1px;
+  padding-bottom: 1px;
+}
+
+.fui-button--small .fui-button__icon {
+  margin-inline-end: var(--spacingHorizontalXS);
+}
+
+.fui-button--small.fui-button--icon-after .fui-button__icon {
+  margin-inline-end: 0;
+  margin-inline-start: var(--spacingHorizontalXS);
+}
+
+.fui-button--large {
+  min-width: 96px;
+  padding: 8px var(--spacingHorizontalL);
+  border-radius: var(--borderRadiusMedium);
+  font-size: var(--fontSizeBase400);
+  font-weight: var(--fontWeightSemibold);
+  line-height: var(--lineHeightBase400);
+}
+
+.fui-button--large:has(> .fui-button__icon:not(:empty)) {
+  padding-top: 7px;
+  padding-bottom: 7px;
+}
+
+.fui-button--large .fui-button__icon {
+  font-size: 24px;
+  width: 24px;
+  height: 24px;
+}
+
+/* Icon-only compact sizing */
+
+.fui-button--icon-only {
+  min-width: 32px;
+  max-width: 32px;
+  padding: 5px;
+}
+
+.fui-button--small.fui-button--icon-only {
+  min-width: 24px;
+  max-width: 24px;
+  padding: 1px;
+}
+
+.fui-button--large.fui-button--icon-only {
+  min-width: 40px;
+  max-width: 40px;
+  padding: 7px;
+}
+
+.fui-button--small.fui-button--icon-only .fui-button__icon,
+.fui-button--large.fui-button--icon-only .fui-button__icon {
+  margin-inline: 0;
+}
+
+/* Shapes (placed after sizes so shape always overrides size border-radius) */
+
+.fui-button--circular {
+  border-radius: var(--borderRadiusCircular);
+}
+
+.fui-button--square {
+  border-radius: var(--borderRadiusNone);
+}
+
+/* Appearances */
+
+.fui-button--primary {
+  background-color: var(--colorBrandBackground);
+  border-color: transparent;
+  color: var(--colorNeutralForegroundOnBrand);
+}
+
+.fui-button--primary:hover {
+  background-color: var(--colorBrandBackgroundHover);
+  border-color: transparent;
+  color: var(--colorNeutralForegroundOnBrand);
+}
+
+.fui-button--primary:hover:active,
+.fui-button--primary:active {
+  background-color: var(--colorBrandBackgroundPressed);
+  border-color: transparent;
+  color: var(--colorNeutralForegroundOnBrand);
+}
+
+.fui-button--outline {
+  background-color: var(--colorTransparentBackground);
+  border-color: var(--colorNeutralStroke1);
+  color: var(--colorNeutralForeground1);
+}
+
+.fui-button--outline:hover {
+  background-color: var(--colorTransparentBackgroundHover);
+  border-color: var(--colorNeutralStroke1Hover);
+  color: var(--colorNeutralForeground1Hover);
+}
+
+.fui-button--outline:hover:active,
+.fui-button--outline:active {
+  background-color: var(--colorTransparentBackgroundPressed);
+  border-color: var(--colorNeutralStroke1Pressed);
+  color: var(--colorNeutralForeground1Pressed);
+}
+
+.fui-button--subtle {
+  background-color: var(--colorSubtleBackground);
+  border-color: transparent;
+  color: var(--colorNeutralForeground2);
+}
+
+.fui-button--subtle:hover {
+  background-color: var(--colorSubtleBackgroundHover);
+  border-color: transparent;
+  color: var(--colorNeutralForeground2Hover);
+}
+
+.fui-button--subtle:hover .fui-button__icon {
+  color: var(--colorNeutralForeground2BrandHover);
+}
+
+.fui-button--subtle:hover:active,
+.fui-button--subtle:active {
+  background-color: var(--colorSubtleBackgroundPressed);
+  border-color: transparent;
+  color: var(--colorNeutralForeground2Pressed);
+}
+
+.fui-button--subtle:hover:active .fui-button__icon,
+.fui-button--subtle:active .fui-button__icon {
+  color: var(--colorNeutralForeground2BrandPressed);
+}
+
+.fui-button--transparent {
+  background-color: var(--colorTransparentBackground);
+  border-color: transparent;
+  color: var(--colorNeutralForeground2);
+}
+
+.fui-button--transparent:hover {
+  background-color: var(--colorTransparentBackgroundHover);
+  border-color: transparent;
+  color: var(--colorNeutralForeground2BrandHover);
+}
+
+.fui-button--transparent:hover:active,
+.fui-button--transparent:active {
+  background-color: var(--colorTransparentBackgroundPressed);
+  border-color: transparent;
+  color: var(--colorNeutralForeground2BrandPressed);
+}
+
+/* Disabled, disabledFocusable, and [aria-disabled='true'] */
+
+.fui-button--disabled,
+.fui-button--disabled:hover,
+.fui-button--disabled:hover:active,
+.fui-button--disabled:active,
+.fui-button[aria-disabled='true'],
+.fui-button[aria-disabled='true']:hover,
+.fui-button[aria-disabled='true']:hover:active,
+.fui-button[aria-disabled='true']:active {
+  background-color: var(--colorNeutralBackgroundDisabled);
+  border-color: var(--colorNeutralStrokeDisabled);
+  color: var(--colorNeutralForegroundDisabled);
+  cursor: not-allowed;
+}
+
+.fui-button--primary.fui-button--disabled,
+.fui-button--primary.fui-button--disabled:hover,
+.fui-button--primary.fui-button--disabled:hover:active,
+.fui-button--primary.fui-button--disabled:active,
+.fui-button--primary[aria-disabled='true'],
+.fui-button--primary[aria-disabled='true']:hover,
+.fui-button--primary[aria-disabled='true']:hover:active,
+.fui-button--primary[aria-disabled='true']:active {
+  border-color: transparent;
+}
+
+.fui-button--outline.fui-button--disabled,
+.fui-button--outline.fui-button--disabled:hover,
+.fui-button--outline.fui-button--disabled:hover:active,
+.fui-button--outline.fui-button--disabled:active,
+.fui-button--outline[aria-disabled='true'],
+.fui-button--outline[aria-disabled='true']:hover,
+.fui-button--outline[aria-disabled='true']:hover:active,
+.fui-button--outline[aria-disabled='true']:active {
+  background-color: var(--colorTransparentBackground);
+  border-color: var(--colorNeutralStrokeDisabled);
+}
+
+.fui-button--subtle.fui-button--disabled,
+.fui-button--subtle.fui-button--disabled:hover,
+.fui-button--subtle.fui-button--disabled:hover:active,
+.fui-button--subtle.fui-button--disabled:active,
+.fui-button--subtle[aria-disabled='true'],
+.fui-button--subtle[aria-disabled='true']:hover,
+.fui-button--subtle[aria-disabled='true']:hover:active,
+.fui-button--subtle[aria-disabled='true']:active,
+.fui-button--transparent.fui-button--disabled,
+.fui-button--transparent.fui-button--disabled:hover,
+.fui-button--transparent.fui-button--disabled:hover:active,
+.fui-button--transparent.fui-button--disabled:active,
+.fui-button--transparent[aria-disabled='true'],
+.fui-button--transparent[aria-disabled='true']:hover,
+.fui-button--transparent[aria-disabled='true']:hover:active,
+.fui-button--transparent[aria-disabled='true']:active {
+  background-color: var(--colorTransparentBackground);
+  border-color: transparent;
+}
+
+.fui-button--subtle.fui-button--disabled:hover .fui-button__icon,
+.fui-button--subtle.fui-button--disabled:hover:active .fui-button__icon,
+.fui-button--subtle.fui-button--disabled:active .fui-button__icon,
+.fui-button--subtle[aria-disabled='true']:hover .fui-button__icon,
+.fui-button--subtle[aria-disabled='true']:hover:active .fui-button__icon,
+.fui-button--subtle[aria-disabled='true']:active .fui-button__icon {
+  color: var(--colorNeutralForegroundDisabled);
+}
+
+/* Focus ring (placed after hover/appearance/disabled so focus border-color is never overridden) */
+
+.fui-button:focus-visible,
+.fui-button:hover:focus-visible,
+.fui-button.fui-button--disabled:focus-visible,
+.fui-button[aria-disabled='true']:focus-visible {
+  outline: var(--strokeWidthThick) solid transparent;
+  border-color: var(--colorStrokeFocus2);
+  box-shadow: inset 0 0 0 var(--strokeWidthThin) var(--colorStrokeFocus2);
+}
+
+.fui-button--small:not(.fui-button--circular):not(.fui-button--square):focus-visible {
+  border-radius: var(--borderRadiusSmall);
+}
+
+.fui-button--large:not(.fui-button--circular):not(.fui-button--square):focus-visible {
+  border-radius: var(--borderRadiusLarge);
+}
+
+.fui-button--primary:focus-visible,
+.fui-button--primary:hover:focus-visible {
+  border-color: var(--colorStrokeFocus2);
+  box-shadow:
+    inset 0 0 0 var(--strokeWidthThin) var(--colorStrokeFocus2),
+    inset 0 0 0 calc(var(--strokeWidthThin) * 2) var(--colorNeutralForegroundOnBrand);
+}
+
+/* Reduced motion */
+
+@media (prefers-reduced-motion: reduce) {
+  .fui-button {
+    transition-duration: 0.01ms;
+  }
+}
+
+/* High contrast (Windows Forced Colors) */
+
+@media (forced-colors: active) {
+  .fui-button {
+    forced-color-adjust: none;
+    background-color: ButtonFace;
+    border-color: ButtonBorder;
+    color: ButtonText;
+  }
+
+  .fui-button:hover,
+  .fui-button:hover:active,
+  .fui-button:active {
+    background-color: ButtonFace;
+    border-color: Highlight;
+    color: Highlight;
+  }
+
+  .fui-button:hover .fui-button__icon,
+  .fui-button:hover:active .fui-button__icon,
+  .fui-button:active .fui-button__icon {
+    color: Highlight;
+  }
+
+  .fui-button--primary {
+    background-color: Highlight;
+    border-color: ButtonBorder;
+    color: HighlightText;
+  }
+
+  .fui-button--primary:hover,
+  .fui-button--primary:hover:active,
+  .fui-button--primary:active {
+    background-color: HighlightText;
+    border-color: Highlight;
+    color: Highlight;
+  }
+
+  .fui-button--subtle,
+  .fui-button--transparent {
+    background-color: Canvas;
+    border-color: transparent;
+    color: ButtonText;
+  }
+
+  .fui-button--subtle:hover,
+  .fui-button--subtle:hover:active,
+  .fui-button--subtle:active,
+  .fui-button--transparent:hover,
+  .fui-button--transparent:hover:active,
+  .fui-button--transparent:active {
+    background-color: Canvas;
+    border-color: Highlight;
+    color: Highlight;
+  }
+
+  .fui-button.fui-button--disabled,
+  .fui-button.fui-button--disabled:hover,
+  .fui-button.fui-button--disabled:hover:active,
+  .fui-button.fui-button--disabled:active,
+  .fui-button[aria-disabled='true'],
+  .fui-button[aria-disabled='true']:hover,
+  .fui-button[aria-disabled='true']:hover:active,
+  .fui-button[aria-disabled='true']:active,
+  .fui-button--primary.fui-button--disabled,
+  .fui-button--primary.fui-button--disabled:hover,
+  .fui-button--primary.fui-button--disabled:hover:active,
+  .fui-button--primary.fui-button--disabled:active,
+  .fui-button--outline.fui-button--disabled,
+  .fui-button--outline.fui-button--disabled:hover,
+  .fui-button--outline.fui-button--disabled:hover:active,
+  .fui-button--outline.fui-button--disabled:active,
+  .fui-button--subtle.fui-button--disabled,
+  .fui-button--subtle.fui-button--disabled:hover,
+  .fui-button--subtle.fui-button--disabled:hover:active,
+  .fui-button--subtle.fui-button--disabled:active,
+  .fui-button--transparent.fui-button--disabled,
+  .fui-button--transparent.fui-button--disabled:hover,
+  .fui-button--transparent.fui-button--disabled:hover:active,
+  .fui-button--transparent.fui-button--disabled:active {
+    background-color: Canvas;
+    border-color: GrayText;
+    color: GrayText;
+  }
+
+  .fui-button.fui-button--disabled .fui-button__icon,
+  .fui-button.fui-button--disabled:hover .fui-button__icon,
+  .fui-button.fui-button--disabled:hover:active .fui-button__icon,
+  .fui-button.fui-button--disabled:active .fui-button__icon,
+  .fui-button[aria-disabled='true'] .fui-button__icon,
+  .fui-button[aria-disabled='true']:hover .fui-button__icon,
+  .fui-button[aria-disabled='true']:hover:active .fui-button__icon,
+  .fui-button[aria-disabled='true']:active .fui-button__icon {
+    color: GrayText;
+  }
+
+  .fui-button:focus-visible,
+  .fui-button:hover:focus-visible,
+  .fui-button.fui-button--disabled:focus-visible,
+  .fui-button[aria-disabled='true']:focus-visible {
+    outline: var(--strokeWidthThick) solid Highlight;
+    outline-offset: var(--strokeWidthThin);
+    border-color: Highlight;
+    box-shadow: none;
+  }
+}
