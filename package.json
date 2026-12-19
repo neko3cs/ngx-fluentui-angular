@@ -1,0 +1,46 @@
+{
+  "name": "ngx-fluentui-angular",
+  "version": "0.0.0",
+  "scripts": {
+    "ng": "ng",
+    "start": "ng serve demo",
+    "build": "npm run build:lib && npm run build:demo",
+    "build:lib": "ng build ngx-fluentui-angular",
+    "build:demo": "ng build demo",
+    "watch:lib": "ng build ngx-fluentui-angular --watch --configuration development",
+    "test": "npm run test:lib && npm run test:demo",
+    "test:lib": "ng test ngx-fluentui-angular --watch=false",
+    "test:demo": "ng test demo --watch=false",
+    "typecheck": "tsc --noEmit -p projects/ngx-fluentui-angular/tsconfig.lib.json && tsc --noEmit -p projects/ngx-fluentui-angular/tsconfig.spec.json && tsc --noEmit -p projects/demo/tsconfig.app.json && tsc --noEmit -p projects/demo/tsconfig.spec.json",
+    "serve:ssr:demo": "node dist/demo/server/server.mjs"
+  },
+  "private": true,
+  "packageManager": "npm@11.21.3",
+  "dependencies": {
+    "@angular/aria": "^22.3.4",
+    "@angular/cdk": "^22.3.4",
+    "@angular/common": "^22.3.0",
+    "@angular/compiler": "^22.3.0",
+    "@angular/core": "^22.3.0",
+    "@angular/forms": "^22.3.0",
+    "@angular/platform-browser": "^22.3.0",
+    "@angular/platform-server": "^22.3.0",
+    "@angular/router": "^22.3.0",
+    "@angular/ssr": "^22.3.2",
+    "@fluentui/tokens": "^1.0.0-alpha.25",
+    "express": "^5.1.0",
+    "rxjs": "~7.8.0",
+    "tslib": "^2.3.0"
+  },
+  "devDependencies": {
+    "@angular/build": "^22.3.2",
+    "@angular/cli": "^22.3.2",
+    "@angular/compiler-cli": "^22.3.0",
+    "@types/express": "^5.0.1",
+    "@types/node": "^22.12.0",
+    "jsdom": "^31.0.0",
+    "prettier": "^3.8.1",
+    "typescript": "~6.0.2",
+    "vitest": "^5.0.0"
+  }
+}

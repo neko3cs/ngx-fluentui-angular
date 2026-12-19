@@ -1,5 +1,15 @@
 # AGENTS.md
 
+## Commands
+
+Run `npm run build:lib` before `npm run typecheck`, `npm run test:demo`, or `npm run build:demo` on a fresh checkout (`tsconfig.json` maps `@neko3cs/ngx-fluentui-angular/*` to `dist/ngx-fluentui-angular/*`).
+
+- `npm run build:lib` — Build `@neko3cs/ngx-fluentui-angular` and all secondary entry points.
+- `npm run build:demo` — Build `projects/demo` including SSR / Prerendering.
+- `npm test` — Run Vitest unit tests (`test:lib` and `test:demo`, non-watch).
+- `npm run typecheck` — Run `tsc --noEmit` across library and demo configs.
+- `npm start` — Start the `demo` dev server (`ng serve demo`).
+
 ## Key References
 
 When code diverges from `docs/`, treat `docs/` as authoritative and handle the mismatch as a code defect.
@@ -17,6 +27,7 @@ When code diverges from `docs/`, treat `docs/` as authoritative and handle the m
 ## Implicit Constraints
 
 - **Fluent 2 behavior takes precedence over `@angular/aria` defaults:** When `@angular/aria` conflicts with `@fluentui/react-components` v9 behavior (e.g., `disabledFocusable`, specific overlay/focus rules), implement custom logic internally while preserving the Fluent 2 public API (`ADR-003`).
+- **Secondary entry points (Angular 22 / `@angular/build:library`):** Declare secondary entry points in `projects/ngx-fluentui-angular/package.json` under `"exports"` (do not add legacy `ng-package.json` files).
 - **Documentation language override:** Keep `README.md` in **English** for international users and maintain the Japanese version in `README.ja.md` (keep both in sync when updating README content).
 
 ## Distribution / Operational Policy
