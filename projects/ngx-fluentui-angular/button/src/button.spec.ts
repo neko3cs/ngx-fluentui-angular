@@ -1,5 +1,11 @@
-import { Component, PLATFORM_ID, signal } from '@angular/core';
+import { Component, PLATFORM_ID, inject, signal } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
+import {
+  DomSanitizer,
+  bootstrapApplication,
+  provideClientHydration,
+} from '@angular/platform-browser';
+import { provideServerRendering, renderApplication } from '@angular/platform-server';
 import { provideRouter, Router, RouterLink } from '@angular/router';
 import {
   FuiButton,
@@ -541,5 +547,172 @@ describe('FuiButton', () => {
     expect(anchor.getAttribute('aria-disabled')).toBe('true');
     expect(anchor.getAttribute('tabindex')).toBe('-1');
     expect(anchor.style.pointerEvents).toBe('none');
+  });
+
+  it('sanitizes unsafe [href] URLs (prevents javascript: XSS) and accepts SafeUrl', async () => {
+    @Component({
+      imports: [FuiButton],
+      template: `
+        <a fuiButton class="unsafe-link" [href]="unsafeUrl">Unsafe</a>
+        <a fuiButton class="safe-link" [href]="trustedUrl">Trusted</a>
+      `,
+    })
+    class HostComponent {
+      private readonly sanitizer = inject(DomSanitizer);
+      readonly unsafeUrl = 'javascript:alert(1)';
+      readonly trustedUrl = this.sanitizer.bypassSecurityTrustUrl('javascript:void(0)');
+    }
+
+    const fixture = TestBed.createComponent(HostComponent);
+    await fixture.whenStable();
+
+    const unsafeLink = fixture.nativeElement.querySelector('.unsafe-link') as HTMLAnchorElement;
+    const safeLink = fixture.nativeElement.querySelector('.safe-link') as HTMLAnchorElement;
+
+    expect(unsafeLink.getAttribute('href')).toBe('unsafe:javascript:alert(1)');
+    expect(safeLink.getAttribute('href')).toBe('javascript:void(0)');
+  });
+
+  it('preserves [tabindex], [role], [attr.tabindex], [attr.role], and [attr.href] on both <button> and <a>', async () => {
+    @Component({
+      imports: [FuiButton],
+      template: `
+        <button fuiButton class="btn-bound" [tabindex]="btnTab()" [role]="btnRole()">Bound</button>
+        <button fuiButton class="btn-attr" [attr.tabindex]="-1" [attr.role]="'menuitem'">
+          Attr
+        </button>
+        <a
+          fuiButton
+          class="anchor-attr"
+          [attr.href]="'/attr-path'"
+          [attr.tabindex]="0"
+          [attr.role]="'menuitem'"
+        >
+          Attr Anchor
+        </a>
+        <a fuiButton class="null-router" [routerLink]="null">Null RouterLink</a>
+      `,
+    })
+    class HostComponent {
+      readonly btnTab = signal(-1);
+      readonly btnRole = signal('menuitem');
+    }
+
+    const fixture = TestBed.createComponent(HostComponent);
+    await fixture.whenStable();
+
+    const btnBound = fixture.nativeElement.querySelector('.btn-bound') as HTMLButtonElement;
+    const btnAttr = fixture.nativeElement.querySelector('.btn-attr') as HTMLButtonElement;
+    const anchorAttr = fixture.nativeElement.querySelector('.anchor-attr') as HTMLAnchorElement;
+    const nullRouter = fixture.nativeElement.querySelector('.null-router') as HTMLAnchorElement;
+
+    expect(btnBound.getAttribute('tabindex')).toBe('-1');
+    expect(btnBound.getAttribute('role')).toBe('menuitem');
+
+    expect(btnAttr.getAttribute('tabindex')).toBe('-1');
+    expect(btnAttr.getAttribute('role')).toBe('menuitem');
+
+    expect(anchorAttr.getAttribute('href')).toBe('/attr-path');
+    expect(anchorAttr.getAttribute('tabindex')).toBe('0');
+    expect(anchorAttr.getAttribute('role')).toBe('menuitem');
+
+    // [routerLink]="null" has no active link target and acts as a focusable button
+    expect(nullRouter.hasAttribute('href')).toBe(false);
+    expect(nullRouter.getAttribute('role')).toBe('button');
+    expect(nullRouter.getAttribute('tabindex')).toBe('0');
+  });
+
+  it('hydrates SSR-rendered disabled controls cleanly and allows re-enabling after hydration', async () => {
+    const sharedDisabled = signal(true);
+    const sharedClicks = signal(0);
+
+    @Component({
+      selector: 'fui-ssr-hydration-root',
+      imports: [FuiButton],
+      template: `
+        <button
+          fuiButton
+          class="hyd-focusable"
+          [disabledFocusable]="disabled()"
+          (click)="onClick()"
+        >
+          Focusable
+        </button>
+        <a fuiButton class="hyd-anchor" href="#hyd" [disabled]="disabled()" (click)="onClick()">
+          Anchor
+        </a>
+      `,
+    })
+    class HydrationRootComponent {
+      readonly disabled = sharedDisabled;
+      onClick(): void {
+        sharedClicks.update((n) => n + 1);
+      }
+    }
+
+    const ssrHtml = await renderApplication(
+      (context) =>
+        bootstrapApplication(
+          HydrationRootComponent,
+          { providers: [provideServerRendering(), provideClientHydration()] },
+          context,
+        ),
+      {
+        document:
+          '<!doctype html><html><body><fui-ssr-hydration-root></fui-ssr-hydration-root></body></html>',
+      },
+    );
+
+    // SSR output must guard both controls against pre-hydration interaction
+    expect(ssrHtml).toMatch(/class="[^"]*fui-button--disabled[^"]*"[^>]*disabled=""/);
+    expect(ssrHtml).toMatch(/hyd-focusable[^>]*disabled=""/);
+    expect(ssrHtml).toMatch(/hyd-anchor[^>]*pointer-events:\s*none/);
+    expect(ssrHtml).not.toMatch(/hyd-anchor[^>]*href="#hyd"/);
+
+    // Mount SSR HTML (including serialized hydration state) into JSDOM and hydrate
+    const bodyMatch = ssrHtml.match(/<body>([\s\S]*)<\/body>/);
+    expect(bodyMatch).not.toBeNull();
+    document.body.innerHTML = bodyMatch![1];
+
+    const ssrBtn = document.querySelector('.hyd-focusable') as HTMLButtonElement;
+    const ssrAnchor = document.querySelector('.hyd-anchor') as HTMLAnchorElement;
+
+    const appRef = await bootstrapApplication(HydrationRootComponent, {
+      providers: [provideClientHydration()],
+    });
+
+    try {
+      await appRef.whenStable();
+
+      const btn = document.querySelector('.hyd-focusable') as HTMLButtonElement;
+      const anchor = document.querySelector('.hyd-anchor') as HTMLAnchorElement;
+
+      // Verify true DOM hydration (existing SSR elements reused rather than recreated)
+      expect(btn).toBe(ssrBtn);
+      expect(anchor).toBe(ssrAnchor);
+
+      // After hydration while still disabled: button drops native disabled, keeps aria-disabled
+      expect(btn.hasAttribute('disabled')).toBe(false);
+      expect(btn.getAttribute('aria-disabled')).toBe('true');
+      expect(anchor.hasAttribute('href')).toBe(false);
+      expect(anchor.style.pointerEvents).toBe('');
+
+      // Re-enable both controls after hydration: SSR attributes must not stick
+      sharedDisabled.set(false);
+      await appRef.whenStable();
+
+      expect(btn.getAttribute('aria-disabled')).toBeNull();
+      expect(anchor.getAttribute('aria-disabled')).toBeNull();
+      expect(anchor.getAttribute('role')).toBeNull();
+      expect(anchor.getAttribute('tabindex')).toBeNull();
+      expect(anchor.getAttribute('href')).toBe('#hyd');
+
+      btn.click();
+      anchor.dispatchEvent(new MouseEvent('click', { bubbles: true, cancelable: true }));
+      expect(sharedClicks()).toBe(2);
+    } finally {
+      appRef.destroy();
+      document.body.innerHTML = '';
+    }
   });
 });

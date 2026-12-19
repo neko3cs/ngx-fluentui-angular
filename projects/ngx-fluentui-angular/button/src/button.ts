@@ -8,6 +8,7 @@ import {
   ElementRef,
   HostAttributeToken,
   PLATFORM_ID,
+  SecurityContext,
   ViewEncapsulation,
   afterNextRender,
   booleanAttribute,
@@ -17,7 +18,7 @@ import {
   input,
   signal,
 } from '@angular/core';
-import { RouterLink } from '@angular/router';
+import { DomSanitizer, type SafeUrl } from '@angular/platform-browser';
 
 /** Visual emphasis variant for {@link FuiButton}, matching `@fluentui/react-components` v9. */
 export type FuiButtonAppearance = 'secondary' | 'primary' | 'outline' | 'subtle' | 'transparent';
@@ -49,6 +50,8 @@ export class FuiButtonIcon {}
  * - Native `<button>` `type` is not forced to `"button"` so `<form>` submission works natively.
  *   Specify `type="button"` explicitly inside forms when submission is not intended.
  * - Compact square sizing for icon-only buttons requires the explicit `iconOnly` input.
+ * - Prefer `[disabledFocusable]` or `[aria-disabled]` over `[attr.aria-disabled]` so SSR
+ *   pre-hydration event replay is also suppressed.
  */
 @Component({
   selector: 'button[fuiButton], a[fuiButton]',
@@ -78,13 +81,16 @@ export class FuiButtonIcon {}
 })
 export class FuiButton implements AfterViewChecked {
   private readonly hostElement = inject<ElementRef<HTMLElement>>(ElementRef).nativeElement;
+  private readonly sanitizer = inject(DomSanitizer);
   private readonly isAnchor = this.hostElement.tagName?.toLowerCase() === 'a';
   private readonly isBrowser = isPlatformBrowser(inject(PLATFORM_ID));
-  private readonly routerLink = inject(RouterLink, { self: true, optional: true });
 
   // Read static template attributes via HostAttributeToken (never from live DOM, so SSR-emitted
   // attributes are never mistaken for user-authored attributes during hydration).
   private readonly staticHref = inject(new HostAttributeToken('href'), { optional: true });
+  private readonly staticRouterLink = inject(new HostAttributeToken('routerLink'), {
+    optional: true,
+  });
   private readonly staticTabIndex = inject(new HostAttributeToken('tabindex'), { optional: true });
   private readonly staticRole = inject(new HostAttributeToken('role'), { optional: true });
   private readonly staticAriaDisabled = inject(new HostAttributeToken('aria-disabled'), {
@@ -94,8 +100,15 @@ export class FuiButton implements AfterViewChecked {
   /** Tracks whether client rendering/hydration has completed (prevents pre-hydration event replay bypass). */
   private readonly isHydrated = signal(false);
 
-  /** Tracks whether `FuiButton` wrote `aria-disabled` so user `[attr.aria-disabled]` is not clobbered. */
+  /** Tracks whether an anchor received a DOM `href` via `[attr.href]` (outside `[href]` / `routerLink`). */
+  private readonly hasDomAttrHref = signal(false);
+
+  /** Tracks which attributes `FuiButton` wrote so user `[attr.*]` bindings are never clobbered. */
   private didManageAriaDisabled = false;
+  private didManageTabIndex = false;
+  private didManageRole = false;
+  private didManageHref = false;
+  private cachedExternalHref: string | null = null;
 
   /** Visual appearance of the button. Defaults to `'secondary'`. */
   readonly appearance = input<FuiButtonAppearance>('secondary');
@@ -124,15 +137,24 @@ export class FuiButton implements AfterViewChecked {
    */
   readonly iconOnly = input(false, { transform: booleanAttribute });
 
-  /** Tracks dynamic `[href]` bindings on `<a fuiButton>` so disabled anchors do not leak `href`. */
-  readonly hrefInput = input<string | null | undefined>(undefined, { alias: 'href' });
+  /**
+   * Tracks dynamic `[href]` bindings on `<a fuiButton>` (sanitized with `DomSanitizer` before
+   * writing to DOM) so disabled anchors do not leak `href`.
+   */
+  readonly hrefInput = input<string | SafeUrl | null | undefined>(undefined, { alias: 'href' });
 
-  /** Tracks dynamic `[tabindex]` bindings without clobbering user `[attr.tabindex]`. */
+  /**
+   * Observes `[routerLink]` without importing `@angular/router` so `/button` stays usable in
+   * applications without the router package.
+   */
+  readonly routerLinkInput = input<unknown>(undefined, { alias: 'routerLink' });
+
+  /** Tracks dynamic `[tabindex]` bindings on both `<button>` and `<a>`. */
   readonly tabIndexInput = input<number | string | null | undefined>(undefined, {
     alias: 'tabindex',
   });
 
-  /** Tracks dynamic `[role]` bindings without clobbering user `[attr.role]`. */
+  /** Tracks dynamic `[role]` bindings on both `<button>` and `<a>`. */
   readonly roleInput = input<string | null | undefined>(undefined, { alias: 'role' });
 
   /** Tracks static or bound `aria-disabled` so `aria-disabled="true"` applies disabled behavior. */
@@ -154,11 +176,24 @@ export class FuiButton implements AfterViewChecked {
     () => this.disabled() || this.disabledFocusable() || this.isAriaDisabledByUser(),
   );
 
+  private readonly hasActiveRouterLink = computed(() => {
+    const bound = this.routerLinkInput();
+    if (bound !== undefined) {
+      return bound !== null;
+    }
+    return this.staticRouterLink !== null;
+  });
+
   private readonly anchorHasLinkTarget = computed(() => {
     if (!this.isAnchor) {
       return false;
     }
-    return this.routerLink !== null || this.hrefInput() != null || this.staticHref !== null;
+    return (
+      this.hasActiveRouterLink() ||
+      this.hrefInput() != null ||
+      this.staticHref !== null ||
+      this.hasDomAttrHref()
+    );
   });
 
   /**
@@ -195,43 +230,53 @@ export class FuiButton implements AfterViewChecked {
     return null;
   });
 
-  private readonly resolvedAnchorTabIndex = computed<string | null>(() => {
-    if (!this.isAnchor) {
-      return null;
-    }
-    if (this.disabled() && !this.disabledFocusable()) {
+  private readonly resolvedTabIndex = computed<string | null>(() => {
+    if (this.isAnchor && this.disabled() && !this.disabledFocusable()) {
       return '-1';
     }
-    const userTabIndex = this.tabIndexInput() ?? this.staticTabIndex;
-    if (userTabIndex !== undefined && userTabIndex !== null) {
-      return String(userTabIndex);
+    const bound = this.tabIndexInput();
+    if (bound !== undefined) {
+      return bound !== null ? String(bound) : null;
     }
-    if (!this.anchorHasLinkTarget() || this.disabledFocusable()) {
+    if (this.staticTabIndex !== null) {
+      return this.staticTabIndex;
+    }
+    if (this.isAnchor && (!this.anchorHasLinkTarget() || this.disabledFocusable())) {
       return '0';
     }
     return null;
   });
 
-  private readonly resolvedAnchorRole = computed<string | null>(() => {
-    if (!this.isAnchor) {
-      return null;
+  private readonly resolvedRole = computed<string | null>(() => {
+    const bound = this.roleInput();
+    if (bound !== undefined) {
+      return bound;
     }
-    const userRole = this.roleInput() ?? this.staticRole;
-    if (userRole !== undefined && userRole !== null) {
-      return userRole;
+    if (this.staticRole !== null) {
+      return this.staticRole;
     }
-    if (this.isDisabled() && this.anchorHasLinkTarget()) {
-      return 'link';
-    }
-    if (!this.anchorHasLinkTarget()) {
-      return 'button';
+    if (this.isAnchor) {
+      if (this.isDisabled() && this.anchorHasLinkTarget()) {
+        return 'link';
+      }
+      if (!this.anchorHasLinkTarget()) {
+        return 'button';
+      }
     }
     return null;
   });
 
   constructor() {
-    // Sync aria-disabled purely from signals + HostAttributeToken without reading live DOM,
-    // while leaving user `[attr.aria-disabled]` intact when FuiButton does not manage it.
+    if (this.isAnchor) {
+      // Run href sync before tabindex/role effects so `[attr.href]` is detected first.
+      effect(() => {
+        this.syncAnchorHref();
+      });
+    }
+
+    // Sync aria-disabled, tabindex, and role purely from signals + HostAttributeToken without
+    // reading live DOM, and only remove attributes that FuiButton itself wrote so user `[attr.*]`
+    // bindings remain intact.
     effect(() => {
       const target = this.resolvedAriaDisabled();
       if (target !== null) {
@@ -243,32 +288,27 @@ export class FuiButton implements AfterViewChecked {
       }
     });
 
-    if (this.isAnchor) {
-      // Sync anchor href, tabindex, and role purely from signals + HostAttributeToken + RouterLink.
-      // Runs after host bindings (including RouterLink's [attr.href]), so initial-disabled
-      // RouterLink anchors also have href stripped during both SSR and client updates.
-      effect(() => {
-        this.syncAnchorHref();
-      });
+    effect(() => {
+      const tabIndex = this.resolvedTabIndex();
+      if (tabIndex !== null) {
+        this.didManageTabIndex = true;
+        this.hostElement.setAttribute('tabindex', tabIndex);
+      } else if (this.didManageTabIndex) {
+        this.hostElement.removeAttribute('tabindex');
+        this.didManageTabIndex = false;
+      }
+    });
 
-      effect(() => {
-        const tabIndex = this.resolvedAnchorTabIndex();
-        if (tabIndex !== null) {
-          this.hostElement.setAttribute('tabindex', tabIndex);
-        } else {
-          this.hostElement.removeAttribute('tabindex');
-        }
-      });
-
-      effect(() => {
-        const role = this.resolvedAnchorRole();
-        if (role !== null) {
-          this.hostElement.setAttribute('role', role);
-        } else {
-          this.hostElement.removeAttribute('role');
-        }
-      });
-    }
+    effect(() => {
+      const role = this.resolvedRole();
+      if (role !== null) {
+        this.didManageRole = true;
+        this.hostElement.setAttribute('role', role);
+      } else if (this.didManageRole) {
+        this.hostElement.removeAttribute('role');
+        this.didManageRole = false;
+      }
+    });
 
     if (this.isBrowser) {
       afterNextRender(() => {
@@ -355,20 +395,56 @@ export class FuiButton implements AfterViewChecked {
 
   private syncAnchorHref(): void {
     const disabled = this.isDisabled();
-    const resolvedHref = this.routerLink
-      ? this.routerLink.href
-      : (this.hrefInput() ?? this.staticHref);
+    const boundHref = this.hrefInput();
+    const hasExplicitHref = boundHref !== undefined || this.staticHref !== null;
 
+    if (hasExplicitHref) {
+      if (disabled) {
+        this.didManageHref = true;
+        if (this.hostElement.hasAttribute('href')) {
+          this.hostElement.removeAttribute('href');
+        }
+      } else {
+        const rawHref = boundHref !== undefined ? boundHref : this.staticHref;
+        const sanitized =
+          rawHref !== null ? this.sanitizer.sanitize(SecurityContext.URL, rawHref) : null;
+        if (sanitized !== null) {
+          this.didManageHref = true;
+          if (this.hostElement.getAttribute('href') !== sanitized) {
+            this.hostElement.setAttribute('href', sanitized);
+          }
+        } else if (this.didManageHref) {
+          this.hostElement.removeAttribute('href');
+          this.didManageHref = false;
+        }
+      }
+      return;
+    }
+
+    // Anchor using RouterLink or [attr.href]: never delete an external href while enabled.
+    const currentDomHref = this.hostElement.getAttribute('href');
     if (disabled) {
-      if (this.hostElement.hasAttribute('href')) {
+      if (currentDomHref !== null) {
+        this.cachedExternalHref = currentDomHref;
+        if (!this.hasActiveRouterLink()) {
+          this.hasDomAttrHref.set(true);
+        }
+        this.didManageHref = true;
         this.hostElement.removeAttribute('href');
       }
-    } else if (resolvedHref !== null && resolvedHref !== undefined) {
-      if (this.hostElement.getAttribute('href') !== resolvedHref) {
-        this.hostElement.setAttribute('href', resolvedHref);
+    } else {
+      if (currentDomHref !== null && !this.hasActiveRouterLink()) {
+        this.hasDomAttrHref.set(true);
+      } else if (
+        this.didManageHref &&
+        currentDomHref === null &&
+        this.cachedExternalHref !== null
+      ) {
+        this.hostElement.setAttribute('href', this.cachedExternalHref);
+        this.didManageHref = false;
+      } else if (!this.didManageHref && currentDomHref === null && this.hasDomAttrHref()) {
+        this.hasDomAttrHref.set(false);
       }
-    } else if (this.hostElement.hasAttribute('href')) {
-      this.hostElement.removeAttribute('href');
     }
   }
 }
