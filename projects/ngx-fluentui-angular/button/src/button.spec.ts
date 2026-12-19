@@ -493,6 +493,59 @@ describe('FuiButton', () => {
     expect(disabledLink.getAttribute('aria-disabled')).toBeNull();
   });
 
+  it('does not revive a stale cached href when [routerLink] becomes null while disabled, and restores bound [tabindex]/[role]', async () => {
+    @Component({ template: `Target` })
+    class TargetComponent {}
+
+    @Component({
+      imports: [FuiButton, RouterLink],
+      template: `
+        <a fuiButton class="rl" [routerLink]="route()" [disabled]="disabled()">Dynamic Route</a>
+        <a
+          fuiButton
+          class="bound-anchor"
+          [href]="'#bound'"
+          [tabindex]="0"
+          [role]="'menuitem'"
+          [disabled]="disabled()"
+        >
+          Bound Anchor
+        </a>
+      `,
+    })
+    class HostComponent {
+      readonly route = signal<string[] | null>(['/target']);
+      readonly disabled = signal(true);
+    }
+
+    TestBed.configureTestingModule({
+      providers: [provideRouter([{ path: 'target', component: TargetComponent }])],
+    });
+
+    const fixture = TestBed.createComponent(HostComponent);
+    await fixture.whenStable();
+
+    const rl = fixture.nativeElement.querySelector('.rl') as HTMLAnchorElement;
+    const boundAnchor = fixture.nativeElement.querySelector('.bound-anchor') as HTMLAnchorElement;
+
+    expect(rl.hasAttribute('href')).toBe(false);
+    expect(boundAnchor.getAttribute('tabindex')).toBe('-1');
+    expect(boundAnchor.getAttribute('role')).toBe('menuitem');
+
+    // Clear routerLink while disabled, then re-enable: stale /target href must not reappear
+    fixture.componentInstance.route.set(null);
+    fixture.componentInstance.disabled.set(false);
+    await fixture.whenStable();
+
+    expect(rl.hasAttribute('href')).toBe(false);
+    expect(rl.getAttribute('role')).toBe('button');
+    expect(rl.getAttribute('tabindex')).toBe('0');
+
+    expect(boundAnchor.getAttribute('href')).toBe('#bound');
+    expect(boundAnchor.getAttribute('tabindex')).toBe('0');
+    expect(boundAnchor.getAttribute('role')).toBe('menuitem');
+  });
+
   it('supports shorthand boolean attributes and renders an empty icon wrapper when no icon is projected', async () => {
     @Component({
       imports: [FuiButton],

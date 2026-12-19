@@ -50,8 +50,9 @@ export class FuiButtonIcon {}
  * - Native `<button>` `type` is not forced to `"button"` so `<form>` submission works natively.
  *   Specify `type="button"` explicitly inside forms when submission is not intended.
  * - Compact square sizing for icon-only buttons requires the explicit `iconOnly` input.
- * - Prefer `[disabledFocusable]` or `[aria-disabled]` over `[attr.aria-disabled]` so SSR
- *   pre-hydration event replay is also suppressed.
+ * - Prefer `[disabledFocusable]`, `[aria-disabled]`, `[href]`, `[tabindex]`, and `[role]`
+ *   (or static attributes) over `[attr.*]` bindings so disabled transitions and SSR
+ *   pre-hydration guards stay in sync.
  */
 @Component({
   selector: 'button[fuiButton], a[fuiButton]',
@@ -103,7 +104,7 @@ export class FuiButton implements AfterViewChecked {
   /** Tracks whether an anchor received a DOM `href` via `[attr.href]` (outside `[href]` / `routerLink`). */
   private readonly hasDomAttrHref = signal(false);
 
-  /** Tracks which attributes `FuiButton` wrote so user `[attr.*]` bindings are never clobbered. */
+  /** Tracks which attributes `FuiButton` wrote so unrelated `[attr.*]` bindings are left untouched. */
   private didManageAriaDisabled = false;
   private didManageTabIndex = false;
   private didManageRole = false;
@@ -422,27 +423,36 @@ export class FuiButton implements AfterViewChecked {
     }
 
     // Anchor using RouterLink or [attr.href]: never delete an external href while enabled.
+    const hasRouterLink = this.hasActiveRouterLink();
+    if (!hasRouterLink && this.routerLinkInput() === null) {
+      // Clear cached RouterLink href if [routerLink] was explicitly cleared to null
+      this.cachedExternalHref = null;
+      this.didManageHref = false;
+    }
+
     const currentDomHref = this.hostElement.getAttribute('href');
     if (disabled) {
       if (currentDomHref !== null) {
         this.cachedExternalHref = currentDomHref;
-        if (!this.hasActiveRouterLink()) {
+        if (!hasRouterLink) {
           this.hasDomAttrHref.set(true);
         }
         this.didManageHref = true;
         this.hostElement.removeAttribute('href');
       }
     } else {
-      if (currentDomHref !== null && !this.hasActiveRouterLink()) {
-        this.hasDomAttrHref.set(true);
-      } else if (
-        this.didManageHref &&
-        currentDomHref === null &&
-        this.cachedExternalHref !== null
-      ) {
-        this.hostElement.setAttribute('href', this.cachedExternalHref);
+      if (currentDomHref !== null) {
+        if (!hasRouterLink) {
+          this.hasDomAttrHref.set(true);
+        }
+        // External binding wrote a fresh href; discard any stale cached value
+        this.cachedExternalHref = null;
         this.didManageHref = false;
-      } else if (!this.didManageHref && currentDomHref === null && this.hasDomAttrHref()) {
+      } else if (this.didManageHref && this.cachedExternalHref !== null) {
+        this.hostElement.setAttribute('href', this.cachedExternalHref);
+        this.cachedExternalHref = null;
+        this.didManageHref = false;
+      } else if (!this.didManageHref && this.hasDomAttrHref()) {
         this.hasDomAttrHref.set(false);
       }
     }
