@@ -10,8 +10,9 @@ const VALID_TOKEN_KEY_PATTERN = /^[A-Za-z0-9_-]+$/;
  */
 export function isSafeCssValue(value: string): boolean {
   if (
-    /[\r\n\0]/.test(value) ||
+    /[\r\n\0;{}\\]/.test(value) ||
     /<\/style/i.test(value) ||
+    /\burl\s*\(/i.test(value) ||
     value.includes('/*') ||
     value.includes('*/')
   ) {
@@ -20,15 +21,12 @@ export function isSafeCssValue(value: string): boolean {
 
   let quote: "'" | '"' | null = null;
   let parenDepth = 0;
+  let bracketDepth = 0;
 
   for (let i = 0; i < value.length; i++) {
     const ch = value[i];
 
     if (quote) {
-      if (ch === '\\') {
-        i++;
-        continue;
-      }
       if (ch === quote) {
         quote = null;
       }
@@ -44,12 +42,17 @@ export function isSafeCssValue(value: string): boolean {
       if (parenDepth < 0) {
         return false;
       }
-    } else if (parenDepth === 0 && (ch === ';' || ch === '{' || ch === '}')) {
-      return false;
+    } else if (ch === '[') {
+      bracketDepth++;
+    } else if (ch === ']') {
+      bracketDepth--;
+      if (bracketDepth < 0) {
+        return false;
+      }
     }
   }
 
-  return quote === null && parenDepth === 0;
+  return quote === null && parenDepth === 0 && bracketDepth === 0;
 }
 
 /**

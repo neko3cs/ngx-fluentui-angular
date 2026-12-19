@@ -84,6 +84,12 @@ describe('theme-css-vars', () => {
 
       expect(isSafeCssValue('red; } body { display: none')).toBe(false);
       expect(isSafeCssValue('red; color: blue')).toBe(false);
+      expect(isSafeCssValue('\\(; } body { display: none } \\)')).toBe(false);
+      expect(isSafeCssValue('url(() ; } body { display: none } )')).toBe(false);
+      expect(isSafeCssValue('url(https://evil.example/bg.png)')).toBe(false);
+      expect(isSafeCssValue('foo\\')).toBe(false);
+      expect(isSafeCssValue('[unclosed')).toBe(false);
+      expect(isSafeCssValue('a]b')).toBe(false);
       expect(isSafeCssValue('</style><script>alert(1)</script>')).toBe(false);
       expect(isSafeCssValue("'unclosed")).toBe(false);
       expect(isSafeCssValue('rgba(0, 0, 0, 0.5')).toBe(false);

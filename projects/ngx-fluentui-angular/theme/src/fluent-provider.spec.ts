@@ -228,4 +228,73 @@ describe('FluentProvider', () => {
     );
     expect(passthru.textContent?.trim()).toBe(webDarkTheme.colorNeutralBackground1);
   });
+
+  it('does not recreate the scoped style element when given a new object with identical tokens', async () => {
+    @Component({
+      imports: [FluentProvider],
+      template: `<fui-fluent-provider [theme]="theme()">Same</fui-fluent-provider>`,
+    })
+    class SameValueHostComponent {
+      readonly theme = signal<PartialTheme>({ colorBrandBackground: '#446688' });
+    }
+
+    TestBed.configureTestingModule({
+      providers: [provideFluentTheme(webLightTheme)],
+    });
+
+    const doc = TestBed.inject(DOCUMENT);
+    const fixture = TestBed.createComponent(SameValueHostComponent);
+    await fixture.whenStable();
+
+    const scopeId = getThemeScopeId(fixture.componentInstance.theme());
+    const initialEl = doc.head.querySelector(`style[data-fui-theme-scope="${scopeId}"]`);
+    expect(initialEl).not.toBeNull();
+
+    fixture.componentInstance.theme.set({ colorBrandBackground: '#446688' });
+    await fixture.whenStable();
+
+    const afterEl = doc.head.querySelector(`style[data-fui-theme-scope="${scopeId}"]`);
+    expect(afterEl).toBe(initialEl);
+  });
+
+  it('preserves an adopted SSR scoped style if another element in the document still uses the scope', async () => {
+    const theme: PartialTheme = { colorBrandBackground: '#557799' };
+    const scopeId = getThemeScopeId(theme)!;
+
+    const initialDoc = TestBed.inject(DOCUMENT);
+    const ssrStyle = initialDoc.createElement('style');
+    ssrStyle.setAttribute('data-fui-theme-scope', scopeId);
+    ssrStyle.textContent = createThemeStyleRules(theme, `[data-fui-theme-scope="${scopeId}"]`);
+    initialDoc.head.appendChild(ssrStyle);
+
+    const externalHost = initialDoc.createElement('div');
+    externalHost.setAttribute('data-fui-theme-scope', scopeId);
+    initialDoc.body.appendChild(externalHost);
+
+    try {
+      TestBed.resetTestingModule();
+
+      @Component({
+        imports: [FluentProvider],
+        template: `<fui-fluent-provider [theme]="theme">SSR</fui-fluent-provider>`,
+      })
+      class AdoptedHostComponent {
+        readonly theme = theme;
+      }
+
+      TestBed.configureTestingModule({
+        providers: [provideFluentTheme(webLightTheme)],
+      });
+
+      const doc = TestBed.inject(DOCUMENT);
+      const fixture = TestBed.createComponent(AdoptedHostComponent);
+      await fixture.whenStable();
+
+      fixture.destroy();
+      expect(doc.head.querySelector(`style[data-fui-theme-scope="${scopeId}"]`)).not.toBeNull();
+    } finally {
+      externalHost.remove();
+      ssrStyle.remove();
+    }
+  });
 });

@@ -8,6 +8,7 @@ const SCOPED_THEME_STYLE_ATTR = 'data-fui-theme-scope';
 interface ScopedStyleEntry {
   element: HTMLStyleElement;
   refCount: number;
+  adopted: boolean;
 }
 
 /**
@@ -55,7 +56,7 @@ export class FluentScopedStyleRegistry {
       if (existingEl.textContent !== css) {
         existingEl.textContent = css;
       }
-      this.entries.set(scopeId, { element: existingEl, refCount: 1 });
+      this.entries.set(scopeId, { element: existingEl, refCount: 1, adopted: true });
       return;
     }
 
@@ -67,10 +68,10 @@ export class FluentScopedStyleRegistry {
     styleEl.textContent = css;
     head.appendChild(styleEl);
 
-    this.entries.set(scopeId, { element: styleEl, refCount: 1 });
+    this.entries.set(scopeId, { element: styleEl, refCount: 1, adopted: false });
   }
 
-  release(scopeId: string): void {
+  release(scopeId: string, releasingElement?: Element): void {
     const entry = this.entries.get(scopeId);
     if (!entry) {
       return;
@@ -78,7 +79,21 @@ export class FluentScopedStyleRegistry {
 
     entry.refCount--;
     if (entry.refCount <= 0) {
-      entry.element.remove();
+      let hasOtherConsumer = false;
+      if (entry.adopted && this.document?.body) {
+        const matches = this.document.body.querySelectorAll(
+          `[${SCOPED_THEME_STYLE_ATTR}="${scopeId}"]`,
+        );
+        for (let i = 0; i < matches.length; i++) {
+          if (matches[i] !== releasingElement) {
+            hasOtherConsumer = true;
+            break;
+          }
+        }
+      }
+      if (!hasOtherConsumer) {
+        entry.element.remove();
+      }
       this.entries.delete(scopeId);
     }
   }

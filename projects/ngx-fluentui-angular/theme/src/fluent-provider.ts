@@ -1,6 +1,7 @@
 import {
   ChangeDetectionStrategy,
   Component,
+  ElementRef,
   InjectionToken,
   type Signal,
   ViewEncapsulation,
@@ -8,6 +9,7 @@ import {
   effect,
   inject,
   input,
+  untracked,
 } from '@angular/core';
 import type { PartialTheme, Theme } from '@fluentui/tokens';
 import { FluentScopedStyleRegistry } from './fluent-scoped-style-registry';
@@ -43,7 +45,7 @@ export const FLUENT_SUBTREE_THEME = new InjectionToken<Signal<Theme>>('FLUENT_SU
     '[attr.data-fui-theme-scope]': 'themeScopeId()',
   },
   styles: `
-    :where(fui-fluent-provider):not([hidden]) {
+    :where(fui-fluent-provider:not([hidden])) {
       display: block;
     }
 
@@ -60,6 +62,7 @@ export const FLUENT_SUBTREE_THEME = new InjectionToken<Signal<Theme>>('FLUENT_SU
   template: `<ng-content />`,
 })
 export class FluentProvider {
+  private readonly hostElement = inject<ElementRef<HTMLElement>>(ElementRef).nativeElement;
   private readonly scopedStyles = inject(FluentScopedStyleRegistry);
   private readonly parentTheme = inject(FLUENT_SUBTREE_THEME, { skipSelf: true });
 
@@ -83,15 +86,19 @@ export class FluentProvider {
 
   constructor() {
     effect((onCleanup) => {
-      const override = this.theme();
       const scopeId = this.themeScopeId();
-      if (!override || !scopeId) {
+      if (!scopeId) {
+        return;
+      }
+
+      const override = untracked(() => this.theme());
+      if (!override) {
         return;
       }
 
       this.scopedStyles.acquire(scopeId, override);
       onCleanup(() => {
-        this.scopedStyles.release(scopeId);
+        this.scopedStyles.release(scopeId, this.hostElement);
       });
     });
   }
