@@ -13,6 +13,7 @@
   "sideEffects": false,
   "exports": {
     ".": "./src/public-api.ts",
-    "./core": "./core/public-api.ts"
+    "./core": "./core/public-api.ts",
+    "./theme": "./theme/public-api.ts"
   }
 }
