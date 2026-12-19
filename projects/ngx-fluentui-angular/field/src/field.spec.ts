@@ -1,5 +1,6 @@
-import { Component, inject, signal } from '@angular/core';
+import { APP_ID, Component, inject, signal } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
+import { FormField, form, required } from '@angular/forms/signals';
 import { bootstrapApplication, provideClientHydration } from '@angular/platform-browser';
 import { provideServerRendering, renderApplication } from '@angular/platform-server';
 import {
@@ -55,7 +56,7 @@ describe('FuiField', () => {
     expect(label.textContent).toContain('Email');
     expect(label.querySelector('.fui-field__required')?.textContent).toBe('*');
     expect(label.getAttribute('for')).toBe(input.id);
-    expect(input.id).toMatch(/^fui-field-\d+-control$/);
+    expect(input.id).toMatch(/fui-field-\d+-control$/);
 
     expect(validationEl.getAttribute('role')).toBe('alert');
     expect(validationEl.querySelector('.fui-field__validation-icon svg')).not.toBeNull();
@@ -157,6 +158,8 @@ describe('FuiField', () => {
 
     expect(control.id).toBe('custom-combobox');
     expect(label.getAttribute('for')).toBe('custom-combobox');
+    // Non-labelable element receives aria-labelledby pointing to the <label> id
+    expect(control.getAttribute('aria-labelledby')).toBe(label.id);
     expect(control.getAttribute('aria-describedby')).toBe(
       `${validationEl.id} ${hintEl.id} external-desc`,
     );
@@ -164,6 +167,130 @@ describe('FuiField', () => {
     // Non-native control receives aria-required instead of native required attribute
     expect(control.hasAttribute('required')).toBe(false);
     expect(control.getAttribute('aria-required')).toBe('true');
+  });
+
+  it('sets aria-labelledby when controlId and child id differ, preserves user aria-labelledby, and supports grammar/spelling aria-invalid', async () => {
+    @Component({
+      imports: [FuiField, FuiFieldControl],
+      template: `
+        <fui-field class="mismatch" label="Mismatch" controlId="field-a">
+          <input fuiFieldControl id="child-b" aria-invalid="grammar" />
+        </fui-field>
+        <fui-field class="explicit-lbl" label="Auto Label">
+          <div fuiFieldControl role="combobox" aria-labelledby="custom-label-id"></div>
+        </fui-field>
+      `,
+    })
+    class HostComponent {}
+
+    const fixture = TestBed.createComponent(HostComponent);
+    await fixture.whenStable();
+
+    const mismatchLabel = fixture.nativeElement.querySelector(
+      '.mismatch label',
+    ) as HTMLLabelElement;
+    const mismatchInput = fixture.nativeElement.querySelector(
+      '.mismatch input',
+    ) as HTMLInputElement;
+    const explicitControl = fixture.nativeElement.querySelector(
+      '.explicit-lbl [role="combobox"]',
+    ) as HTMLElement;
+
+    expect(mismatchLabel.getAttribute('for')).toBe('field-a');
+    expect(mismatchInput.id).toBe('child-b');
+    expect(mismatchInput.getAttribute('aria-labelledby')).toBe(mismatchLabel.id);
+    expect(mismatchInput.getAttribute('aria-invalid')).toBe('grammar');
+    expect(explicitControl.getAttribute('aria-labelledby')).toBe('custom-label-id');
+  });
+
+  it('does not capture nested <fui-field> slots or inner controls on an outer field', async () => {
+    @Component({
+      imports: [FuiField, FuiFieldControl, FuiFieldLabel, FuiFieldHint],
+      template: `
+        <fui-field class="outer">
+          <fui-field class="inner">
+            <span fuiFieldLabel>Inner Label</span>
+            <input fuiFieldControl id="inner-input" />
+            <span fuiFieldHint>Inner Hint</span>
+          </fui-field>
+        </fui-field>
+      `,
+    })
+    class HostComponent {}
+
+    const fixture = TestBed.createComponent(HostComponent);
+    await fixture.whenStable();
+
+    const outer = fixture.nativeElement.querySelector('.outer') as HTMLElement;
+    const inner = fixture.nativeElement.querySelector('.inner') as HTMLElement;
+
+    expect(outer.querySelector(':scope > label.fui-field__label')).toBeNull();
+    expect(outer.querySelector(':scope > .fui-field__hint')).toBeNull();
+    expect(inner.querySelector(':scope > label.fui-field__label')?.getAttribute('for')).toBe(
+      'inner-input',
+    );
+    expect(inner.querySelector(':scope > .fui-field__hint')?.textContent?.trim()).toBe(
+      'Inner Hint',
+    );
+  });
+
+  it('prefixes generated IDs with non-default APP_ID', async () => {
+    @Component({
+      imports: [FuiField, FuiFieldControl],
+      template: ` <fui-field label="Scoped"><input fuiFieldControl /></fui-field> `,
+    })
+    class HostComponent {}
+
+    TestBed.configureTestingModule({
+      providers: [{ provide: APP_ID, useValue: 'portal' }],
+    });
+
+    const fixture = TestBed.createComponent(HostComponent);
+    await fixture.whenStable();
+
+    const input = fixture.nativeElement.querySelector('input') as HTMLInputElement;
+    expect(input.id).toMatch(/^portal-fui-field-\d+-control$/);
+  });
+
+  it('integrates with Angular Signal Forms ([formField]) for required and validation error display', async () => {
+    @Component({
+      imports: [FuiField, FuiFieldControl, FormField],
+      template: `
+        <fui-field
+          label="Email"
+          [required]="userForm.email().required()"
+          [validationMessage]="userForm.email().errors()[0]?.message"
+        >
+          <input fuiFieldControl [formField]="userForm.email" type="email" />
+        </fui-field>
+      `,
+    })
+    class SignalFormHostComponent {
+      readonly model = signal({ email: '' });
+      readonly userForm = form(this.model, (path) => {
+        required(path.email, { message: 'Email is required' });
+      });
+    }
+
+    const fixture = TestBed.createComponent(SignalFormHostComponent);
+    await fixture.whenStable();
+
+    const field = fixture.nativeElement.querySelector('fui-field') as HTMLElement;
+    const input = field.querySelector('input') as HTMLInputElement;
+
+    expect(field.querySelector('.fui-field__required')?.textContent).toBe('*');
+    expect(field.querySelector('.fui-field__validation-message')?.textContent).toContain(
+      'Email is required',
+    );
+    expect(input.hasAttribute('required')).toBe(true);
+    expect(input.getAttribute('aria-invalid')).toBe('true');
+
+    // Updating the Signal Forms model clears the error and aria-invalid
+    fixture.componentInstance.model.set({ email: 'dev@example.com' });
+    await fixture.whenStable();
+
+    expect(field.querySelector('.fui-field__validation-message')).toBeNull();
+    expect(input.getAttribute('aria-invalid')).toBeNull();
   });
 
   it('projects custom label, hint, validationMessage, and validationIcon slots', async () => {

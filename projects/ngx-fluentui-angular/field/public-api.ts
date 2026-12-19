@@ -16,4 +16,4 @@ export {
   type FuiFieldSize,
   type FuiFieldValidationState,
 } from './src/field-context';
-export { FuiFieldControl } from './src/field-control';
+export { type FuiAriaInvalidValue, FuiFieldControl } from './src/field-control';

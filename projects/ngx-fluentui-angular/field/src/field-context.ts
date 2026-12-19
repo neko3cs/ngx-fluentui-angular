@@ -1,4 +1,4 @@
-import { Injectable, InjectionToken, type Signal } from '@angular/core';
+import { APP_ID, Injectable, InjectionToken, type Signal, inject } from '@angular/core';
 
 /** Size variant for {@link FuiField}, matching `@fluentui/react-components` v9. */
 export type FuiFieldSize = 'small' | 'medium' | 'large';
@@ -14,8 +14,10 @@ export type FuiFieldValidationState = 'error' | 'warning' | 'success' | 'none';
  * (both `[fuiFieldControl]` and library controls such as `Input`, `Checkbox`, and `Dropdown`).
  */
 export interface FuiFieldContext {
-  /** Resolved `id` for the associated form control (`<label [for]>` target). */
+  /** Generated fallback `id` for the associated form control when no explicit `id` is set. */
   readonly generatedControlId: Signal<string>;
+  /** Effective `for` target rendered on `<label>` (controls can compare against their own `id`). */
+  readonly labelFor: Signal<string>;
   /** `id` of the rendered `<label>` element, or `null` when no label is rendered. */
   readonly labelId: Signal<string | null>;
   /** Space-separated IDs of the validation message and/or hint for `aria-describedby`. */
@@ -30,6 +32,12 @@ export interface FuiFieldContext {
   readonly size: Signal<FuiFieldSize>;
   /** Field orientation (`'vertical' | 'horizontal'`). */
   readonly orientation: Signal<FuiFieldOrientation>;
+  /**
+   * Registers a descendant control's user-provided `id` signal with this field so `<label [for]>`
+   * targets it automatically (even inside wrapper elements or custom component templates).
+   * Returns a cleanup function to invoke on destroy.
+   */
+  registerControlId(controlId: Signal<string | null>): () => void;
 }
 
 /**
@@ -39,14 +47,17 @@ export const FUI_FIELD_CONTEXT = new InjectionToken<FuiFieldContext>('FUI_FIELD_
 
 /**
  * Per-application deterministic ID generator for {@link FuiField}.
- * Scoped to the root injector so SSR requests and client hydration produce matching IDs.
+ * Scoped to the root injector so SSR requests and client hydration produce matching IDs,
+ * and prefixes non-default `APP_ID` values to avoid collisions across multi-app pages.
  */
 @Injectable({ providedIn: 'root' })
 export class FuiFieldIdGenerator {
+  private readonly appId = inject(APP_ID, { optional: true });
   private nextIndex = 0;
 
   next(): string {
     this.nextIndex += 1;
-    return `fui-field-${this.nextIndex}`;
+    const prefix = this.appId && this.appId !== 'ng' ? `${this.appId}-fui-field` : 'fui-field';
+    return `${prefix}-${this.nextIndex}`;
   }
 }

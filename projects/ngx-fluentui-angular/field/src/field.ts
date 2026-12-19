@@ -2,12 +2,14 @@ import {
   ChangeDetectionStrategy,
   Component,
   Directive,
+  type Signal,
   ViewEncapsulation,
   booleanAttribute,
   computed,
   contentChild,
   inject,
   input,
+  signal,
 } from '@angular/core';
 import {
   FUI_FIELD_CONTEXT,
@@ -17,7 +19,6 @@ import {
   type FuiFieldSize,
   type FuiFieldValidationState,
 } from './field-context';
-import { FuiFieldControl } from './field-control';
 
 /** Marks custom rich label content to project into `<fui-field>`'s `<label>` slot. */
 @Directive({
@@ -48,6 +49,11 @@ export class FuiFieldValidationIcon {}
  *
  * Adds a label, required indicator, validation message/icon, and hint around a form control,
  * and exposes reactive ARIA / ID associations via {@link FUI_FIELD_CONTEXT}.
+ *
+ * When used with Angular Signal Forms (`[formField]`), treat the Signal Forms field state as the
+ * source of truth and pass `[required]="myForm.email().required()"` and
+ * `[validationMessage]="..."` into `<fui-field>` so the visual indicator and ARIA state stay
+ * synchronized with the form schema.
  */
 @Component({
   selector: 'fui-field',
@@ -74,11 +80,17 @@ export class FuiFieldValidationIcon {}
 export class FuiField {
   private readonly baseId = inject(FuiFieldIdGenerator).next();
 
-  private readonly labelSlot = contentChild(FuiFieldLabel);
-  private readonly hintSlot = contentChild(FuiFieldHint);
-  private readonly validationMessageSlot = contentChild(FuiFieldValidationMessage);
-  private readonly validationIconSlot = contentChild(FuiFieldValidationIcon);
-  private readonly projectedControl = contentChild(FuiFieldControl);
+  // Direct children only so nested `<fui-field>` slots are never captured by an outer field.
+  private readonly labelSlot = contentChild(FuiFieldLabel, { descendants: false });
+  private readonly hintSlot = contentChild(FuiFieldHint, { descendants: false });
+  private readonly validationMessageSlot = contentChild(FuiFieldValidationMessage, {
+    descendants: false,
+  });
+  private readonly validationIconSlot = contentChild(FuiFieldValidationIcon, {
+    descendants: false,
+  });
+
+  private readonly registeredControlId = signal<Signal<string | null> | null>(null);
 
   /** Plain text label displayed for the form control. */
   readonly label = input<string | undefined>(undefined);
@@ -125,8 +137,12 @@ export class FuiField {
     return this.hasValidationMessage() ? 'error' : 'none';
   });
 
+  protected readonly generatedControlId = computed(
+    () => this.controlId() ?? `${this.baseId}-control`,
+  );
+
   protected readonly resolvedControlId = computed(
-    () => this.controlId() ?? this.projectedControl()?.userId() ?? `${this.baseId}-control`,
+    () => this.controlId() ?? this.registeredControlId()?.() ?? `${this.baseId}-control`,
   );
 
   protected readonly labelElementId = computed(() =>
@@ -162,7 +178,8 @@ export class FuiField {
 
   /** Reactive context provided to descendant form controls via {@link FUI_FIELD_CONTEXT}. */
   readonly context: FuiFieldContext = {
-    generatedControlId: this.resolvedControlId,
+    generatedControlId: this.generatedControlId,
+    labelFor: this.resolvedControlId,
     labelId: this.labelElementId,
     ariaDescribedBy: this.ariaDescribedBy,
     validationState: this.effectiveValidationState,
@@ -170,5 +187,13 @@ export class FuiField {
     required: this.required,
     size: this.size,
     orientation: this.orientation,
+    registerControlId: (controlId: Signal<string | null>): (() => void) => {
+      this.registeredControlId.set(controlId);
+      return () => {
+        if (this.registeredControlId() === controlId) {
+          this.registeredControlId.set(null);
+        }
+      };
+    },
   };
 }

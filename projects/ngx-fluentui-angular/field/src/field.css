@@ -7,6 +7,8 @@
 
 :where(.fui-field__label) {
   display: inline-block;
+  max-width: max-content;
+  max-height: max-content;
   color: var(--colorNeutralForeground1);
   font-size: var(--fontSizeBase300);
   font-weight: var(--fontWeightRegular);
@@ -25,6 +27,8 @@
   font-size: var(--fontSizeBase400);
   font-weight: var(--fontWeightSemibold);
   line-height: var(--lineHeightBase400);
+  padding-top: 1px;
+  padding-bottom: 1px;
   margin-bottom: var(--spacingVerticalXS);
 }
 
@@ -38,16 +42,17 @@
   flex-direction: column;
 }
 
-/* Horizontal orientation */
+/* Horizontal orientation (v9 grid: label spans all rows so wrapping never pushes messages away) */
 
 .fui-field--horizontal {
   grid-template-columns: 33% 1fr;
-  grid-template-rows: auto auto auto;
+  grid-template-rows: auto auto auto 1fr;
 }
 
 .fui-field--horizontal .fui-field__label {
   grid-column: 1;
-  grid-row: 1;
+  grid-row: 1 / -1;
+  max-width: none;
   padding-inline-end: var(--spacingHorizontalM);
   padding-top: var(--spacingVerticalSNudge);
   padding-bottom: var(--spacingVerticalSNudge);
@@ -60,8 +65,8 @@
 }
 
 .fui-field--horizontal.fui-field--large .fui-field__label {
-  padding-top: var(--spacingVerticalS);
-  padding-bottom: var(--spacingVerticalS);
+  padding-top: 9px;
+  padding-bottom: 9px;
 }
 
 .fui-field--horizontal .fui-field__control {
@@ -138,13 +143,10 @@
 
 @media (forced-colors: active) {
   .fui-field__label,
+  .fui-field__required,
   .fui-field__validation-message,
+  .fui-field__validation-icon,
   .fui-field__hint {
     color: CanvasText;
-  }
-
-  .fui-field__required,
-  .fui-field__validation-icon {
-    color: Highlight;
   }
 }

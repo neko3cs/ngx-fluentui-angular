@@ -1,4 +1,5 @@
 import {
+  DestroyRef,
   Directive,
   ElementRef,
   HostAttributeToken,
@@ -10,18 +11,33 @@ import {
 import { FUI_FIELD_CONTEXT } from './field-context';
 
 const NATIVE_REQUIRED_TAGS = new Set(['input', 'select', 'textarea']);
+const LABELABLE_TAGS = new Set([
+  'button',
+  'input',
+  'meter',
+  'output',
+  'progress',
+  'select',
+  'textarea',
+]);
+
+/** Valid values for the `aria-invalid` attribute. */
+export type FuiAriaInvalidValue = boolean | 'true' | 'false' | 'grammar' | 'spelling';
 
 /**
  * Connects a native or custom form control to an enclosing `<fui-field>` by automatically
- * binding `id`, `aria-describedby`, `aria-invalid`, and `required` / `aria-required`.
+ * binding `id`, `aria-labelledby` (for non-labelable elements or `for`/`id` mismatches),
+ * `aria-describedby`, `aria-invalid`, and `required` / `aria-required`.
  *
- * User-supplied static attributes or property bindings (`[id]`, `[aria-describedby]`,
- * `[aria-invalid]`, `[required]`, `[aria-required]`) are preserved and merged cleanly.
+ * Prefer static attributes or property bindings (`[id]`, `[aria-labelledby]`,
+ * `[aria-describedby]`, `[aria-invalid]`, `[required]`, `[aria-required]`) over `[attr.*]`
+ * bindings so attributes merge cleanly with `<fui-field>`.
  */
 @Directive({
   selector: '[fuiFieldControl]',
   host: {
     '[attr.id]': 'resolvedId()',
+    '[attr.aria-labelledby]': 'resolvedAriaLabelledBy()',
     '[attr.aria-describedby]': 'resolvedAriaDescribedBy()',
     '[attr.aria-invalid]': 'resolvedAriaInvalid()',
     '[attr.required]': "resolvedNativeRequired() ? '' : null",
@@ -31,12 +47,15 @@ const NATIVE_REQUIRED_TAGS = new Set(['input', 'select', 'textarea']);
 export class FuiFieldControl {
   private readonly hostElement = inject<ElementRef<HTMLElement>>(ElementRef).nativeElement;
   private readonly fieldContext = inject(FUI_FIELD_CONTEXT, { optional: true });
-  private readonly supportsNativeRequired = NATIVE_REQUIRED_TAGS.has(
-    this.hostElement.tagName?.toLowerCase() ?? '',
-  );
+  private readonly tagName = this.hostElement.tagName?.toLowerCase() ?? '';
+  private readonly supportsNativeRequired = NATIVE_REQUIRED_TAGS.has(this.tagName);
+  private readonly isLabelable = LABELABLE_TAGS.has(this.tagName);
 
   // Static attributes read via HostAttributeToken (never live DOM) for SSR hydration safety.
   private readonly staticId = inject(new HostAttributeToken('id'), { optional: true });
+  private readonly staticAriaLabelledBy = inject(new HostAttributeToken('aria-labelledby'), {
+    optional: true,
+  });
   private readonly staticAriaDescribedBy = inject(new HostAttributeToken('aria-describedby'), {
     optional: true,
   });
@@ -51,13 +70,18 @@ export class FuiFieldControl {
   /** Explicit `id` bound on the control element. */
   readonly idInput = input<string | null | undefined>(undefined, { alias: 'id' });
 
+  /** Explicit `aria-labelledby` bound on the control element. */
+  readonly ariaLabelledByInput = input<string | null | undefined>(undefined, {
+    alias: 'aria-labelledby',
+  });
+
   /** Explicit `aria-describedby` bound on the control element (merged with field IDs). */
   readonly ariaDescribedByInput = input<string | null | undefined>(undefined, {
     alias: 'aria-describedby',
   });
 
   /** Explicit `aria-invalid` bound on the control element. */
-  readonly ariaInvalidInput = input<boolean | 'true' | 'false' | null | undefined>(undefined, {
+  readonly ariaInvalidInput = input<FuiAriaInvalidValue | null | undefined>(undefined, {
     alias: 'aria-invalid',
   });
 
@@ -72,7 +96,7 @@ export class FuiFieldControl {
     alias: 'aria-required',
   });
 
-  /** User-provided `id` (if any), exposed so `<fui-field>` can point `<label for>` to it. */
+  /** User-provided `id` (if any), registered with the nearest enclosing `<fui-field>`. */
   readonly userId = computed<string | null>(() => {
     const bound = this.idInput();
     if (bound !== undefined) {
@@ -84,6 +108,31 @@ export class FuiFieldControl {
   protected readonly resolvedId = computed<string | null>(
     () => this.userId() ?? this.fieldContext?.generatedControlId() ?? null,
   );
+
+  protected readonly resolvedAriaLabelledBy = computed<string | null>(() => {
+    const bound = this.ariaLabelledByInput();
+    const userValue = bound !== undefined ? bound : this.staticAriaLabelledBy;
+    if (userValue !== undefined && userValue !== null) {
+      return userValue;
+    }
+
+    if (!this.fieldContext) {
+      return null;
+    }
+
+    const labelId = this.fieldContext.labelId();
+    if (!labelId) {
+      return null;
+    }
+
+    // Apply aria-labelledby when native `<label for>` cannot associate with this element
+    // (non-labelable elements like `<div role="combobox">`, or when `for` and `id` differ).
+    if (!this.isLabelable || this.resolvedId() !== this.fieldContext.labelFor()) {
+      return labelId;
+    }
+
+    return null;
+  });
 
   protected readonly resolvedAriaDescribedBy = computed<string | null>(() => {
     const userValue =
@@ -141,4 +190,11 @@ export class FuiFieldControl {
     }
     return null;
   });
+
+  constructor() {
+    if (this.fieldContext) {
+      const unregister = this.fieldContext.registerControlId(this.userId);
+      inject(DestroyRef).onDestroy(unregister);
+    }
+  }
 }
