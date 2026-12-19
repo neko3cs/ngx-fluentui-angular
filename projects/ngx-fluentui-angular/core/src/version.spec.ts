@@ -1,4 +1,3 @@
-import { describe, expect, it } from 'vitest';
 import { FUI_VERSION } from './version';
 
 describe('FUI_VERSION', () => {

@@ -26,7 +26,7 @@ UI コンポーネントライブラリとして、実装詳細（プライベ�
 | :--- | :--- | :--- |
 | **単体・コンポーネントテスト（Vitest）** | 各セカンダリエントリーポイント（`/theme`, `/button`, `/field`, `/input`, `/dropdown`, `/checkbox` 等） | テンプレート描画、Signal Inputs / Model / Outputs、キーボード操作、ARIA 属性、Signal Forms バインディング、Zoneless 環境での変更検知 |
 | **フォーム・テーマ結合テスト（Vitest）** | 複数コンポーネントの組み合わせ（`Field` + `Input` / `Dropdown` / `Checkbox` + `Button` + `FluentProvider`） | フォーム送信・バリデーション表示、動的 `@for` オプション更新時の選択値同期、Light / Dark およびサブツリーテーマ切替 |
-| **SSR / ビルド検証** | ライブラリ（`ng-packagr`）＋ `projects/demo` | セカンダリエントリーポイントのビルド成功、Tree-shaking / 型定義出力確認、SSR / Prerendering ビルドの非クラッシュ確認 |
+| **SSR / ビルド検証** | ライブラリ（`@angular/build:library`）＋ `projects/demo` | セカンダリエントリーポイントのビルド成功、Tree-shaking / 型定義出力確認、SSR / Prerendering ビルドの非クラッシュ確認 |
 | **静的解析** | ワークスペース全体 | TypeScript 厳格型チェック（`strict` / `strictTemplates`）、Lint、フォーマットチェック |
 | **視覚・手動確認** | `projects/demo` | Light / Dark テーマ、High Contrast（`forced-colors`）、フォーカスリング、実ブラウザ上での操作感と React v9 Storybook との見比べ |
 
