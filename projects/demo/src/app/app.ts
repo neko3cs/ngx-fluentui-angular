@@ -9,6 +9,13 @@ import {
 } from '@fluentui/tokens';
 import { FuiButton, FuiButtonIcon } from '@neko3cs/ngx-fluentui-angular/button';
 import { FUI_VERSION } from '@neko3cs/ngx-fluentui-angular/core';
+import {
+  FuiField,
+  FuiFieldControl,
+  FuiFieldHint,
+  FuiFieldLabel,
+  type FuiFieldValidationState,
+} from '@neko3cs/ngx-fluentui-angular/field';
 import { FluentProvider, FluentThemeService } from '@neko3cs/ngx-fluentui-angular/theme';
 
 type DemoThemeKey = 'webLight' | 'webDark' | 'teamsLight' | 'custom';
@@ -22,7 +29,16 @@ const CUSTOM_BRAND_THEME: Theme = {
 
 @Component({
   changeDetection: ChangeDetectionStrategy.OnPush,
-  imports: [RouterOutlet, FluentProvider, FuiButton, FuiButtonIcon],
+  imports: [
+    RouterOutlet,
+    FluentProvider,
+    FuiButton,
+    FuiButtonIcon,
+    FuiField,
+    FuiFieldControl,
+    FuiFieldLabel,
+    FuiFieldHint,
+  ],
   selector: 'app-root',
   styles: `
     .demo-shell {
@@ -111,6 +127,28 @@ const CUSTOM_BRAND_THEME: Theme = {
       font-size: var(--fontSizeBase300);
       font-weight: var(--fontWeightSemibold);
       color: var(--colorNeutralForeground2);
+    }
+
+    .demo-field-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: var(--spacingVerticalL) var(--spacingHorizontalXL);
+      margin-bottom: var(--spacingVerticalL);
+    }
+
+    .demo-native-input {
+      box-sizing: border-box;
+      width: 100%;
+      padding: var(--spacingVerticalSNudge) var(--spacingHorizontalMNudge);
+      border: var(--strokeWidthThin) solid var(--colorNeutralStroke1);
+      border-radius: var(--borderRadiusMedium);
+      background: var(--colorNeutralBackground1);
+      color: var(--colorNeutralForeground1);
+      font: inherit;
+    }
+
+    .demo-native-input[aria-invalid='true'] {
+      border-color: var(--colorPaletteRedBorder2);
     }
   `,
   template: `
@@ -269,6 +307,85 @@ const CUSTOM_BRAND_THEME: Theme = {
         </div>
       </section>
 
+      <section class="demo-card" aria-label="Field showcase">
+        <h2>Field (<code>@neko3cs/ngx-fluentui-angular/field</code>)</h2>
+
+        <h3 class="demo-subheading">Validation States &amp; Required / Hint</h3>
+        <div class="demo-field-grid">
+          <fui-field
+            label="Email"
+            required
+            hint="Use your work email address."
+            [validationState]="demoFieldState()"
+            [validationMessage]="demoFieldMessage()"
+          >
+            <input
+              fuiFieldControl
+              class="demo-native-input"
+              type="email"
+              placeholder="name@example.com"
+            />
+          </fui-field>
+
+          <fui-field
+            label="Password strength"
+            validationState="warning"
+            validationMessage="Consider adding a symbol for stronger security."
+          >
+            <input fuiFieldControl class="demo-native-input" type="password" value="password123" />
+          </fui-field>
+
+          <fui-field
+            label="Display name"
+            validationState="success"
+            validationMessage="This display name is available."
+          >
+            <input fuiFieldControl class="demo-native-input" type="text" value="fluent-dev" />
+          </fui-field>
+
+          <fui-field label="Notes" validationState="none" hint="Optional additional details.">
+            <input fuiFieldControl class="demo-native-input" type="text" />
+          </fui-field>
+        </div>
+
+        <div class="demo-row">
+          <button fuiButton type="button" size="small" (click)="setDemoFieldState('error')">
+            Error
+          </button>
+          <button fuiButton type="button" size="small" (click)="setDemoFieldState('warning')">
+            Warning
+          </button>
+          <button fuiButton type="button" size="small" (click)="setDemoFieldState('success')">
+            Success
+          </button>
+          <button fuiButton type="button" size="small" (click)="setDemoFieldState('none')">
+            None
+          </button>
+        </div>
+
+        <h3 class="demo-subheading">Orientation &amp; Size</h3>
+        <div class="demo-field-grid">
+          <fui-field label="Small field" size="small" hint="Compact typography">
+            <input fuiFieldControl class="demo-native-input" type="text" />
+          </fui-field>
+
+          <fui-field label="Large field" size="large" hint="Prominent label typography">
+            <input fuiFieldControl class="demo-native-input" type="text" />
+          </fui-field>
+
+          <fui-field
+            orientation="horizontal"
+            required
+            validationState="none"
+            hint="Aligned side-by-side with the input."
+          >
+            <span fuiFieldLabel>Horizontal <strong>slot</strong></span>
+            <input fuiFieldControl class="demo-native-input" type="text" />
+            <span fuiFieldHint>Custom <code>[fuiFieldHint]</code> slot</span>
+          </fui-field>
+        </div>
+      </section>
+
       <router-outlet />
     </fui-fluent-provider>
   `,
@@ -280,6 +397,19 @@ export class App {
   protected readonly version = FUI_VERSION;
   protected readonly activeThemeKey = signal<DemoThemeKey>('webLight');
   protected readonly buttonClicks = signal(0);
+  protected readonly demoFieldState = signal<FuiFieldValidationState>('error');
+  protected readonly demoFieldMessage = computed<string | undefined>(() => {
+    switch (this.demoFieldState()) {
+      case 'error':
+        return 'Please enter a valid email address.';
+      case 'warning':
+        return 'External domain detected.';
+      case 'success':
+        return 'Email verified.';
+      case 'none':
+        return undefined;
+    }
+  });
 
   protected readonly nestedTheme = computed<PartialTheme>(() =>
     this.activeThemeKey() === 'webDark' ? webLightTheme : webDarkTheme,
@@ -314,5 +444,9 @@ export class App {
   protected onAnchorDemoClick(event: MouseEvent): void {
     event.preventDefault();
     this.incrementClicks();
+  }
+
+  protected setDemoFieldState(state: FuiFieldValidationState): void {
+    this.demoFieldState.set(state);
   }
 }
