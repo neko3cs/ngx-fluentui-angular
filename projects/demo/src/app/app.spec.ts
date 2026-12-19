@@ -58,4 +58,29 @@ describe('App', () => {
       doc.head.querySelector(`style[data-fui-theme-scope="${scopeId}"]`)?.textContent,
     ).toContain(`--colorNeutralBackground1:${webLightTheme.colorNeutralBackground1};`);
   });
+
+  it('renders Button showcase variations and suppresses disabledFocusable clicks', async () => {
+    const fixture = TestBed.createComponent(App);
+    await fixture.whenStable();
+
+    const showcase = fixture.nativeElement.querySelector(
+      'section[aria-label="Button showcase"]',
+    ) as HTMLElement;
+    expect(showcase).not.toBeNull();
+
+    const primaryBtn = showcase.querySelector('button.fui-button--primary') as HTMLButtonElement;
+    const focusableDisabledBtn = Array.from(showcase.querySelectorAll('button.fui-button')).find(
+      (el) => el.textContent?.trim() === 'Disabled Focusable',
+    ) as HTMLButtonElement;
+
+    expect(primaryBtn).not.toBeNull();
+    expect(focusableDisabledBtn).toBeDefined();
+    expect(focusableDisabledBtn.getAttribute('aria-disabled')).toBe('true');
+
+    primaryBtn.click();
+    focusableDisabledBtn.click();
+    await fixture.whenStable();
+
+    expect(showcase.textContent).toContain('Action count: 1');
+  });
 });
