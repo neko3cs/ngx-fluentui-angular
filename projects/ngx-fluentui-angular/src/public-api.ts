@@ -3,3 +3,4 @@
  */
 
 export * from '@neko3cs/ngx-fluentui-angular/core';
+export * from '@neko3cs/ngx-fluentui-angular/theme';
