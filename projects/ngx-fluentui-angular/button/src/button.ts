@@ -1,10 +1,12 @@
 import { isPlatformBrowser } from '@angular/common';
 import {
+  type AfterViewChecked,
   ChangeDetectionStrategy,
   Component,
   DestroyRef,
   Directive,
   ElementRef,
+  HostAttributeToken,
   PLATFORM_ID,
   ViewEncapsulation,
   afterNextRender,
@@ -15,6 +17,7 @@ import {
   input,
   signal,
 } from '@angular/core';
+import { RouterLink } from '@angular/router';
 
 /** Visual emphasis variant for {@link FuiButton}, matching `@fluentui/react-components` v9. */
 export type FuiButtonAppearance = 'secondary' | 'primary' | 'outline' | 'subtle' | 'transparent';
@@ -66,35 +69,33 @@ export class FuiButtonIcon {}
     '[class.fui-button--icon-only]': 'iconOnly()',
     '[class.fui-button--disabled]': 'isDisabled()',
     '[attr.disabled]': "isNativeDisabled() ? '' : null",
+    '[style.pointer-events]': "isPreHydrationDisabledAnchor() ? 'none' : null",
   },
   template: `
     <span class="fui-button__icon"><ng-content select="[fuiButtonIcon]" /></span>
     <ng-content />
   `,
 })
-export class FuiButton {
+export class FuiButton implements AfterViewChecked {
   private readonly hostElement = inject<ElementRef<HTMLElement>>(ElementRef).nativeElement;
   private readonly isAnchor = this.hostElement.tagName?.toLowerCase() === 'a';
   private readonly isBrowser = isPlatformBrowser(inject(PLATFORM_ID));
+  private readonly routerLink = inject(RouterLink, { self: true, optional: true });
+
+  // Read static template attributes via HostAttributeToken (never from live DOM, so SSR-emitted
+  // attributes are never mistaken for user-authored attributes during hydration).
+  private readonly staticHref = inject(new HostAttributeToken('href'), { optional: true });
+  private readonly staticTabIndex = inject(new HostAttributeToken('tabindex'), { optional: true });
+  private readonly staticRole = inject(new HostAttributeToken('role'), { optional: true });
+  private readonly staticAriaDisabled = inject(new HostAttributeToken('aria-disabled'), {
+    optional: true,
+  });
 
   /** Tracks whether client rendering/hydration has completed (prevents pre-hydration event replay bypass). */
   private readonly isHydrated = signal(false);
 
-  /** Preserves an anchor's `href` while disabled so it can be restored when re-enabled. */
-  private savedHref: string | null = null;
-
-  /** Tracks whether `FuiButton` itself set an attribute so user-owned attributes are never clobbered. */
-  private managedAriaDisabled = false;
-  private savedAriaDisabled: string | null = null;
-  private managedTabIndex = false;
-  private savedTabIndex: string | null = null;
-  private managedRole = false;
-  private savedRole: string | null = null;
-
-  /** Tracks whether the anchor originally has a link target (`href` / `routerLink`). */
-  private readonly anchorHasLinkTarget = signal(
-    this.isAnchor && this.hostElement.hasAttribute('href'),
-  );
+  /** Tracks whether `FuiButton` wrote `aria-disabled` so user `[attr.aria-disabled]` is not clobbered. */
+  private didManageAriaDisabled = false;
 
   /** Visual appearance of the button. Defaults to `'secondary'`. */
   readonly appearance = input<FuiButtonAppearance>('secondary');
@@ -123,41 +124,87 @@ export class FuiButton {
    */
   readonly iconOnly = input(false, { transform: booleanAttribute });
 
-  /** Reads static or bound `aria-disabled` so `aria-disabled="true"` also applies disabled styling & suppression. */
+  /** Tracks dynamic `[href]` bindings on `<a fuiButton>` so disabled anchors do not leak `href`. */
+  readonly hrefInput = input<string | null | undefined>(undefined, { alias: 'href' });
+
+  /** Tracks dynamic `[tabindex]` bindings without clobbering user `[attr.tabindex]`. */
+  readonly tabIndexInput = input<number | string | null | undefined>(undefined, {
+    alias: 'tabindex',
+  });
+
+  /** Tracks dynamic `[role]` bindings without clobbering user `[attr.role]`. */
+  readonly roleInput = input<string | null | undefined>(undefined, { alias: 'role' });
+
+  /** Tracks static or bound `aria-disabled` so `aria-disabled="true"` applies disabled behavior. */
   readonly ariaDisabledInput = input<boolean | 'true' | 'false' | null | undefined>(undefined, {
     alias: 'aria-disabled',
   });
 
-  private readonly isAriaDisabledByUser = computed(
-    () => this.ariaDisabledInput() === true || this.ariaDisabledInput() === 'true',
-  );
+  private readonly userAriaDisabled = computed(() => {
+    const bound = this.ariaDisabledInput();
+    return bound !== undefined ? bound : this.staticAriaDisabled;
+  });
+
+  private readonly isAriaDisabledByUser = computed(() => {
+    const value = this.userAriaDisabled();
+    return value === true || value === 'true';
+  });
 
   protected readonly isDisabled = computed(
     () => this.disabled() || this.disabledFocusable() || this.isAriaDisabledByUser(),
   );
 
+  private readonly anchorHasLinkTarget = computed(() => {
+    if (!this.isAnchor) {
+      return false;
+    }
+    return this.routerLink !== null || this.hrefInput() != null || this.staticHref !== null;
+  });
+
   /**
    * Uses native `disabled` on `<button>` when disabled (and not focusable),
-   * and also during SSR / prior to hydration for `disabledFocusable` so pre-hydration clicks
-   * cannot be replayed directly to template `(click)` listeners.
+   * and also during SSR / prior to hydration for `disabledFocusable` / `aria-disabled="true"`
+   * so pre-hydration clicks cannot be replayed directly to template `(click)` listeners.
    */
   protected readonly isNativeDisabled = computed(
     () =>
       !this.isAnchor &&
       ((this.disabled() && !this.disabledFocusable()) ||
-        (this.disabledFocusable() && !this.isHydrated())),
+        ((this.disabledFocusable() || this.isAriaDisabledByUser()) && !this.isHydrated())),
   );
 
-  private readonly shouldSetAriaDisabled = computed(
-    () => this.disabledFocusable() || (this.isAnchor && this.disabled()),
+  /**
+   * Prevents pre-hydration pointer clicks on disabled anchors from being queued for event replay.
+   */
+  protected readonly isPreHydrationDisabledAnchor = computed(
+    () => this.isAnchor && this.isDisabled() && !this.isHydrated(),
   );
 
-  private readonly desiredAnchorTabIndex = computed<string | null>(() => {
+  private readonly resolvedAriaDisabled = computed<'true' | 'false' | null>(() => {
+    if (
+      this.disabledFocusable() ||
+      (this.isAnchor && this.disabled()) ||
+      this.isAriaDisabledByUser()
+    ) {
+      return 'true';
+    }
+    const userValue = this.userAriaDisabled();
+    if (userValue === false || userValue === 'false') {
+      return 'false';
+    }
+    return null;
+  });
+
+  private readonly resolvedAnchorTabIndex = computed<string | null>(() => {
     if (!this.isAnchor) {
       return null;
     }
     if (this.disabled() && !this.disabledFocusable()) {
       return '-1';
+    }
+    const userTabIndex = this.tabIndexInput() ?? this.staticTabIndex;
+    if (userTabIndex !== undefined && userTabIndex !== null) {
+      return String(userTabIndex);
     }
     if (!this.anchorHasLinkTarget() || this.disabledFocusable()) {
       return '0';
@@ -165,9 +212,13 @@ export class FuiButton {
     return null;
   });
 
-  private readonly desiredAnchorRole = computed<string | null>(() => {
+  private readonly resolvedAnchorRole = computed<string | null>(() => {
     if (!this.isAnchor) {
       return null;
+    }
+    const userRole = this.roleInput() ?? this.staticRole;
+    if (userRole !== undefined && userRole !== null) {
+      return userRole;
     }
     if (this.isDisabled() && this.anchorHasLinkTarget()) {
       return 'link';
@@ -179,106 +230,56 @@ export class FuiButton {
   });
 
   constructor() {
-    // Manage aria-disabled without overwriting user-specified [attr.aria-disabled]
+    // Sync aria-disabled purely from signals + HostAttributeToken without reading live DOM,
+    // while leaving user `[attr.aria-disabled]` intact when FuiButton does not manage it.
     effect(() => {
-      if (this.shouldSetAriaDisabled()) {
-        if (!this.managedAriaDisabled) {
-          this.savedAriaDisabled = this.hostElement.getAttribute('aria-disabled');
-          this.managedAriaDisabled = true;
-        }
-        this.hostElement.setAttribute('aria-disabled', 'true');
-      } else if (this.managedAriaDisabled) {
-        if (this.savedAriaDisabled !== null) {
-          this.hostElement.setAttribute('aria-disabled', this.savedAriaDisabled);
-        } else {
-          this.hostElement.removeAttribute('aria-disabled');
-        }
-        this.savedAriaDisabled = null;
-        this.managedAriaDisabled = false;
+      const target = this.resolvedAriaDisabled();
+      if (target !== null) {
+        this.didManageAriaDisabled = true;
+        this.hostElement.setAttribute('aria-disabled', target);
+      } else if (this.didManageAriaDisabled) {
+        this.hostElement.removeAttribute('aria-disabled');
+        this.didManageAriaDisabled = false;
       }
     });
 
     if (this.isAnchor) {
-      // Manage href removal/restoration while disabled
+      // Sync anchor href, tabindex, and role purely from signals + HostAttributeToken + RouterLink.
+      // Runs after host bindings (including RouterLink's [attr.href]), so initial-disabled
+      // RouterLink anchors also have href stripped during both SSR and client updates.
       effect(() => {
-        const disabled = this.isDisabled();
-        const currentHref = this.hostElement.getAttribute('href');
+        this.syncAnchorHref();
+      });
 
-        if (currentHref !== null) {
-          this.anchorHasLinkTarget.set(true);
-        }
-
-        if (disabled) {
-          if (currentHref !== null) {
-            this.savedHref = currentHref;
-            this.hostElement.removeAttribute('href');
-          }
-        } else if (this.savedHref !== null) {
-          if (currentHref === null) {
-            this.hostElement.setAttribute('href', this.savedHref);
-          }
-          this.savedHref = null;
+      effect(() => {
+        const tabIndex = this.resolvedAnchorTabIndex();
+        if (tabIndex !== null) {
+          this.hostElement.setAttribute('tabindex', tabIndex);
+        } else {
+          this.hostElement.removeAttribute('tabindex');
         }
       });
 
-      // Manage anchor tabindex without overwriting user-specified tabindex / [attr.tabindex]
       effect(() => {
-        const desired = this.desiredAnchorTabIndex();
-        if (desired !== null) {
-          if (!this.managedTabIndex) {
-            this.savedTabIndex = this.hostElement.getAttribute('tabindex');
-            this.managedTabIndex = true;
-          }
-          // Preserve explicit user tabindex unless forced to -1 by disabled state
-          if (desired === '-1' || this.savedTabIndex === null) {
-            this.hostElement.setAttribute('tabindex', desired);
-          }
-        } else if (this.managedTabIndex) {
-          if (this.savedTabIndex !== null) {
-            this.hostElement.setAttribute('tabindex', this.savedTabIndex);
-          } else {
-            this.hostElement.removeAttribute('tabindex');
-          }
-          this.savedTabIndex = null;
-          this.managedTabIndex = false;
-        }
-      });
-
-      // Manage anchor role without overwriting user-specified role / [attr.role]
-      effect(() => {
-        const desired = this.desiredAnchorRole();
-        if (desired !== null) {
-          if (!this.managedRole) {
-            this.savedRole = this.hostElement.getAttribute('role');
-            this.managedRole = true;
-          }
-          if (this.savedRole === null) {
-            this.hostElement.setAttribute('role', desired);
-          }
-        } else if (this.managedRole) {
-          if (this.savedRole !== null) {
-            this.hostElement.setAttribute('role', this.savedRole);
-          } else {
-            this.hostElement.removeAttribute('role');
-          }
-          this.savedRole = null;
-          this.managedRole = false;
+        const role = this.resolvedAnchorRole();
+        if (role !== null) {
+          this.hostElement.setAttribute('role', role);
+        } else {
+          this.hostElement.removeAttribute('role');
         }
       });
     }
 
     if (this.isBrowser) {
       afterNextRender(() => {
-        if (this.isAnchor && this.hostElement.hasAttribute('href')) {
-          this.anchorHasLinkTarget.set(true);
-        }
         this.isHydrated.set(true);
       });
 
       const destroyRef = inject(DestroyRef);
 
       const isInteractionBlocked = (): boolean =>
-        this.isDisabled() || this.hostElement.getAttribute('aria-disabled') === 'true';
+        this.isDisabled() ||
+        (!this.didManageAriaDisabled && this.hostElement.getAttribute('aria-disabled') === 'true');
 
       const handleClick = (event: MouseEvent): void => {
         if (isInteractionBlocked()) {
@@ -298,7 +299,31 @@ export class FuiButton {
           return;
         }
 
-        // Emulate native button keyboard activation for anchors without an href
+        // Emulate native button keyboard activation for anchors without a link target
+        if (this.isAnchor && !this.anchorHasLinkTarget()) {
+          if (event.key === 'Enter') {
+            event.preventDefault();
+            if (!event.repeat) {
+              this.hostElement.click();
+            }
+          } else if (event.key === ' ') {
+            // Prevent page scroll on Space keydown; activation fires on keyup (v9 parity)
+            event.preventDefault();
+          }
+        }
+      };
+
+      const handleKeyup = (event: KeyboardEvent): void => {
+        if (event.key !== ' ') {
+          return;
+        }
+
+        if (isInteractionBlocked()) {
+          event.preventDefault();
+          event.stopImmediatePropagation();
+          return;
+        }
+
         if (this.isAnchor && !this.anchorHasLinkTarget()) {
           event.preventDefault();
           this.hostElement.click();
@@ -311,12 +336,39 @@ export class FuiButton {
       this.hostElement.addEventListener('click', handleClick, true);
       this.hostElement.addEventListener('auxclick', handleClick, true);
       this.hostElement.addEventListener('keydown', handleKeydown, true);
+      this.hostElement.addEventListener('keyup', handleKeyup, true);
 
       destroyRef.onDestroy(() => {
         this.hostElement.removeEventListener('click', handleClick, true);
         this.hostElement.removeEventListener('auxclick', handleClick, true);
         this.hostElement.removeEventListener('keydown', handleKeydown, true);
+        this.hostElement.removeEventListener('keyup', handleKeyup, true);
       });
+    }
+  }
+
+  ngAfterViewChecked(): void {
+    if (this.isAnchor) {
+      this.syncAnchorHref();
+    }
+  }
+
+  private syncAnchorHref(): void {
+    const disabled = this.isDisabled();
+    const resolvedHref = this.routerLink
+      ? this.routerLink.href
+      : (this.hrefInput() ?? this.staticHref);
+
+    if (disabled) {
+      if (this.hostElement.hasAttribute('href')) {
+        this.hostElement.removeAttribute('href');
+      }
+    } else if (resolvedHref !== null && resolvedHref !== undefined) {
+      if (this.hostElement.getAttribute('href') !== resolvedHref) {
+        this.hostElement.setAttribute('href', resolvedHref);
+      }
+    } else if (this.hostElement.hasAttribute('href')) {
+      this.hostElement.removeAttribute('href');
     }
   }
 }

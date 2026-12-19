@@ -40,12 +40,6 @@
   color: var(--colorNeutralForeground1Pressed);
 }
 
-.fui-button:focus-visible {
-  outline: var(--strokeWidthThick) solid transparent;
-  border-color: var(--colorStrokeFocus2);
-  box-shadow: inset 0 0 0 var(--strokeWidthThin) var(--colorStrokeFocus2);
-}
-
 /* Icon slot */
 
 :where(.fui-button__icon) {
@@ -106,7 +100,7 @@
 .fui-button--large {
   min-width: 96px;
   padding: 8px var(--spacingHorizontalL);
-  border-radius: var(--borderRadiusLarge);
+  border-radius: var(--borderRadiusMedium);
   font-size: var(--fontSizeBase400);
   font-weight: var(--fontWeightSemibold);
   line-height: var(--lineHeightBase400);
@@ -179,13 +173,6 @@
   color: var(--colorNeutralForegroundOnBrand);
 }
 
-.fui-button--primary:focus-visible {
-  border-color: var(--colorStrokeFocus2);
-  box-shadow:
-    inset 0 0 0 var(--strokeWidthThin) var(--colorStrokeFocus2),
-    inset 0 0 0 calc(var(--strokeWidthThin) + var(--strokeWidthThick)) var(--colorStrokeFocus1);
-}
-
 .fui-button--outline {
   background-color: var(--colorTransparentBackground);
   border-color: var(--colorNeutralStroke1);
@@ -252,12 +239,16 @@
   color: var(--colorNeutralForeground2BrandPressed);
 }
 
-/* Disabled & disabledFocusable */
+/* Disabled, disabledFocusable, and [aria-disabled='true'] */
 
 .fui-button--disabled,
 .fui-button--disabled:hover,
 .fui-button--disabled:hover:active,
-.fui-button--disabled:active {
+.fui-button--disabled:active,
+.fui-button[aria-disabled='true'],
+.fui-button[aria-disabled='true']:hover,
+.fui-button[aria-disabled='true']:hover:active,
+.fui-button[aria-disabled='true']:active {
   background-color: var(--colorNeutralBackgroundDisabled);
   border-color: var(--colorNeutralStrokeDisabled);
   color: var(--colorNeutralForegroundDisabled);
@@ -267,14 +258,22 @@
 .fui-button--primary.fui-button--disabled,
 .fui-button--primary.fui-button--disabled:hover,
 .fui-button--primary.fui-button--disabled:hover:active,
-.fui-button--primary.fui-button--disabled:active {
+.fui-button--primary.fui-button--disabled:active,
+.fui-button--primary[aria-disabled='true'],
+.fui-button--primary[aria-disabled='true']:hover,
+.fui-button--primary[aria-disabled='true']:hover:active,
+.fui-button--primary[aria-disabled='true']:active {
   border-color: transparent;
 }
 
 .fui-button--outline.fui-button--disabled,
 .fui-button--outline.fui-button--disabled:hover,
 .fui-button--outline.fui-button--disabled:hover:active,
-.fui-button--outline.fui-button--disabled:active {
+.fui-button--outline.fui-button--disabled:active,
+.fui-button--outline[aria-disabled='true'],
+.fui-button--outline[aria-disabled='true']:hover,
+.fui-button--outline[aria-disabled='true']:hover:active,
+.fui-button--outline[aria-disabled='true']:active {
   background-color: var(--colorTransparentBackground);
   border-color: var(--colorNeutralStrokeDisabled);
 }
@@ -283,18 +282,56 @@
 .fui-button--subtle.fui-button--disabled:hover,
 .fui-button--subtle.fui-button--disabled:hover:active,
 .fui-button--subtle.fui-button--disabled:active,
+.fui-button--subtle[aria-disabled='true'],
+.fui-button--subtle[aria-disabled='true']:hover,
+.fui-button--subtle[aria-disabled='true']:hover:active,
+.fui-button--subtle[aria-disabled='true']:active,
 .fui-button--transparent.fui-button--disabled,
 .fui-button--transparent.fui-button--disabled:hover,
 .fui-button--transparent.fui-button--disabled:hover:active,
-.fui-button--transparent.fui-button--disabled:active {
+.fui-button--transparent.fui-button--disabled:active,
+.fui-button--transparent[aria-disabled='true'],
+.fui-button--transparent[aria-disabled='true']:hover,
+.fui-button--transparent[aria-disabled='true']:hover:active,
+.fui-button--transparent[aria-disabled='true']:active {
   background-color: var(--colorTransparentBackground);
   border-color: transparent;
 }
 
 .fui-button--subtle.fui-button--disabled:hover .fui-button__icon,
 .fui-button--subtle.fui-button--disabled:hover:active .fui-button__icon,
-.fui-button--subtle.fui-button--disabled:active .fui-button__icon {
+.fui-button--subtle.fui-button--disabled:active .fui-button__icon,
+.fui-button--subtle[aria-disabled='true']:hover .fui-button__icon,
+.fui-button--subtle[aria-disabled='true']:hover:active .fui-button__icon,
+.fui-button--subtle[aria-disabled='true']:active .fui-button__icon {
   color: var(--colorNeutralForegroundDisabled);
+}
+
+/* Focus ring (placed after hover/appearance/disabled so focus border-color is never overridden) */
+
+.fui-button:focus-visible,
+.fui-button:hover:focus-visible,
+.fui-button.fui-button--disabled:focus-visible,
+.fui-button[aria-disabled='true']:focus-visible {
+  outline: var(--strokeWidthThick) solid transparent;
+  border-color: var(--colorStrokeFocus2);
+  box-shadow: inset 0 0 0 var(--strokeWidthThin) var(--colorStrokeFocus2);
+}
+
+.fui-button--small:not(.fui-button--circular):not(.fui-button--square):focus-visible {
+  border-radius: var(--borderRadiusSmall);
+}
+
+.fui-button--large:not(.fui-button--circular):not(.fui-button--square):focus-visible {
+  border-radius: var(--borderRadiusLarge);
+}
+
+.fui-button--primary:focus-visible,
+.fui-button--primary:hover:focus-visible {
+  border-color: var(--colorStrokeFocus2);
+  box-shadow:
+    inset 0 0 0 var(--strokeWidthThin) var(--colorStrokeFocus2),
+    inset 0 0 0 calc(var(--strokeWidthThin) * 2) var(--colorNeutralForegroundOnBrand);
 }
 
 /* Reduced motion */
@@ -327,13 +364,6 @@
   .fui-button:hover:active .fui-button__icon,
   .fui-button:active .fui-button__icon {
     color: Highlight;
-  }
-
-  .fui-button:focus-visible {
-    outline: var(--strokeWidthThick) solid Highlight;
-    outline-offset: var(--strokeWidthThin);
-    border-color: Highlight;
-    box-shadow: none;
   }
 
   .fui-button--primary {
@@ -372,6 +402,10 @@
   .fui-button.fui-button--disabled:hover,
   .fui-button.fui-button--disabled:hover:active,
   .fui-button.fui-button--disabled:active,
+  .fui-button[aria-disabled='true'],
+  .fui-button[aria-disabled='true']:hover,
+  .fui-button[aria-disabled='true']:hover:active,
+  .fui-button[aria-disabled='true']:active,
   .fui-button--primary.fui-button--disabled,
   .fui-button--primary.fui-button--disabled:hover,
   .fui-button--primary.fui-button--disabled:hover:active,
@@ -394,8 +428,23 @@
   }
 
   .fui-button.fui-button--disabled .fui-button__icon,
-  .fui-button--subtle.fui-button--disabled:hover .fui-button__icon,
-  .fui-button--subtle.fui-button--disabled:active .fui-button__icon {
+  .fui-button.fui-button--disabled:hover .fui-button__icon,
+  .fui-button.fui-button--disabled:hover:active .fui-button__icon,
+  .fui-button.fui-button--disabled:active .fui-button__icon,
+  .fui-button[aria-disabled='true'] .fui-button__icon,
+  .fui-button[aria-disabled='true']:hover .fui-button__icon,
+  .fui-button[aria-disabled='true']:hover:active .fui-button__icon,
+  .fui-button[aria-disabled='true']:active .fui-button__icon {
     color: GrayText;
+  }
+
+  .fui-button:focus-visible,
+  .fui-button:hover:focus-visible,
+  .fui-button.fui-button--disabled:focus-visible,
+  .fui-button[aria-disabled='true']:focus-visible {
+    outline: var(--strokeWidthThick) solid Highlight;
+    outline-offset: var(--strokeWidthThin);
+    border-color: Highlight;
+    box-shadow: none;
   }
 }
