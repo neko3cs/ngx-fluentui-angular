@@ -1,5 +1,6 @@
 import { Component, PLATFORM_ID, signal } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
+import { provideRouter, Router, RouterLink } from '@angular/router';
 import {
   FuiButton,
   type FuiButtonAppearance,
@@ -37,6 +38,7 @@ describe('FuiButton', () => {
     expect(anchor.getAttribute('href')).toBe('/docs');
     expect(anchor.getAttribute('aria-disabled')).toBeNull();
     expect(anchor.getAttribute('tabindex')).toBeNull();
+    expect(anchor.getAttribute('role')).toBeNull();
     expect(anchor.textContent?.trim()).toBe('Docs');
   });
 
@@ -142,7 +144,7 @@ describe('FuiButton', () => {
     expect(fixture.componentInstance.clicks()).toBe(1);
   });
 
-  it('keeps <button> focusable with aria-disabled and suppresses click/Enter/Space when disabledFocusable is true', async () => {
+  it('keeps <button> focusable with aria-disabled and suppresses click/auxclick/Enter/Space when disabledFocusable is true', async () => {
     @Component({
       imports: [FuiButton],
       template: `
@@ -151,6 +153,7 @@ describe('FuiButton', () => {
           [disabled]="disabled()"
           [disabledFocusable]="disabledFocusable()"
           (click)="clicks.set(clicks() + 1)"
+          (auxclick)="auxclicks.set(auxclicks() + 1)"
           (keydown)="keydowns.set(keydowns() + 1)"
         >
           Focusable Disabled
@@ -161,6 +164,7 @@ describe('FuiButton', () => {
       readonly disabled = signal(false);
       readonly disabledFocusable = signal(true);
       readonly clicks = signal(0);
+      readonly auxclicks = signal(0);
       readonly keydowns = signal(0);
     }
 
@@ -176,6 +180,15 @@ describe('FuiButton', () => {
     button.dispatchEvent(clickEvent);
     expect(clickEvent.defaultPrevented).toBe(true);
     expect(fixture.componentInstance.clicks()).toBe(0);
+
+    const auxClickEvent = new MouseEvent('auxclick', {
+      bubbles: true,
+      cancelable: true,
+      button: 1,
+    });
+    button.dispatchEvent(auxClickEvent);
+    expect(auxClickEvent.defaultPrevented).toBe(true);
+    expect(fixture.componentInstance.auxclicks()).toBe(0);
 
     const enterEvent = new KeyboardEvent('keydown', {
       key: 'Enter',
@@ -211,7 +224,41 @@ describe('FuiButton', () => {
     expect(button.getAttribute('aria-disabled')).toBe('true');
   });
 
-  it('handles disabled and disabledFocusable semantics on <a fuiButton>', async () => {
+  it('preserves user-specified tabindex, [attr.tabindex], and aria-disabled attributes', async () => {
+    @Component({
+      imports: [FuiButton],
+      template: `
+        <button fuiButton class="static-tab" tabindex="-1">Static Tabindex</button>
+        <button fuiButton class="attr-tab" [attr.tabindex]="dynTabIndex()">Attr Tabindex</button>
+        <button fuiButton class="aria-dis" aria-disabled="true" (click)="clicks.set(clicks() + 1)">
+          Aria Disabled
+        </button>
+      `,
+    })
+    class HostComponent {
+      readonly dynTabIndex = signal(-1);
+      readonly clicks = signal(0);
+    }
+
+    const fixture = TestBed.createComponent(HostComponent);
+    await fixture.whenStable();
+
+    const staticTab = fixture.nativeElement.querySelector('.static-tab') as HTMLButtonElement;
+    const attrTab = fixture.nativeElement.querySelector('.attr-tab') as HTMLButtonElement;
+    const ariaDis = fixture.nativeElement.querySelector('.aria-dis') as HTMLButtonElement;
+
+    expect(staticTab.getAttribute('tabindex')).toBe('-1');
+    expect(attrTab.getAttribute('tabindex')).toBe('-1');
+    expect(ariaDis.getAttribute('aria-disabled')).toBe('true');
+    expect(ariaDis.classList.contains('fui-button--disabled')).toBe(true);
+
+    const clickEvent = new MouseEvent('click', { bubbles: true, cancelable: true });
+    ariaDis.dispatchEvent(clickEvent);
+    expect(clickEvent.defaultPrevented).toBe(true);
+    expect(fixture.componentInstance.clicks()).toBe(0);
+  });
+
+  it('removes href and sets role="link" on disabled <a href>, suppresses auxclick, and restores href when re-enabled', async () => {
     @Component({
       imports: [FuiButton],
       template: `
@@ -237,6 +284,8 @@ describe('FuiButton', () => {
 
     const anchor = fixture.nativeElement.querySelector('a') as HTMLAnchorElement;
     expect(anchor.hasAttribute('disabled')).toBe(false);
+    expect(anchor.hasAttribute('href')).toBe(false);
+    expect(anchor.getAttribute('role')).toBe('link');
     expect(anchor.getAttribute('aria-disabled')).toBe('true');
     expect(anchor.getAttribute('tabindex')).toBe('-1');
     expect(anchor.classList.contains('fui-button--disabled')).toBe(true);
@@ -246,11 +295,17 @@ describe('FuiButton', () => {
     expect(clickWhileDisabled.defaultPrevented).toBe(true);
     expect(fixture.componentInstance.clicks()).toBe(0);
 
-    // Switch to disabledFocusable: remains focusable (no tabindex=-1) but still suppresses activation
+    const middleClick = new MouseEvent('auxclick', { bubbles: true, cancelable: true, button: 1 });
+    anchor.dispatchEvent(middleClick);
+    expect(middleClick.defaultPrevented).toBe(true);
+
+    // Switch to disabledFocusable: focusable with tabindex="0" and role="link", href still removed
     fixture.componentInstance.disabledFocusable.set(true);
     await fixture.whenStable();
+    expect(anchor.hasAttribute('href')).toBe(false);
+    expect(anchor.getAttribute('role')).toBe('link');
     expect(anchor.getAttribute('aria-disabled')).toBe('true');
-    expect(anchor.getAttribute('tabindex')).toBeNull();
+    expect(anchor.getAttribute('tabindex')).toBe('0');
 
     const clickWhileFocusable = new MouseEvent('click', { bubbles: true, cancelable: true });
     anchor.dispatchEvent(clickWhileFocusable);
@@ -265,10 +320,12 @@ describe('FuiButton', () => {
     anchor.dispatchEvent(enterWhileFocusable);
     expect(enterWhileFocusable.defaultPrevented).toBe(true);
 
-    // Re-enable
+    // Re-enable: href restored, role and aria-disabled cleared
     fixture.componentInstance.disabled.set(false);
     fixture.componentInstance.disabledFocusable.set(false);
     await fixture.whenStable();
+    expect(anchor.getAttribute('href')).toBe('#section');
+    expect(anchor.getAttribute('role')).toBeNull();
     expect(anchor.getAttribute('aria-disabled')).toBeNull();
     expect(anchor.getAttribute('tabindex')).toBeNull();
 
@@ -276,6 +333,77 @@ describe('FuiButton', () => {
     anchor.dispatchEvent(enabledClick);
     expect(enabledClick.defaultPrevented).toBe(false);
     expect(fixture.componentInstance.clicks()).toBe(1);
+  });
+
+  it('adds role="button", tabindex="0", and Enter/Space activation for <a fuiButton> without href', async () => {
+    @Component({
+      imports: [FuiButton],
+      template: `<a fuiButton (click)="clicks.set(clicks() + 1)">Action Anchor</a>`,
+    })
+    class HostComponent {
+      readonly clicks = signal(0);
+    }
+
+    const fixture = TestBed.createComponent(HostComponent);
+    await fixture.whenStable();
+
+    const anchor = fixture.nativeElement.querySelector('a') as HTMLAnchorElement;
+    expect(anchor.getAttribute('role')).toBe('button');
+    expect(anchor.getAttribute('tabindex')).toBe('0');
+
+    const enterEvent = new KeyboardEvent('keydown', {
+      key: 'Enter',
+      bubbles: true,
+      cancelable: true,
+    });
+    anchor.dispatchEvent(enterEvent);
+    expect(enterEvent.defaultPrevented).toBe(true);
+    expect(fixture.componentInstance.clicks()).toBe(1);
+
+    const spaceEvent = new KeyboardEvent('keydown', {
+      key: ' ',
+      bubbles: true,
+      cancelable: true,
+    });
+    anchor.dispatchEvent(spaceEvent);
+    expect(spaceEvent.defaultPrevented).toBe(true);
+    expect(fixture.componentInstance.clicks()).toBe(2);
+  });
+
+  it('works with RouterLink and suppresses navigation while disabled', async () => {
+    @Component({ template: `Target` })
+    class TargetComponent {}
+
+    @Component({
+      imports: [FuiButton, RouterLink],
+      template: ` <a fuiButton [routerLink]="['/target']" [disabled]="disabled()">Go Target</a> `,
+    })
+    class HostComponent {
+      readonly disabled = signal(false);
+    }
+
+    TestBed.configureTestingModule({
+      providers: [provideRouter([{ path: 'target', component: TargetComponent }])],
+    });
+
+    const router = TestBed.inject(Router);
+    const fixture = TestBed.createComponent(HostComponent);
+    await fixture.whenStable();
+
+    const anchor = fixture.nativeElement.querySelector('a') as HTMLAnchorElement;
+    expect(anchor.getAttribute('href')).toBe('/target');
+
+    fixture.componentInstance.disabled.set(true);
+    await fixture.whenStable();
+    expect(anchor.hasAttribute('href')).toBe(false);
+
+    anchor.click();
+    await fixture.whenStable();
+    expect(router.url).not.toBe('/target');
+
+    fixture.componentInstance.disabled.set(false);
+    await fixture.whenStable();
+    expect(anchor.getAttribute('href')).toBe('/target');
   });
 
   it('supports shorthand boolean attributes and renders an empty icon wrapper when no icon is projected', async () => {
@@ -296,7 +424,7 @@ describe('FuiButton', () => {
     expect(iconWrapper.childNodes.length).toBe(0);
   });
 
-  it('renders cleanly on the server platform without browser-only side effects', async () => {
+  it('sets native disabled during SSR for disabledFocusable to block pre-hydration event replay', async () => {
     @Component({
       imports: [FuiButton],
       template: `
@@ -317,7 +445,10 @@ describe('FuiButton', () => {
     const anchor = fixture.nativeElement.querySelector('a') as HTMLAnchorElement;
 
     expect(button.classList.contains('fui-button--primary')).toBe(true);
+    expect(button.hasAttribute('disabled')).toBe(true);
     expect(button.getAttribute('aria-disabled')).toBe('true');
+    expect(anchor.hasAttribute('href')).toBe(false);
+    expect(anchor.getAttribute('role')).toBe('link');
     expect(anchor.getAttribute('aria-disabled')).toBe('true');
     expect(anchor.getAttribute('tabindex')).toBe('-1');
   });
