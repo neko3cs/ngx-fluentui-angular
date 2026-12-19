@@ -50,7 +50,7 @@ ngx-fluentui-angular/
 
 ### セカンダリエントリーポイント方針
 
-* `ng-packagr` を用いてコンポーネント／機能単位でセカンダリエントリーポイント（例: `@neko3cs/ngx-fluentui-angular/button`）を分割する。
+* `@angular/build:library` を用い、`projects/ngx-fluentui-angular/package.json` の `exports` でコンポーネント／機能単位のセカンダリエントリーポイント（例: `@neko3cs/ngx-fluentui-angular/button`）を分割する。
 * 利用側アプリが必要なコンポーネントだけを取り込めるようにし、Tree-shaking とバンドルサイズ最適化を担保する。
 * エントリーポイント間の循環参照を禁止する。共通ユーティリティや内部トークンは専用の内部エントリーポイント（または `/theme`・`/core`）に集約する。
 
@@ -99,7 +99,7 @@ ngx-fluentui-angular/
 | フレームワーク | Angular v21+（最新安定版・Signal Forms 対応世代 / Standalone / Signals / Zoneless） | コンポーネント・DI・Signal Forms・SSR |
 | デザイントークン | `@fluentui/tokens` | Fluent 2 公式テーマ・CSS カスタムプロパティの正本 |
 | UI プリミティブ | `@angular/cdk`, `@angular/aria` | Overlay・FocusTrap・Table・標準 WAI-ARIA キーボード制御 |
-| ライブラリビルド | `ng-packagr` | セカンダリエントリーポイント・APF パッケージ出力 |
+| ライブラリビルド | `@angular/build:library` | セカンダリエントリーポイント・APF パッケージ出力 |
 | テストランナー | Vitest | 単体・コンポーネントテストおよび Zoneless 環境でのテスト実行 |
 
 ---
