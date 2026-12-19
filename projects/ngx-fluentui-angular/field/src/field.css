@@ -1,0 +1,151 @@
+/* Fluent 2 Field styles based on @fluentui/react-components v9 & @fluentui/tokens */
+
+:where(.fui-field) {
+  display: grid;
+  font-family: var(--fontFamilyBase);
+}
+
+:where(.fui-field__label) {
+  display: inline-block;
+  max-width: max-content;
+  max-height: max-content;
+  color: var(--colorNeutralForeground1);
+  font-size: var(--fontSizeBase300);
+  font-weight: var(--fontWeightRegular);
+  line-height: var(--lineHeightBase300);
+  padding-top: var(--spacingVerticalXXS);
+  padding-bottom: var(--spacingVerticalXXS);
+  margin-bottom: var(--spacingVerticalXXS);
+}
+
+.fui-field--small .fui-field__label {
+  font-size: var(--fontSizeBase200);
+  line-height: var(--lineHeightBase200);
+}
+
+.fui-field--large .fui-field__label {
+  font-size: var(--fontSizeBase400);
+  font-weight: var(--fontWeightSemibold);
+  line-height: var(--lineHeightBase400);
+  padding-top: 1px;
+  padding-bottom: 1px;
+  margin-bottom: var(--spacingVerticalXS);
+}
+
+:where(.fui-field__required) {
+  color: var(--colorPaletteRedForeground3);
+  padding-inline-start: var(--spacingHorizontalXS);
+}
+
+:where(.fui-field__control) {
+  display: flex;
+  flex-direction: column;
+}
+
+/* Horizontal orientation (v9 grid: label spans all rows so wrapping never pushes messages away) */
+
+.fui-field--horizontal {
+  grid-template-columns: 33% 1fr;
+  grid-template-rows: auto auto auto 1fr;
+}
+
+.fui-field--horizontal .fui-field__label {
+  grid-column: 1;
+  grid-row: 1 / -1;
+  padding-inline-end: var(--spacingHorizontalM);
+  padding-top: var(--spacingVerticalSNudge);
+  padding-bottom: var(--spacingVerticalSNudge);
+  margin-bottom: 0;
+}
+
+.fui-field--horizontal.fui-field--small .fui-field__label {
+  padding-top: var(--spacingVerticalXS);
+  padding-bottom: var(--spacingVerticalXS);
+}
+
+.fui-field--horizontal.fui-field--large .fui-field__label {
+  padding-top: 9px;
+  padding-bottom: 9px;
+}
+
+.fui-field--horizontal .fui-field__control {
+  grid-column: 2;
+  grid-row: 1;
+}
+
+.fui-field--horizontal .fui-field__validation-message {
+  grid-column: 2;
+  grid-row: 2;
+}
+
+.fui-field--horizontal .fui-field__hint {
+  grid-column: 2;
+  grid-row: 3;
+}
+
+/* Validation message & icon */
+
+:where(.fui-field__validation-message) {
+  display: flex;
+  align-items: flex-start;
+  margin-top: var(--spacingVerticalXXS);
+  color: var(--colorNeutralForeground3);
+  font-size: var(--fontSizeBase200);
+  font-weight: var(--fontWeightRegular);
+  line-height: var(--lineHeightBase200);
+}
+
+.fui-field--error .fui-field__validation-message {
+  color: var(--colorPaletteRedForeground1);
+}
+
+:where(.fui-field__validation-icon) {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: 12px;
+  height: 12px;
+  margin-top: var(--spacingVerticalXXS);
+  margin-inline-end: var(--spacingHorizontalXS);
+  font-size: 12px;
+}
+
+.fui-field__validation-icon > svg {
+  width: 1em;
+  height: 1em;
+}
+
+.fui-field--error .fui-field__validation-icon {
+  color: var(--colorPaletteRedForeground1);
+}
+
+.fui-field--warning .fui-field__validation-icon {
+  color: var(--colorPaletteDarkOrangeForeground1);
+}
+
+.fui-field--success .fui-field__validation-icon {
+  color: var(--colorPaletteGreenForeground1);
+}
+
+/* Hint */
+
+:where(.fui-field__hint) {
+  margin-top: var(--spacingVerticalXXS);
+  color: var(--colorNeutralForeground3);
+  font-size: var(--fontSizeBase200);
+  font-weight: var(--fontWeightRegular);
+  line-height: var(--lineHeightBase200);
+}
+
+/* High contrast (Windows Forced Colors) */
+
+@media (forced-colors: active) {
+  .fui-field__label,
+  .fui-field__required,
+  .fui-field__validation-message,
+  .fui-field__validation-icon,
+  .fui-field__hint {
+    color: CanvasText;
+  }
+}

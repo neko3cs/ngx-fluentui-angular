@@ -16,6 +16,7 @@
     ".": "./src/public-api.ts",
     "./button": "./button/public-api.ts",
     "./core": "./core/public-api.ts",
+    "./field": "./field/public-api.ts",
     "./theme": "./theme/public-api.ts"
   }
 }

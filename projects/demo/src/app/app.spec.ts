@@ -83,4 +83,29 @@ describe('App', () => {
 
     expect(showcase.textContent).toContain('Action count: 1');
   });
+
+  it('renders Field showcase with ARIA associations and interactive validation state switching', async () => {
+    const fixture = TestBed.createComponent(App);
+    await fixture.whenStable();
+
+    const showcase = fixture.nativeElement.querySelector(
+      'section[aria-label="Field showcase"]',
+    ) as HTMLElement;
+    expect(showcase).not.toBeNull();
+
+    const emailInput = showcase.querySelector('input[type="email"]') as HTMLInputElement;
+    expect(emailInput.getAttribute('aria-invalid')).toBe('true');
+    expect(emailInput.getAttribute('aria-describedby')).toBeTruthy();
+
+    const successBtn = Array.from(showcase.querySelectorAll('button.fui-button')).find(
+      (el) => el.textContent?.trim() === 'Success',
+    ) as HTMLButtonElement;
+    expect(successBtn).toBeDefined();
+
+    successBtn.click();
+    await fixture.whenStable();
+
+    expect(emailInput.getAttribute('aria-invalid')).toBeNull();
+    expect(showcase.textContent).toContain('Email verified.');
+  });
 });
