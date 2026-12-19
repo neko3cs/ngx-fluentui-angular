@@ -70,6 +70,14 @@ ngx-fluentui-angular/
 | Griffel (`tokens.colorNeutralBackground1`) | CSS カスタムプロパティ (`var(--colorNeutralBackground1)`) | 色・余白・フォント・角丸・影のハードコードを禁止 |
 | Tabster / React フック基盤 | `@angular/cdk` / `@angular/aria`（必要時は自前ロジック） | 公開 API を保ったまま内部実装を切り替え可能にする |
 
+### セレクタ・スタイリング規約
+
+* **セレクタ接頭辞**: 要素セレクタは `fui-`（例: `<fui-input>`）、属性セレクタ／ディレクティブは `fui`（例: `fuiButton`）を使用する。`@fluentui/web-components` の `fluent-*` との名前衝突を回避するため。
+* **ホスト要素の使い分け**:
+  * `Button` など、ネイティブ HTML 要素のセマンティクス・属性・キーボード挙動をそのまま活かす部品は**属性セレクタ**（`<button fuiButton>`, `<a fuiButton>`）とする。
+  * スロットや複合的な内部構造を持つ部品（`Field`, `Input`, `Dropdown`, `Checkbox` 等）は**要素セレクタ**（`<fui-field>`, `<fui-input>`, `<fui-dropdown>`, `<fui-checkbox>` 等）とする。
+* **CSS カプセル化**: コンポーネントのスタイルは **`ViewEncapsulation.None`** を採用し、すべてのクラス名に **`.fui-*`** プレフィックスを付与する。`<ng-content>` で投影された子要素へのスタイル適用を容易にし、非推奨の `::ng-deep` を回避する。
+
 ### フォームコントロール規約
 
 * **値入力系**（`Input`, `Textarea`, `Dropdown`, `Combobox`, `RadioGroup`, `Slider`, `DatePicker` 等）: `@angular/forms/signals` の **`FormValueControl<T>`** を実装する。
@@ -88,10 +96,11 @@ ngx-fluentui-angular/
 
 | 領域 | 採用技術 | 役割 |
 | :--- | :--- | :--- |
-| フレームワーク | Angular（最新安定版 / Standalone / Signals / Zoneless） | コンポーネント・DI・Signal Forms・SSR |
+| フレームワーク | Angular v21+（最新安定版・Signal Forms 対応世代 / Standalone / Signals / Zoneless） | コンポーネント・DI・Signal Forms・SSR |
 | デザイントークン | `@fluentui/tokens` | Fluent 2 公式テーマ・CSS カスタムプロパティの正本 |
 | UI プリミティブ | `@angular/cdk`, `@angular/aria` | Overlay・FocusTrap・Table・標準 WAI-ARIA キーボード制御 |
 | ライブラリビルド | `ng-packagr` | セカンダリエントリーポイント・APF パッケージ出力 |
+| テストランナー | Vitest | 単体・コンポーネントテストおよび Zoneless 環境でのテスト実行 |
 
 ---
 

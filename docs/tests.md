@@ -20,10 +20,12 @@ UI コンポーネントライブラリとして、実装詳細（プライベ�
 
 ## 2. テストレベルと検証手段
 
+単体・コンポーネントテストおよび結合テストのテストランナーには **Vitest** を採用します。
+
 | レベル | 対象 | 検証内容 |
 | :--- | :--- | :--- |
-| **単体・コンポーネントテスト** | 各セカンダリエントリーポイント（`/theme`, `/button`, `/field`, `/input`, `/dropdown`, `/checkbox` 等） | テンプレート描画、Signal Inputs / Model / Outputs、キーボード操作、ARIA 属性、Signal Forms バインディング、Zoneless 環境での変更検知 |
-| **フォーム・テーマ結合テスト** | 複数コンポーネントの組み合わせ（`Field` + `Input` / `Dropdown` / `Checkbox` + `Button` + `FluentProvider`） | フォーム送信・バリデーション表示、動的 `@for` オプション更新時の選択値同期、Light / Dark およびサブツリーテーマ切替 |
+| **単体・コンポーネントテスト（Vitest）** | 各セカンダリエントリーポイント（`/theme`, `/button`, `/field`, `/input`, `/dropdown`, `/checkbox` 等） | テンプレート描画、Signal Inputs / Model / Outputs、キーボード操作、ARIA 属性、Signal Forms バインディング、Zoneless 環境での変更検知 |
+| **フォーム・テーマ結合テスト（Vitest）** | 複数コンポーネントの組み合わせ（`Field` + `Input` / `Dropdown` / `Checkbox` + `Button` + `FluentProvider`） | フォーム送信・バリデーション表示、動的 `@for` オプション更新時の選択値同期、Light / Dark およびサブツリーテーマ切替 |
 | **SSR / ビルド検証** | ライブラリ（`ng-packagr`）＋ `projects/demo` | セカンダリエントリーポイントのビルド成功、Tree-shaking / 型定義出力確認、SSR / Prerendering ビルドの非クラッシュ確認 |
 | **静的解析** | ワークスペース全体 | TypeScript 厳格型チェック（`strict` / `strictTemplates`）、Lint、フォーマットチェック |
 | **視覚・手動確認** | `projects/demo` | Light / Dark テーマ、High Contrast（`forced-colors`）、フォーカスリング、実ブラウザ上での操作感と React v9 Storybook との見比べ |
@@ -34,7 +36,7 @@ UI コンポーネントライブラリとして、実装詳細（プライベ�
 
 新しいコンポーネントまたは機能を追加する PR では、以下をすべて満たすことを完了基準とします。
 
-* [ ] 対象コンポーネントの単体テストが **Zoneless 環境** で全件パスする
+* [ ] 対象コンポーネントの単体テスト（Vitest）が **Zoneless 環境** で全件パスする
 * [ ] 主要なキーボード操作と ARIA 属性（`role`, `aria-disabled`, `aria-invalid`, `aria-expanded`, `aria-selected` 等）のテストがある
 * [ ] フォーム部品の場合、Signal Forms（`[formField]`）の双方向バインディング・`disabled`・`touched`・バリデーション表示のテストがある
 * [ ] `ng build ngx-fluentui-angular`（全セカンダリエントリーポイント）および `ng build demo`（SSR / Prerendering 含む）がエラーなく完了する

@@ -2,6 +2,8 @@
 
 English | [日本語](./README.ja.md)
 
+> **Status (Work in Progress):** This project is currently in pre-alpha (preparing for `v0.1.0` MVP). APIs, package structure, and documentation are under active development and subject to breaking changes.
+
 > **Note:** This is an unofficial community project and is not affiliated with, endorsed by, or sponsored by Microsoft or Google.
 
 An Angular-native UI component library (`@neko3cs/ngx-fluentui-angular`) following Microsoft's **Fluent 2 Design System (`@fluentui/react-components` v9)**.
