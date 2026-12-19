@@ -1,4 +1,5 @@
 import { DOCUMENT } from '@angular/common';
+import { CSP_NONCE } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
 import { webDarkTheme, webLightTheme } from '@fluentui/tokens';
 import { FluentThemeService } from './fluent-theme.service';
@@ -19,7 +20,21 @@ describe('FluentThemeService & provideFluentTheme', () => {
     );
   });
 
-  it('dynamically switches between webLightTheme, webDarkTheme, and custom themes', () => {
+  it('applies CSP_NONCE to the injected root style element when configured', () => {
+    TestBed.configureTestingModule({
+      providers: [
+        { provide: CSP_NONCE, useValue: 'test-nonce-123' },
+        provideFluentTheme(webLightTheme),
+      ],
+    });
+
+    const doc = TestBed.inject(DOCUMENT);
+    const styleEl = doc.head.querySelector('style[data-fui-theme="root"]');
+
+    expect(styleEl?.getAttribute('nonce')).toBe('test-nonce-123');
+  });
+
+  it('dynamically switches between webLightTheme, webDarkTheme, and patched custom themes', () => {
     TestBed.configureTestingModule({
       providers: [provideFluentTheme(webLightTheme)],
     });
@@ -40,11 +55,12 @@ describe('FluentThemeService & provideFluentTheme', () => {
       `--colorNeutralBackground1:${webDarkTheme.colorNeutralBackground1};`,
     );
 
-    service.patchTheme({ colorBrandBackground: '#123456' });
-    expect(service.cssVariables()['--colorBrandBackground']).toBe('#123456');
-    expect(service.cssVariables()['--colorNeutralBackground1']).toBe(
-      webDarkTheme.colorNeutralBackground1,
-    );
+    service.patchTheme({
+      colorBrandBackground: '#123456',
+      colorNeutralBackground1: undefined,
+    });
+    expect(service.theme().colorBrandBackground).toBe('#123456');
+    expect(service.theme().colorNeutralBackground1).toBe(webDarkTheme.colorNeutralBackground1);
     expect(styleEl?.textContent).toContain('--colorBrandBackground:#123456;');
   });
 

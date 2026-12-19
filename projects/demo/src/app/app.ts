@@ -1,12 +1,18 @@
 import { ChangeDetectionStrategy, Component, computed, inject, signal } from '@angular/core';
 import { RouterOutlet } from '@angular/router';
-import { type PartialTheme, teamsLightTheme, webDarkTheme, webLightTheme } from '@fluentui/tokens';
+import {
+  type PartialTheme,
+  type Theme,
+  teamsLightTheme,
+  webDarkTheme,
+  webLightTheme,
+} from '@fluentui/tokens';
 import { FUI_VERSION } from '@neko3cs/ngx-fluentui-angular/core';
 import { FluentProvider, FluentThemeService } from '@neko3cs/ngx-fluentui-angular/theme';
 
 type DemoThemeKey = 'webLight' | 'webDark' | 'teamsLight' | 'custom';
 
-const CUSTOM_BRAND_THEME: PartialTheme = {
+const CUSTOM_BRAND_THEME: Theme = {
   ...webLightTheme,
   colorBrandBackground: '#6b2fa0',
   colorBrandForeground1: '#6b2fa0',

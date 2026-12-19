@@ -1,15 +1,88 @@
-import type { PartialTheme } from '@fluentui/tokens';
+import { isDevMode } from '@angular/core';
+import type { PartialTheme, Theme } from '@fluentui/tokens';
+
+const VALID_TOKEN_KEY_PATTERN = /^[A-Za-z0-9_-]+$/;
+
+/**
+ * Validates that a CSS custom property value cannot break out of a CSS declaration block.
+ * Themes must still come from trusted inputs; this guards against accidental or untrusted
+ * CSS injection when serializing into `<style>` elements.
+ */
+export function isSafeCssValue(value: string): boolean {
+  if (
+    /[\r\n\0]/.test(value) ||
+    /<\/style/i.test(value) ||
+    value.includes('/*') ||
+    value.includes('*/')
+  ) {
+    return false;
+  }
+
+  let quote: "'" | '"' | null = null;
+  let parenDepth = 0;
+
+  for (let i = 0; i < value.length; i++) {
+    const ch = value[i];
+
+    if (quote) {
+      if (ch === '\\') {
+        i++;
+        continue;
+      }
+      if (ch === quote) {
+        quote = null;
+      }
+      continue;
+    }
+
+    if (ch === "'" || ch === '"') {
+      quote = ch;
+    } else if (ch === '(') {
+      parenDepth++;
+    } else if (ch === ')') {
+      parenDepth--;
+      if (parenDepth < 0) {
+        return false;
+      }
+    } else if (parenDepth === 0 && (ch === ';' || ch === '{' || ch === '}')) {
+      return false;
+    }
+  }
+
+  return quote === null && parenDepth === 0;
+}
+
+/**
+ * Returns a copy of `overrides` without `undefined` entries so merging preserves parent values.
+ */
+export function mergeTheme(base: Theme, overrides: PartialTheme): Theme {
+  const merged = { ...base } as Record<string, string | number | undefined>;
+
+  for (const [token, value] of Object.entries(overrides)) {
+    if (value !== undefined) {
+      merged[token] = value;
+    }
+  }
+
+  return merged as unknown as Theme;
+}
 
 /**
  * Converts a Fluent 2 theme object into a map of CSS custom properties (`--<tokenName>`).
+ * Invalid keys or unsafe CSS values are omitted (with a warning in development mode).
  */
 export function themeToCssVariables(theme: PartialTheme): Record<string, string> {
   const vars: Record<string, string> = {};
 
-  for (const [token, value] of Object.entries(theme)) {
-    if (value !== undefined) {
-      vars[`--${token}`] = String(value);
+  for (const [token, rawValue] of Object.entries(theme)) {
+    if (rawValue === undefined) {
+      continue;
     }
+    const value = String(rawValue);
+    if (!isValidThemeEntry(token, value)) {
+      continue;
+    }
+    vars[`--${token}`] = value;
   }
 
   return vars;
@@ -43,9 +116,38 @@ export function getThemeScopeId(theme: PartialTheme): string | null {
 }
 
 function serializeThemeDeclarations(theme: PartialTheme): string {
-  return Object.entries(theme)
-    .filter(([, value]) => value !== undefined)
-    .sort(([a], [b]) => a.localeCompare(b))
-    .map(([token, value]) => `--${token}:${String(value)};`)
-    .join('');
+  const entries: [string, string][] = [];
+
+  for (const [token, rawValue] of Object.entries(theme)) {
+    if (rawValue === undefined) {
+      continue;
+    }
+    const value = String(rawValue);
+    if (!isValidThemeEntry(token, value)) {
+      continue;
+    }
+    entries.push([token, value]);
+  }
+
+  entries.sort(([a], [b]) => (a < b ? -1 : a > b ? 1 : 0));
+
+  return entries.map(([token, value]) => `--${token}:${value};`).join('');
+}
+
+function isValidThemeEntry(token: string, value: string): boolean {
+  if (!VALID_TOKEN_KEY_PATTERN.test(token)) {
+    if (isDevMode()) {
+      console.warn(`[ngx-fluentui-angular/theme] Ignored invalid theme token key: "${token}".`);
+    }
+    return false;
+  }
+
+  if (!isSafeCssValue(value)) {
+    if (isDevMode()) {
+      console.warn(`[ngx-fluentui-angular/theme] Ignored unsafe CSS value for token "${token}".`);
+    }
+    return false;
+  }
+
+  return true;
 }

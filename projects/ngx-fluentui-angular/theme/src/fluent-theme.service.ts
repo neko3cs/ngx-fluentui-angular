@@ -1,14 +1,21 @@
 import { DOCUMENT } from '@angular/common';
-import { DestroyRef, Injectable, InjectionToken, computed, inject, signal } from '@angular/core';
-import { type PartialTheme, webLightTheme } from '@fluentui/tokens';
-import { createThemeStyleRules, getThemeScopeId, themeToCssVariables } from './theme-css-vars';
+import {
+  CSP_NONCE,
+  DestroyRef,
+  Injectable,
+  InjectionToken,
+  computed,
+  inject,
+  signal,
+} from '@angular/core';
+import { type PartialTheme, type Theme, webLightTheme } from '@fluentui/tokens';
+import { createThemeStyleRules, mergeTheme, themeToCssVariables } from './theme-css-vars';
 
-/** Internal token carrying the initial theme configured via `provideFluentTheme()`. */
-export const FLUENT_INITIAL_THEME = new InjectionToken<PartialTheme>('FLUENT_INITIAL_THEME');
+/** Internal token carrying the initial root theme configured via `provideFluentTheme()`. */
+export const FLUENT_INITIAL_THEME = new InjectionToken<Theme>('FLUENT_INITIAL_THEME');
 
 const ROOT_THEME_STYLE_ATTR = 'data-fui-theme';
 const ROOT_THEME_STYLE_VALUE = 'root';
-const SCOPED_THEME_STYLE_ATTR = 'data-fui-theme-scope';
 
 /**
  * Manages the active application-wide Fluent 2 theme using Signals and
@@ -17,13 +24,13 @@ const SCOPED_THEME_STYLE_ATTR = 'data-fui-theme-scope';
 @Injectable({ providedIn: 'root' })
 export class FluentThemeService {
   private readonly document = inject(DOCUMENT);
+  private readonly nonce = inject(CSP_NONCE, { optional: true });
   private readonly destroyRef = inject(DestroyRef);
-  private readonly _theme = signal<PartialTheme>(
+  private readonly _theme = signal<Theme>(
     inject(FLUENT_INITIAL_THEME, { optional: true }) ?? webLightTheme,
   );
   private rootStyleElement: HTMLStyleElement | null = null;
   private ownsRootStyleElement = false;
-  private readonly ownedScopedStyles = new Map<string, HTMLStyleElement>();
 
   /** Current active theme object. */
   readonly theme = this._theme.asReadonly();
@@ -38,58 +45,21 @@ export class FluentThemeService {
         this.rootStyleElement.remove();
         this.rootStyleElement = null;
       }
-      for (const el of this.ownedScopedStyles.values()) {
-        el.remove();
-      }
-      this.ownedScopedStyles.clear();
     });
   }
 
   /** Replaces the active application-wide theme and updates document CSS custom properties. */
-  setTheme(theme: PartialTheme): void {
+  setTheme(theme: Theme): void {
     this._theme.set(theme);
     this.syncDocumentTheme(theme);
   }
 
-  /** Merges partial token overrides into the active theme. */
+  /** Merges defined partial token overrides into the active theme. */
   patchTheme(overrides: PartialTheme): void {
-    this.setTheme({ ...this._theme(), ...overrides });
+    this.setTheme(mergeTheme(this._theme(), overrides));
   }
 
-  /**
-   * Ensures a `<style>` rule exists in `DOCUMENT.head` for a subtree theme override
-   * and returns its deterministic `data-fui-theme-scope` attribute value.
-   * Using `<style>` preserves camelCase CSS custom property names in SSR (Domino) and browsers.
-   */
-  registerScopedTheme(theme: PartialTheme): string | null {
-    const scopeId = getThemeScopeId(theme);
-    if (!scopeId) {
-      return null;
-    }
-
-    const head = this.document?.head;
-    if (!head) {
-      return scopeId;
-    }
-
-    const existing = head.querySelector<HTMLStyleElement>(
-      `style[${SCOPED_THEME_STYLE_ATTR}="${scopeId}"]`,
-    );
-    if (!existing) {
-      const styleEl = this.document.createElement('style');
-      styleEl.setAttribute(SCOPED_THEME_STYLE_ATTR, scopeId);
-      styleEl.textContent = createThemeStyleRules(
-        theme,
-        `[${SCOPED_THEME_STYLE_ATTR}="${scopeId}"]`,
-      );
-      head.appendChild(styleEl);
-      this.ownedScopedStyles.set(scopeId, styleEl);
-    }
-
-    return scopeId;
-  }
-
-  private syncDocumentTheme(theme: PartialTheme): void {
+  private syncDocumentTheme(theme: Theme): void {
     const head = this.document?.head;
     if (!head) {
       return;
@@ -104,12 +74,18 @@ export class FluentThemeService {
       } else {
         const created = this.document.createElement('style');
         created.setAttribute(ROOT_THEME_STYLE_ATTR, ROOT_THEME_STYLE_VALUE);
+        if (this.nonce) {
+          created.setAttribute('nonce', this.nonce);
+        }
         head.appendChild(created);
         this.rootStyleElement = created;
         this.ownsRootStyleElement = true;
       }
     }
 
-    this.rootStyleElement.textContent = createThemeStyleRules(theme, ':root');
+    const css = createThemeStyleRules(theme, ':root');
+    if (this.rootStyleElement.textContent !== css) {
+      this.rootStyleElement.textContent = css;
+    }
   }
 }

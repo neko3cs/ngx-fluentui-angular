@@ -1,0 +1,85 @@
+import { DOCUMENT } from '@angular/common';
+import { CSP_NONCE, DestroyRef, Injectable, inject } from '@angular/core';
+import type { PartialTheme } from '@fluentui/tokens';
+import { createThemeStyleRules } from './theme-css-vars';
+
+const SCOPED_THEME_STYLE_ATTR = 'data-fui-theme-scope';
+
+interface ScopedStyleEntry {
+  element: HTMLStyleElement;
+  refCount: number;
+}
+
+/**
+ * Internal reference-counted registry for subtree `<style data-fui-theme-scope="...">` elements.
+ * Adopting SSR-rendered styles and tracking usage prevents DOM leaks when providers update or destroy.
+ */
+@Injectable({ providedIn: 'root' })
+export class FluentScopedStyleRegistry {
+  private readonly document = inject(DOCUMENT);
+  private readonly nonce = inject(CSP_NONCE, { optional: true });
+  private readonly destroyRef = inject(DestroyRef);
+  private readonly entries = new Map<string, ScopedStyleEntry>();
+
+  constructor() {
+    this.destroyRef.onDestroy(() => {
+      for (const entry of this.entries.values()) {
+        entry.element.remove();
+      }
+      this.entries.clear();
+    });
+  }
+
+  acquire(scopeId: string, theme: PartialTheme): void {
+    const existingEntry = this.entries.get(scopeId);
+    if (existingEntry) {
+      existingEntry.refCount++;
+      return;
+    }
+
+    const head = this.document?.head;
+    if (!head) {
+      return;
+    }
+
+    const css = createThemeStyleRules(theme, `[${SCOPED_THEME_STYLE_ATTR}="${scopeId}"]`);
+    if (!css) {
+      return;
+    }
+
+    const existingEl = head.querySelector<HTMLStyleElement>(
+      `style[${SCOPED_THEME_STYLE_ATTR}="${scopeId}"]`,
+    );
+
+    if (existingEl) {
+      if (existingEl.textContent !== css) {
+        existingEl.textContent = css;
+      }
+      this.entries.set(scopeId, { element: existingEl, refCount: 1 });
+      return;
+    }
+
+    const styleEl = this.document.createElement('style');
+    styleEl.setAttribute(SCOPED_THEME_STYLE_ATTR, scopeId);
+    if (this.nonce) {
+      styleEl.setAttribute('nonce', this.nonce);
+    }
+    styleEl.textContent = css;
+    head.appendChild(styleEl);
+
+    this.entries.set(scopeId, { element: styleEl, refCount: 1 });
+  }
+
+  release(scopeId: string): void {
+    const entry = this.entries.get(scopeId);
+    if (!entry) {
+      return;
+    }
+
+    entry.refCount--;
+    if (entry.refCount <= 0) {
+      entry.element.remove();
+      this.entries.delete(scopeId);
+    }
+  }
+}

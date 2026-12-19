@@ -5,16 +5,23 @@ import {
   type Signal,
   ViewEncapsulation,
   computed,
+  effect,
   inject,
   input,
 } from '@angular/core';
-import type { PartialTheme } from '@fluentui/tokens';
+import type { PartialTheme, Theme } from '@fluentui/tokens';
+import { FluentScopedStyleRegistry } from './fluent-scoped-style-registry';
 import { FluentThemeService } from './fluent-theme.service';
+import { getThemeScopeId, mergeTheme } from './theme-css-vars';
 
-/** Provides the resolved theme signal for descendant components within a `FluentProvider` subtree. */
-export const FLUENT_SUBTREE_THEME = new InjectionToken<Signal<PartialTheme>>(
-  'FLUENT_SUBTREE_THEME',
-);
+/**
+ * Provides the effective Fluent 2 theme signal for descendant components.
+ * Outside any `FluentProvider`, falls back to the root `FluentThemeService.theme` signal.
+ */
+export const FLUENT_SUBTREE_THEME = new InjectionToken<Signal<Theme>>('FLUENT_SUBTREE_THEME', {
+  providedIn: 'root',
+  factory: () => inject(FluentThemeService).theme,
+});
 
 /**
  * Applies Fluent 2 base typography/surface tokens and optional theme overrides to a DOM subtree.
@@ -36,8 +43,11 @@ export const FLUENT_SUBTREE_THEME = new InjectionToken<Signal<PartialTheme>>(
     '[attr.data-fui-theme-scope]': 'themeScopeId()',
   },
   styles: `
-    .fui-fluent-provider {
+    :where(fui-fluent-provider):not([hidden]) {
       display: block;
+    }
+
+    .fui-fluent-provider {
       color: var(--colorNeutralForeground1);
       background-color: var(--colorNeutralBackground1);
       font-family: var(--fontFamilyBase);
@@ -50,8 +60,8 @@ export const FLUENT_SUBTREE_THEME = new InjectionToken<Signal<PartialTheme>>(
   template: `<ng-content />`,
 })
 export class FluentProvider {
-  private readonly themeService = inject(FluentThemeService);
-  private readonly parentTheme = inject(FLUENT_SUBTREE_THEME, { optional: true, skipSelf: true });
+  private readonly scopedStyles = inject(FluentScopedStyleRegistry);
+  private readonly parentTheme = inject(FLUENT_SUBTREE_THEME, { skipSelf: true });
 
   /** Theme or partial token overrides to apply to this subtree. */
   readonly theme = input<PartialTheme | undefined>(undefined);
@@ -59,15 +69,30 @@ export class FluentProvider {
   /** Text direction (`ltr` or `rtl`) for this subtree. */
   readonly dir = input<'ltr' | 'rtl' | undefined>(undefined);
 
-  /** Effective theme for this subtree, merging parent/root theme with local overrides. */
-  readonly resolvedTheme: Signal<PartialTheme> = computed(() => {
-    const base = this.parentTheme ? this.parentTheme() : this.themeService.theme();
+  /** Effective theme for this subtree, merging parent/root theme with defined local overrides. */
+  readonly resolvedTheme: Signal<Theme> = computed(() => {
+    const base = this.parentTheme();
     const override = this.theme();
-    return override ? { ...base, ...override } : base;
+    return override ? mergeTheme(base, override) : base;
   });
 
   protected readonly themeScopeId = computed(() => {
     const override = this.theme();
-    return override ? this.themeService.registerScopedTheme(override) : null;
+    return override ? getThemeScopeId(override) : null;
   });
+
+  constructor() {
+    effect((onCleanup) => {
+      const override = this.theme();
+      const scopeId = this.themeScopeId();
+      if (!override || !scopeId) {
+        return;
+      }
+
+      this.scopedStyles.acquire(scopeId, override);
+      onCleanup(() => {
+        this.scopedStyles.release(scopeId);
+      });
+    });
+  }
 }
