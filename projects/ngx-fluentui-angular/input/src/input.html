@@ -1,0 +1,28 @@
+<span class="fui-input__content fui-input__content--before"
+  ><ng-content select="[fuiInputContentBefore]"
+/></span>
+<input
+  #nativeInput
+  class="fui-input__input"
+  [attr.id]="resolvedId()"
+  [attr.type]="type()"
+  [attr.name]="name() || null"
+  [attr.placeholder]="placeholder() || null"
+  [attr.autocomplete]="autocomplete() || null"
+  [attr.inputmode]="inputMode() || null"
+  [attr.minlength]="minLength() ?? null"
+  [attr.maxlength]="maxLength() ?? null"
+  [attr.aria-label]="ariaLabel()"
+  [attr.aria-labelledby]="resolvedAriaLabelledBy()"
+  [attr.aria-describedby]="resolvedAriaDescribedBy()"
+  [attr.aria-invalid]="resolvedInvalid() ? 'true' : null"
+  [required]="resolvedRequired()"
+  [disabled]="disabled()"
+  [readOnly]="readonly()"
+  [value]="value()"
+  (input)="onInput($event)"
+  (blur)="onBlur()"
+/>
+<span class="fui-input__content fui-input__content--after"
+  ><ng-content select="[fuiInputContentAfter]"
+/></span>
