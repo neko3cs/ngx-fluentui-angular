@@ -85,6 +85,13 @@ ngx-fluentui-angular/
 * 同一クラス上で `ControlValueAccessor` と `FormValueControl` / `FormCheckboxControl` を二重実装しない。
 * `Field` コンポーネントはラベル・必須表示・ヒント・バリデーションエラー表示を担い、内包する入力コントロールと `aria-invalid` / `aria-describedby` を関連付ける。
 
+### テーマ・`dir` の Overlay 伝播
+
+* `FluentProvider` は `@angular/cdk/bidi` の `Directionality` を提供する。`dir` 入力が指定されていればその値、未指定なら親 `Directionality`（なければ `'ltr'`）を継承し、実効値が変わったときのみ `change` を emit する。
+* ネストした `FluentProvider` の `theme` オーバーライドは祖先分も含めて累積され、`data-fui-theme-scope` / `<style>` は累積結果から生成される。`theme` 未指定の `FluentProvider` は親のスコープ ID を継承する。実効スコープ ID は DI トークン `FLUENT_THEME_SCOPE`（`Signal<string | null>`）として公開する。
+* CDK Overlay は `<body>` 直下に描画され Provider の DOM 子孫にならないため、`bindFluentOverlayTheme(overlayRef, injector?)` または `CdkConnectedOverlay` と併用する `fuiOverlayTheme` ディレクティブで、`overlayElement` に `data-fui-theme-scope` と `dir` のみを同期する（`.fui-fluent-provider` は付与しない）。
+* `FluentProvider` の要素に `[dir]` を付ける場合、CDK の `BidiModule`（`Dir`）を同じ要素へ適用しないこと（`Directionality` が競合する）。
+
 ### ランタイム規約（Zoneless & SSR）
 
 * `Zone.js` に依存せず、`provideZonelessChangeDetection()` 環境で動作すること。状態更新は Signals（`signal` / `computed` / `model`）とイベントハンドラで完結させる。

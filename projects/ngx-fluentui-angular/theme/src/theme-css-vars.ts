@@ -58,7 +58,7 @@ export function isSafeCssValue(value: string): boolean {
 /**
  * Returns a copy of `overrides` without `undefined` entries so merging preserves parent values.
  */
-export function mergeTheme(base: Theme, overrides: PartialTheme): Theme {
+export function mergeTheme<T extends PartialTheme>(base: T, overrides: PartialTheme): T {
   const merged = { ...base } as Record<string, string | number | undefined>;
 
   for (const [token, value] of Object.entries(overrides)) {
@@ -67,7 +67,7 @@ export function mergeTheme(base: Theme, overrides: PartialTheme): Theme {
     }
   }
 
-  return merged as unknown as Theme;
+  return merged as unknown as T;
 }
 
 /**
