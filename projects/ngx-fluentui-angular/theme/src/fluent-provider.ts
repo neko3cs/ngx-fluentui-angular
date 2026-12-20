@@ -1,3 +1,4 @@
+import { Directionality, type Direction } from '@angular/cdk/bidi';
 import {
   ChangeDetectionStrategy,
   Component,
@@ -12,7 +13,9 @@ import {
   untracked,
 } from '@angular/core';
 import type { PartialTheme, Theme } from '@fluentui/tokens';
+import { FluentDirectionality } from './fluent-directionality';
 import { FluentScopedStyleRegistry } from './fluent-scoped-style-registry';
+import { FLUENT_ACCUMULATED_THEME_OVERRIDE, FLUENT_THEME_SCOPE } from './fluent-theme-scope';
 import { FluentThemeService } from './fluent-theme.service';
 import { getThemeScopeId, mergeTheme } from './theme-css-vars';
 
@@ -38,11 +41,27 @@ export const FLUENT_SUBTREE_THEME = new InjectionToken<Signal<Theme>>('FLUENT_SU
       provide: FLUENT_SUBTREE_THEME,
       useFactory: () => inject(FluentProvider).resolvedTheme,
     },
+    {
+      provide: FLUENT_ACCUMULATED_THEME_OVERRIDE,
+      useFactory: () => inject(FluentProvider).accumulatedOverride,
+    },
+    {
+      provide: FLUENT_THEME_SCOPE,
+      useFactory: () => inject(FluentProvider).effectiveScopeId,
+    },
+    {
+      provide: Directionality,
+      useFactory: () =>
+        new FluentDirectionality(
+          inject(FluentProvider).dir,
+          inject(Directionality, { optional: true, skipSelf: true }),
+        ),
+    },
   ],
   host: {
     class: 'fui-fluent-provider',
     '[attr.dir]': 'dir() ?? null',
-    '[attr.data-fui-theme-scope]': 'themeScopeId()',
+    '[attr.data-fui-theme-scope]': 'ownScopeId()',
   },
   styles: `
     :where(fui-fluent-provider:not([hidden])) {
@@ -65,12 +84,14 @@ export class FluentProvider {
   private readonly hostElement = inject<ElementRef<HTMLElement>>(ElementRef).nativeElement;
   private readonly scopedStyles = inject(FluentScopedStyleRegistry);
   private readonly parentTheme = inject(FLUENT_SUBTREE_THEME, { skipSelf: true });
+  private readonly parentOverride = inject(FLUENT_ACCUMULATED_THEME_OVERRIDE, { skipSelf: true });
+  private readonly parentScope = inject(FLUENT_THEME_SCOPE, { skipSelf: true });
 
   /** Theme or partial token overrides to apply to this subtree. */
   readonly theme = input<PartialTheme | undefined>(undefined);
 
   /** Text direction (`ltr` or `rtl`) for this subtree. */
-  readonly dir = input<'ltr' | 'rtl' | undefined>(undefined);
+  readonly dir = input<Direction | undefined>(undefined);
 
   /** Effective theme for this subtree, merging parent/root theme with defined local overrides. */
   readonly resolvedTheme: Signal<Theme> = computed(() => {
@@ -79,19 +100,41 @@ export class FluentProvider {
     return override ? mergeTheme(base, override) : base;
   });
 
-  protected readonly themeScopeId = computed(() => {
-    const override = this.theme();
+  /**
+   * Overrides declared by this provider merged over those of all enclosing providers.
+   * @internal
+   */
+  readonly accumulatedOverride: Signal<PartialTheme | undefined> = computed(() => {
+    const parent = this.parentOverride();
+    const own = this.theme();
+    if (!own) {
+      return parent;
+    }
+    return parent ? mergeTheme(parent, own) : own;
+  });
+
+  /** Scope id rendered on this host; `null` unless this provider declares its own `theme`. */
+  protected readonly ownScopeId = computed(() => {
+    if (!this.theme()) {
+      return null;
+    }
+    const override = this.accumulatedOverride();
     return override ? getThemeScopeId(override) : null;
   });
 
+  /** Scope id effective for descendants (and overlays): own scope, else the inherited one. */
+  readonly effectiveScopeId: Signal<string | null> = computed(
+    () => this.ownScopeId() ?? this.parentScope(),
+  );
+
   constructor() {
     effect((onCleanup) => {
-      const scopeId = this.themeScopeId();
+      const scopeId = this.ownScopeId();
       if (!scopeId) {
         return;
       }
 
-      const override = untracked(() => this.theme());
+      const override = untracked(() => this.accumulatedOverride());
       if (!override) {
         return;
       }
