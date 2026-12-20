@@ -1,0 +1,186 @@
+/* Fluent 2 Input styles based on @fluentui/react-components v9 & @fluentui/tokens */
+
+:where(.fui-input) {
+  position: relative;
+  box-sizing: border-box;
+  display: inline-flex;
+  align-items: center;
+  flex-wrap: nowrap;
+  gap: var(--spacingHorizontalXXS);
+  min-height: 32px;
+  padding: 0 var(--spacingHorizontalMNudge);
+  border: var(--strokeWidthThin) solid var(--colorNeutralStroke1);
+  border-bottom-color: var(--colorNeutralStrokeAccessible);
+  border-radius: var(--borderRadiusMedium);
+  background-color: var(--colorNeutralBackground1);
+  color: var(--colorNeutralForeground1);
+  font-family: var(--fontFamilyBase);
+  font-size: var(--fontSizeBase300);
+  font-weight: var(--fontWeightRegular);
+  line-height: var(--lineHeightBase300);
+  vertical-align: middle;
+  transition: border-color var(--durationFaster) var(--curveEasyEase);
+}
+
+:where(.fui-input)::after {
+  content: '';
+  position: absolute;
+  inset: auto -1px -1px -1px;
+  height: max(2px, var(--borderRadiusMedium));
+  border-bottom: 2px solid var(--colorCompoundBrandStroke);
+  border-bottom-left-radius: var(--borderRadiusMedium);
+  border-bottom-right-radius: var(--borderRadiusMedium);
+  clip-path: inset(calc(100% - 2px) 0 0 0);
+  transform: scaleX(0);
+  transition: transform var(--durationUltraFast) var(--curveAccelerateMid);
+  pointer-events: none;
+}
+
+:where(.fui-input:not(.fui-input--disabled)):focus-within::after {
+  transform: scaleX(1);
+  transition: transform var(--durationNormal) var(--curveDecelerateMid);
+}
+
+:where(.fui-input:not(.fui-input--disabled)):focus-within:active::after {
+  border-bottom-color: var(--colorCompoundBrandStrokePressed);
+}
+
+:where(.fui-input:not(.fui-input--disabled, .fui-input--invalid)):hover:not(:focus-within) {
+  border-color: var(--colorNeutralStroke1Hover);
+  border-bottom-color: var(--colorNeutralStrokeAccessibleHover);
+}
+
+:where(.fui-input) .fui-input__input {
+  flex: 1 1 auto;
+  min-width: 0;
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0 var(--spacingHorizontalXXS);
+  border: none;
+  outline: none;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  text-overflow: ellipsis;
+}
+
+:where(.fui-input) .fui-input__input::placeholder {
+  color: var(--colorNeutralForeground4);
+  opacity: 1;
+}
+
+:where(.fui-input) .fui-input__content {
+  display: inline-flex;
+  align-items: center;
+  flex-shrink: 0;
+  color: var(--colorNeutralForeground3);
+}
+
+:where(.fui-input) .fui-input__content:empty {
+  display: none;
+}
+
+/* Appearances */
+
+:where(.fui-input--underline) {
+  background-color: transparent;
+  border-color: transparent;
+  border-bottom-color: var(--colorNeutralStrokeAccessible);
+  border-radius: 0;
+}
+
+:where(.fui-input--underline:not(.fui-input--disabled, .fui-input--invalid)):hover:not(
+    :focus-within
+  ) {
+  border-color: transparent;
+  border-bottom-color: var(--colorNeutralStrokeAccessibleHover);
+}
+
+:where(.fui-input--underline)::after {
+  border-radius: 0;
+}
+
+:where(.fui-input--filled-darker),
+:where(.fui-input--filled-lighter) {
+  border-color: transparent;
+}
+
+:where(.fui-input--filled-darker) {
+  background-color: var(--colorNeutralBackground3);
+}
+
+:where(.fui-input--filled-lighter) {
+  background-color: var(--colorNeutralBackground1);
+}
+
+:where(.fui-input--filled-darker:not(.fui-input--disabled, .fui-input--invalid)):hover:not(
+    :focus-within
+  ),
+:where(.fui-input--filled-lighter:not(.fui-input--disabled, .fui-input--invalid)):hover:not(
+    :focus-within
+  ) {
+  border-color: transparent;
+}
+
+/* Sizes */
+
+:where(.fui-input--small) {
+  min-height: 24px;
+  padding: 0 var(--spacingHorizontalSNudge);
+  font-size: var(--fontSizeBase200);
+  line-height: var(--lineHeightBase200);
+}
+
+:where(.fui-input--large) {
+  min-height: 40px;
+  padding: 0 var(--spacingHorizontalM);
+  font-size: var(--fontSizeBase400);
+  line-height: var(--lineHeightBase400);
+  gap: var(--spacingHorizontalSNudge);
+}
+
+/* States */
+
+:where(.fui-input--invalid):not(:focus-within) {
+  border-color: var(--colorPaletteRedBorder2);
+}
+
+:where(.fui-input--invalid)::after {
+  border-bottom-color: var(--colorPaletteRedBorder2);
+}
+
+:where(.fui-input--disabled) {
+  background-color: var(--colorTransparentBackground);
+  border-color: var(--colorNeutralStrokeDisabled);
+  color: var(--colorNeutralForegroundDisabled);
+  cursor: not-allowed;
+}
+
+:where(.fui-input--disabled) .fui-input__input,
+:where(.fui-input--disabled) .fui-input__input::placeholder,
+:where(.fui-input--disabled) .fui-input__content {
+  color: var(--colorNeutralForegroundDisabled);
+  cursor: not-allowed;
+}
+
+:where(.fui-input--readonly) .fui-input__input {
+  cursor: default;
+}
+
+/* Underline keeps top/left/right transparent; only the bottom border carries state color. */
+
+:where(.fui-input--underline.fui-input--invalid):not(:focus-within) {
+  border-color: transparent;
+  border-bottom-color: var(--colorPaletteRedBorder2);
+}
+
+:where(.fui-input--underline.fui-input--disabled) {
+  border-color: transparent;
+  border-bottom-color: var(--colorNeutralStrokeDisabled);
+}
+
+@media (forced-colors: active) {
+  :where(.fui-input)::after {
+    border-bottom-color: Highlight;
+  }
+}

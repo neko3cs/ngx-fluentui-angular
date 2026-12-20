@@ -1,4 +1,5 @@
 import { ChangeDetectionStrategy, Component, computed, inject, signal } from '@angular/core';
+import { JsonPipe } from '@angular/common';
 import { RouterOutlet } from '@angular/router';
 import {
   type PartialTheme,
@@ -16,6 +17,12 @@ import {
   FuiFieldLabel,
   type FuiFieldValidationState,
 } from '@neko3cs/ngx-fluentui-angular/field';
+import { FormField, form, email, required, minLength } from '@angular/forms/signals';
+import {
+  FuiInput,
+  FuiInputContentAfter,
+  FuiInputContentBefore,
+} from '@neko3cs/ngx-fluentui-angular/input';
 import { FluentProvider, FluentThemeService } from '@neko3cs/ngx-fluentui-angular/theme';
 
 type DemoThemeKey = 'webLight' | 'webDark' | 'teamsLight' | 'custom';
@@ -31,6 +38,7 @@ const CUSTOM_BRAND_THEME: Theme = {
   changeDetection: ChangeDetectionStrategy.OnPush,
   imports: [
     RouterOutlet,
+    JsonPipe,
     FluentProvider,
     FuiButton,
     FuiButtonIcon,
@@ -38,6 +46,10 @@ const CUSTOM_BRAND_THEME: Theme = {
     FuiFieldControl,
     FuiFieldLabel,
     FuiFieldHint,
+    FormField,
+    FuiInput,
+    FuiInputContentBefore,
+    FuiInputContentAfter,
   ],
   selector: 'app-root',
   styles: `
@@ -386,6 +398,73 @@ const CUSTOM_BRAND_THEME: Theme = {
         </div>
       </section>
 
+      <section class="demo-card" aria-label="Input showcase">
+        <h2>Input (<code>@neko3cs/ngx-fluentui-angular/input</code>)</h2>
+
+        <h3 class="demo-subheading">Appearance</h3>
+        <div class="demo-field-grid">
+          <fui-input placeholder="outline (default)" aria-label="Outline" />
+          <fui-input appearance="underline" placeholder="underline" aria-label="Underline" />
+          <fui-input
+            appearance="filled-darker"
+            placeholder="filled-darker"
+            aria-label="Filled darker"
+          />
+          <fui-input
+            appearance="filled-lighter"
+            placeholder="filled-lighter"
+            aria-label="Filled lighter"
+          />
+        </div>
+
+        <h3 class="demo-subheading">Size, contentBefore / contentAfter, disabled</h3>
+        <div class="demo-field-grid">
+          <fui-input size="small" placeholder="small" aria-label="Small" />
+          <fui-input size="medium" placeholder="medium" aria-label="Medium" />
+          <fui-input size="large" placeholder="large" aria-label="Large" />
+          <fui-input placeholder="Search" aria-label="Search" type="search">
+            <span fuiInputContentBefore aria-hidden="true">🔍</span>
+            <span fuiInputContentAfter>.com</span>
+          </fui-input>
+          <fui-input placeholder="Disabled" aria-label="Disabled" disabled />
+          <fui-input aria-label="Readonly" readonly value="Read only" />
+        </div>
+
+        <h3 class="demo-subheading">Signal Forms + &lt;fui-field&gt; validation</h3>
+        <form class="demo-field-grid" (submit)="$event.preventDefault(); submitSignup()">
+          <fui-field
+            label="Name"
+            [required]="signupForm.name().required()"
+            [validationState]="showError(signupForm.name()) ? 'error' : 'none'"
+            [validationMessage]="
+              showError(signupForm.name()) ? signupForm.name().errors()[0]?.message : undefined
+            "
+          >
+            <fui-input [formField]="signupForm.name" placeholder="Your name" />
+          </fui-field>
+
+          <fui-field
+            label="Email"
+            size="large"
+            [required]="signupForm.email().required()"
+            hint="Used for notifications."
+            [validationState]="showError(signupForm.email()) ? 'error' : 'none'"
+            [validationMessage]="
+              showError(signupForm.email()) ? signupForm.email().errors()[0]?.message : undefined
+            "
+          >
+            <fui-input [formField]="signupForm.email" type="email" appearance="filled-lighter" />
+          </fui-field>
+
+          <div class="demo-row">
+            <button fuiButton type="submit" appearance="primary">Submit</button>
+            <span class="demo-meta"
+              >Model: {{ signupModel() | json }} · Submitted: {{ submitted() }}</span
+            >
+          </div>
+        </form>
+      </section>
+
       <router-outlet />
     </fui-fluent-provider>
   `,
@@ -444,6 +523,27 @@ export class App {
   protected onAnchorDemoClick(event: MouseEvent): void {
     event.preventDefault();
     this.incrementClicks();
+  }
+
+  protected readonly submitted = signal(0);
+  protected readonly signupModel = signal({ name: '', email: '' });
+  protected readonly signupForm = form(this.signupModel, (path) => {
+    required(path.name, { message: 'Name is required.' });
+    minLength(path.name, 2, { message: 'Name must be at least 2 characters.' });
+    required(path.email, { message: 'Email is required.' });
+    email(path.email, { message: 'Enter a valid email address.' });
+  });
+
+  protected showError(state: { touched(): boolean; invalid(): boolean }): boolean {
+    return state.touched() && state.invalid();
+  }
+
+  protected submitSignup(): void {
+    if (this.signupForm().valid()) {
+      this.submitted.update((n) => n + 1);
+    } else {
+      this.signupForm().markAsTouched();
+    }
   }
 
   protected setDemoFieldState(state: FuiFieldValidationState): void {
