@@ -1,0 +1,101 @@
+.app-shell {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
+.app-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--spacingVerticalS) var(--spacingHorizontalXL);
+  padding: var(--spacingVerticalM) var(--spacingHorizontalXL);
+  border-bottom: var(--strokeWidthThin) solid var(--colorNeutralStroke2);
+  background: var(--colorNeutralBackground2);
+}
+
+.app-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--spacingHorizontalS);
+  color: var(--colorNeutralForeground1);
+  text-decoration: none;
+}
+
+.app-brand-title {
+  font-size: var(--fontSizeBase400);
+  font-weight: var(--fontWeightSemibold);
+}
+
+.app-badge {
+  padding: 0 var(--spacingHorizontalS);
+  border-radius: var(--borderRadiusCircular);
+  border: var(--strokeWidthThin) solid var(--colorBrandStroke1);
+  color: var(--colorBrandForeground1);
+  font-size: var(--fontSizeBase200);
+}
+
+.app-nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--spacingHorizontalM);
+  margin-inline-end: auto;
+}
+
+.app-nav a {
+  padding: var(--spacingVerticalXS) var(--spacingHorizontalS);
+  border-radius: var(--borderRadiusMedium);
+  color: var(--colorNeutralForeground2);
+  text-decoration: none;
+}
+
+.app-nav a:hover {
+  background: var(--colorNeutralBackground2Hover);
+}
+
+.app-nav a.active {
+  color: var(--colorBrandForeground1);
+  font-weight: var(--fontWeightSemibold);
+  text-decoration: underline;
+}
+
+.app-theme-switch {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--spacingHorizontalXS);
+}
+
+.app-main {
+  flex: 1;
+  width: 100%;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: var(--spacingVerticalXXL) var(--spacingHorizontalXL);
+  box-sizing: border-box;
+}
+
+.app-footer {
+  padding: var(--spacingVerticalL) var(--spacingHorizontalXL);
+  border-top: var(--strokeWidthThin) solid var(--colorNeutralStroke2);
+  background: var(--colorNeutralBackground2);
+  color: var(--colorNeutralForeground3);
+  font-size: var(--fontSizeBase200);
+}
+
+.app-footer p {
+  margin: 0 0 var(--spacingVerticalXS);
+}
+
+.app-footer a {
+  color: var(--colorBrandForegroundLink);
+}
+
+@media (max-width: 640px) {
+  .app-header {
+    padding: var(--spacingVerticalM);
+  }
+
+  .app-main {
+    padding: var(--spacingVerticalL) var(--spacingHorizontalM);
+  }
+}

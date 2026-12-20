@@ -1,0 +1,49 @@
+<fui-fluent-provider class="app-shell">
+  <header class="app-header">
+    <a class="app-brand" routerLink="/" aria-label="Home">
+      <span class="app-brand-title">{{ title }}</span>
+      <span class="app-badge">v{{ version }}</span>
+    </a>
+    <nav class="app-nav" aria-label="Primary">
+      <a
+        routerLink="/"
+        routerLinkActive="active"
+        [routerLinkActiveOptions]="{ exact: true }"
+        ariaCurrentWhenActive="page"
+        >Home</a
+      >
+      <a routerLink="/components" routerLinkActive="active" ariaCurrentWhenActive="page"
+        >Components</a
+      >
+      <a [href]="githubUrl" target="_blank" rel="noopener noreferrer">GitHub</a>
+    </nav>
+    <div class="app-theme-switch" role="group" aria-label="Theme">
+      @for (t of demoTheme.themes; track t.key) {
+        <button
+          type="button"
+          class="demo-btn"
+          [attr.aria-pressed]="demoTheme.key() === t.key"
+          (click)="demoTheme.select(t.key)"
+        >
+          {{ t.label }}
+        </button>
+      }
+    </div>
+  </header>
+
+  <main class="app-main">
+    <router-outlet />
+  </main>
+
+  <footer class="app-footer">
+    <p>
+      This is an unofficial community project and is not affiliated with, endorsed by, or sponsored
+      by Microsoft or Google.
+    </p>
+    <p>
+      <a href="https://github.com/neko3cs/ngx-fluentui-angular/blob/main/LICENSE">MIT License</a>
+      ·
+      <a [href]="githubUrl" target="_blank" rel="noopener noreferrer">GitHub</a>
+    </p>
+  </footer>
+</fui-fluent-provider>
