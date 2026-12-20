@@ -18,6 +18,7 @@ An Angular-native UI component library (`@neko3cs/ngx-fluentui-angular`) followi
 
 ## Documentation & Roadmap
 
+- Live Demo: [https://neko3cs.github.io/ngx-fluentui-angular/](https://neko3cs.github.io/ngx-fluentui-angular/)
 - Architecture & ADRs: [docs/architecture.md](./docs/architecture.md) (Japanese)
 - Testing Strategy: [docs/tests.md](./docs/tests.md) (Japanese)
 - Requirements & Roadmap: [Issue #1](https://github.com/neko3cs/ngx-fluentui-angular/issues/1)

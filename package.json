@@ -7,6 +7,7 @@
     "build": "npm run build:lib && npm run build:demo",
     "build:lib": "ng build ngx-fluentui-angular",
     "build:demo": "ng build demo",
+    "build:demo:pages": "ng build demo --configuration github-pages",
     "watch:lib": "ng build ngx-fluentui-angular --watch --configuration development",
     "test": "npm run test:lib && npm run test:demo",
     "test:lib": "ng test ngx-fluentui-angular --watch=false",

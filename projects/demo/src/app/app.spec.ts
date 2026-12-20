@@ -1,111 +1,204 @@
 import { DOCUMENT } from '@angular/common';
 import { TestBed } from '@angular/core/testing';
-import { webDarkTheme, webLightTheme } from '@fluentui/tokens';
+import { Router, provideRouter } from '@angular/router';
+import { teamsHighContrastTheme, webDarkTheme, webLightTheme } from '@fluentui/tokens';
 import { FUI_VERSION } from '@neko3cs/ngx-fluentui-angular/core';
 import { FluentThemeService, provideFluentTheme } from '@neko3cs/ngx-fluentui-angular/theme';
 import { App } from './app';
+import { routes } from './app.routes';
+
+async function renderAt(url: string) {
+  const root = TestBed.createComponent(App);
+  await TestBed.inject(Router).navigateByUrl(url);
+  await root.whenStable();
+  return { root, el: root.nativeElement as HTMLElement };
+}
+
+function clickByText(scope: HTMLElement, selector: string, text: string): HTMLElement {
+  const target = Array.from(scope.querySelectorAll<HTMLElement>(selector)).find(
+    (el) => el.textContent?.trim() === text,
+  );
+  expect(target, `"${text}" (${selector})`).toBeDefined();
+  target!.click();
+  return target!;
+}
 
 describe('App', () => {
   beforeEach(async () => {
     await TestBed.configureTestingModule({
       imports: [App],
-      providers: [provideFluentTheme(webLightTheme)],
+      providers: [provideRouter(routes), provideFluentTheme(webLightTheme)],
     }).compileComponents();
   });
 
-  it('should create the app', () => {
-    const fixture = TestBed.createComponent(App);
-    const app = fixture.componentInstance;
-    expect(app).toBeTruthy();
+  describe('shell', () => {
+    it('renders title, version, navigation, theme switch and disclaimer', async () => {
+      const { el } = await renderAt('/');
+
+      expect(el.querySelector('.app-brand-title')?.textContent).toContain(
+        '@neko3cs/ngx-fluentui-angular',
+      );
+      expect(el.querySelector('.app-badge')?.textContent).toContain(FUI_VERSION);
+
+      const links = Array.from(el.querySelectorAll('nav.app-nav a')).map((a) => [
+        a.textContent?.trim(),
+        a.getAttribute('href'),
+      ]);
+      expect(links).toEqual([
+        ['Home', '/'],
+        ['Components', '/components'],
+        ['GitHub', 'https://github.com/neko3cs/ngx-fluentui-angular'],
+      ]);
+
+      const themeButtons = Array.from(el.querySelectorAll('.app-theme-switch button')).map((b) =>
+        b.textContent?.trim(),
+      );
+      expect(themeButtons).toEqual(['Light', 'Dark', 'High Contrast']);
+
+      expect(el.querySelector('footer')?.textContent).toContain(
+        'This is an unofficial community project and is not affiliated with, endorsed by, or sponsored by Microsoft or Google.',
+      );
+    });
+
+    it('switches global theme between Light, Dark and High Contrast', async () => {
+      const { root, el } = await renderAt('/');
+      const themeService = TestBed.inject(FluentThemeService);
+      const switcher = el.querySelector('.app-theme-switch') as HTMLElement;
+
+      clickByText(switcher, 'button', 'Dark');
+      await root.whenStable();
+      expect(themeService.theme()).toBe(webDarkTheme);
+
+      clickByText(switcher, 'button', 'High Contrast');
+      await root.whenStable();
+      expect(themeService.theme()).toBe(teamsHighContrastTheme);
+
+      clickByText(switcher, 'button', 'Light');
+      await root.whenStable();
+      expect(themeService.theme()).toBe(webLightTheme);
+    });
   });
 
-  it('should render title, library version, and nested FluentProvider', async () => {
-    const doc = TestBed.inject(DOCUMENT);
-    const fixture = TestBed.createComponent(App);
-    await fixture.whenStable();
-    const compiled = fixture.nativeElement as HTMLElement;
+  describe('home (LP)', () => {
+    it('renders hero, quick start and live preview with a nested FluentProvider scope', async () => {
+      const doc = TestBed.inject(DOCUMENT);
+      const { el } = await renderAt('/');
 
-    expect(compiled.querySelector('h1')?.textContent).toContain('@neko3cs/ngx-fluentui-angular');
-    expect(compiled.textContent).toContain(FUI_VERSION);
+      const hero = el.querySelector('section[aria-label="Hero"]') as HTMLElement;
+      expect(hero.textContent).toContain('Explore Components');
+      expect(hero.querySelector('a[href="/components"]')).not.toBeNull();
+      expect(el.querySelector('section[aria-label="Highlights"]')).not.toBeNull();
+      expect(el.querySelector('section[aria-label="Quick Start"]')?.textContent).toContain(
+        'provideFluentTheme(webLightTheme)',
+      );
+      expect(el.querySelector('section[aria-label="Unofficial Project Notice"]')).not.toBeNull();
 
-    const nestedProvider = compiled.querySelector('.demo-nested') as HTMLElement;
-    const scopeId = nestedProvider.getAttribute('data-fui-theme-scope');
-    expect(scopeId).toMatch(/^fui-theme-/);
-    expect(
-      doc.head.querySelector(`style[data-fui-theme-scope="${scopeId}"]`)?.textContent,
-    ).toContain(`--colorNeutralBackground1:${webDarkTheme.colorNeutralBackground1};`);
+      const nested = el.querySelector('.demo-nested[data-fui-theme-scope]') as HTMLElement;
+      const scopeId = nested.getAttribute('data-fui-theme-scope');
+      expect(scopeId).toMatch(/^fui-theme-/);
+      expect(
+        doc.head.querySelector(`style[data-fui-theme-scope="${scopeId}"]`)?.textContent,
+      ).toContain(`--colorNeutralBackground1:${webDarkTheme.colorNeutralBackground1};`);
+      expect(el.querySelector('fui-fluent-provider[dir="rtl"]')).not.toBeNull();
+    });
+
+    it('inverts the nested theme when the global theme changes', async () => {
+      const doc = TestBed.inject(DOCUMENT);
+      const { root, el } = await renderAt('/');
+
+      clickByText(el.querySelector('.app-theme-switch') as HTMLElement, 'button', 'Dark');
+      await root.whenStable();
+
+      const nested = el.querySelector('.demo-nested[data-fui-theme-scope]') as HTMLElement;
+      const scopeId = nested.getAttribute('data-fui-theme-scope');
+      expect(
+        doc.head.querySelector(`style[data-fui-theme-scope="${scopeId}"]`)?.textContent,
+      ).toContain(`--colorNeutralBackground1:${webLightTheme.colorNeutralBackground1};`);
+    });
   });
 
-  it('should switch application theme and invert nested theme on button click', async () => {
-    const doc = TestBed.inject(DOCUMENT);
-    const fixture = TestBed.createComponent(App);
-    const themeService = TestBed.inject(FluentThemeService);
-    await fixture.whenStable();
+  describe('components', () => {
+    it('redirects /components to the theme page and renders the sidebar', async () => {
+      const { el } = await renderAt('/components');
+      expect(el.querySelector('nav[aria-label="Components"]')?.textContent).toContain('Dropdown');
+      expect(el.querySelector('app-theme-demo-page')).not.toBeNull();
+    });
 
-    const buttons = Array.from(
-      fixture.nativeElement.querySelectorAll('button.demo-btn'),
-    ) as HTMLButtonElement[];
-    const darkButton = buttons.find((btn) => btn.textContent?.includes('Web Dark'));
-    expect(darkButton).toBeDefined();
+    it('renders the theme page', async () => {
+      const { el } = await renderAt('/components/theme');
+      expect(el.querySelector('section[aria-label="Nested FluentProvider"]')).not.toBeNull();
+      expect(el.querySelector('section[aria-label="Overlay theme"]')).not.toBeNull();
+    });
 
-    darkButton?.click();
-    await fixture.whenStable();
+    it('renders Button variations and suppresses disabledFocusable clicks', async () => {
+      const { root, el } = await renderAt('/components/button');
+      const showcase = el.querySelector('section[aria-label="Button showcase"]') as HTMLElement;
 
-    expect(themeService.theme()).toBe(webDarkTheme);
-    const nestedProvider = fixture.nativeElement.querySelector('.demo-nested') as HTMLElement;
-    const scopeId = nestedProvider.getAttribute('data-fui-theme-scope');
-    expect(
-      doc.head.querySelector(`style[data-fui-theme-scope="${scopeId}"]`)?.textContent,
-    ).toContain(`--colorNeutralBackground1:${webLightTheme.colorNeutralBackground1};`);
-  });
+      const primary = showcase.querySelector('button.fui-button--primary') as HTMLButtonElement;
+      const focusable = Array.from(showcase.querySelectorAll('button.fui-button')).find(
+        (b) => b.textContent?.trim() === 'Disabled Focusable',
+      ) as HTMLButtonElement;
+      expect(focusable.getAttribute('aria-disabled')).toBe('true');
 
-  it('renders Button showcase variations and suppresses disabledFocusable clicks', async () => {
-    const fixture = TestBed.createComponent(App);
-    await fixture.whenStable();
+      primary.click();
+      focusable.click();
+      await root.whenStable();
 
-    const showcase = fixture.nativeElement.querySelector(
-      'section[aria-label="Button showcase"]',
-    ) as HTMLElement;
-    expect(showcase).not.toBeNull();
+      expect(showcase.textContent).toContain('Action count: 1');
+    });
 
-    const primaryBtn = showcase.querySelector('button.fui-button--primary') as HTMLButtonElement;
-    const focusableDisabledBtn = Array.from(showcase.querySelectorAll('button.fui-button')).find(
-      (el) => el.textContent?.trim() === 'Disabled Focusable',
-    ) as HTMLButtonElement;
+    it('renders Field with ARIA associations and switches validation state', async () => {
+      const { root, el } = await renderAt('/components/field');
+      const showcase = el.querySelector('section[aria-label="Field showcase"]') as HTMLElement;
 
-    expect(primaryBtn).not.toBeNull();
-    expect(focusableDisabledBtn).toBeDefined();
-    expect(focusableDisabledBtn.getAttribute('aria-disabled')).toBe('true');
+      const emailInput = showcase.querySelector('input[type="email"]') as HTMLInputElement;
+      expect(emailInput.getAttribute('aria-invalid')).toBe('true');
+      expect(emailInput.getAttribute('aria-describedby')).toBeTruthy();
 
-    primaryBtn.click();
-    focusableDisabledBtn.click();
-    await fixture.whenStable();
+      clickByText(showcase, 'button.fui-button', 'Success');
+      await root.whenStable();
 
-    expect(showcase.textContent).toContain('Action count: 1');
-  });
+      expect(emailInput.getAttribute('aria-invalid')).toBeNull();
+      expect(showcase.textContent).toContain('Email verified.');
+    });
 
-  it('renders Field showcase with ARIA associations and interactive validation state switching', async () => {
-    const fixture = TestBed.createComponent(App);
-    await fixture.whenStable();
+    it('renders the Input page and validates the Signal Forms sample', async () => {
+      const { root, el } = await renderAt('/components/input');
+      expect(el.querySelector('section[aria-label="Input showcase"]')).not.toBeNull();
 
-    const showcase = fixture.nativeElement.querySelector(
-      'section[aria-label="Field showcase"]',
-    ) as HTMLElement;
-    expect(showcase).not.toBeNull();
+      const forms = el.querySelector('section[aria-label="Input Signal Forms"]') as HTMLElement;
+      forms.querySelector('form')!.dispatchEvent(new Event('submit', { cancelable: true }));
+      await root.whenStable();
+      expect(forms.textContent).toContain('Name is required.');
+    });
 
-    const emailInput = showcase.querySelector('input[type="email"]') as HTMLInputElement;
-    expect(emailInput.getAttribute('aria-invalid')).toBe('true');
-    expect(emailInput.getAttribute('aria-describedby')).toBeTruthy();
+    it('renders the Checkbox page with select-all behavior', async () => {
+      const { root, el } = await renderAt('/components/checkbox');
+      const showcase = el.querySelector('section[aria-label="Checkbox showcase"]') as HTMLElement;
+      expect(showcase).not.toBeNull();
 
-    const successBtn = Array.from(showcase.querySelectorAll('button.fui-button')).find(
-      (el) => el.textContent?.trim() === 'Success',
-    ) as HTMLButtonElement;
-    expect(successBtn).toBeDefined();
+      const boxes = Array.from(
+        showcase.querySelectorAll<HTMLInputElement>('input[type="checkbox"]'),
+      );
+      const selectAll = boxes[0];
+      expect(selectAll.indeterminate).toBe(true);
 
-    successBtn.click();
-    await fixture.whenStable();
+      selectAll.click();
+      await root.whenStable();
+      expect(selectAll.checked).toBe(true);
+      expect(selectAll.indeterminate).toBe(false);
+    });
 
-    expect(emailInput.getAttribute('aria-invalid')).toBeNull();
-    expect(showcase.textContent).toContain('Email verified.');
+    it('renders the Dropdown page', async () => {
+      const { el } = await renderAt('/components/dropdown');
+      expect(el.querySelector('section[aria-label="Dropdown showcase"]')).not.toBeNull();
+      expect(el.querySelector('section[aria-label="Dropdown Signal Forms"]')).not.toBeNull();
+      expect(el.querySelectorAll('fui-dropdown').length).toBeGreaterThan(5);
+    });
+
+    it('redirects unknown URLs to the home page', async () => {
+      const { el } = await renderAt('/does-not-exist');
+      expect(el.querySelector('app-home-page')).not.toBeNull();
+    });
   });
 });

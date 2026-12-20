@@ -18,6 +18,7 @@ Microsoft の **Fluent 2 Design System（`@fluentui/react-components` v9）** �
 
 ## ドキュメント・ロードマップ
 
+- ライブデモ: [https://neko3cs.github.io/ngx-fluentui-angular/](https://neko3cs.github.io/ngx-fluentui-angular/)
 - アーキテクチャ・ADR: [docs/architecture.md](./docs/architecture.md)
 - テスト方針: [docs/tests.md](./docs/tests.md)
 - 開発要件・ロードマップ: [Issue #1](https://github.com/neko3cs/ngx-fluentui-angular/issues/1)

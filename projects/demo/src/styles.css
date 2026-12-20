@@ -1,1 +1,206 @@
-/* You can add global styles to this file, and also import other style files */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--colorNeutralBackground1);
+  color: var(--colorNeutralForeground1);
+  font-family: var(--fontFamilyBase, system-ui, sans-serif);
+}
+
+a {
+  color: var(--colorBrandForegroundLink);
+}
+
+h1,
+h2,
+h3 {
+  margin: 0 0 var(--spacingVerticalS);
+  color: var(--colorNeutralForeground1);
+}
+
+h1 {
+  font-size: var(--fontSizeHero800);
+  line-height: var(--lineHeightHero800);
+  font-weight: var(--fontWeightSemibold);
+}
+
+h2 {
+  font-size: var(--fontSizeBase600);
+  line-height: var(--lineHeightBase600);
+  font-weight: var(--fontWeightSemibold);
+}
+
+h3,
+.demo-subheading {
+  margin: var(--spacingVerticalL) 0 var(--spacingVerticalS);
+  font-size: var(--fontSizeBase300);
+  font-weight: var(--fontWeightSemibold);
+  color: var(--colorNeutralForeground2);
+}
+
+p {
+  margin: 0 0 var(--spacingVerticalM);
+  line-height: var(--lineHeightBase300);
+}
+
+code {
+  padding: 0 var(--spacingHorizontalXS);
+  border-radius: var(--borderRadiusSmall);
+  background: var(--colorNeutralBackground3);
+  font-family: var(--fontFamilyMonospace, monospace);
+  font-size: 0.92em;
+}
+
+pre.demo-code {
+  margin: 0 0 var(--spacingVerticalM);
+  padding: var(--spacingVerticalM) var(--spacingHorizontalL);
+  overflow-x: auto;
+  border-radius: var(--borderRadiusMedium);
+  border: var(--strokeWidthThin) solid var(--colorNeutralStroke2);
+  background: var(--colorNeutralBackground3);
+  color: var(--colorNeutralForeground1);
+  font-family: var(--fontFamilyMonospace, monospace);
+  font-size: var(--fontSizeBase200);
+  line-height: var(--lineHeightBase200);
+}
+
+pre.demo-code code {
+  padding: 0;
+  background: none;
+}
+
+.demo-section {
+  margin-bottom: var(--spacingVerticalXXXL);
+}
+
+.demo-card {
+  padding: var(--spacingVerticalL) var(--spacingHorizontalL);
+  border-radius: var(--borderRadiusLarge);
+  border: var(--strokeWidthThin) solid var(--colorNeutralStroke2);
+  background: var(--colorNeutralBackground2);
+  box-shadow: var(--shadow4);
+  margin-bottom: var(--spacingVerticalL);
+}
+
+.demo-card > :last-child {
+  margin-bottom: 0;
+}
+
+.demo-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: var(--spacingVerticalL) var(--spacingHorizontalL);
+}
+
+.demo-field-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr));
+  gap: var(--spacingVerticalL) var(--spacingHorizontalXL);
+  margin-bottom: var(--spacingVerticalL);
+}
+
+.demo-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--spacingHorizontalM);
+  margin-bottom: var(--spacingVerticalM);
+}
+
+.demo-meta {
+  margin: 0;
+  color: var(--colorNeutralForeground3);
+  font-size: var(--fontSizeBase200);
+}
+
+.demo-btn {
+  padding: var(--spacingVerticalXS) var(--spacingHorizontalM);
+  border-radius: var(--borderRadiusMedium);
+  border: var(--strokeWidthThin) solid var(--colorNeutralStroke1);
+  background: var(--colorNeutralBackground1);
+  color: var(--colorNeutralForeground1);
+  font: inherit;
+  cursor: pointer;
+}
+
+.demo-btn:hover {
+  background: var(--colorNeutralBackground1Hover);
+}
+
+.demo-btn[aria-pressed='true'] {
+  background: var(--colorBrandBackground);
+  border-color: var(--colorBrandBackground);
+  color: var(--colorNeutralForegroundOnBrand);
+}
+
+.demo-swatch {
+  display: inline-block;
+  padding: var(--spacingVerticalXS) var(--spacingHorizontalS);
+  border-radius: var(--borderRadiusSmall);
+  background: var(--colorBrandBackground);
+  color: var(--colorNeutralForegroundOnBrand);
+  font-size: var(--fontSizeBase200);
+}
+
+.demo-nested {
+  padding: var(--spacingVerticalL) var(--spacingHorizontalL);
+  border-radius: var(--borderRadiusLarge);
+  border: var(--strokeWidthThin) solid var(--colorNeutralStroke1);
+  margin-bottom: var(--spacingVerticalL);
+}
+
+.demo-native-input {
+  width: 100%;
+  padding: var(--spacingVerticalSNudge) var(--spacingHorizontalMNudge);
+  border: var(--strokeWidthThin) solid var(--colorNeutralStroke1);
+  border-radius: var(--borderRadiusMedium);
+  background: var(--colorNeutralBackground1);
+  color: var(--colorNeutralForeground1);
+  font: inherit;
+}
+
+.demo-native-input[aria-invalid='true'] {
+  border-color: var(--colorPaletteRedBorder2);
+}
+
+.demo-page-title {
+  margin-bottom: var(--spacingVerticalXS);
+}
+
+.demo-lead {
+  color: var(--colorNeutralForeground2);
+  font-size: var(--fontSizeBase400);
+  max-width: 70ch;
+}
+
+.demo-hero {
+  padding: var(--spacingVerticalXXXL) 0;
+}
+
+.demo-hero .demo-row {
+  margin-top: var(--spacingVerticalL);
+}
+
+.demo-kbd {
+  padding: 0 var(--spacingHorizontalXS);
+  border: var(--strokeWidthThin) solid var(--colorNeutralStroke1);
+  border-radius: var(--borderRadiusSmall);
+  background: var(--colorNeutralBackground3);
+  font-family: var(--fontFamilyMonospace, monospace);
+  font-size: var(--fontSizeBase200);
+}
+
+@media (max-width: 640px) {
+  h1 {
+    font-size: var(--fontSizeHero700);
+    line-height: var(--lineHeightHero700);
+  }
+
+  .demo-hero {
+    padding: var(--spacingVerticalXL) 0;
+  }
+}
