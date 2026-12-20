@@ -87,7 +87,10 @@ export class FluentScopedStyleRegistry {
         for (let i = 0; i < matches.length; i++) {
           // CDK overlay panes only borrow the scope for as long as they are open; they must not
           // keep an otherwise unused SSR-adopted style alive.
-          if (matches[i] !== releasingElement && !matches[i].classList.contains('cdk-overlay-pane')) {
+          if (
+            matches[i] !== releasingElement &&
+            !matches[i].classList.contains('cdk-overlay-pane')
+          ) {
             hasOtherConsumer = true;
             break;
           }
