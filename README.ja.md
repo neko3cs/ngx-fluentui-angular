@@ -8,7 +8,7 @@
 
 Microsoft の **Fluent 2 Design System（`@fluentui/react-components` v9）** に準拠した、Angular ネイティブ実装の UI コンポーネントライブラリ（`@neko3cs/ngx-fluentui-angular`）です。
 
-[ライブデモ](https://neko3cs.github.io/ngx-fluentui-angular/)で動作を確認できます。
+[ライブデモ](https://neko3cs.github.io/ngx-fluentui-angular/) | [npm パッケージ](https://www.npmjs.com/package/@neko3cs/ngx-fluentui-angular)
 
 ## 対応環境
 

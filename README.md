@@ -8,7 +8,7 @@ English | [日本語](./README.ja.md)
 
 An Angular-native UI component library (`@neko3cs/ngx-fluentui-angular`) following Microsoft's **Fluent 2 Design System (`@fluentui/react-components` v9)**.
 
-Try it in the [Live Demo](https://neko3cs.github.io/ngx-fluentui-angular/).
+[Live Demo](https://neko3cs.github.io/ngx-fluentui-angular/) | [npm Package](https://www.npmjs.com/package/@neko3cs/ngx-fluentui-angular)
 
 ## Supported Environments
 
