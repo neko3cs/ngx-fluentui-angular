@@ -1,6 +1,6 @@
 # @neko3cs/ngx-fluentui-angular
 
-> **Status (Work in Progress):** This package is currently in pre-alpha (preparing for `v0.1.0` MVP).
+> **Status:** `v0.1.0` MVP. The API may change before `v1.0.0`.
 
 > **Note:** This is an unofficial community project and is not affiliated with, endorsed by, or sponsored by Microsoft or Google.
 

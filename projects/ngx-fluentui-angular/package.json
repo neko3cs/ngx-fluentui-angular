@@ -1,7 +1,33 @@
 {
   "name": "@neko3cs/ngx-fluentui-angular",
-  "version": "0.0.1",
+  "version": "0.1.0",
+  "description": "Unofficial Angular-native Fluent 2 UI component library tracking @fluentui/react-components v9 (Light DOM, Zoneless, Signal Forms, SSR).",
+  "keywords": [
+    "angular",
+    "fluentui",
+    "fluent-ui",
+    "fluent-2",
+    "ui",
+    "components",
+    "signals",
+    "signal-forms",
+    "zoneless",
+    "ssr"
+  ],
+  "author": "neko3cs",
   "license": "MIT",
+  "homepage": "https://github.com/neko3cs/ngx-fluentui-angular#readme",
+  "bugs": {
+    "url": "https://github.com/neko3cs/ngx-fluentui-angular/issues"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/neko3cs/ngx-fluentui-angular.git",
+    "directory": "projects/ngx-fluentui-angular"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
   "peerDependencies": {
     "@angular/aria": "^22.3.0",
     "@angular/cdk": "^22.3.0",

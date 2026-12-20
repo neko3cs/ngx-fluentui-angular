@@ -15,7 +15,14 @@
         "build": {
           "builder": "@angular/build:library",
           "options": {
-            "tsConfig": "projects/ngx-fluentui-angular/tsconfig.lib.json"
+            "tsConfig": "projects/ngx-fluentui-angular/tsconfig.lib.json",
+            "assets": [
+              {
+                "glob": "LICENSE",
+                "input": ".",
+                "output": "."
+              }
+            ]
           },
           "configurations": {
             "production": {},
