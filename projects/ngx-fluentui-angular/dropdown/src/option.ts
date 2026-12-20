@@ -1,0 +1,117 @@
+import {
+  ChangeDetectionStrategy,
+  Component,
+  ElementRef,
+  InjectionToken,
+  type Signal,
+  ViewEncapsulation,
+  afterEveryRender,
+  booleanAttribute,
+  computed,
+  inject,
+  input,
+  signal,
+} from '@angular/core';
+
+/** Internal contract between {@link FuiOption} and its enclosing `<fui-dropdown>`. */
+export interface FuiDropdownHost {
+  /** Currently selected option value. */
+  readonly value: Signal<string>;
+  /** `id` of the option currently highlighted via the keyboard / pointer. */
+  readonly activeOptionId: Signal<string | null>;
+  /** Generates a unique option `id`. */
+  nextOptionId(): string;
+  /** Commits the selection of `option` and closes the popup. */
+  selectOption(option: FuiOption): void;
+  /** Highlights `option` (pointer hover). */
+  activateOption(option: FuiOption): void;
+}
+
+/** @internal */
+export const FUI_DROPDOWN_HOST = new InjectionToken<FuiDropdownHost>('FUI_DROPDOWN_HOST');
+
+/**
+ * Fluent 2 Option following `@fluentui/react-components` v9. Must be placed inside `<fui-dropdown>`.
+ * Shows a checkmark when selected. Use `text` to set the label displayed in the dropdown trigger;
+ * otherwise the projected text content is used.
+ */
+@Component({
+  selector: 'fui-option',
+  changeDetection: ChangeDetectionStrategy.OnPush,
+  encapsulation: ViewEncapsulation.None,
+  templateUrl: './option.html',
+  host: {
+    class: 'fui-option',
+    role: 'option',
+    '[id]': 'id',
+    '[attr.aria-selected]': "selected() ? 'true' : 'false'",
+    '[attr.aria-disabled]': "disabled() ? 'true' : null",
+    '[class.fui-option--selected]': 'selected()',
+    '[class.fui-option--disabled]': 'disabled()',
+    '[class.fui-option--active]': 'active()',
+    '(click)': 'onClick()',
+    '(mouseenter)': 'onMouseEnter()',
+  },
+})
+export class FuiOption {
+  private readonly dropdown = inject(FUI_DROPDOWN_HOST);
+  private readonly hostElement = inject<ElementRef<HTMLElement>>(ElementRef).nativeElement;
+  private readonly textVersion = signal(0);
+  private lastText = '';
+
+  /** Unique `id`, referenced by the trigger's `aria-activedescendant`. */
+  readonly id = this.dropdown.nextOptionId();
+
+  /** Option value written to the dropdown's `value` when selected. */
+  readonly value = input.required<string>();
+
+  /** Label shown in the trigger when selected. Defaults to the projected text content. */
+  readonly text = input<string | undefined>(undefined);
+
+  readonly disabled = input(false, { transform: booleanAttribute });
+
+  /** Effective label: `text` when set, otherwise the projected text (tracked after each render). */
+  readonly label = computed<string>(() => {
+    const explicit = this.text();
+    if (explicit !== undefined) {
+      return explicit;
+    }
+    this.textVersion();
+    return this.readText();
+  });
+
+  readonly selected = computed(() => this.dropdown.value() === this.value());
+  readonly active = computed(() => this.dropdown.activeOptionId() === this.id);
+
+  constructor() {
+    // Projected text may change after the first read (interpolations, i18n); re-evaluate `label`.
+    afterEveryRender(() => {
+      const current = this.readText();
+      if (current !== this.lastText) {
+        this.lastText = current;
+        this.textVersion.update((v) => v + 1);
+      }
+    });
+  }
+
+  /** Scrolls the option into view inside the listbox. */
+  scrollIntoView(): void {
+    this.hostElement.scrollIntoView?.({ block: 'nearest' });
+  }
+
+  protected onClick(): void {
+    if (!this.disabled()) {
+      this.dropdown.selectOption(this);
+    }
+  }
+
+  protected onMouseEnter(): void {
+    if (!this.disabled()) {
+      this.dropdown.activateOption(this);
+    }
+  }
+
+  private readText(): string {
+    return (this.hostElement.textContent ?? '').trim();
+  }
+}

@@ -11,6 +11,7 @@ import {
 import { FuiButton, FuiButtonIcon } from '@neko3cs/ngx-fluentui-angular/button';
 import { FuiCheckbox } from '@neko3cs/ngx-fluentui-angular/checkbox';
 import { FUI_VERSION } from '@neko3cs/ngx-fluentui-angular/core';
+import { FuiDropdown, FuiOption } from '@neko3cs/ngx-fluentui-angular/dropdown';
 import {
   FuiField,
   FuiFieldControl,
@@ -52,6 +53,8 @@ const CUSTOM_BRAND_THEME: Theme = {
     FuiInputContentBefore,
     FuiInputContentAfter,
     FuiCheckbox,
+    FuiDropdown,
+    FuiOption,
   ],
   selector: 'app-root',
   styles: `
@@ -467,6 +470,94 @@ const CUSTOM_BRAND_THEME: Theme = {
         </form>
       </section>
 
+      <section class="demo-card" aria-label="Dropdown showcase">
+        <h2>Dropdown (<code>@neko3cs/ngx-fluentui-angular/dropdown</code>)</h2>
+
+        <h3 class="demo-subheading">Appearance</h3>
+        <div class="demo-row">
+          <fui-dropdown placeholder="outline (default)" aria-label="Outline">
+            <fui-option value="cat">Cat</fui-option>
+            <fui-option value="dog">Dog</fui-option>
+            <fui-option value="fish" disabled>Fish (disabled)</fui-option>
+            <fui-option value="bird">Bird</fui-option>
+          </fui-dropdown>
+          <fui-dropdown appearance="underline" placeholder="underline" aria-label="Underline">
+            <fui-option value="cat">Cat</fui-option>
+            <fui-option value="dog">Dog</fui-option>
+          </fui-dropdown>
+          <fui-dropdown
+            appearance="filled-darker"
+            placeholder="filled-darker"
+            aria-label="Filled darker"
+          >
+            <fui-option value="cat">Cat</fui-option>
+            <fui-option value="dog">Dog</fui-option>
+          </fui-dropdown>
+          <fui-dropdown
+            appearance="filled-lighter"
+            placeholder="filled-lighter"
+            aria-label="Filled lighter"
+          >
+            <fui-option value="cat">Cat</fui-option>
+            <fui-option value="dog">Dog</fui-option>
+          </fui-dropdown>
+        </div>
+
+        <h3 class="demo-subheading">Size and state</h3>
+        <div class="demo-row">
+          <fui-dropdown size="small" placeholder="small" aria-label="Small">
+            <fui-option value="a">Option A</fui-option>
+          </fui-dropdown>
+          <fui-dropdown size="medium" placeholder="medium" aria-label="Medium">
+            <fui-option value="a">Option A</fui-option>
+          </fui-dropdown>
+          <fui-dropdown size="large" placeholder="large" aria-label="Large">
+            <fui-option value="a">Option A</fui-option>
+          </fui-dropdown>
+          <fui-dropdown disabled value="a" aria-label="Disabled">
+            <fui-option value="a">Disabled</fui-option>
+          </fui-dropdown>
+          <fui-dropdown readonly value="a" aria-label="Readonly">
+            <fui-option value="a">Readonly</fui-option>
+          </fui-dropdown>
+        </div>
+
+        <h3 class="demo-subheading">Dynamic options (&#64;for)</h3>
+        <div class="demo-row">
+          <fui-dropdown [(value)]="demoDropdownValue" placeholder="Pick a fruit" aria-label="Fruit">
+            @for (item of demoDropdownItems(); track item.id) {
+              <fui-option [value]="item.id">{{ item.label }}</fui-option>
+            }
+          </fui-dropdown>
+          <button fuiButton type="button" (click)="toggleDropdownItems()">Swap options</button>
+          <span class="demo-meta">value: {{ demoDropdownValue() || '(none)' }}</span>
+        </div>
+
+        <h3 class="demo-subheading">Signal Forms + &lt;fui-field&gt; validation</h3>
+        <form class="demo-field-grid" (submit)="$event.preventDefault(); submitPet()">
+          <fui-field
+            label="Favorite pet"
+            [required]="petForm.pet().required()"
+            [validationState]="showError(petForm.pet()) ? 'error' : 'none'"
+            [validationMessage]="
+              showError(petForm.pet()) ? petForm.pet().errors()[0]?.message : undefined
+            "
+          >
+            <fui-dropdown [formField]="petForm.pet" placeholder="Select a pet">
+              <fui-option value="cat">Cat</fui-option>
+              <fui-option value="dog">Dog</fui-option>
+              <fui-option value="bird">Bird</fui-option>
+            </fui-dropdown>
+          </fui-field>
+          <div class="demo-row">
+            <button fuiButton type="submit" appearance="primary">Submit</button>
+            <span class="demo-meta"
+              >Model: {{ petModel() | json }} · Submitted: {{ petSubmitted() }}</span
+            >
+          </div>
+        </form>
+      </section>
+
       <section class="demo-card" aria-label="Checkbox showcase">
         <h2>Checkbox (<code>@neko3cs/ngx-fluentui-angular/checkbox</code>)</h2>
 
@@ -591,6 +682,38 @@ export class App {
     required(path.email, { message: 'Email is required.' });
     email(path.email, { message: 'Enter a valid email address.' });
   });
+
+  protected readonly demoDropdownValue = signal('banana');
+  private readonly demoDropdownSwapped = signal(false);
+  protected readonly demoDropdownItems = computed(() =>
+    this.demoDropdownSwapped()
+      ? [
+          { id: 'banana', label: 'Banana (swapped)' },
+          { id: 'mango', label: 'Mango' },
+        ]
+      : [
+          { id: 'apple', label: 'Apple' },
+          { id: 'banana', label: 'Banana' },
+          { id: 'cherry', label: 'Cherry' },
+        ],
+  );
+  protected readonly petSubmitted = signal(0);
+  protected readonly petModel = signal({ pet: '' });
+  protected readonly petForm = form(this.petModel, (path) => {
+    required(path.pet, { message: 'Please select a pet.' });
+  });
+
+  protected toggleDropdownItems(): void {
+    this.demoDropdownSwapped.update((v) => !v);
+  }
+
+  protected submitPet(): void {
+    if (this.petForm().valid()) {
+      this.petSubmitted.update((n) => n + 1);
+    } else {
+      this.petForm().markAsTouched();
+    }
+  }
 
   protected readonly demoChecked = signal(true);
   protected readonly demoMixedChecked = signal(false);

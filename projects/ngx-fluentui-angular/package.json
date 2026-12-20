@@ -17,6 +17,7 @@
     "./button": "./button/public-api.ts",
     "./checkbox": "./checkbox/public-api.ts",
     "./core": "./core/public-api.ts",
+    "./dropdown": "./dropdown/public-api.ts",
     "./field": "./field/public-api.ts",
     "./input": "./input/public-api.ts",
     "./theme": "./theme/public-api.ts"
