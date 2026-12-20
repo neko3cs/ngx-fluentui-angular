@@ -21,6 +21,11 @@
                 "glob": "LICENSE",
                 "input": ".",
                 "output": "."
+              },
+              {
+                "glob": "README.md",
+                "input": ".",
+                "output": "."
               }
             ]
           },
