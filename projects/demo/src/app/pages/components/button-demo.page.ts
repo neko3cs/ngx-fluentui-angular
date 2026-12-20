@@ -69,8 +69,8 @@ const ARROW_PATH =
       <h3>disabled vs disabledFocusable</h3>
       <p class="demo-meta">
         <code>disabled</code> removes the button from the tab order;
-        <code>disabledFocusable</code> keeps it focusable but suppresses clicks. Clicks suppressed
-        by neither increase the counter above.
+        <code>disabledFocusable</code> keeps it focusable but suppresses clicks. Neither button
+        increases the counter above.
       </p>
       <div class="demo-row">
         <button fuiButton type="button" disabled (click)="inc()">Disabled</button>

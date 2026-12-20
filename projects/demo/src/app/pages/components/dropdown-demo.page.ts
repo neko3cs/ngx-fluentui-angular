@@ -1,5 +1,5 @@
 import { JsonPipe } from '@angular/common';
-import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
+import { ChangeDetectionStrategy, Component, computed, signal } from '@angular/core';
 import { FormField, form, required } from '@angular/forms/signals';
 import { FuiButton } from '@neko3cs/ngx-fluentui-angular/button';
 import { FuiDropdown, FuiOption } from '@neko3cs/ngx-fluentui-angular/dropdown';
@@ -19,10 +19,10 @@ import { FuiField } from '@neko3cs/ngx-fluentui-angular/field';
     <section class="demo-card" aria-label="Dropdown keyboard">
       <h3>Keyboard</h3>
       <p>
-        <span class="demo-kbd">Enter</span> / <span class="demo-kbd">Space</span> /
-        <span class="demo-kbd">↓</span> open the list, <span class="demo-kbd">↑</span>
-        <span class="demo-kbd">↓</span> move the active option,
-        <span class="demo-kbd">Enter</span> selects, <span class="demo-kbd">Esc</span> closes.
+        <kbd class="demo-kbd">Enter</kbd> / <kbd class="demo-kbd">Space</kbd> /
+        <kbd class="demo-kbd">↓</kbd> open the list, <kbd class="demo-kbd">↑</kbd>
+        <kbd class="demo-kbd">↓</kbd> move the active option,
+        <kbd class="demo-kbd">Enter</kbd> selects, <kbd class="demo-kbd">Esc</kbd> closes.
       </p>
     </section>
 
@@ -111,7 +111,7 @@ import { FuiField } from '@neko3cs/ngx-fluentui-angular/field';
 export class DropdownDemoPage {
   protected readonly fruit = signal('banana');
   protected readonly swapped = signal(false);
-  protected readonly fruits = () =>
+  protected readonly fruits = computed(() =>
     this.swapped()
       ? [
           { id: 'banana', label: 'Banana (swapped)' },
@@ -121,7 +121,8 @@ export class DropdownDemoPage {
           { id: 'apple', label: 'Apple' },
           { id: 'banana', label: 'Banana' },
           { id: 'cherry', label: 'Cherry' },
-        ];
+        ],
+  );
 
   protected readonly submitted = signal(0);
   protected readonly model = signal({ pet: '' });

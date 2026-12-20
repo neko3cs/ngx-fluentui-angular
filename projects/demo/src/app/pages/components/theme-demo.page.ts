@@ -1,12 +1,12 @@
-import { ChangeDetectionStrategy, Component, inject } from '@angular/core';
+import { CdkConnectedOverlay, CdkOverlayOrigin } from '@angular/cdk/overlay';
+import { ChangeDetectionStrategy, Component, inject, signal } from '@angular/core';
 import { FuiButton } from '@neko3cs/ngx-fluentui-angular/button';
-import { FuiDropdown, FuiOption } from '@neko3cs/ngx-fluentui-angular/dropdown';
-import { FluentProvider } from '@neko3cs/ngx-fluentui-angular/theme';
+import { FluentOverlayTheme, FluentProvider } from '@neko3cs/ngx-fluentui-angular/theme';
 import { DemoThemeService } from '../../demo-theme.service';
 
 @Component({
   changeDetection: ChangeDetectionStrategy.OnPush,
-  imports: [FluentProvider, FuiButton, FuiDropdown, FuiOption],
+  imports: [CdkOverlayOrigin, CdkConnectedOverlay, FluentOverlayTheme, FluentProvider, FuiButton],
   selector: 'app-theme-demo-page',
   template: `
     <h1 class="demo-page-title">Theme</h1>
@@ -63,20 +63,43 @@ import { DemoThemeService } from '../../demo-theme.service';
     <section class="demo-card" aria-label="Overlay theme">
       <h2><code>FLUENT_THEME_SCOPE</code> / <code>fuiOverlayTheme</code></h2>
       <p>
-        <code>FLUENT_THEME_SCOPE</code> exposes the subtree's theme scope id. The
-        <code>[fuiOverlayTheme]</code> directive (on <code>cdkConnectedOverlay</code> templates)
-        propagates it, together with the text direction, to CDK overlays that render outside the
-        provider. Open the dropdown inside this inverted subtree:
+        <code>FLUENT_THEME_SCOPE</code> exposes the subtree's theme scope id. Adding
+        <code>[fuiOverlayTheme]</code> to a <code>cdkConnectedOverlay</code> template propagates
+        that scope and <code>dir</code> to overlays rendered under <code>document.body</code>.
       </p>
       <fui-fluent-provider class="demo-nested" [theme]="demoTheme.invertedTheme()">
-        <fui-dropdown placeholder="Open me" aria-label="Overlay theme demo">
-          <fui-option value="a">Option A</fui-option>
-          <fui-option value="b">Option B</fui-option>
-        </fui-dropdown>
+        <div class="demo-row">
+          <button
+            fuiButton
+            type="button"
+            appearance="primary"
+            cdkOverlayOrigin
+            #overlayOrigin="cdkOverlayOrigin"
+            (click)="overlayOpen.set(!overlayOpen())"
+          >
+            {{ overlayOpen() ? 'Close' : 'Open' }} inverted overlay
+          </button>
+        </div>
+        <ng-template
+          cdkConnectedOverlay
+          fuiOverlayTheme
+          [cdkConnectedOverlayOrigin]="overlayOrigin"
+          [cdkConnectedOverlayOpen]="overlayOpen()"
+          (overlayOutsideClick)="overlayOpen.set(false)"
+        >
+          <div class="demo-card">
+            <p class="demo-meta">
+              Rendered in CDK overlay with <code>data-fui-theme-scope</code> ({{
+                demoTheme.invertedLabel()
+              }}).
+            </p>
+          </div>
+        </ng-template>
       </fui-fluent-provider>
     </section>
   `,
 })
 export class ThemeDemoPage {
   protected readonly demoTheme = inject(DemoThemeService);
+  protected readonly overlayOpen = signal(false);
 }
