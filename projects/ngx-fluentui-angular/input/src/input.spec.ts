@@ -1,4 +1,4 @@
-import { Component, signal } from '@angular/core';
+import { Component, signal, viewChild } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
 import { FormField, form, maxLength, readonly, required, disabled } from '@angular/forms/signals';
 import { bootstrapApplication } from '@angular/platform-browser';
@@ -197,14 +197,19 @@ describe('FuiInput', () => {
 
   it('exposes focus() that focuses the inner input', async () => {
     @Component({ imports: [FuiInput], template: `<fui-input />` })
-    class HostComponent {}
+    class HostComponent {
+      readonly input = viewChild.required(FuiInput);
+    }
     const fixture = TestBed.createComponent(HostComponent);
     document.body.appendChild(fixture.nativeElement);
-    await fixture.whenStable();
-    const input = fixture.nativeElement.querySelector('input') as HTMLInputElement;
-    fixture.debugElement.children[0].componentInstance.focus();
-    expect(document.activeElement).toBe(input);
-    fixture.nativeElement.remove();
+    try {
+      await fixture.whenStable();
+      const input = fixture.nativeElement.querySelector('input') as HTMLInputElement;
+      fixture.componentInstance.input().focus();
+      expect(document.activeElement).toBe(input);
+    } finally {
+      fixture.nativeElement.remove();
+    }
   });
 
   describe('inside <fui-field>', () => {

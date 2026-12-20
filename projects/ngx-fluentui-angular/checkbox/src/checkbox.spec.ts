@@ -1,4 +1,4 @@
-import { Component, signal } from '@angular/core';
+import { Component, signal, viewChild } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
 import { FormField, disabled, form, readonly, required } from '@angular/forms/signals';
 import { bootstrapApplication } from '@angular/platform-browser';
@@ -295,14 +295,19 @@ describe('FuiCheckbox', () => {
 
   it('exposes focus() that focuses the inner input', async () => {
     @Component({ imports: [FuiCheckbox], template: `<fui-checkbox />` })
-    class HostComponent {}
+    class HostComponent {
+      readonly checkbox = viewChild.required(FuiCheckbox);
+    }
     const fixture = TestBed.createComponent(HostComponent);
     document.body.appendChild(fixture.nativeElement);
-    await fixture.whenStable();
-    const input = fixture.nativeElement.querySelector('input') as HTMLInputElement;
-    fixture.debugElement.children[0].componentInstance.focus();
-    expect(document.activeElement).toBe(input);
-    fixture.nativeElement.remove();
+    try {
+      await fixture.whenStable();
+      const input = fixture.nativeElement.querySelector('input') as HTMLInputElement;
+      fixture.componentInstance.checkbox().focus();
+      expect(document.activeElement).toBe(input);
+    } finally {
+      fixture.nativeElement.remove();
+    }
   });
 
   it('reflects standalone invalid and emits (touch) on blur', async () => {
