@@ -1,0 +1,34 @@
+<label class="fui-checkbox__root">
+  <input
+    #nativeInput
+    class="fui-checkbox__input"
+    type="checkbox"
+    [attr.id]="resolvedId()"
+    [attr.name]="name() || null"
+    [attr.aria-label]="ariaLabel()"
+    [attr.aria-labelledby]="resolvedAriaLabelledBy()"
+    [attr.aria-describedby]="resolvedAriaDescribedBy()"
+    [attr.aria-invalid]="resolvedInvalid() ? 'true' : null"
+    [attr.aria-checked]="indeterminate() ? 'mixed' : null"
+    [attr.aria-readonly]="readonly() ? 'true' : null"
+    [required]="resolvedRequired()"
+    [disabled]="disabled()"
+    [checked]="checked()"
+    [indeterminate]="indeterminate()"
+    (click)="onClick($event)"
+    (change)="onChange($event)"
+    (blur)="onBlur()"
+  />
+  <span class="fui-checkbox__indicator" aria-hidden="true">
+    <svg class="fui-checkbox__icon fui-checkbox__icon--check" viewBox="0 0 12 12" fill="none">
+      <path
+        d="M9.76 3.2c.3.29.32.76.04 1.06l-4.25 4.5a.75.75 0 0 1-1.08.02L2.22 6.53a.75.75 0 0 1 1.06-1.06l1.7 1.7 3.72-3.94a.75.75 0 0 1 1.06-.03Z"
+        fill="currentColor"
+      />
+    </svg>
+    <svg class="fui-checkbox__icon fui-checkbox__icon--mixed" viewBox="0 0 12 12" fill="none">
+      <rect x="2" y="2" width="8" height="8" rx="1.5" fill="currentColor" />
+    </svg>
+  </span>
+  <span class="fui-checkbox__label">{{ label() }}<ng-content /></span>
+</label>

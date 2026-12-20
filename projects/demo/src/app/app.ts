@@ -9,6 +9,7 @@ import {
   webLightTheme,
 } from '@fluentui/tokens';
 import { FuiButton, FuiButtonIcon } from '@neko3cs/ngx-fluentui-angular/button';
+import { FuiCheckbox } from '@neko3cs/ngx-fluentui-angular/checkbox';
 import { FUI_VERSION } from '@neko3cs/ngx-fluentui-angular/core';
 import {
   FuiField,
@@ -50,6 +51,7 @@ const CUSTOM_BRAND_THEME: Theme = {
     FuiInput,
     FuiInputContentBefore,
     FuiInputContentAfter,
+    FuiCheckbox,
   ],
   selector: 'app-root',
   styles: `
@@ -465,6 +467,62 @@ const CUSTOM_BRAND_THEME: Theme = {
         </form>
       </section>
 
+      <section class="demo-card" aria-label="Checkbox showcase">
+        <h2>Checkbox (<code>@neko3cs/ngx-fluentui-angular/checkbox</code>)</h2>
+
+        <h3 class="demo-subheading">States</h3>
+        <div class="demo-row">
+          <fui-checkbox label="Unchecked" />
+          <fui-checkbox label="Checked" [(checked)]="demoChecked" />
+          <fui-checkbox
+            label="Indeterminate"
+            [(checked)]="demoMixedChecked"
+            [(indeterminate)]="demoMixed"
+          />
+          <fui-checkbox label="Disabled" disabled />
+          <fui-checkbox label="Disabled checked" disabled [checked]="true" />
+          <fui-checkbox label="Readonly checked" readonly [checked]="true" />
+        </div>
+        <span class="demo-meta"
+          >checked: {{ demoChecked() }} · mixed demo: checked={{ demoMixedChecked() }},
+          indeterminate={{ demoMixed() }}</span
+        >
+
+        <h3 class="demo-subheading">Size, shape, labelPosition</h3>
+        <div class="demo-row">
+          <fui-checkbox label="Medium" [checked]="true" />
+          <fui-checkbox label="Large" size="large" [checked]="true" />
+          <fui-checkbox label="Circular" shape="circular" [checked]="true" />
+          <fui-checkbox label="Circular large" shape="circular" size="large" [checked]="true" />
+          <fui-checkbox label="Label before" labelPosition="before" [checked]="true" />
+        </div>
+
+        <h3 class="demo-subheading">Signal Forms + &lt;fui-field&gt; validation</h3>
+        <form class="demo-field-grid" (submit)="$event.preventDefault(); submitTerms()">
+          <fui-field
+            label="Terms"
+            [required]="termsForm.accepted().required()"
+            [validationState]="showError(termsForm.accepted()) ? 'error' : 'none'"
+            [validationMessage]="
+              showError(termsForm.accepted())
+                ? termsForm.accepted().errors()[0]?.message
+                : undefined
+            "
+          >
+            <fui-checkbox
+              [formField]="termsForm.accepted"
+              label="I agree to the terms of service"
+            />
+          </fui-field>
+          <div class="demo-row">
+            <button fuiButton type="submit" appearance="primary">Accept</button>
+            <span class="demo-meta"
+              >Model: {{ termsModel() | json }} · Submitted: {{ termsSubmitted() }}</span
+            >
+          </div>
+        </form>
+      </section>
+
       <router-outlet />
     </fui-fluent-provider>
   `,
@@ -533,6 +591,23 @@ export class App {
     required(path.email, { message: 'Email is required.' });
     email(path.email, { message: 'Enter a valid email address.' });
   });
+
+  protected readonly demoChecked = signal(true);
+  protected readonly demoMixedChecked = signal(false);
+  protected readonly demoMixed = signal(true);
+  protected readonly termsSubmitted = signal(0);
+  protected readonly termsModel = signal({ accepted: false });
+  protected readonly termsForm = form(this.termsModel, (path) => {
+    required(path.accepted, { message: 'You must accept the terms.' });
+  });
+
+  protected submitTerms(): void {
+    if (this.termsForm().valid()) {
+      this.termsSubmitted.update((n) => n + 1);
+    } else {
+      this.termsForm().markAsTouched();
+    }
+  }
 
   protected showError(state: { touched(): boolean; invalid(): boolean }): boolean {
     return state.touched() && state.invalid();
