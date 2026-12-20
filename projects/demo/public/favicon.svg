@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#2886de" />
+      <stop offset="55%" stop-color="#0f6cbd" />
+      <stop offset="100%" stop-color="#0c3b5e" />
+    </linearGradient>
+    <linearGradient id="layerBack" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#77d4fc" stop-opacity="0.88" />
+      <stop offset="100%" stop-color="#4ba0f5" stop-opacity="0.45" />
+    </linearGradient>
+    <linearGradient id="layerFront" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#ffffff" />
+      <stop offset="100%" stop-color="#e3f0fc" />
+    </linearGradient>
+  </defs>
+
+  <!-- Rounded Fluent-inspired brand surface -->
+  <rect x="2" y="2" width="60" height="60" rx="15" fill="url(#bg)" />
+  <rect
+    x="2.75"
+    y="2.75"
+    width="58.5"
+    height="58.5"
+    rx="14.25"
+    fill="none"
+    stroke="#ffffff"
+    stroke-opacity="0.2"
+    stroke-width="1.5"
+  />
+
+  <!-- Back translucent acrylic-style layer -->
+  <rect x="24" y="12" width="28" height="28" rx="7" fill="url(#layerBack)" />
+
+  <!-- Front elevated surface card -->
+  <rect x="12" y="22" width="32" height="30" rx="8" fill="url(#layerFront)" />
+
+  <!-- Minimal UI component bars inside the front card -->
+  <rect x="18" y="30" width="20" height="5" rx="2.5" fill="#0f6cbd" />
+  <rect x="18" y="39" width="13" height="5" rx="2.5" fill="#479ef5" />
+</svg>
