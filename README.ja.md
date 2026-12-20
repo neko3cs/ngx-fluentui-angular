@@ -1,6 +1,17 @@
-# ngx-fluentui-angular
+<p align="center">
+  <img
+    src="https://raw.githubusercontent.com/neko3cs/ngx-fluentui-angular/main/projects/demo/public/favicon.svg"
+    alt="ngx-fluentui-angular"
+    width="80"
+    height="80"
+  />
+</p>
 
-[English](./README.md) | 日本語
+<h1 align="center">ngx-fluentui-angular</h1>
+
+<p align="center">
+  <a href="./README.md">English</a> | 日本語
+</p>
 
 > **Status:** `v0.1.0` MVP です。初回リリースではテーマプロバイダーと Button / Field / Input / Checkbox / Dropdown を提供します。`v1.0.0` までは API が変更される可能性があります。追加コンポーネントは [Issue #1](https://github.com/neko3cs/ngx-fluentui-angular/issues/1) で管理しています。
 

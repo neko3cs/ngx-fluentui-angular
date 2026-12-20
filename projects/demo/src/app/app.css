@@ -22,6 +22,11 @@
   text-decoration: none;
 }
 
+.app-brand-icon {
+  display: block;
+  flex-shrink: 0;
+}
+
 .app-brand-title {
   font-size: var(--fontSizeBase400);
   font-weight: var(--fontWeightSemibold);
