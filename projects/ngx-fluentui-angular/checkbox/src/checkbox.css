@@ -1,0 +1,255 @@
+/* Fluent 2 Checkbox styles based on @fluentui/react-components v9 & @fluentui/tokens */
+
+:where(.fui-checkbox) {
+  display: inline-flex;
+  position: relative;
+  vertical-align: middle;
+  color: var(--colorNeutralForeground3);
+  font-family: var(--fontFamilyBase);
+  font-size: var(--fontSizeBase300);
+  font-weight: var(--fontWeightRegular);
+  line-height: var(--lineHeightBase300);
+}
+
+:where(.fui-checkbox) .fui-checkbox__root {
+  display: inline-flex;
+  align-items: flex-start;
+  position: relative;
+  cursor: pointer;
+}
+
+:where(.fui-checkbox--label-before) .fui-checkbox__root {
+  flex-direction: row-reverse;
+}
+
+/* The native input fills the control (including the label) and stays invisible but focusable. */
+:where(.fui-checkbox) .fui-checkbox__input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  padding: 0;
+  opacity: 0;
+  cursor: inherit;
+}
+
+:where(.fui-checkbox) .fui-checkbox__indicator {
+  display: flex;
+  flex: 0 0 auto;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  align-self: flex-start;
+  width: 16px;
+  height: 16px;
+  margin: var(--spacingVerticalS) var(--spacingHorizontalS);
+  border: var(--strokeWidthThin) solid var(--colorNeutralStrokeAccessible);
+  border-radius: var(--borderRadiusSmall);
+  background-color: var(--colorNeutralBackground1);
+  color: var(--colorNeutralForegroundInverted);
+  fill: currentColor;
+  overflow: hidden;
+  pointer-events: none;
+  transition-duration: var(--durationFaster);
+  transition-property: background, border, color;
+  transition-timing-function: var(--curveEasyEase);
+}
+
+:where(.fui-checkbox) .fui-checkbox__icon {
+  display: none;
+  width: 12px;
+  height: 12px;
+}
+
+:where(.fui-checkbox) .fui-checkbox__label {
+  position: relative;
+  align-self: center;
+  padding: var(--spacingVerticalS) var(--spacingHorizontalS);
+  padding-inline-start: 0;
+  color: inherit;
+  cursor: inherit;
+  user-select: none;
+}
+
+:where(.fui-checkbox) .fui-checkbox__label:empty {
+  display: none;
+}
+
+:where(.fui-checkbox--label-before) .fui-checkbox__label {
+  padding-inline-start: var(--spacingHorizontalS);
+  padding-inline-end: 0;
+}
+
+/* Sizes */
+
+:where(.fui-checkbox--large) .fui-checkbox__indicator {
+  width: 20px;
+  height: 20px;
+}
+
+:where(.fui-checkbox--large) .fui-checkbox__icon {
+  width: 16px;
+  height: 16px;
+}
+
+/* Shape */
+
+:where(.fui-checkbox--circular) .fui-checkbox__indicator {
+  border-radius: var(--borderRadiusCircular);
+}
+
+/* Checked / mixed */
+
+:where(.fui-checkbox--checked, .fui-checkbox--indeterminate) {
+  color: var(--colorNeutralForeground1);
+}
+
+:where(.fui-checkbox--checked, .fui-checkbox--indeterminate) .fui-checkbox__indicator {
+  border-color: var(--colorCompoundBrandBackground);
+  background-color: var(--colorCompoundBrandBackground);
+}
+
+:where(.fui-checkbox--checked) .fui-checkbox__icon--check,
+:where(.fui-checkbox--indeterminate) .fui-checkbox__icon--mixed {
+  display: block;
+}
+
+/* Hover / pressed (never override disabled, invalid, or readonly styling) */
+
+:where(
+  .fui-checkbox:not(
+    .fui-checkbox--disabled,
+    .fui-checkbox--invalid,
+    .fui-checkbox--readonly,
+    .fui-checkbox--checked,
+    .fui-checkbox--indeterminate
+  )
+):hover {
+  color: var(--colorNeutralForeground2);
+}
+
+:where(
+    .fui-checkbox:not(
+      .fui-checkbox--disabled,
+      .fui-checkbox--invalid,
+      .fui-checkbox--readonly,
+      .fui-checkbox--checked,
+      .fui-checkbox--indeterminate
+    )
+  ):hover
+  .fui-checkbox__indicator {
+  border-color: var(--colorNeutralStrokeAccessibleHover);
+}
+
+:where(
+    .fui-checkbox:not(
+      .fui-checkbox--disabled,
+      .fui-checkbox--invalid,
+      .fui-checkbox--readonly,
+      .fui-checkbox--checked,
+      .fui-checkbox--indeterminate
+    )
+  ):active
+  .fui-checkbox__indicator {
+  border-color: var(--colorNeutralStrokeAccessiblePressed);
+}
+
+:where(
+    .fui-checkbox:not(.fui-checkbox--disabled, .fui-checkbox--invalid, .fui-checkbox--readonly):is(
+        .fui-checkbox--checked,
+        .fui-checkbox--indeterminate
+      )
+  ):hover
+  .fui-checkbox__indicator {
+  border-color: var(--colorCompoundBrandBackgroundHover);
+  background-color: var(--colorCompoundBrandBackgroundHover);
+}
+
+:where(
+    .fui-checkbox:not(.fui-checkbox--disabled, .fui-checkbox--invalid, .fui-checkbox--readonly):is(
+        .fui-checkbox--checked,
+        .fui-checkbox--indeterminate
+      )
+  ):active
+  .fui-checkbox__indicator {
+  border-color: var(--colorCompoundBrandBackgroundPressed);
+  background-color: var(--colorCompoundBrandBackgroundPressed);
+}
+
+/* Focus ring (keyboard only) */
+
+:where(.fui-checkbox) .fui-checkbox__input:focus-visible ~ .fui-checkbox__indicator {
+  outline: var(--strokeWidthThick) solid var(--colorStrokeFocus2);
+  outline-offset: 1px;
+}
+
+/* Invalid */
+
+:where(.fui-checkbox--invalid) .fui-checkbox__indicator {
+  border-color: var(--colorPaletteRedBorder2);
+}
+
+:where(
+    .fui-checkbox--invalid.fui-checkbox--checked,
+    .fui-checkbox--invalid.fui-checkbox--indeterminate
+  )
+  .fui-checkbox__indicator {
+  background-color: var(--colorPaletteRedBackground3);
+  border-color: var(--colorPaletteRedBackground3);
+}
+
+/* Readonly */
+
+:where(.fui-checkbox--readonly) .fui-checkbox__root {
+  cursor: default;
+}
+
+/* Disabled */
+
+:where(.fui-checkbox--disabled) {
+  color: var(--colorNeutralForegroundDisabled);
+}
+
+:where(.fui-checkbox--disabled) .fui-checkbox__root {
+  cursor: not-allowed;
+}
+
+:where(.fui-checkbox--disabled) .fui-checkbox__indicator {
+  border-color: var(--colorNeutralStrokeDisabled);
+  background-color: var(--colorTransparentBackground);
+  color: var(--colorNeutralForegroundDisabled);
+}
+
+:where(
+    .fui-checkbox--disabled.fui-checkbox--checked,
+    .fui-checkbox--disabled.fui-checkbox--indeterminate
+  )
+  .fui-checkbox__indicator {
+  background-color: var(--colorTransparentBackground);
+}
+
+@media (forced-colors: active) {
+  :where(.fui-checkbox) .fui-checkbox__indicator {
+    border-color: CanvasText;
+    background-color: Canvas;
+    color: CanvasText;
+    forced-color-adjust: none;
+  }
+
+  :where(.fui-checkbox--checked, .fui-checkbox--indeterminate) .fui-checkbox__indicator {
+    border-color: Highlight;
+    background-color: Highlight;
+    color: HighlightText;
+  }
+
+  :where(.fui-checkbox--disabled) .fui-checkbox__indicator {
+    border-color: GrayText;
+    background-color: Canvas;
+    color: GrayText;
+  }
+
+  :where(.fui-checkbox) .fui-checkbox__input:focus-visible ~ .fui-checkbox__indicator {
+    outline-color: Highlight;
+  }
+}
