@@ -31,8 +31,11 @@ jobs:
       - name: Install dependencies
         run: npm ci
 
-      - name: Check formatting (Prettier)
+      - name: Check formatting (Oxfmt)
         run: npm run format:check
+
+      - name: Lint TypeScript (Oxlint)
+        run: npm run lint
 
       - name: Build library
         run: npm run build:lib
