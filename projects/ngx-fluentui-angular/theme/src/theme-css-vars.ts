@@ -1,5 +1,5 @@
 import { isDevMode } from '@angular/core';
-import type { PartialTheme, Theme } from '@fluentui/tokens';
+import type { PartialTheme } from '@fluentui/tokens';
 
 const VALID_TOKEN_KEY_PATTERN = /^[A-Za-z0-9_-]+$/;
 
