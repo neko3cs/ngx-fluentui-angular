@@ -100,6 +100,7 @@ jobs:
           name: package
           path: dist/ngx-fluentui-angular
 
+      # --ignore-scripts keeps lifecycle scripts in the built package away from the OIDC token.
       - name: Publish to npm
         run: |
           VERSION=$(node -p "require('./dist/ngx-fluentui-angular/package.json').version")
@@ -107,4 +108,4 @@ jobs:
             *-*) DIST_TAG=next ;;
             *) DIST_TAG=latest ;;
           esac
-          npm publish ./dist/ngx-fluentui-angular --provenance --access public --tag "$DIST_TAG"
+          npm publish ./dist/ngx-fluentui-angular --ignore-scripts --provenance --access public --tag "$DIST_TAG"
