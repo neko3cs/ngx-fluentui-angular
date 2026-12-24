@@ -1,0 +1,31 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema",
+  "$id": "ngx-fluentui-angular-ng-add",
+  "title": "ngx-fluentui-angular ng-add",
+  "type": "object",
+  "properties": {
+    "project": {
+      "type": "string",
+      "description": "The name of the application to configure.",
+      "$default": { "$source": "projectName" }
+    },
+    "theme": {
+      "type": "string",
+      "description": "The initial theme passed to provideFluentTheme().",
+      "enum": [
+        "webLightTheme",
+        "webDarkTheme",
+        "teamsLightTheme",
+        "teamsDarkTheme",
+        "teamsHighContrastTheme"
+      ],
+      "default": "webLightTheme"
+    },
+    "skipTheme": {
+      "type": "boolean",
+      "description": "Only add the dependencies, without registering provideFluentTheme().",
+      "default": false
+    }
+  },
+  "additionalProperties": false
+}

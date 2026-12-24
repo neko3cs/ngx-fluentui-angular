@@ -64,9 +64,7 @@ import { DemoThemeService } from '../../demo-theme.service';
 
     <section class="demo-section" aria-label="Quick Start">
       <h2>Quick Start</h2>
-      <pre
-        class="demo-code"
-      ><code>npm install &#64;neko3cs/ngx-fluentui-angular &#64;fluentui/tokens &#64;angular/aria &#64;angular/cdk</code></pre>
+      <pre class="demo-code"><code>ng add &#64;neko3cs/ngx-fluentui-angular</code></pre>
       <pre class="demo-code"><code>{{ configSnippet }}</code></pre>
       <pre class="demo-code"><code>{{ componentSnippet }}</code></pre>
     </section>
@@ -120,8 +118,7 @@ export class HomePage {
   protected readonly demoTheme = inject(DemoThemeService);
   protected readonly count = signal(0);
 
-  protected readonly configSnippet = `import { webLightTheme } from '@fluentui/tokens';
-import { provideFluentTheme } from '@neko3cs/ngx-fluentui-angular/theme';
+  protected readonly configSnippet = `import { provideFluentTheme, webLightTheme } from '@neko3cs/ngx-fluentui-angular/theme';
 
 export const appConfig: ApplicationConfig = {
   providers: [provideFluentTheme(webLightTheme)],

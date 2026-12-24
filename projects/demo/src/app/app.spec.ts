@@ -1,9 +1,14 @@
 import { DOCUMENT } from '@angular/common';
 import { TestBed } from '@angular/core/testing';
 import { Router, provideRouter } from '@angular/router';
-import { teamsHighContrastTheme, webDarkTheme, webLightTheme } from '@fluentui/tokens';
 import { FUI_VERSION } from '@neko3cs/ngx-fluentui-angular/core';
-import { FluentThemeService, provideFluentTheme } from '@neko3cs/ngx-fluentui-angular/theme';
+import {
+  FluentThemeService,
+  provideFluentTheme,
+  teamsHighContrastTheme,
+  webDarkTheme,
+  webLightTheme,
+} from '@neko3cs/ngx-fluentui-angular/theme';
 import { App } from './app';
 import { routes } from './app.routes';
 

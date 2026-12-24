@@ -26,8 +26,15 @@
                 "glob": "README.md",
                 "input": ".",
                 "output": "."
+              },
+              {
+                "glob": "**/*.json",
+                "input": "projects/ngx-fluentui-angular/schematics",
+                "ignore": ["**/node_modules/**", "**/tsconfig*.json"],
+                "output": "schematics"
               }
-            ]
+            ],
+            "allowedNonPeerDependencies": ["^@fluentui/tokens$"]
           },
           "configurations": {
             "production": {},
@@ -41,7 +48,8 @@
         "test": {
           "builder": "@angular/build:unit-test",
           "options": {
-            "tsConfig": "projects/ngx-fluentui-angular/tsconfig.spec.json"
+            "tsConfig": "projects/ngx-fluentui-angular/tsconfig.spec.json",
+            "exclude": ["schematics/**"]
           }
         }
       }

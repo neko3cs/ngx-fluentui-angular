@@ -1,0 +1,110 @@
+name: Publish
+
+on:
+  release:
+    types: [published]
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: Run all checks and list the package contents without publishing
+        type: boolean
+        default: true
+
+permissions:
+  contents: read
+
+concurrency:
+  group: publish
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      # No dependency cache: release builds must not consume caches written by other workflows.
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 24
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Check formatting (Oxfmt)
+        run: npm run format:check
+
+      - name: Lint TypeScript (Oxlint)
+        run: npm run lint
+
+      - name: Build library
+        run: npm run build:lib
+
+      - name: Verify versions
+        run: |
+          PACKAGE_VERSION=$(node -p "require('./dist/ngx-fluentui-angular/package.json').version")
+          FUI_VERSION=$(node --input-type=module -e "import { FUI_VERSION } from './dist/ngx-fluentui-angular/fesm2022/neko3cs-ngx-fluentui-angular-core.mjs'; console.log(FUI_VERSION)")
+          echo "package.json: $PACKAGE_VERSION / FUI_VERSION: $FUI_VERSION / ref: $GITHUB_REF"
+          if [ "$FUI_VERSION" != "$PACKAGE_VERSION" ]; then
+            echo "::error::FUI_VERSION does not match the package.json version."
+            exit 1
+          fi
+          if [ "$DRY_RUN" != "true" ] && [ "$GITHUB_REF" != "refs/tags/v$PACKAGE_VERSION" ]; then
+            echo "::error::Publishing requires the tag v$PACKAGE_VERSION, but the workflow runs on $GITHUB_REF."
+            exit 1
+          fi
+        env:
+          DRY_RUN: ${{ inputs.dry_run || false }}
+
+      - name: Typecheck
+        run: npm run typecheck
+
+      - name: Run unit tests (Vitest)
+        run: npm test
+
+      - name: Build demo app (SSR / Prerendering)
+        run: npm run build:demo
+
+      - name: List package contents
+        run: npm pack --dry-run ./dist/ngx-fluentui-angular
+
+      - name: Upload package
+        uses: actions/upload-artifact@v4
+        with:
+          name: package
+          path: dist/ngx-fluentui-angular
+          include-hidden-files: true
+          if-no-files-found: error
+
+  # Separate job so that the OIDC token is never exposed to dependencies or build scripts.
+  publish:
+    if: ${{ !inputs.dry_run }}
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      id-token: write
+    steps:
+      # npm Trusted Publishing requires npm 11.5.1 or later, which Node.js 24 bundles.
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          registry-url: https://registry.npmjs.org
+
+      - name: Download package
+        uses: actions/download-artifact@v4
+        with:
+          name: package
+          path: dist/ngx-fluentui-angular
+
+      - name: Publish to npm
+        run: |
+          VERSION=$(node -p "require('./dist/ngx-fluentui-angular/package.json').version")
+          case "$VERSION" in
+            *-*) DIST_TAG=next ;;
+            *) DIST_TAG=latest ;;
+          esac
+          npm publish ./dist/ngx-fluentui-angular --provenance --access public --tag "$DIST_TAG"

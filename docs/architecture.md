@@ -44,6 +44,7 @@ ngx-fluentui-angular/
     │   ├── input/                  # セカンダリエントリーポイント: /input
     │   ├── dropdown/               # セカンダリエントリーポイント: /dropdown
     │   ├── checkbox/               # セカンダリエントリーポイント: /checkbox
+    │   ├── schematics/             # ng add スケマティック（CommonJS）
     │   └── src/                    # ルートエントリーポイント（共通 re-export）
     └── demo/                       # 動作確認・ショーケース・GitHub Pages 用アプリ
 ```
@@ -53,6 +54,18 @@ ngx-fluentui-angular/
 * `@angular/build:library` を用い、`projects/ngx-fluentui-angular/package.json` の `exports` でコンポーネント／機能単位のセカンダリエントリーポイント（例: `@neko3cs/ngx-fluentui-angular/button`）を分割する。
 * 利用側アプリが必要なコンポーネントだけを取り込めるようにし、Tree-shaking とバンドルサイズ最適化を担保する。
 * エントリーポイント間の循環参照を禁止する。共通ユーティリティや内部トークンは専用の内部エントリーポイント（または `/theme`・`/core`）に集約する。
+
+### 依存パッケージと `ng add`
+
+* `@angular/*`（`@angular/cdk` / `@angular/aria` を含む）は、アプリ側と DI シングルトンを共有する必要があるため `peerDependencies` に置く。
+* `@fluentui/tokens` は DI に関与しない純粋なトークン定義のため `dependencies` に置き、主要なテーマ・トークン・型を `/theme` から re-export する。
+* `ng add` は `@angular/core` に合わせた `@angular/cdk` / `@angular/aria` の追加と `provideFluentTheme()` の登録を行う。スケマティックは `npm run build:lib` の後段で `tsc` により `dist/ngx-fluentui-angular/schematics` へ出力する。
+
+### npm への公開
+
+* GitHub Release の公開を契機に `.github/workflows/publish.yml` が npm Trusted Publishing（OIDC）で公開する。長期トークン（`NPM_TOKEN`）は使用しない。
+* リリースタグ `vX.Y.Z`、`projects/ngx-fluentui-angular/package.json` の `version`、`FUI_VERSION` の 3 つを一致させる。不一致の場合は公開前に失敗する。
+* `workflow_dispatch` は既定で dry run となり、公開せずに品質チェックとパッケージ内容を確認できる。
 
 ---
 
