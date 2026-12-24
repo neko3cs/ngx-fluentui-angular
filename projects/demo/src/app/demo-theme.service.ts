@@ -1,6 +1,11 @@
 import { Injectable, computed, inject, signal } from '@angular/core';
-import { type Theme, teamsHighContrastTheme, webDarkTheme, webLightTheme } from '@fluentui/tokens';
-import { FluentThemeService } from '@neko3cs/ngx-fluentui-angular/theme';
+import {
+  FluentThemeService,
+  type Theme,
+  teamsHighContrastTheme,
+  webDarkTheme,
+  webLightTheme,
+} from '@neko3cs/ngx-fluentui-angular/theme';
 
 export type DemoThemeKey = 'light' | 'dark' | 'high-contrast';
 

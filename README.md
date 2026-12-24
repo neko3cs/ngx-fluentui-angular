@@ -25,25 +25,40 @@ An Angular-native UI component library (`@neko3cs/ngx-fluentui-angular`) followi
 
 - Angular 22+ (`@angular/core`, `@angular/common`, `@angular/forms`, `@angular/platform-browser`: `^22.3.0`)
 - `@angular/cdk` `^22.3.0`, `@angular/aria` `^22.3.0`
-- `@fluentui/tokens` `^1.0.0-alpha.25`
+- `@fluentui/tokens` `^1.0.0-alpha.25` (installed automatically as a dependency)
 - Zoneless Change Detection (`provideZonelessChangeDetection()`)
 - SSR / Hydration / Prerendering
 
 ## Installation
 
 ```bash
-npm install @neko3cs/ngx-fluentui-angular @angular/cdk @angular/aria @fluentui/tokens
+ng add @neko3cs/ngx-fluentui-angular
+```
+
+This adds `@angular/cdk` and `@angular/aria` (aligned with the CDK version you already use, if any), and registers `provideFluentTheme(webLightTheme)` in your application config.
+
+| Option         | Description                                                                                                                |
+| -------------- | -------------------------------------------------------------------------------------------------------------------------- |
+| `--project`    | Application to configure. Defaults to the one in the current directory; required when it cannot be determined              |
+| `--theme`      | Initial theme: `webLightTheme` (default), `webDarkTheme`, `teamsLightTheme`, `teamsDarkTheme`, or `teamsHighContrastTheme` |
+| `--skip-theme` | Only add the dependencies, without registering `provideFluentTheme()`                                                      |
+
+To set up manually instead, install the packages and follow step 1 of the Quick Start:
+
+```bash
+npm install @neko3cs/ngx-fluentui-angular @angular/cdk @angular/aria
 ```
 
 ## Quick Start
 
 ### 1. Provide the theme
 
+`ng add` already does this for you.
+
 ```ts
 // app.config.ts
 import { ApplicationConfig, provideZonelessChangeDetection } from '@angular/core';
-import { webLightTheme } from '@fluentui/tokens';
-import { provideFluentTheme } from '@neko3cs/ngx-fluentui-angular/theme';
+import { provideFluentTheme, webLightTheme } from '@neko3cs/ngx-fluentui-angular/theme';
 
 export const appConfig: ApplicationConfig = {
   providers: [provideZonelessChangeDetection(), provideFluentTheme(webLightTheme)],
@@ -70,8 +85,7 @@ Switch the application-wide theme with `FluentThemeService.setTheme()`:
 
 ```ts
 import { Component, inject } from '@angular/core';
-import { webDarkTheme } from '@fluentui/tokens';
-import { FluentThemeService } from '@neko3cs/ngx-fluentui-angular/theme';
+import { FluentThemeService, webDarkTheme } from '@neko3cs/ngx-fluentui-angular/theme';
 
 @Component({/* ... */})
 export class ThemeToggle {
@@ -88,9 +102,12 @@ Override the theme (or `dir`) for a subtree with `<fui-fluent-provider>`. Becaus
 ```ts
 import { CdkConnectedOverlay, CdkOverlayOrigin } from '@angular/cdk/overlay';
 import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
-import { webDarkTheme } from '@fluentui/tokens';
 import { FuiButton } from '@neko3cs/ngx-fluentui-angular/button';
-import { FluentOverlayTheme, FluentProvider } from '@neko3cs/ngx-fluentui-angular/theme';
+import {
+  FluentOverlayTheme,
+  FluentProvider,
+  webDarkTheme,
+} from '@neko3cs/ngx-fluentui-angular/theme';
 
 @Component({
   changeDetection: ChangeDetectionStrategy.OnPush,
@@ -140,6 +157,12 @@ Import from the secondary entry points below. The root entry point `@neko3cs/ngx
 | `/checkbox` | `FuiCheckbox`, `FuiCheckboxLabelPosition`, `FuiCheckboxShape`, `FuiCheckboxSize`                                                                                                                                                                       | `fui-checkbox`                                                                                                                   | `FormCheckboxControl`                              |
 | `/dropdown` | `FuiDropdown`, `FuiOption`, `FuiDropdownAppearance`, `FuiDropdownSize`                                                                                                                                                                                 | `fui-dropdown`, `fui-option`                                                                                                     | `FormValueControl<string>`                         |
 | `/core`     | `FUI_VERSION`                                                                                                                                                                                                                                          | —                                                                                                                                | —                                                  |
+
+`/theme` also re-exports the following from `@fluentui/tokens`, so you do not need to install it yourself:
+
+- Themes: `webLightTheme`, `webDarkTheme`, `teamsLightTheme`, `teamsDarkTheme`, `teamsHighContrastTheme`
+- Theme factories: `createLightTheme`, `createDarkTheme`, `createTeamsDarkTheme`, `createHighContrastTheme`
+- Tokens and types: `tokens`, `Theme`, `PartialTheme`, `BrandVariants`
 
 ## Signal Forms Integration
 

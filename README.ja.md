@@ -25,25 +25,40 @@ Microsoft の **Fluent 2 Design System（`@fluentui/react-components` v9）** �
 
 - Angular 22+ (`@angular/core`, `@angular/common`, `@angular/forms`, `@angular/platform-browser`: `^22.3.0`)
 - `@angular/cdk` `^22.3.0`, `@angular/aria` `^22.3.0`
-- `@fluentui/tokens` `^1.0.0-alpha.25`
+- `@fluentui/tokens` `^1.0.0-alpha.25`（依存パッケージとして自動でインストールされます）
 - Zoneless Change Detection（`provideZonelessChangeDetection()`）
 - SSR / Hydration / Prerendering に対応
 
 ## インストール
 
 ```bash
-npm install @neko3cs/ngx-fluentui-angular @angular/cdk @angular/aria @fluentui/tokens
+ng add @neko3cs/ngx-fluentui-angular
+```
+
+`@angular/cdk` と `@angular/aria` を追加し（CDK を導入済みの場合は `@angular/aria` をそのバージョンに合わせます）、アプリケーション設定に `provideFluentTheme(webLightTheme)` を登録します。
+
+| オプション     | 説明                                                                                                                          |
+| -------------- | ----------------------------------------------------------------------------------------------------------------------------- |
+| `--project`    | 設定対象のアプリケーション。省略時はカレントディレクトリから判定し、決められない場合は必須                                    |
+| `--theme`      | 初期テーマ。`webLightTheme`（既定）, `webDarkTheme`, `teamsLightTheme`, `teamsDarkTheme`, `teamsHighContrastTheme` のいずれか |
+| `--skip-theme` | 依存パッケージの追加だけを行い、`provideFluentTheme()` を登録しない                                                           |
+
+手動で設定する場合は、パッケージをインストールしてからクイックスタートの手順 1 を行います。
+
+```bash
+npm install @neko3cs/ngx-fluentui-angular @angular/cdk @angular/aria
 ```
 
 ## クイックスタート
 
 ### 1. テーマを設定する
 
+`ng add` を使った場合、この設定は完了しています。
+
 ```ts
 // app.config.ts
 import { ApplicationConfig, provideZonelessChangeDetection } from '@angular/core';
-import { webLightTheme } from '@fluentui/tokens';
-import { provideFluentTheme } from '@neko3cs/ngx-fluentui-angular/theme';
+import { provideFluentTheme, webLightTheme } from '@neko3cs/ngx-fluentui-angular/theme';
 
 export const appConfig: ApplicationConfig = {
   providers: [provideZonelessChangeDetection(), provideFluentTheme(webLightTheme)],
@@ -70,8 +85,7 @@ export class Hello {}
 
 ```ts
 import { Component, inject } from '@angular/core';
-import { webDarkTheme } from '@fluentui/tokens';
-import { FluentThemeService } from '@neko3cs/ngx-fluentui-angular/theme';
+import { FluentThemeService, webDarkTheme } from '@neko3cs/ngx-fluentui-angular/theme';
 
 @Component({/* ... */})
 export class ThemeToggle {
@@ -88,9 +102,12 @@ export class ThemeToggle {
 ```ts
 import { CdkConnectedOverlay, CdkOverlayOrigin } from '@angular/cdk/overlay';
 import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
-import { webDarkTheme } from '@fluentui/tokens';
 import { FuiButton } from '@neko3cs/ngx-fluentui-angular/button';
-import { FluentOverlayTheme, FluentProvider } from '@neko3cs/ngx-fluentui-angular/theme';
+import {
+  FluentOverlayTheme,
+  FluentProvider,
+  webDarkTheme,
+} from '@neko3cs/ngx-fluentui-angular/theme';
 
 @Component({
   changeDetection: ChangeDetectionStrategy.OnPush,
@@ -140,6 +157,12 @@ export class ThemedOverlay {
 | `/checkbox`        | `FuiCheckbox`, `FuiCheckboxLabelPosition`, `FuiCheckboxShape`, `FuiCheckboxSize`                                                                                                                                                                       | `fui-checkbox`                                                                                                                   | `FormCheckboxControl`                                 |
 | `/dropdown`        | `FuiDropdown`, `FuiOption`, `FuiDropdownAppearance`, `FuiDropdownSize`                                                                                                                                                                                 | `fui-dropdown`, `fui-option`                                                                                                     | `FormValueControl<string>`                            |
 | `/core`            | `FUI_VERSION`                                                                                                                                                                                                                                          | —                                                                                                                                | —                                                     |
+
+`/theme` は `@fluentui/tokens` の以下のシンボルも再エクスポートするため、個別にインストールする必要はありません。
+
+- テーマ: `webLightTheme`, `webDarkTheme`, `teamsLightTheme`, `teamsDarkTheme`, `teamsHighContrastTheme`
+- テーマ生成関数: `createLightTheme`, `createDarkTheme`, `createTeamsDarkTheme`, `createHighContrastTheme`
+- トークンと型: `tokens`, `Theme`, `PartialTheme`, `BrandVariants`
 
 ## Signal Forms 連携例
 

@@ -1,0 +1,11 @@
+{
+  "$schema": "../../../node_modules/@angular-devkit/schematics/collection-schema.json",
+  "encapsulation": true,
+  "schematics": {
+    "ng-add": {
+      "description": "Adds @neko3cs/ngx-fluentui-angular to an Angular application.",
+      "factory": "./ng-add/index",
+      "schema": "./ng-add/schema.json"
+    }
+  }
+}
