@@ -35,11 +35,11 @@ An Angular-native UI component library (`@neko3cs/ngx-fluentui-angular`) followi
 ng add @neko3cs/ngx-fluentui-angular
 ```
 
-This adds `@angular/cdk` and `@angular/aria` in the version range matching your `@angular/core`, and registers `provideFluentTheme(webLightTheme)` in your application config.
+This adds `@angular/cdk` and `@angular/aria` (aligned with the CDK version you already use, if any), and registers `provideFluentTheme(webLightTheme)` in your application config.
 
 | Option         | Description                                                                                                                |
 | -------------- | -------------------------------------------------------------------------------------------------------------------------- |
-| `--project`    | Application to configure (required when the workspace has several applications)                                            |
+| `--project`    | Application to configure. Defaults to the one in the current directory; required when it cannot be determined              |
 | `--theme`      | Initial theme: `webLightTheme` (default), `webDarkTheme`, `teamsLightTheme`, `teamsDarkTheme`, or `teamsHighContrastTheme` |
 | `--skip-theme` | Only add the dependencies, without registering `provideFluentTheme()`                                                      |
 

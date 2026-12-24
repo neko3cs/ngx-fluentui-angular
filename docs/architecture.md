@@ -57,9 +57,9 @@ ngx-fluentui-angular/
 
 ### 依存パッケージと `ng add`
 
-* `@angular/*`（`@angular/cdk` / `@angular/aria` を含む）は、アプリ側と DI シングルトンを共有する必要があるため `peerDependencies` に置く。
+* `@angular/*`（`@angular/cdk` / `@angular/aria` を含む）は、アプリ側と DI シングルトンを共有する必要があるため `peerDependencies` に置く。`@angular/aria` は同一バージョンの CDK を完全一致で要求し、CDK を固定するアプリ（Angular Material 利用時など）で自動インストールが競合するため、optional とする。ライブラリのコードが `@angular/aria` を import するようになった時点で optional を見直す。
 * `@fluentui/tokens` は DI に関与しない純粋なトークン定義のため `dependencies` に置き、主要なテーマ・トークン・型を `/theme` から re-export する。
-* `ng add` は `@angular/core` に合わせた `@angular/cdk` / `@angular/aria` の追加と `provideFluentTheme()` の登録を行う。スケマティックは `npm run build:lib` の後段で `tsc` により `dist/ngx-fluentui-angular/schematics` へ出力する。
+* `ng add` は `@angular/cdk` / `@angular/aria` の追加と `provideFluentTheme()` の登録を行う。バージョンはライブラリの peer 範囲を使い、CDK が導入済みなら `@angular/aria` をその実バージョンに合わせる。登録できない構成では依存の追加だけを行い、手動の手順を警告で示す。スケマティックは `npm run build:lib` の後段で `tsc` により `dist/ngx-fluentui-angular/schematics` へ出力する。
 
 ### npm への公開
 

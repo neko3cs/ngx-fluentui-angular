@@ -36,6 +36,11 @@
     "@angular/forms": "^22.3.0",
     "@angular/platform-browser": "^22.3.0"
   },
+  "peerDependenciesMeta": {
+    "@angular/aria": {
+      "optional": true
+    }
+  },
   "dependencies": {
     "@fluentui/tokens": "^1.0.0-alpha.25"
   },

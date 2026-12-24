@@ -35,11 +35,11 @@ Microsoft の **Fluent 2 Design System（`@fluentui/react-components` v9）** �
 ng add @neko3cs/ngx-fluentui-angular
 ```
 
-`@angular/core` に合わせたバージョン範囲で `@angular/cdk` と `@angular/aria` を追加し、アプリケーション設定に `provideFluentTheme(webLightTheme)` を登録します。
+`@angular/cdk` と `@angular/aria` を追加し（CDK を導入済みの場合は `@angular/aria` をそのバージョンに合わせます）、アプリケーション設定に `provideFluentTheme(webLightTheme)` を登録します。
 
 | オプション     | 説明                                                                                                                          |
 | -------------- | ----------------------------------------------------------------------------------------------------------------------------- |
-| `--project`    | 設定対象のアプリケーション（ワークスペースに複数ある場合は必須）                                                              |
+| `--project`    | 設定対象のアプリケーション。省略時はカレントディレクトリから判定し、決められない場合は必須                                    |
 | `--theme`      | 初期テーマ。`webLightTheme`（既定）, `webDarkTheme`, `teamsLightTheme`, `teamsDarkTheme`, `teamsHighContrastTheme` のいずれか |
 | `--skip-theme` | 依存パッケージの追加だけを行い、`provideFluentTheme()` を登録しない                                                           |
 

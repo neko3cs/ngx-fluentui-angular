@@ -1,3 +1,4 @@
+import { readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { SchematicTestRunner, type UnitTestTree } from '@angular-devkit/schematics/testing';
 import { beforeEach, describe, expect, it } from 'vitest';
@@ -6,6 +7,9 @@ import { beforeEach, describe, expect, it } from 'vitest';
 const collectionPath = resolve(
   __dirname,
   '../../../../dist/ngx-fluentui-angular/schematics/collection.json',
+);
+const { peerDependencies } = JSON.parse(
+  readFileSync(resolve(collectionPath, '../../package.json'), 'utf8'),
 );
 const appConfigPath = '/projects/app/src/app/app.config.ts';
 
@@ -21,9 +25,9 @@ describe('ng-add', () => {
       tree,
     );
   const ngAdd = (options: object = {}) => runner.runSchematic('ng-add', options, tree);
-  const setCoreVersion = (version: string) => {
+  const addDependencies = (added: Record<string, string>) => {
     const manifest = JSON.parse(tree.readContent('/package.json'));
-    manifest.dependencies['@angular/core'] = version;
+    Object.assign(manifest.dependencies, added);
     tree.overwrite('/package.json', JSON.stringify(manifest));
   };
   const dependencies = () => JSON.parse(tree.readContent('/package.json')).dependencies;
@@ -38,26 +42,36 @@ describe('ng-add', () => {
     tree = await addApplication('app');
   });
 
-  it.each([
-    ['^22.4.1', '^22.4.0'],
-    ['~22.3.2', '~22.3.0'],
-    ['22.3.2', '~22.3.0'],
-    ['next', '^22.3.0'],
-  ])('derives the CDK and Aria range from @angular/core %s', async (core, expected) => {
-    setCoreVersion(core);
+  it('adds CDK and Aria in the peer dependency range of the library', async () => {
     tree = await ngAdd();
 
-    expect(dependencies()).toMatchObject({ '@angular/cdk': expected, '@angular/aria': expected });
+    expect(dependencies()).toMatchObject({
+      '@angular/cdk': peerDependencies['@angular/cdk'],
+      '@angular/aria': peerDependencies['@angular/aria'],
+    });
     expect(runner.tasks.filter((task) => task.name === 'node-package')).toHaveLength(1);
   });
 
-  it('keeps an existing CDK version', async () => {
-    const manifest = JSON.parse(tree.readContent('/package.json'));
-    manifest.dependencies['@angular/cdk'] = '22.3.4';
-    tree.overwrite('/package.json', JSON.stringify(manifest));
+  it('aligns Aria with the installed version of an existing CDK', async () => {
+    addDependencies({ '@angular/cdk': '^22.3.0' });
+    tree.create('/node_modules/@angular/cdk/package.json', '{ "version": "22.3.4" }');
     tree = await ngAdd();
 
-    expect(dependencies()['@angular/cdk']).toBe('22.3.4');
+    expect(dependencies()).toMatchObject({ '@angular/cdk': '^22.3.0', '@angular/aria': '22.3.4' });
+  });
+
+  it('reuses the CDK range for Aria when the installed version is unknown', async () => {
+    addDependencies({ '@angular/cdk': '~22.3.1' });
+    tree = await ngAdd();
+
+    expect(dependencies()).toMatchObject({ '@angular/cdk': '~22.3.1', '@angular/aria': '~22.3.1' });
+  });
+
+  it('keeps an existing Aria version', async () => {
+    addDependencies({ '@angular/cdk': '22.3.4', '@angular/aria': '22.3.4' });
+    tree = await ngAdd();
+
+    expect(dependencies()).toMatchObject({ '@angular/cdk': '22.3.4', '@angular/aria': '22.3.4' });
   });
 
   it('registers provideFluentTheme(webLightTheme) in app.config.ts', async () => {
@@ -92,6 +106,46 @@ describe('ng-add', () => {
     tree = await ngAdd({ theme: 'webDarkTheme' });
 
     expect(tree.readContent(appConfigPath)).toBe(config);
+  });
+
+  it('ignores commented-out registrations and files that are not UTF-8', async () => {
+    tree.create(
+      '/projects/app/src/app/notes.ts',
+      [
+        "// import { provideFluentTheme, webLightTheme } from '@neko3cs/ngx-fluentui-angular/theme';",
+        '// provideFluentTheme(webLightTheme)',
+      ].join('\n'),
+    );
+    tree.create('/projects/app/src/app/legacy.ts', Buffer.from([0x2f, 0x2f, 0x82, 0xa0]));
+    tree = await ngAdd();
+
+    expect(tree.readContent(appConfigPath)).toContain('provideFluentTheme(webLightTheme)');
+  });
+
+  it('still adds dependencies and explains the manual setup when main.ts is not standard', async () => {
+    const main = 'startApplication();\n';
+    tree.overwrite('/projects/app/src/main.ts', main);
+    const warnings: string[] = [];
+    runner.logger.subscribe(({ level, message }) => {
+      if (level === 'warn') warnings.push(message);
+    });
+    tree = await ngAdd();
+
+    expect(dependencies()).toHaveProperty('@angular/cdk');
+    expect(tree.readContent('/projects/app/src/main.ts')).toBe(main);
+    expect(warnings.join('\n')).toContain('providers: [provideFluentTheme(webLightTheme)]');
+  });
+
+  it('configures the only application of a workspace that also contains a library', async () => {
+    tree = await runner.runExternalSchematic(
+      '@schematics/angular',
+      'library',
+      { name: 'lib', skipInstall: true },
+      tree,
+    );
+    tree = await ngAdd();
+
+    expect(tree.readContent(appConfigPath)).toContain('provideFluentTheme(webLightTheme)');
   });
 
   it('only adds dependencies with skipTheme', async () => {

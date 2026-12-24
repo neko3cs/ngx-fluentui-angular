@@ -25,6 +25,7 @@ jobs:
         uses: actions/checkout@v4
 
       # No dependency cache: release builds must not consume caches written by other workflows.
+      # setup-node v5 and later enable it by default, so set package-manager-cache: false when upgrading.
       - name: Setup Node.js
         uses: actions/setup-node@v4
         with:
@@ -101,11 +102,12 @@ jobs:
           path: dist/ngx-fluentui-angular
 
       # --ignore-scripts keeps lifecycle scripts in the built package away from the OIDC token.
+      # Stable releases omit --tag so that npm refuses to move "latest" back to an older version.
       - name: Publish to npm
         run: |
           VERSION=$(node -p "require('./dist/ngx-fluentui-angular/package.json').version")
           case "$VERSION" in
-            *-*) DIST_TAG=next ;;
-            *) DIST_TAG=latest ;;
+            *-*) set -- --tag next ;;
+            *) set -- ;;
           esac
-          npm publish ./dist/ngx-fluentui-angular --ignore-scripts --provenance --access public --tag "$DIST_TAG"
+          npm publish ./dist/ngx-fluentui-angular --ignore-scripts --provenance --access public "$@"

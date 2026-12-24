@@ -1,6 +1,11 @@
-import { type Rule, SchematicsException, type Tree, chain } from '@angular-devkit/schematics';
 import {
-  ExistingBehavior,
+  type Rule,
+  SchematicsException,
+  type Tree,
+  callRule,
+  chain,
+} from '@angular-devkit/schematics';
+import {
   type ProjectDefinition,
   addDependency,
   addRootProvider,
@@ -11,16 +16,15 @@ import type { Schema } from './schema';
 
 const THEME_ENTRY_POINT = '@neko3cs/ngx-fluentui-angular/theme';
 
-/** Used when the version of `@angular/core` cannot be read from the application's package.json. */
-const FALLBACK_ANGULAR_RANGE = '^22.3.0';
+/** Peer dependency ranges of the package that contains this schematic. */
+const { peerDependencies } = require('../../package.json') as {
+  peerDependencies: Record<'@angular/aria' | '@angular/cdk', string>;
+};
 
 /** Adds the Angular peer dependencies and registers `provideFluentTheme()` in the application. */
 export default function ngAdd(options: Schema): Rule {
   return async (tree) => {
-    const range = getAngularRange(tree);
-    const rules = ['@angular/cdk', '@angular/aria'].map((name) =>
-      addDependency(name, range, { existing: ExistingBehavior.Skip }),
-    );
+    const rules = addPeerDependencies(tree);
     if (!options.skipTheme) {
       rules.push(await setupTheme(tree, options));
     }
@@ -28,14 +32,25 @@ export default function ngAdd(options: Schema): Rule {
   };
 }
 
-/**
- * Derives the CDK / Aria range from `@angular/core`. The patch is reset to 0 because the
- * components repository releases patches independently from the framework.
- */
-function getAngularRange(tree: Tree): string {
-  const core = getDependency(tree, '@angular/core')?.version ?? '';
-  const match = /^([~^]?)(\d+)\.(\d+)\.\d+/.exec(core);
-  return match ? `${match[1] || '~'}${match[2]}.${match[3]}.0` : FALLBACK_ANGULAR_RANGE;
+function addPeerDependencies(tree: Tree): Rule[] {
+  const cdk = getDependency(tree, '@angular/cdk');
+  const rules: Rule[] = [];
+  if (!cdk) {
+    rules.push(addDependency('@angular/cdk', peerDependencies['@angular/cdk']));
+  }
+  if (!getDependency(tree, '@angular/aria')) {
+    // Each Aria release requires the exact same CDK version, so follow the CDK already in use.
+    const range = cdk
+      ? (getInstalledVersion(tree, '@angular/cdk') ?? cdk.version)
+      : peerDependencies['@angular/aria'];
+    rules.push(addDependency('@angular/aria', range));
+  }
+  return rules;
+}
+
+function getInstalledVersion(tree: Tree, name: string): string | undefined {
+  const path = `/node_modules/${name}/package.json`;
+  return tree.exists(path) ? (tree.readJson(path) as { version: string }).version : undefined;
 }
 
 async function setupTheme(tree: Tree, options: Schema): Promise<Rule> {
@@ -45,11 +60,35 @@ async function setupTheme(tree: Tree, options: Schema): Promise<Rule> {
     return (_, context) =>
       context.logger.info(`provideFluentTheme() is already used in ${configuredFile}. Skipping.`);
   }
-  return addRootProvider(
-    name,
+  return registerTheme(name, options.theme);
+}
+
+/** Registers the provider, or explains how to do it when the bootstrap code cannot be analyzed. */
+function registerTheme(projectName: string, theme: Schema['theme']): Rule {
+  const rule = addRootProvider(
+    projectName,
     ({ code, external }) =>
-      code`${external('provideFluentTheme', THEME_ENTRY_POINT)}(${external(options.theme, THEME_ENTRY_POINT)})`,
+      code`${external('provideFluentTheme', THEME_ENTRY_POINT)}(${external(theme, THEME_ENTRY_POINT)})`,
   );
+  return async (tree, context) => {
+    try {
+      // Work on a branch so that a failure does not leave partial edits behind.
+      const result = await new Promise<Tree>((resolve, reject) => {
+        callRule(rule, tree.branch(), context).subscribe({ next: resolve, error: reject });
+      });
+      return () => result;
+    } catch (error) {
+      context.logger.warn(
+        [
+          `Could not register provideFluentTheme() in "${projectName}": ${error instanceof Error ? error.message : error}`,
+          'Add it to the providers of your application manually:',
+          `  import { provideFluentTheme, ${theme} } from '${THEME_ENTRY_POINT}';`,
+          `  providers: [provideFluentTheme(${theme})]`,
+        ].join('\n'),
+      );
+      return;
+    }
+  };
 }
 
 async function getApplication(
@@ -82,10 +121,20 @@ function findFileProvidingTheme(tree: Tree, project: ProjectDefinition): string 
       !result &&
       path.endsWith('.ts') &&
       !path.endsWith('.spec.ts') &&
-      tree.readText(path).includes('provideFluentTheme(')
+      // `readText()` throws on files that are not valid UTF-8.
+      providesTheme(tree.read(path)?.toString() ?? '')
     ) {
       result = path;
     }
   });
   return result;
+}
+
+/** Requires both the import and a call, neither of them on a commented-out line. */
+function providesTheme(source: string): boolean {
+  return (
+    /^\s*import\s*\{[^}]*\bprovideFluentTheme\b[^}]*\}\s*from\s*['"]@neko3cs\/ngx-fluentui-angular(\/theme)?['"]/m.test(
+      source,
+    ) && /^(?!\s*(?:\/\/|\/?\*)).*\bprovideFluentTheme\(/m.test(source)
+  );
 }
