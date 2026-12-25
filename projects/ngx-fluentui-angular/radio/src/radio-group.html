@@ -1,0 +1,16 @@
+<div
+  class="fui-radio-group__root"
+  role="radiogroup"
+  [class.fui-radio-group__root--horizontal]="layout() !== 'vertical'"
+  [attr.id]="resolvedId()"
+  [attr.aria-label]="ariaLabel()"
+  [attr.aria-labelledby]="resolvedAriaLabelledBy()"
+  [attr.aria-describedby]="resolvedAriaDescribedBy()"
+  [attr.aria-invalid]="resolvedInvalid() ? 'true' : null"
+  [attr.aria-required]="resolvedRequired() ? 'true' : null"
+  [attr.aria-readonly]="readonly() ? 'true' : null"
+  [attr.aria-disabled]="disabled() ? 'true' : null"
+  (focusout)="onFocusOut($event)"
+>
+  <ng-content />
+</div>

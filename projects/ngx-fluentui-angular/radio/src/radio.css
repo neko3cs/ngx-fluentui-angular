@@ -1,0 +1,169 @@
+/* Fluent 2 RadioGroup / Radio styles based on @fluentui/react-components v9 & @fluentui/tokens */
+
+.fui-radio-group {
+  display: block;
+}
+
+.fui-radio-group__root {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+.fui-radio-group__root--horizontal {
+  flex-direction: row;
+}
+
+.fui-radio {
+  display: inline-flex;
+  color: var(--colorNeutralForeground3);
+  font-family: var(--fontFamilyBase);
+  font-size: var(--fontSizeBase300);
+  font-weight: var(--fontWeightRegular);
+  line-height: var(--lineHeightBase300);
+}
+
+.fui-radio__root {
+  position: relative;
+  display: inline-flex;
+  border-radius: var(--borderRadiusMedium);
+  cursor: pointer;
+}
+
+.fui-radio--label-below .fui-radio__root {
+  flex-direction: column;
+  align-items: center;
+}
+
+/* The native input fills the control (including the label) and stays invisible but focusable. */
+.fui-radio__input {
+  position: absolute;
+  inset: 0;
+  box-sizing: border-box;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  opacity: 0;
+  cursor: inherit;
+}
+
+.fui-radio__indicator {
+  position: relative;
+  box-sizing: border-box;
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  width: 16px;
+  height: 16px;
+  margin: var(--spacingVerticalS) var(--spacingHorizontalS);
+  overflow: hidden;
+  border: var(--strokeWidthThin) solid var(--colorNeutralStrokeAccessible);
+  border-radius: var(--borderRadiusCircular);
+  pointer-events: none;
+}
+
+.fui-radio--checked .fui-radio__indicator::after {
+  content: '';
+  position: absolute;
+  width: 16px;
+  height: 16px;
+  border-radius: var(--borderRadiusCircular);
+  background-color: currentColor;
+  transform: scale(0.625);
+}
+
+.fui-radio__label {
+  align-self: center;
+  margin-block: calc((16px - var(--lineHeightBase300)) / 2);
+  padding: var(--spacingVerticalS) var(--spacingHorizontalS);
+  padding-inline-start: var(--spacingHorizontalXS);
+  user-select: none;
+}
+
+.fui-radio__label:empty {
+  display: none;
+}
+
+.fui-radio--label-below .fui-radio__label {
+  margin-block: 0;
+  padding: var(--spacingVerticalXS) var(--spacingHorizontalS) var(--spacingVerticalS);
+  text-align: center;
+}
+
+/* Interaction */
+
+.fui-radio:not(.fui-radio--readonly):hover {
+  color: var(--colorNeutralForeground2);
+}
+
+.fui-radio:not(.fui-radio--readonly):hover .fui-radio__indicator {
+  border-color: var(--colorNeutralStrokeAccessibleHover);
+}
+
+.fui-radio:not(.fui-radio--readonly):active {
+  color: var(--colorNeutralForeground1);
+}
+
+.fui-radio:not(.fui-radio--readonly):active .fui-radio__indicator {
+  border-color: var(--colorNeutralStrokeAccessiblePressed);
+}
+
+.fui-radio.fui-radio.fui-radio--checked {
+  color: var(--colorNeutralForeground1);
+}
+
+.fui-radio.fui-radio--checked .fui-radio__indicator {
+  border-color: var(--colorCompoundBrandStroke);
+  color: var(--colorCompoundBrandForeground1);
+}
+
+.fui-radio.fui-radio--checked:not(.fui-radio--readonly):hover .fui-radio__indicator {
+  border-color: var(--colorCompoundBrandStrokeHover);
+  color: var(--colorCompoundBrandForeground1Hover);
+}
+
+.fui-radio.fui-radio--checked:not(.fui-radio--readonly):active .fui-radio__indicator {
+  border-color: var(--colorCompoundBrandStrokePressed);
+  color: var(--colorCompoundBrandForeground1Pressed);
+}
+
+.fui-radio__root:has(.fui-radio__input:focus-visible) {
+  outline: var(--strokeWidthThick) solid var(--colorStrokeFocus2);
+}
+
+.fui-radio--readonly .fui-radio__root {
+  cursor: default;
+}
+
+/* Disabled */
+
+.fui-radio.fui-radio.fui-radio.fui-radio--disabled {
+  color: var(--colorNeutralForegroundDisabled);
+}
+
+.fui-radio--disabled .fui-radio__root {
+  cursor: not-allowed;
+}
+
+.fui-radio.fui-radio.fui-radio.fui-radio--disabled .fui-radio__indicator {
+  border-color: var(--colorNeutralStrokeDisabled);
+  color: var(--colorNeutralForegroundDisabled);
+}
+
+@media (forced-colors: active) {
+  .fui-radio.fui-radio--checked .fui-radio__indicator {
+    border-color: Highlight;
+    color: Highlight;
+  }
+
+  .fui-radio--checked .fui-radio__indicator::after {
+    forced-color-adjust: none;
+  }
+
+  .fui-radio.fui-radio.fui-radio.fui-radio--disabled,
+  .fui-radio.fui-radio.fui-radio.fui-radio--disabled .fui-radio__indicator {
+    border-color: GrayText;
+    color: GrayText;
+  }
+}

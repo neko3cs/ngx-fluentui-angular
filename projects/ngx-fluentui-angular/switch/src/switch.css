@@ -1,0 +1,206 @@
+/* Fluent 2 Switch styles based on @fluentui/react-components v9 & @fluentui/tokens */
+
+.fui-switch {
+  --fui-switch-track-width: 40px;
+  --fui-switch-track-height: 20px;
+  --fui-switch-thumb-size: 14px;
+
+  display: inline-flex;
+  color: var(--colorNeutralForeground1);
+  font-family: var(--fontFamilyBase);
+  font-size: var(--fontSizeBase300);
+  font-weight: var(--fontWeightRegular);
+  line-height: var(--lineHeightBase300);
+  vertical-align: middle;
+}
+
+.fui-switch--small {
+  --fui-switch-track-width: 32px;
+  --fui-switch-track-height: 16px;
+  --fui-switch-thumb-size: 10px;
+
+  font-size: var(--fontSizeBase200);
+  line-height: var(--lineHeightBase200);
+}
+
+.fui-switch__root {
+  position: relative;
+  box-sizing: border-box;
+  display: inline-flex;
+  align-items: flex-start;
+  border-radius: var(--borderRadiusMedium);
+  cursor: pointer;
+}
+
+.fui-switch--label-before .fui-switch__root {
+  flex-direction: row-reverse;
+}
+
+.fui-switch--label-above .fui-switch__root {
+  flex-direction: column-reverse;
+}
+
+/* The native input fills the control (including the label) and stays invisible but focusable. */
+.fui-switch__input {
+  position: absolute;
+  inset: 0;
+  box-sizing: border-box;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  opacity: 0;
+  cursor: inherit;
+}
+
+.fui-switch__indicator {
+  box-sizing: border-box;
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  width: var(--fui-switch-track-width);
+  height: var(--fui-switch-track-height);
+  margin: var(--spacingVerticalS) var(--spacingHorizontalS);
+  padding: 0 2px;
+  border: var(--strokeWidthThin) solid var(--colorNeutralStrokeAccessible);
+  border-radius: var(--borderRadiusCircular);
+  color: var(--colorNeutralStrokeAccessible);
+  pointer-events: none;
+  transition: var(--durationNormal) var(--curveEasyEase);
+  transition-property: background, border, color;
+}
+
+.fui-switch__thumb {
+  width: var(--fui-switch-thumb-size);
+  height: var(--fui-switch-thumb-size);
+  border-radius: var(--borderRadiusCircular);
+  background-color: currentColor;
+  transition: margin var(--durationNormal) var(--curveEasyEase);
+}
+
+/* 6px = 2 * (border + padding). margin-inline-start keeps the direction right in RTL. */
+.fui-switch--checked .fui-switch__thumb {
+  margin-inline-start: calc(var(--fui-switch-track-width) - var(--fui-switch-thumb-size) - 6px);
+}
+
+.fui-switch__label {
+  padding: var(--spacingVerticalS) var(--spacingHorizontalS);
+  padding-inline-start: var(--spacingHorizontalXS);
+  user-select: none;
+}
+
+.fui-switch--small .fui-switch__label {
+  margin-block: calc((var(--fui-switch-track-height) - var(--lineHeightBase200)) / 2);
+}
+
+.fui-switch__label:empty {
+  display: none;
+}
+
+.fui-switch--label-before .fui-switch__label {
+  padding-inline: var(--spacingHorizontalS) var(--spacingHorizontalXS);
+}
+
+.fui-switch--label-above .fui-switch__label {
+  padding: var(--spacingVerticalXS) var(--spacingHorizontalS);
+}
+
+.fui-switch--label-above .fui-switch__label:not(:empty) {
+  margin-block: 0;
+}
+
+.fui-switch--label-above .fui-switch__indicator:has(+ .fui-switch__label:not(:empty)) {
+  margin-top: 0;
+}
+
+/* Interaction */
+
+.fui-switch:not(.fui-switch--readonly) .fui-switch__root:hover .fui-switch__indicator {
+  border-color: var(--colorNeutralStrokeAccessibleHover);
+  color: var(--colorNeutralStrokeAccessibleHover);
+}
+
+.fui-switch:not(.fui-switch--readonly) .fui-switch__root:active .fui-switch__indicator {
+  border-color: var(--colorNeutralStrokeAccessiblePressed);
+  color: var(--colorNeutralStrokeAccessiblePressed);
+}
+
+.fui-switch.fui-switch--checked .fui-switch__root .fui-switch__indicator {
+  border-color: var(--colorTransparentStroke);
+  background-color: var(--colorCompoundBrandBackground);
+  color: var(--colorNeutralForegroundInverted);
+}
+
+.fui-switch--checked:not(.fui-switch--readonly) .fui-switch__root:hover .fui-switch__indicator {
+  border-color: var(--colorTransparentStrokeInteractive);
+  background-color: var(--colorCompoundBrandBackgroundHover);
+  color: var(--colorNeutralForegroundInverted);
+}
+
+.fui-switch--checked:not(.fui-switch--readonly) .fui-switch__root:active .fui-switch__indicator {
+  border-color: var(--colorTransparentStrokeInteractive);
+  background-color: var(--colorCompoundBrandBackgroundPressed);
+  color: var(--colorNeutralForegroundInverted);
+}
+
+.fui-switch__root:has(.fui-switch__input:focus-visible) {
+  outline: var(--strokeWidthThick) solid var(--colorStrokeFocus2);
+}
+
+.fui-switch--readonly .fui-switch__root {
+  cursor: default;
+}
+
+/* Disabled */
+
+.fui-switch--disabled {
+  color: var(--colorNeutralForegroundDisabled);
+}
+
+.fui-switch--disabled .fui-switch__root {
+  cursor: not-allowed;
+}
+
+.fui-switch.fui-switch--disabled .fui-switch__root.fui-switch__root .fui-switch__indicator {
+  border-color: var(--colorNeutralStrokeDisabled);
+  background-color: transparent;
+  color: var(--colorNeutralForegroundDisabled);
+}
+
+.fui-switch.fui-switch--disabled.fui-switch--checked
+  .fui-switch__root.fui-switch__root
+  .fui-switch__indicator {
+  border-color: var(--colorTransparentStrokeDisabled);
+  background-color: var(--colorNeutralBackgroundDisabled);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .fui-switch__indicator,
+  .fui-switch__thumb {
+    transition-duration: 0.01ms;
+  }
+}
+
+@media (forced-colors: active) {
+  .fui-switch.fui-switch .fui-switch__root.fui-switch__root .fui-switch__indicator {
+    border-color: CanvasText;
+    background-color: Canvas;
+    color: CanvasText;
+    forced-color-adjust: none;
+  }
+
+  .fui-switch.fui-switch--checked .fui-switch__root.fui-switch__root .fui-switch__indicator {
+    border-color: Highlight;
+    background-color: Highlight;
+    color: Canvas;
+  }
+
+  .fui-switch.fui-switch--disabled .fui-switch__root.fui-switch__root .fui-switch__indicator {
+    border-color: GrayText;
+    background-color: Canvas;
+    color: GrayText;
+  }
+
+  .fui-switch--disabled {
+    color: GrayText;
+  }
+}

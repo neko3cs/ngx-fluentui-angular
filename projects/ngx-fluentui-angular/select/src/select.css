@@ -1,0 +1,177 @@
+/* Fluent 2 Select styles based on @fluentui/react-components v9 & @fluentui/tokens */
+
+.fui-select {
+  position: relative;
+  box-sizing: border-box;
+  display: inline-flex;
+  align-items: center;
+  font-family: var(--fontFamilyBase);
+  vertical-align: middle;
+}
+
+.fui-select::after {
+  content: '';
+  position: absolute;
+  inset: auto 0 0;
+  box-sizing: border-box;
+  height: max(2px, var(--borderRadiusMedium));
+  border-bottom: 2px solid var(--colorCompoundBrandStroke);
+  border-bottom-right-radius: var(--borderRadiusMedium);
+  border-bottom-left-radius: var(--borderRadiusMedium);
+  clip-path: inset(calc(100% - 2px) 0 0 0);
+  transform: scaleX(0);
+  transition: transform var(--durationUltraFast) var(--curveAccelerateMid);
+  pointer-events: none;
+}
+
+.fui-select:focus-within::after {
+  transform: scaleX(1);
+  transition: transform var(--durationNormal) var(--curveDecelerateMid);
+}
+
+.fui-select__select {
+  box-sizing: border-box;
+  flex-grow: 1;
+  max-width: 100%;
+  height: 32px;
+  padding-block: 0;
+  padding-inline: calc(var(--spacingHorizontalMNudge) + var(--spacingHorizontalXXS))
+    calc(var(--spacingHorizontalMNudge) + 20px + 2 * var(--spacingHorizontalXXS));
+  border: var(--strokeWidthThin) solid var(--colorNeutralStroke1);
+  border-bottom-color: var(--colorNeutralStrokeAccessible);
+  border-radius: var(--borderRadiusMedium);
+  outline: 2px solid transparent;
+  background-color: var(--colorNeutralBackground1);
+  color: var(--colorNeutralForeground1);
+  font-family: inherit;
+  font-size: var(--fontSizeBase300);
+  font-weight: var(--fontWeightRegular);
+  line-height: var(--lineHeightBase300);
+  appearance: none;
+  cursor: pointer;
+}
+
+.fui-select__select:hover {
+  border-color: var(--colorNeutralStroke1Hover);
+  border-bottom-color: var(--colorNeutralStrokeAccessible);
+}
+
+.fui-select__select:active {
+  border-color: var(--colorNeutralStroke1Pressed);
+  border-bottom-color: var(--colorNeutralStrokeAccessible);
+}
+
+.fui-select__select :is(option, optgroup) {
+  background-color: var(--colorNeutralBackground1);
+  color: var(--colorNeutralForeground1);
+}
+
+.fui-select__icon {
+  position: absolute;
+  inset-inline-end: var(--spacingHorizontalMNudge);
+  width: 20px;
+  height: 20px;
+  color: var(--colorNeutralStrokeAccessible);
+  pointer-events: none;
+}
+
+/* Sizes */
+
+.fui-select--small .fui-select__select {
+  height: 24px;
+  padding-inline: calc(var(--spacingHorizontalSNudge) + var(--spacingHorizontalXXS))
+    calc(var(--spacingHorizontalSNudge) + 16px + 2 * var(--spacingHorizontalXXS));
+  font-size: var(--fontSizeBase200);
+  line-height: var(--lineHeightBase200);
+}
+
+.fui-select--small .fui-select__icon {
+  inset-inline-end: var(--spacingHorizontalSNudge);
+  width: 16px;
+  height: 16px;
+}
+
+.fui-select--large .fui-select__select {
+  height: 40px;
+  padding-inline: calc(var(--spacingHorizontalM) + var(--spacingHorizontalSNudge))
+    calc(var(--spacingHorizontalM) + 24px + 2 * var(--spacingHorizontalSNudge));
+  font-size: var(--fontSizeBase400);
+  line-height: var(--lineHeightBase400);
+}
+
+.fui-select--large .fui-select__icon {
+  inset-inline-end: var(--spacingHorizontalM);
+  width: 24px;
+  height: 24px;
+}
+
+/* Appearances */
+
+.fui-select--underline .fui-select__select {
+  border-color: transparent;
+  border-bottom-color: var(--colorNeutralStrokeAccessible);
+  border-radius: var(--borderRadiusNone);
+  background-color: var(--colorTransparentBackground);
+}
+
+.fui-select--underline::after {
+  border-radius: var(--borderRadiusNone);
+}
+
+.fui-select:is(.fui-select--filled-darker, .fui-select--filled-lighter) .fui-select__select {
+  border-color: transparent;
+}
+
+.fui-select--filled-darker .fui-select__select {
+  background-color: var(--colorNeutralBackground3);
+}
+
+/* States */
+
+.fui-select.fui-select--invalid:not(:focus-within) .fui-select__select {
+  border-color: var(--colorPaletteRedBorder2);
+}
+
+.fui-select.fui-select--underline.fui-select--invalid:not(:focus-within) .fui-select__select {
+  border-color: transparent;
+  border-bottom-color: var(--colorPaletteRedBorder2);
+}
+
+.fui-select.fui-select--disabled.fui-select--disabled .fui-select__select {
+  border-color: var(--colorNeutralStrokeDisabled);
+  background-color: var(--colorTransparentBackground);
+  color: var(--colorNeutralForegroundDisabled);
+  opacity: 1;
+  cursor: not-allowed;
+}
+
+.fui-select.fui-select--underline.fui-select--disabled.fui-select--disabled .fui-select__select {
+  border-color: transparent;
+  border-bottom-color: var(--colorNeutralStrokeDisabled);
+}
+
+.fui-select--disabled .fui-select__icon {
+  color: var(--colorNeutralForegroundDisabled);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .fui-select::after,
+  .fui-select:focus-within::after {
+    transition-duration: 0.01ms;
+  }
+}
+
+@media (forced-colors: active) {
+  .fui-select::after {
+    border-bottom-color: Highlight;
+  }
+
+  .fui-select.fui-select--disabled.fui-select--disabled .fui-select__select {
+    border-color: GrayText;
+    color: GrayText;
+  }
+
+  .fui-select--disabled .fui-select__icon {
+    color: GrayText;
+  }
+}

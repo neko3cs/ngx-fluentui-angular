@@ -1,0 +1,21 @@
+<textarea
+  #nativeTextarea
+  class="fui-textarea__textarea"
+  [attr.id]="resolvedId()"
+  [attr.name]="name() || null"
+  [attr.placeholder]="placeholder() || null"
+  [attr.rows]="rows() ?? null"
+  [attr.minlength]="minLength() ?? null"
+  [attr.maxlength]="maxLength() ?? null"
+  [attr.aria-label]="ariaLabel()"
+  [attr.aria-labelledby]="resolvedAriaLabelledBy()"
+  [attr.aria-describedby]="resolvedAriaDescribedBy()"
+  [attr.aria-invalid]="resolvedInvalid() ? 'true' : null"
+  [style.resize]="resize()"
+  [required]="resolvedRequired()"
+  [disabled]="disabled()"
+  [readOnly]="readonly()"
+  [value]="value()"
+  (input)="onInput($event)"
+  (blur)="touch.emit()"
+></textarea>

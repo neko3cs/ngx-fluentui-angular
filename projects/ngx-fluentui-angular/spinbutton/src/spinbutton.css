@@ -1,0 +1,207 @@
+/* Fluent 2 SpinButton styles based on @fluentui/react-components v9 & @fluentui/tokens */
+
+.fui-spin-button {
+  position: relative;
+  box-sizing: border-box;
+  display: inline-grid;
+  grid-template-rows: 1fr 1fr;
+  grid-template-columns: 1fr 24px;
+  column-gap: var(--spacingHorizontalXS);
+  min-height: 32px;
+  padding-inline-start: var(--spacingHorizontalMNudge);
+  border: var(--strokeWidthThin) solid var(--colorNeutralStroke1);
+  border-bottom-color: var(--colorNeutralStrokeAccessible);
+  border-radius: var(--borderRadiusMedium);
+  background-color: var(--colorNeutralBackground1);
+  color: var(--colorNeutralForeground1);
+  font-family: var(--fontFamilyBase);
+  font-size: var(--fontSizeBase300);
+  font-weight: var(--fontWeightRegular);
+  line-height: var(--lineHeightBase300);
+  vertical-align: middle;
+}
+
+.fui-spin-button::after {
+  content: '';
+  position: absolute;
+  inset: auto -1px -1px;
+  box-sizing: border-box;
+  height: max(2px, var(--borderRadiusMedium));
+  border-bottom: 2px solid var(--colorCompoundBrandStroke);
+  border-bottom-right-radius: var(--borderRadiusMedium);
+  border-bottom-left-radius: var(--borderRadiusMedium);
+  clip-path: inset(calc(100% - 2px) 0 0 0);
+  transform: scaleX(0);
+  transition: transform var(--durationUltraFast) var(--curveAccelerateMid);
+  pointer-events: none;
+}
+
+.fui-spin-button:focus-within::after {
+  transform: scaleX(1);
+  transition: transform var(--durationNormal) var(--curveDecelerateMid);
+}
+
+.fui-spin-button:focus-within:active::after {
+  border-bottom-color: var(--colorCompoundBrandStrokePressed);
+}
+
+.fui-spin-button:hover {
+  border-color: var(--colorNeutralStroke1Hover);
+  border-bottom-color: var(--colorNeutralStrokeAccessibleHover);
+}
+
+.fui-spin-button:is(:active, :focus-within) {
+  border-color: var(--colorNeutralStroke1Pressed);
+  border-bottom-color: var(--colorNeutralStrokeAccessiblePressed);
+}
+
+.fui-spin-button__input {
+  grid-row: 1 / 3;
+  grid-column: 1;
+  width: 100%;
+  min-width: 0;
+  padding: 0;
+  border: none;
+  outline: none;
+  background-color: transparent;
+  color: inherit;
+  font: inherit;
+}
+
+.fui-spin-button__input::placeholder {
+  color: var(--colorNeutralForeground4);
+  opacity: 1;
+}
+
+.fui-spin-button__button {
+  box-sizing: border-box;
+  display: inline-flex;
+  grid-column: 2;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  padding: 0;
+  border: none;
+  outline: none;
+  background-color: transparent;
+  color: var(--colorNeutralForeground3);
+  font-size: 14px;
+  cursor: pointer;
+}
+
+.fui-spin-button__button--increment {
+  grid-row: 1;
+  border-start-end-radius: var(--borderRadiusMedium);
+}
+
+.fui-spin-button__button--decrement {
+  grid-row: 2;
+  border-end-end-radius: var(--borderRadiusMedium);
+}
+
+.fui-spin-button__button:enabled:hover {
+  background-color: var(--colorSubtleBackgroundHover);
+  color: var(--colorNeutralForeground3Hover);
+}
+
+.fui-spin-button__button:enabled:active {
+  background-color: var(--colorSubtleBackgroundPressed);
+  color: var(--colorNeutralForeground3Pressed);
+}
+
+.fui-spin-button__button:disabled {
+  color: var(--colorNeutralForegroundDisabled);
+  cursor: not-allowed;
+}
+
+/* Sizes */
+
+.fui-spin-button--small {
+  min-height: 24px;
+  padding-inline-start: var(--spacingHorizontalS);
+  font-size: var(--fontSizeBase200);
+  line-height: var(--lineHeightBase200);
+}
+
+.fui-spin-button--small .fui-spin-button__button {
+  font-size: 11px;
+}
+
+/* Appearances */
+
+.fui-spin-button.fui-spin-button--underline {
+  border-color: transparent;
+  border-bottom-color: var(--colorNeutralStrokeAccessible);
+  border-radius: var(--borderRadiusNone);
+  background-color: transparent;
+}
+
+.fui-spin-button.fui-spin-button--underline:hover {
+  border-bottom-color: var(--colorNeutralStrokeAccessibleHover);
+}
+
+.fui-spin-button--underline::after {
+  border-radius: var(--borderRadiusNone);
+}
+
+.fui-spin-button:is(.fui-spin-button--filled-darker, .fui-spin-button--filled-lighter) {
+  border-color: var(--colorTransparentStroke);
+}
+
+.fui-spin-button:is(.fui-spin-button--filled-darker, .fui-spin-button--filled-lighter):is(
+    :hover,
+    :focus-within
+  ) {
+  border-color: var(--colorTransparentStrokeInteractive);
+}
+
+.fui-spin-button--filled-darker {
+  background-color: var(--colorNeutralBackground3);
+}
+
+/* States */
+
+.fui-spin-button.fui-spin-button--invalid:not(:focus-within) {
+  border-color: var(--colorPaletteRedBorder2);
+}
+
+.fui-spin-button.fui-spin-button--underline.fui-spin-button--invalid:not(:focus-within) {
+  border-color: transparent;
+  border-bottom-color: var(--colorPaletteRedBorder2);
+}
+
+.fui-spin-button.fui-spin-button--disabled.fui-spin-button--disabled {
+  border-color: var(--colorNeutralStrokeDisabled);
+  background-color: var(--colorTransparentBackground);
+  color: var(--colorNeutralForegroundDisabled);
+  cursor: not-allowed;
+}
+
+.fui-spin-button.fui-spin-button--underline.fui-spin-button--disabled.fui-spin-button--disabled {
+  border-color: transparent;
+  border-bottom-color: var(--colorNeutralStrokeDisabled);
+}
+
+.fui-spin-button--disabled .fui-spin-button__input,
+.fui-spin-button--disabled .fui-spin-button__input::placeholder {
+  color: var(--colorNeutralForegroundDisabled);
+  cursor: not-allowed;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .fui-spin-button::after,
+  .fui-spin-button:focus-within::after {
+    transition-duration: 0.01ms;
+  }
+}
+
+@media (forced-colors: active) {
+  .fui-spin-button::after {
+    border-bottom-color: Highlight;
+  }
+
+  .fui-spin-button.fui-spin-button--disabled.fui-spin-button--disabled {
+    border-color: GrayText;
+    color: GrayText;
+  }
+}

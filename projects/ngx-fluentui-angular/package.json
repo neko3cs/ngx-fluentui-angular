@@ -57,7 +57,13 @@
     "./input": "./input/public-api.ts",
     "./label": "./label/public-api.ts",
     "./link": "./link/public-api.ts",
+    "./radio": "./radio/public-api.ts",
+    "./select": "./select/public-api.ts",
+    "./slider": "./slider/public-api.ts",
+    "./spinbutton": "./spinbutton/public-api.ts",
+    "./switch": "./switch/public-api.ts",
     "./text": "./text/public-api.ts",
+    "./textarea": "./textarea/public-api.ts",
     "./theme": "./theme/public-api.ts"
   }
 }

@@ -1,0 +1,163 @@
+/* Fluent 2 Slider styles based on @fluentui/react-components v9 & @fluentui/tokens */
+
+.fui-slider {
+  --fui-slider-thumb-size: 20px;
+  --fui-slider-inner-thumb-radius: 6px;
+  --fui-slider-rail-size: 4px;
+  --fui-slider-rail-color: var(--colorNeutralStrokeAccessible);
+  --fui-slider-color: var(--colorCompoundBrandBackground);
+  --fui-slider-position: clamp(
+    var(--fui-slider-inner-thumb-radius),
+    var(--fui-slider-progress),
+    calc(100% - var(--fui-slider-inner-thumb-radius))
+  );
+
+  position: relative;
+  display: inline-grid;
+  grid-template-rows: 1fr var(--fui-slider-thumb-size) 1fr;
+  grid-template-columns: 1fr calc(100% - var(--fui-slider-thumb-size)) 1fr;
+  align-items: center;
+  justify-items: center;
+  min-width: 120px;
+  min-height: 32px;
+  border-radius: var(--borderRadiusMedium);
+  touch-action: none;
+  vertical-align: middle;
+}
+
+.fui-slider--small {
+  --fui-slider-thumb-size: 16px;
+  --fui-slider-inner-thumb-radius: 5px;
+  --fui-slider-rail-size: 2px;
+
+  min-height: 24px;
+}
+
+.fui-slider--vertical {
+  grid-template-rows: 1fr calc(100% - var(--fui-slider-thumb-size)) 1fr;
+  grid-template-columns: 1fr var(--fui-slider-thumb-size) 1fr;
+  min-width: 0;
+  min-height: 120px;
+}
+
+.fui-slider:hover {
+  --fui-slider-color: var(--colorCompoundBrandBackgroundHover);
+}
+
+.fui-slider:active {
+  --fui-slider-color: var(--colorCompoundBrandBackgroundPressed);
+}
+
+.fui-slider.fui-slider--disabled {
+  --fui-slider-color: var(--colorNeutralForegroundDisabled);
+  --fui-slider-rail-color: var(--colorNeutralBackgroundDisabled);
+}
+
+.fui-slider__input {
+  grid-area: 1 / 1 / -1 / -1;
+  width: 100%;
+  height: var(--fui-slider-thumb-size);
+  margin: 0;
+  padding: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+
+.fui-slider--vertical .fui-slider__input {
+  width: var(--fui-slider-thumb-size);
+  height: 100%;
+  direction: rtl;
+  writing-mode: vertical-lr;
+}
+
+.fui-slider--disabled .fui-slider__input {
+  cursor: not-allowed;
+}
+
+.fui-slider:has(> .fui-slider__input:focus-visible) {
+  outline: var(--strokeWidthThick) solid var(--colorStrokeFocus2);
+  outline-offset: 2px;
+}
+
+.fui-slider__rail {
+  position: relative;
+  grid-area: 2 / 2;
+  width: 100%;
+  height: var(--fui-slider-rail-size);
+  border-radius: var(--borderRadiusXLarge);
+  outline: 1px solid var(--colorTransparentStroke);
+  background-image: linear-gradient(
+    var(--fui-slider-direction),
+    var(--fui-slider-color) 0%,
+    var(--fui-slider-color) var(--fui-slider-progress),
+    var(--fui-slider-rail-color) var(--fui-slider-progress)
+  );
+  forced-color-adjust: none;
+  pointer-events: none;
+}
+
+.fui-slider--vertical .fui-slider__rail {
+  width: var(--fui-slider-rail-size);
+  height: 100%;
+}
+
+.fui-slider--stepped .fui-slider__rail::before {
+  content: '';
+  position: absolute;
+  inset: 0 -1px;
+  background-image: repeating-linear-gradient(
+    var(--fui-slider-direction),
+    #0000 0%,
+    #0000 calc(var(--fui-slider-step) - 1px),
+    var(--colorNeutralBackground1) calc(var(--fui-slider-step) - 1px),
+    var(--colorNeutralBackground1) var(--fui-slider-step)
+  );
+}
+
+.fui-slider--stepped.fui-slider--vertical .fui-slider__rail::before {
+  inset: -1px 0;
+}
+
+.fui-slider__thumb {
+  position: absolute;
+  grid-area: 2 / 2;
+  inset-inline-start: calc(var(--fui-slider-position) - var(--fui-slider-thumb-size) / 2);
+  width: var(--fui-slider-thumb-size);
+  height: var(--fui-slider-thumb-size);
+  border-radius: var(--borderRadiusCircular);
+  background-color: var(--fui-slider-color);
+  box-shadow: 0 0 0 calc(var(--fui-slider-thumb-size) * 0.2) var(--colorNeutralBackground1) inset;
+  forced-color-adjust: none;
+  pointer-events: none;
+}
+
+.fui-slider--vertical .fui-slider__thumb {
+  inset-inline-start: auto;
+  bottom: calc(var(--fui-slider-position) - var(--fui-slider-thumb-size) / 2);
+}
+
+.fui-slider__thumb::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  box-sizing: border-box;
+  border: calc(var(--fui-slider-thumb-size) * 0.05) solid var(--colorNeutralStroke1);
+  border-radius: var(--borderRadiusCircular);
+}
+
+.fui-slider--disabled .fui-slider__thumb::before {
+  border-color: var(--colorNeutralForegroundDisabled);
+}
+
+@media (forced-colors: active) {
+  .fui-slider,
+  .fui-slider:is(:hover, :active) {
+    --fui-slider-color: Highlight;
+    --fui-slider-rail-color: CanvasText;
+  }
+
+  .fui-slider.fui-slider--disabled {
+    --fui-slider-color: GrayText;
+    --fui-slider-rail-color: GrayText;
+  }
+}
