@@ -20,7 +20,7 @@ import {
 } from '@angular/core';
 
 /** Visual appearance for {@link FuiTabList}, matching `@fluentui/react-components` v9. */
-export type FuiTabListAppearance = 'transparent' | 'subtle';
+export type FuiTabListAppearance = 'transparent' | 'subtle' | 'subtle-circular' | 'filled-circular';
 
 /** Size variant for {@link FuiTabList}. */
 export type FuiTabListSize = 'small' | 'medium' | 'large';
@@ -52,6 +52,7 @@ export class FuiTabIcon {}
   host: {
     role: 'tablist',
     '[class]': "'fui-tab-list fui-tab-list--' + size() + ' fui-tab-list--' + appearance()",
+    '[class.fui-tab-list--circular]': 'isCircular()',
     '[class.fui-tab-list--vertical]': 'vertical()',
     '[class.fui-tab-list--reserve]': 'reserveSelectedTabSpace()',
     '[attr.aria-orientation]': "vertical() ? 'vertical' : 'horizontal'",
@@ -87,6 +88,9 @@ export class FuiTabList {
   /** Prevents the layout from shifting when a tab becomes bold. Defaults to `true`. */
   readonly reserveSelectedTabSpace = input(true, { transform: booleanAttribute });
 
+  /** The circular appearances show the selection with the color instead of an indicator. */
+  protected readonly isCircular = computed(() => this.appearance().endsWith('-circular'));
+
   /** Tab that has the focus. @internal */
   readonly focused = signal<FuiTab | null>(null);
   /** Tab in the tab order: the focused one, else the selected or first enabled one. @internal */
@@ -106,9 +110,11 @@ export class FuiTabList {
         const tab = this.tabs().find((item) => item.selected()) ?? null;
         const previous = this.previousTab;
         this.previousTab = tab;
-        if (tab && previous?.element.isConnected && tab !== previous) {
-          untracked(() => tab.animateIndicatorFrom(previous, this.vertical()));
-        }
+        untracked(() => {
+          if (tab && previous?.element.isConnected && tab !== previous && !this.isCircular()) {
+            tab.animateIndicatorFrom(previous, this.vertical());
+          }
+        });
       },
     });
   }

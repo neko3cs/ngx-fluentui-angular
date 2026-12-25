@@ -81,7 +81,7 @@
 | React v9 パッケージ | 主要コンポーネント | エントリーポイント | クラス / セレクタ | ステータス | 備考 |
 | :--- | :--- | :--- | :--- | :--- | :--- |
 | `react-breadcrumb` | `Breadcrumb`, `BreadcrumbItem`, `BreadcrumbButton`, `BreadcrumbDivider` | `/breadcrumb` | `FuiBreadcrumb` `fui-breadcrumb`<br>`FuiBreadcrumbItem` `li[fuiBreadcrumbItem]`<br>`FuiBreadcrumbButton` `[fuiBreadcrumbButton]`<br>`FuiBreadcrumbDivider` `li[fuiBreadcrumbDivider]` | Implemented | |
-| `react-tabs` | `TabList`, `Tab` | `/tabs` | `FuiTabList` `fui-tab-list`<br>`FuiTab` `button[fuiTab]` | Partial | `appearance` の `subtle-circular` / `filled-circular` は未対応 |
+| `react-tabs` | `TabList`, `Tab` | `/tabs` | `FuiTabList` `fui-tab-list`<br>`FuiTab` `button[fuiTab]` | Implemented | |
 | `react-menu` | `Menu`, `MenuTrigger`, `MenuPopover`, `MenuList`, `MenuItem`, `MenuItemCheckbox`, `MenuItemRadio`, `MenuItemSwitch`, `MenuItemLink`, `MenuDivider`, `MenuGroup`, `MenuGroupHeader`, `MenuSplitGroup` | `/menu` | `FuiMenu` `fui-menu`<br>`FuiMenuTrigger` `[fuiMenuTrigger]`<br>`FuiMenuPopover` `ng-template[fuiMenuPopover]`<br>`FuiMenuList` `fui-menu-list`<br>`FuiMenuItem` `fui-menu-item` / `a[fuiMenuItem]`<br>`FuiMenuItemCheckbox` `fui-menu-item-checkbox`<br>`FuiMenuItemRadio` `fui-menu-item-radio`<br>`FuiMenuItemSwitch` `fui-menu-item-switch`<br>`FuiMenuDivider` `fui-menu-divider`<br>`FuiMenuGroup` `fui-menu-group`<br>`FuiMenuGroupHeader` `fui-menu-group-header`<br>`FuiMenuSplitGroup` `fui-menu-split-group` | Implemented | `safeZone` はサブメニューごとに指定する。`inline` は Popover API のあるブラウザーで有効。ホバーで開いたサブメニューにはフォーカスを移さない |
 
 ## アプリシェル・データ

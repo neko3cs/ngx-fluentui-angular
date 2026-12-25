@@ -2,7 +2,7 @@ import { Component, signal } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
 import { FluentProvider } from '@neko3cs/ngx-fluentui-angular/theme';
 import { press, renderOnServer } from '../../testing/test-utils';
-import { FuiTab, FuiTabIcon, FuiTabList } from './tabs';
+import { FuiTab, FuiTabIcon, FuiTabList, type FuiTabListAppearance } from './tabs';
 
 describe('FuiTabList', () => {
   @Component({
@@ -12,7 +12,7 @@ describe('FuiTabList', () => {
       <fui-fluent-provider [dir]="dir()">
         <fui-tab-list
           aria-label="Views"
-          appearance="subtle"
+          [appearance]="appearance()"
           size="small"
           [vertical]="vertical()"
           [disabled]="disabled()"
@@ -30,6 +30,7 @@ describe('FuiTabList', () => {
   })
   class HostComponent {
     readonly dir = signal<'ltr' | 'rtl'>('ltr');
+    readonly appearance = signal<FuiTabListAppearance>('subtle');
     readonly vertical = signal(false);
     readonly disabled = signal(false);
     readonly onFocus = signal(false);
@@ -133,6 +134,34 @@ describe('FuiTabList', () => {
     expect(animate).toHaveBeenCalledTimes(1);
     expect(animate.mock.lastCall![0][0]).toEqual({ transform: 'translateX(-175px) scaleX(2)' });
   });
+
+  it.each(['subtle-circular', 'filled-circular'] as const)(
+    'has no sliding indicator with %s',
+    async (appearance) => {
+      const { fixture, host, list, tabs } = await setup();
+      expect(list.className).not.toContain('fui-tab-list--circular');
+      host.appearance.set(appearance);
+      host.value.set('a');
+      await fixture.whenStable();
+      expect(list.classList).toContain(`fui-tab-list--${appearance}`);
+      expect(list.classList).toContain('fui-tab-list--circular');
+
+      const animate = vi.fn();
+      tabs().forEach((tab) => {
+        tab.getBoundingClientRect = () => new DOMRect(0, 0, 100, 40);
+        tab.animate = animate;
+      });
+      host.value.set('c');
+      await fixture.whenStable();
+      expect(tabs()[2].getAttribute('aria-selected')).toBe('true');
+      expect(animate).not.toHaveBeenCalled();
+
+      host.appearance.set('transparent');
+      host.value.set('d');
+      await fixture.whenStable();
+      expect(animate).toHaveBeenCalledTimes(1);
+    },
+  );
 
   it('renders on the server', async () => {
     const html = await renderOnServer(HostComponent);
