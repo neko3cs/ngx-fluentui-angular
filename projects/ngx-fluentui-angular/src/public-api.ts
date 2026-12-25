@@ -4,6 +4,7 @@
 
 export * from '@neko3cs/ngx-fluentui-angular/avatar';
 export * from '@neko3cs/ngx-fluentui-angular/badge';
+export * from '@neko3cs/ngx-fluentui-angular/breadcrumb';
 export * from '@neko3cs/ngx-fluentui-angular/button';
 export * from '@neko3cs/ngx-fluentui-angular/card';
 export * from '@neko3cs/ngx-fluentui-angular/checkbox';
@@ -18,6 +19,7 @@ export * from '@neko3cs/ngx-fluentui-angular/image';
 export * from '@neko3cs/ngx-fluentui-angular/input';
 export * from '@neko3cs/ngx-fluentui-angular/label';
 export * from '@neko3cs/ngx-fluentui-angular/link';
+export * from '@neko3cs/ngx-fluentui-angular/menu';
 export * from '@neko3cs/ngx-fluentui-angular/message-bar';
 export * from '@neko3cs/ngx-fluentui-angular/persona';
 export * from '@neko3cs/ngx-fluentui-angular/popover';
@@ -29,6 +31,7 @@ export * from '@neko3cs/ngx-fluentui-angular/slider';
 export * from '@neko3cs/ngx-fluentui-angular/spinbutton';
 export * from '@neko3cs/ngx-fluentui-angular/spinner';
 export * from '@neko3cs/ngx-fluentui-angular/switch';
+export * from '@neko3cs/ngx-fluentui-angular/tabs';
 export * from '@neko3cs/ngx-fluentui-angular/text';
 export * from '@neko3cs/ngx-fluentui-angular/textarea';
 export * from '@neko3cs/ngx-fluentui-angular/theme';

@@ -1,0 +1,239 @@
+/* Fluent 2 TabList / Tab styles based on @fluentui/react-components v9 & @fluentui/tokens */
+
+.fui-tab-list {
+  position: relative;
+  display: flex;
+  flex-shrink: 0;
+  align-items: stretch;
+}
+
+.fui-tab-list--vertical {
+  flex-direction: column;
+}
+
+.fui-tab {
+  --fui-tab-inset: var(--spacingHorizontalM);
+  --fui-tab-thickness: var(--strokeWidthThicker);
+
+  position: relative;
+  display: grid;
+  flex-shrink: 0;
+  grid-auto-flow: column;
+  column-gap: var(--spacingHorizontalSNudge);
+  align-items: center;
+  justify-content: center;
+  padding: var(--spacingVerticalM) var(--spacingHorizontalMNudge);
+  border: none;
+  border-radius: var(--borderRadiusMedium);
+  outline: none;
+  background-color: var(--colorTransparentBackground);
+  color: var(--colorNeutralForeground2);
+  font-family: var(--fontFamilyBase);
+  font-size: var(--fontSizeBase300);
+  font-weight: var(--fontWeightRegular);
+  line-height: var(--lineHeightBase300);
+  text-transform: none;
+  cursor: pointer;
+}
+
+.fui-tab__icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 20px;
+  height: 20px;
+  font-size: 20px;
+}
+
+.fui-tab__icon:empty,
+.fui-tab__content:empty {
+  display: none;
+}
+
+.fui-tab__icon > svg {
+  width: 1em;
+  height: 1em;
+}
+
+.fui-tab__content {
+  padding: var(--spacingVerticalNone) var(--spacingHorizontalXXS);
+}
+
+.fui-tab-list--reserve .fui-tab__content::after {
+  content: attr(data-reserved);
+  display: block;
+  height: 0;
+  overflow: hidden;
+  font-weight: var(--fontWeightSemibold);
+  visibility: hidden;
+}
+
+/* Sizes */
+
+.fui-tab-list--small > .fui-tab {
+  --fui-tab-inset: var(--spacingHorizontalSNudge);
+  --fui-tab-thickness: var(--strokeWidthThick);
+
+  column-gap: var(--spacingHorizontalXXS);
+  padding: var(--spacingVerticalSNudge) var(--spacingHorizontalSNudge);
+}
+
+.fui-tab-list--large > .fui-tab {
+  padding: var(--spacingVerticalL) var(--spacingHorizontalMNudge);
+  font-size: var(--fontSizeBase400);
+  line-height: var(--lineHeightBase400);
+}
+
+.fui-tab-list--large .fui-tab__icon {
+  width: 24px;
+  height: 24px;
+  font-size: 24px;
+}
+
+/* Interaction */
+
+.fui-tab:enabled:hover {
+  background-color: var(--colorTransparentBackgroundHover);
+  color: var(--colorNeutralForeground2Hover);
+}
+
+.fui-tab:enabled:active {
+  background-color: var(--colorTransparentBackgroundPressed);
+  color: var(--colorNeutralForeground2Pressed);
+}
+
+.fui-tab-list--subtle > .fui-tab {
+  background-color: var(--colorSubtleBackground);
+}
+
+.fui-tab-list--subtle > .fui-tab:enabled:hover {
+  background-color: var(--colorSubtleBackgroundHover);
+}
+
+.fui-tab-list--subtle > .fui-tab:enabled:active {
+  background-color: var(--colorSubtleBackgroundPressed);
+}
+
+.fui-tab:focus-visible {
+  z-index: 1;
+  outline: var(--strokeWidthThick) solid transparent;
+  box-shadow:
+    var(--shadow4),
+    0 0 0 var(--strokeWidthThick) var(--colorStrokeFocus2);
+}
+
+/* Selected */
+
+.fui-tab.fui-tab--selected {
+  color: var(--colorNeutralForeground1);
+  font-weight: var(--fontWeightSemibold);
+}
+
+.fui-tab.fui-tab--selected .fui-tab__icon {
+  color: var(--colorCompoundBrandForeground1);
+}
+
+.fui-tab.fui-tab--selected:enabled:hover {
+  color: var(--colorNeutralForeground1Hover);
+}
+
+.fui-tab.fui-tab--selected:enabled:active {
+  color: var(--colorNeutralForeground1Pressed);
+}
+
+/* Indicators: ::before on hover, ::after when selected */
+
+.fui-tab::before,
+.fui-tab::after {
+  position: absolute;
+  inset-inline: var(--fui-tab-inset);
+  bottom: 0;
+  height: var(--fui-tab-thickness);
+  border-radius: var(--borderRadiusCircular);
+}
+
+.fui-tab:enabled:hover::before {
+  content: '';
+  background-color: var(--colorNeutralStroke1Hover);
+}
+
+.fui-tab:enabled:active::before {
+  content: '';
+  background-color: var(--colorNeutralStroke1Pressed);
+}
+
+.fui-tab--selected::after {
+  content: '';
+  background-color: var(--colorCompoundBrandStroke);
+}
+
+.fui-tab--selected:enabled:hover::after {
+  background-color: var(--colorCompoundBrandStrokeHover);
+}
+
+.fui-tab--selected:enabled:active::after {
+  background-color: var(--colorCompoundBrandStrokePressed);
+}
+
+/* Vertical */
+
+.fui-tab-list--vertical > .fui-tab {
+  --fui-tab-inset: var(--spacingVerticalS);
+  --fui-tab-thickness: var(--strokeWidthThicker);
+
+  justify-content: start;
+  padding-block: var(--spacingVerticalSNudge);
+}
+
+.fui-tab-list--vertical.fui-tab-list--small > .fui-tab {
+  --fui-tab-inset: var(--spacingVerticalXS);
+
+  padding-block: var(--spacingVerticalXXS);
+}
+
+.fui-tab-list--vertical.fui-tab-list--large > .fui-tab {
+  --fui-tab-inset: var(--spacingVerticalMNudge);
+
+  padding-block: var(--spacingVerticalS);
+}
+
+.fui-tab-list--vertical > .fui-tab::before,
+.fui-tab-list--vertical > .fui-tab::after {
+  inset-block: var(--fui-tab-inset);
+  inset-inline: 0 auto;
+  width: var(--fui-tab-thickness);
+  height: auto;
+}
+
+/* Disabled */
+
+.fui-tab.fui-tab:disabled,
+.fui-tab.fui-tab:disabled .fui-tab__icon {
+  background-color: var(--colorTransparentBackground);
+  color: var(--colorNeutralForegroundDisabled);
+  cursor: not-allowed;
+}
+
+.fui-tab:disabled::after {
+  background-color: var(--colorNeutralForegroundDisabled);
+}
+
+@media (forced-colors: active) {
+  .fui-tab:enabled:is(:hover, :active)::before,
+  .fui-tab.fui-tab--selected:enabled::after {
+    background-color: Highlight;
+  }
+
+  .fui-tab:focus-visible {
+    outline-color: Highlight;
+  }
+
+  .fui-tab.fui-tab:disabled,
+  .fui-tab.fui-tab:disabled .fui-tab__icon {
+    color: GrayText;
+  }
+
+  .fui-tab:disabled::after {
+    background-color: GrayText;
+  }
+}

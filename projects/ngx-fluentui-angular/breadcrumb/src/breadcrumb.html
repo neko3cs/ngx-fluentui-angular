@@ -1,0 +1,10 @@
+<nav [attr.aria-label]="ariaLabel()">
+  <ol
+    [class]="'fui-breadcrumb__list fui-breadcrumb__list--' + size()"
+    role="list"
+    (focusin)="onFocusIn($event)"
+    (keydown)="onKeyDown($event)"
+  >
+    <ng-content />
+  </ol>
+</nav>

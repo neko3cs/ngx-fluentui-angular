@@ -1,0 +1,24 @@
+<ng-content />
+<ng-template
+  cdkConnectedOverlay
+  fuiOverlayTheme
+  [cdkConnectedOverlayOrigin]="origin()"
+  [cdkConnectedOverlayOpen]="open()"
+  [cdkConnectedOverlayPositions]="positions()"
+  [cdkConnectedOverlayScrollStrategy]="scrollStrategy()"
+  [cdkConnectedOverlayViewportMargin]="4"
+  [cdkConnectedOverlayPush]="true"
+  (overlayOutsideClick)="onOutsideClick($event)"
+  (detach)="open.set(false)"
+>
+  <div
+    #surface
+    class="fui-menu-popover"
+    role="presentation"
+    (focusin)="hadFocus = true"
+    (keydown)="onSurfaceKeyDown($event)"
+    (mouseenter)="keepOpen()"
+  >
+    <ng-container [ngTemplateOutlet]="content()?.template ?? null" />
+  </div>
+</ng-template>
