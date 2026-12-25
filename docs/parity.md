@@ -13,7 +13,7 @@
 | Planned (Phase 3) | `v0.3.0` 以降で実装予定 |
 | Out of Scope | 実装しない |
 
-npm に公開済みなのは `v0.1.1` 時点の `/theme`・`/button`（`FuiButton`）・`/field`・`/input`・`/checkbox`・`/dropdown`（単一選択）です。それ以外の Implemented / Partial は `v0.2.0` で公開します。
+`v0.1.1` の UI は `/theme`・`/button`（`FuiButton`）・`/field`・`/input`・`/checkbox`・`/dropdown`（単一選択）です。`v0.2.0` ではこれらを拡張し、下表の Implemented / Partial の範囲に対応します。
 
 パッケージ名の `@fluentui/`、エントリーポイントの `@neko3cs/ngx-fluentui-angular` は省略しています。
 

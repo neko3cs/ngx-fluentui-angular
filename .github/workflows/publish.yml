@@ -46,7 +46,7 @@ jobs:
       - name: Verify versions
         run: |
           PACKAGE_VERSION=$(node -p "require('./dist/ngx-fluentui-angular/package.json').version")
-          FUI_VERSION=$(node --input-type=module -e "import { FUI_VERSION } from './dist/ngx-fluentui-angular/fesm2022/neko3cs-ngx-fluentui-angular-core.mjs'; console.log(FUI_VERSION)")
+          FUI_VERSION=$(node --import @angular/compiler --input-type=module -e "import { FUI_VERSION } from './dist/ngx-fluentui-angular/fesm2022/neko3cs-ngx-fluentui-angular-core.mjs'; console.log(FUI_VERSION)")
           echo "package.json: $PACKAGE_VERSION / FUI_VERSION: $FUI_VERSION / ref: $GITHUB_REF"
           if [ "$FUI_VERSION" != "$PACKAGE_VERSION" ]; then
             echo "::error::FUI_VERSION does not match the package.json version."

@@ -1,6 +1,6 @@
 {
   "name": "@neko3cs/ngx-fluentui-angular",
-  "version": "0.1.1",
+  "version": "0.2.0",
   "description": "Unofficial Angular-native Fluent 2 UI component library tracking @fluentui/react-components v9 (Light DOM, Zoneless, Signal Forms, SSR).",
   "keywords": [
     "angular",
