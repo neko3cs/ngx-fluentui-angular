@@ -1,0 +1,34 @@
+@if (presenceOnly()) {
+  <fui-presence-badge
+    class="fui-persona__media"
+    [status]="presence() ?? 'unknown'"
+    [outOfOffice]="outOfOffice()"
+    [size]="presenceSize()"
+  />
+} @else {
+  <fui-avatar
+    class="fui-persona__media"
+    [aria-label]="avatarLabel()"
+    [name]="name()"
+    [image]="image()"
+    [color]="avatarColor()"
+    [shape]="avatarShape()"
+    [size]="avatarSize()"
+    [presence]="presence()"
+    [outOfOffice]="outOfOffice()"
+  />
+}
+<span class="fui-persona__text">
+  @if (primaryText() ?? name(); as text) {
+    <span class="fui-persona__primary">{{ text }}</span>
+  }
+  @if (secondaryText()) {
+    <span class="fui-persona__secondary">{{ secondaryText() }}</span>
+  }
+  @if (tertiaryText()) {
+    <span class="fui-persona__secondary">{{ tertiaryText() }}</span>
+  }
+  @if (quaternaryText()) {
+    <span class="fui-persona__secondary">{{ quaternaryText() }}</span>
+  }
+</span>

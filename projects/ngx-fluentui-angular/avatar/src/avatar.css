@@ -1,0 +1,183 @@
+/* Fluent 2 Avatar styles based on @fluentui/react-components v9 & @fluentui/tokens */
+
+.fui-avatar {
+  position: relative;
+  display: inline-block;
+  flex-shrink: 0;
+  width: var(--fui-avatar-size);
+  height: var(--fui-avatar-size);
+  border-radius: var(--fui-avatar-radius);
+  font-family: var(--fontFamilyBase);
+  font-size: var(--fui-avatar-font-size);
+  font-weight: var(--fontWeightSemibold);
+  vertical-align: middle;
+}
+
+.fui-avatar__content {
+  position: absolute;
+  inset: 0;
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: var(--strokeWidthThin) solid var(--colorTransparentStroke);
+  border-radius: inherit;
+  background-color: var(--fui-avatar-background);
+  color: var(--fui-avatar-foreground);
+  line-height: 1;
+  user-select: none;
+}
+
+.fui-avatar__image {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border-radius: inherit;
+  object-fit: cover;
+}
+
+.fui-avatar__icon {
+  display: flex;
+  font-size: var(--fui-avatar-icon-size);
+}
+
+.fui-avatar__icon > svg {
+  width: 1em;
+  height: 1em;
+}
+
+/* The outline separates the badge from the avatar. */
+.fui-avatar__badge {
+  position: absolute;
+  inset-inline-end: 0;
+  bottom: 0;
+  outline: var(--strokeWidthThin) solid var(--colorNeutralBackground1);
+}
+
+.fui-avatar__badge:is(.fui-presence-badge--large, .fui-presence-badge--extra-large) {
+  outline-width: var(--strokeWidthThick);
+}
+
+/* Active / inactive */
+
+.fui-avatar:is(.fui-avatar--active, .fui-avatar--inactive) {
+  transition:
+    transform var(--durationUltraSlow) var(--curveEasyEaseMax),
+    opacity var(--durationFaster) var(--curveLinear);
+}
+
+.fui-avatar:is(.fui-avatar--ring, .fui-avatar--shadow)::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  transition:
+    inset var(--durationUltraSlow) var(--curveEasyEaseMax),
+    opacity var(--durationSlower) var(--curveLinear);
+}
+
+.fui-avatar--ring::before {
+  border: var(--fui-avatar-ring-width) solid var(--fui-avatar-ring-color);
+}
+
+.fui-avatar--shadow::before {
+  box-shadow: var(--fui-avatar-shadow);
+}
+
+.fui-avatar--active.fui-avatar--ring::before {
+  inset: calc(-2 * var(--fui-avatar-ring-width));
+}
+
+.fui-avatar--inactive {
+  transform: scale(0.875);
+  opacity: 0.8;
+}
+
+.fui-avatar--inactive::before {
+  opacity: 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .fui-avatar.fui-avatar,
+  .fui-avatar.fui-avatar::before {
+    transition-duration: 0.01ms;
+  }
+}
+
+/* Group */
+
+.fui-avatar-group {
+  position: relative;
+  display: inline-flex;
+}
+
+.fui-avatar-group-item {
+  position: relative;
+  display: inline-flex;
+  flex-shrink: 0;
+  align-items: center;
+}
+
+.fui-avatar-group:is(.fui-avatar-group--spread, .fui-avatar-group--stack)
+  .fui-avatar-group-item:not(:first-child) {
+  margin-inline-start: var(--fui-avatar-group-gap);
+}
+
+.fui-avatar-group--stack .fui-avatar-group-item {
+  border-radius: var(--borderRadiusCircular);
+  box-shadow: 0 0 0 var(--fui-avatar-group-divider) var(--colorNeutralBackground2);
+}
+
+.fui-avatar-group--pie {
+  width: var(--fui-avatar-group-size);
+  height: var(--fui-avatar-group-size);
+  clip-path: circle(50%);
+  background-color: var(--colorTransparentStroke);
+}
+
+.fui-avatar-group--pie .fui-avatar-group-item {
+  position: absolute;
+  top: 0;
+  left: 0;
+}
+
+.fui-avatar-group--pie .fui-avatar {
+  border-radius: 0;
+}
+
+/* Each half shows the middle of its avatar, so that the initials stay centered. */
+.fui-avatar-group--pie .fui-avatar-group-item:first-child:not(:last-child) {
+  left: -25%;
+  clip-path: inset(0 calc(25% + var(--fui-avatar-group-divider) / 2) 0 25%);
+}
+
+.fui-avatar-group--pie .fui-avatar-group-item:nth-child(2):last-child {
+  left: 25%;
+  clip-path: inset(0 25% 0 calc(25% + var(--fui-avatar-group-divider) / 2));
+}
+
+.fui-avatar-group--pie .fui-avatar-group-item:nth-child(2):not(:last-child) {
+  left: 50%;
+  clip-path: inset(0 0 var(--fui-avatar-group-divider) var(--fui-avatar-group-divider));
+  transform: scale(0.5);
+  transform-origin: 0 0;
+}
+
+.fui-avatar-group--pie .fui-avatar-group-item:nth-child(3) {
+  top: 50%;
+  left: 50%;
+  clip-path: inset(var(--fui-avatar-group-divider) 0 0 var(--fui-avatar-group-divider));
+  transform: scale(0.5);
+  transform-origin: 0 0;
+}
+
+.fui-avatar-group--pie .fui-avatar-group-item:nth-child(n + 4) {
+  display: none;
+}
+
+@media (forced-colors: active) {
+  .fui-avatar-group--pie {
+    background-color: CanvasText;
+  }
+}

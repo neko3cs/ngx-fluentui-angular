@@ -1,0 +1,54 @@
+/* Fluent 2 Image styles based on @fluentui/react-components v9 & @fluentui/tokens */
+
+.fui-image {
+  box-sizing: border-box;
+  display: inline-block;
+  border-color: var(--colorNeutralStroke1);
+  border-radius: var(--borderRadiusNone);
+}
+
+.fui-image--rounded {
+  border-radius: var(--borderRadiusMedium);
+}
+
+.fui-image--circular {
+  border-radius: var(--borderRadiusCircular);
+}
+
+.fui-image--bordered {
+  border-style: solid;
+  border-width: var(--strokeWidthThin);
+}
+
+.fui-image--shadow {
+  box-shadow: var(--shadow4);
+}
+
+.fui-image--block {
+  width: 100%;
+}
+
+.fui-image:is(.fui-image--fit-center, .fui-image--fit-contain, .fui-image--fit-cover) {
+  width: 100%;
+  height: 100%;
+  object-position: center;
+}
+
+.fui-image--fit-none {
+  width: 100%;
+  height: 100%;
+  object-fit: none;
+  object-position: left top;
+}
+
+.fui-image--fit-center {
+  object-fit: none;
+}
+
+.fui-image--fit-contain {
+  object-fit: contain;
+}
+
+.fui-image--fit-cover {
+  object-fit: cover;
+}

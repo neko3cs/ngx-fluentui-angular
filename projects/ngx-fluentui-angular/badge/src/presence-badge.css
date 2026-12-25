@@ -1,0 +1,81 @@
+/* Fluent 2 PresenceBadge styles based on @fluentui/react-components v9 & @fluentui/tokens */
+
+.fui-presence-badge {
+  box-sizing: border-box;
+  display: inline-flex;
+  flex-shrink: 0;
+  width: 16px;
+  height: 16px;
+  border-radius: var(--borderRadiusCircular);
+  background-color: var(--colorNeutralBackground1);
+  color: var(--colorNeutralForeground3);
+}
+
+.fui-presence-badge__icon {
+  width: 100%;
+  height: 100%;
+}
+
+.fui-presence-badge__glyph--on-disc {
+  color: var(--colorNeutralBackground1);
+}
+
+/* Sizes */
+
+.fui-presence-badge--tiny {
+  width: 6px;
+  height: 6px;
+}
+
+.fui-presence-badge--tiny .fui-presence-badge__glyph {
+  display: none;
+}
+
+.fui-presence-badge--extra-small {
+  width: 10px;
+  height: 10px;
+}
+
+.fui-presence-badge--small {
+  width: 12px;
+  height: 12px;
+}
+
+.fui-presence-badge--large {
+  width: 20px;
+  height: 20px;
+}
+
+.fui-presence-badge--extra-large {
+  width: 28px;
+  height: 28px;
+}
+
+/* Statuses */
+
+.fui-presence-badge--available {
+  color: var(--colorPaletteLightGreenForeground3);
+}
+
+.fui-presence-badge--away {
+  color: var(--colorPaletteMarigoldBackground3);
+}
+
+.fui-presence-badge--busy {
+  color: var(--colorPaletteRedBackground3);
+}
+
+.fui-presence-badge--out-of-office {
+  color: var(--colorPaletteBerryForeground3);
+}
+
+@media (forced-colors: active) {
+  .fui-presence-badge {
+    background-color: Canvas;
+    color: CanvasText;
+  }
+
+  .fui-presence-badge__glyph--on-disc {
+    color: Canvas;
+  }
+}

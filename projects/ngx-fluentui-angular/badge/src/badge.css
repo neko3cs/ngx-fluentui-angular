@@ -1,0 +1,294 @@
+/* Fluent 2 Badge / CounterBadge styles based on @fluentui/react-components v9 & @fluentui/tokens */
+
+.fui-badge {
+  position: relative;
+  box-sizing: border-box;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 20px;
+  height: 20px;
+  padding: 0 calc(var(--spacingHorizontalXS) + var(--spacingHorizontalXXS));
+  border-color: var(--colorTransparentStroke);
+  border-radius: var(--borderRadiusCircular);
+  font-family: var(--fontFamilyBase);
+  font-size: var(--fontSizeBase200);
+  font-weight: var(--fontWeightSemibold);
+  line-height: var(--lineHeightBase200);
+}
+
+.fui-badge::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border: var(--strokeWidthThin) solid;
+  border-color: inherit;
+  border-radius: inherit;
+}
+
+.fui-badge[hidden] {
+  display: none;
+}
+
+/* Shapes */
+
+.fui-badge--square {
+  border-radius: var(--borderRadiusNone);
+}
+
+.fui-badge--rounded {
+  border-radius: var(--borderRadiusMedium);
+}
+
+.fui-badge--rounded:is(.fui-badge--small, .fui-badge--extra-small, .fui-badge--tiny) {
+  border-radius: var(--borderRadiusSmall);
+}
+
+/* Sizes */
+
+.fui-badge--tiny {
+  width: 6px;
+  min-width: 0;
+  height: 6px;
+  padding: 0;
+  font-size: 4px;
+  line-height: 4px;
+}
+
+.fui-badge--extra-small {
+  width: 10px;
+  min-width: 0;
+  height: 10px;
+  padding: 0;
+  font-size: 6px;
+  line-height: 6px;
+}
+
+.fui-badge--small {
+  min-width: 16px;
+  height: 16px;
+  padding: 0 calc(var(--spacingHorizontalXXS) + var(--spacingHorizontalXXS));
+  font-size: var(--fontSizeBase100);
+  line-height: var(--lineHeightBase100);
+}
+
+.fui-badge--large {
+  min-width: 24px;
+  height: 24px;
+}
+
+.fui-badge--extra-large {
+  min-width: 32px;
+  height: 32px;
+  padding: 0 calc(var(--spacingHorizontalSNudge) + var(--spacingHorizontalXXS));
+}
+
+.fui-badge.fui-badge--dot {
+  width: 6px;
+  min-width: 0;
+  height: 6px;
+  padding: 0;
+}
+
+/* Icon */
+
+.fui-badge__icon {
+  display: flex;
+  margin: 0 calc(-1 * var(--spacingHorizontalXXS));
+  font-size: 12px;
+  line-height: 1;
+}
+
+.fui-badge__icon:empty {
+  display: none;
+}
+
+.fui-badge__icon > svg {
+  width: 1em;
+  height: 1em;
+}
+
+.fui-badge--icon-after .fui-badge__icon {
+  order: 1;
+}
+
+.fui-badge--tiny .fui-badge__icon {
+  font-size: 6px;
+}
+
+.fui-badge--extra-small .fui-badge__icon {
+  font-size: 10px;
+}
+
+.fui-badge--large .fui-badge__icon {
+  font-size: 16px;
+}
+
+.fui-badge--extra-large .fui-badge__icon {
+  font-size: 20px;
+}
+
+/* Appearances */
+
+.fui-badge--ghost::after {
+  display: none;
+}
+
+.fui-badge--outline {
+  border-color: currentColor;
+}
+
+.fui-badge--filled-brand {
+  background-color: var(--colorBrandBackground);
+  color: var(--colorNeutralForegroundOnBrand);
+}
+
+.fui-badge--filled-danger {
+  background-color: var(--colorPaletteRedBackground3);
+  color: var(--colorNeutralForegroundOnBrand);
+}
+
+.fui-badge--filled-important {
+  background-color: var(--colorNeutralForeground1);
+  color: var(--colorNeutralBackground1);
+}
+
+.fui-badge--filled-informative {
+  background-color: var(--colorNeutralBackground5);
+  color: var(--colorNeutralForeground3);
+}
+
+.fui-badge--filled-severe {
+  background-color: var(--colorPaletteDarkOrangeBackground3);
+  color: var(--colorNeutralForegroundOnBrand);
+}
+
+.fui-badge--filled-subtle {
+  background-color: var(--colorNeutralBackground1);
+  color: var(--colorNeutralForeground1);
+}
+
+.fui-badge--filled-success {
+  background-color: var(--colorPaletteGreenBackground3);
+  color: var(--colorNeutralForegroundOnBrand);
+}
+
+.fui-badge--filled-warning {
+  background-color: var(--colorPaletteYellowBackground3);
+  color: var(--colorNeutralForeground1Static);
+}
+
+.fui-badge--ghost-brand {
+  color: var(--colorBrandForeground1);
+}
+
+.fui-badge--ghost-danger {
+  color: var(--colorPaletteRedForeground3);
+}
+
+.fui-badge--ghost-important {
+  color: var(--colorNeutralForeground1);
+}
+
+.fui-badge--ghost-informative {
+  color: var(--colorNeutralForeground3);
+}
+
+.fui-badge--ghost-severe {
+  color: var(--colorPaletteDarkOrangeForeground3);
+}
+
+.fui-badge--ghost-subtle {
+  color: var(--colorNeutralForegroundStaticInverted);
+}
+
+.fui-badge--ghost-success {
+  color: var(--colorPaletteGreenForeground3);
+}
+
+.fui-badge--ghost-warning {
+  color: var(--colorPaletteYellowForeground2);
+}
+
+.fui-badge--outline-brand {
+  color: var(--colorBrandForeground1);
+}
+
+.fui-badge--outline-danger {
+  border-color: var(--colorPaletteRedBorder2);
+  color: var(--colorPaletteRedForeground3);
+}
+
+.fui-badge--outline-important {
+  border-color: var(--colorNeutralStrokeAccessible);
+  color: var(--colorNeutralForeground3);
+}
+
+.fui-badge--outline-informative {
+  border-color: var(--colorNeutralStroke2);
+  color: var(--colorNeutralForeground3);
+}
+
+.fui-badge--outline-severe {
+  color: var(--colorPaletteDarkOrangeForeground3);
+}
+
+.fui-badge--outline-subtle {
+  color: var(--colorNeutralForegroundStaticInverted);
+}
+
+.fui-badge--outline-success {
+  border-color: var(--colorPaletteGreenBorder2);
+  color: var(--colorPaletteGreenForeground3);
+}
+
+.fui-badge--outline-warning {
+  color: var(--colorPaletteYellowForeground2);
+}
+
+.fui-badge--tint-brand {
+  border-color: var(--colorBrandStroke2);
+  background-color: var(--colorBrandBackground2);
+  color: var(--colorBrandForeground2);
+}
+
+.fui-badge--tint-danger {
+  border-color: var(--colorPaletteRedBorder1);
+  background-color: var(--colorPaletteRedBackground1);
+  color: var(--colorPaletteRedForeground1);
+}
+
+.fui-badge--tint-important {
+  background-color: var(--colorNeutralForeground3);
+  color: var(--colorNeutralBackground1);
+}
+
+.fui-badge--tint-informative {
+  border-color: var(--colorNeutralStroke2);
+  background-color: var(--colorNeutralBackground4);
+  color: var(--colorNeutralForeground3);
+}
+
+.fui-badge--tint-severe {
+  border-color: var(--colorPaletteDarkOrangeBorder1);
+  background-color: var(--colorPaletteDarkOrangeBackground1);
+  color: var(--colorPaletteDarkOrangeForeground1);
+}
+
+.fui-badge--tint-subtle {
+  border-color: var(--colorNeutralStroke2);
+  background-color: var(--colorNeutralBackground1);
+  color: var(--colorNeutralForeground3);
+}
+
+.fui-badge--tint-success {
+  border-color: var(--colorPaletteGreenBorder1);
+  background-color: var(--colorPaletteGreenBackground1);
+  color: var(--colorPaletteGreenForeground1);
+}
+
+.fui-badge--tint-warning {
+  border-color: var(--colorPaletteYellowBorder1);
+  background-color: var(--colorPaletteYellowBackground1);
+  color: var(--colorPaletteYellowForeground1);
+}

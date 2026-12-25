@@ -2,6 +2,8 @@
  * Public API Surface of @neko3cs/ngx-fluentui-angular
  */
 
+export * from '@neko3cs/ngx-fluentui-angular/avatar';
+export * from '@neko3cs/ngx-fluentui-angular/badge';
 export * from '@neko3cs/ngx-fluentui-angular/button';
 export * from '@neko3cs/ngx-fluentui-angular/checkbox';
 export * from '@neko3cs/ngx-fluentui-angular/combobox';
@@ -9,9 +11,11 @@ export * from '@neko3cs/ngx-fluentui-angular/core';
 export * from '@neko3cs/ngx-fluentui-angular/divider';
 export * from '@neko3cs/ngx-fluentui-angular/dropdown';
 export * from '@neko3cs/ngx-fluentui-angular/field';
+export * from '@neko3cs/ngx-fluentui-angular/image';
 export * from '@neko3cs/ngx-fluentui-angular/input';
 export * from '@neko3cs/ngx-fluentui-angular/label';
 export * from '@neko3cs/ngx-fluentui-angular/link';
+export * from '@neko3cs/ngx-fluentui-angular/persona';
 export * from '@neko3cs/ngx-fluentui-angular/radio';
 export * from '@neko3cs/ngx-fluentui-angular/select';
 export * from '@neko3cs/ngx-fluentui-angular/slider';
