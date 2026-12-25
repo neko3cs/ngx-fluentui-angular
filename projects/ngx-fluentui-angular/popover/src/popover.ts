@@ -33,6 +33,7 @@ import {
   type FuiPositioning,
   FuiRestoreTargets,
   getConnectedPositions,
+  injectPopupLocation,
   placeArrow,
 } from '@neko3cs/ngx-fluentui-angular/core';
 import {
@@ -121,7 +122,17 @@ export class FuiPopover implements FluentOverlayParent {
   /** Element to position the popover at. Defaults to the trigger. */
   readonly target = input<HTMLElement | ElementRef<HTMLElement> | undefined>(undefined);
 
-  /** Shows an arrow pointing to the target. */
+  /** Places the popover over the target instead of next to it. */
+  readonly coverTarget = input(false, { transform: booleanAttribute });
+
+  /**
+   * Renders the surface inside this element instead of under `<body>`, so that it directly follows
+   * the trigger in the DOM. It is read when the popover opens for the first time, and has no effect
+   * in browsers without the Popover API.
+   */
+  readonly inline = input(false, { transform: booleanAttribute });
+
+  /** Shows an arrow pointing to the target. Ignored with `coverTarget`. */
   readonly withArrow = input(false, { transform: booleanAttribute });
 
   /** Keeps the focus in the surface and exposes it as a modal dialog. */
@@ -151,11 +162,14 @@ export class FuiPopover implements FluentOverlayParent {
     const element = target instanceof ElementRef ? target.nativeElement : target;
     return this.contextPoint() ?? element ?? this.trigger()?.element ?? this.hostElement;
   });
+  protected readonly location = injectPopupLocation(this.inline);
+  protected readonly showArrow = computed(() => this.withArrow() && !this.coverTarget());
   protected readonly positions = computed(() =>
     getConnectedPositions(
       this.positioning(),
-      this.withArrow() ? (this.size() === 'small' ? 6 : 8) : 0,
+      this.showArrow() ? (this.size() === 'small' ? 6 : 8) : 0,
       this.directionality.valueSignal() === 'rtl',
+      this.coverTarget(),
     ),
   );
   private readonly connected = viewChild(CdkConnectedOverlay);
@@ -232,7 +246,7 @@ export class FuiPopover implements FluentOverlayParent {
     if (event.key === 'Escape') {
       this.closeWithEscape(event);
     } else if (event.key === 'Tab' && !event.shiftKey) {
-      // The surface is rendered at the end of the document, so continue with it explicitly.
+      // The surface may be rendered at the end of the document, so continue with it explicitly.
       const first = this.tabbableElements()[0];
       if (first) {
         event.preventDefault();
@@ -291,8 +305,11 @@ export class FuiPopover implements FluentOverlayParent {
         event.preventDefault();
         trigger?.focus();
       } else if (!event.shiftKey && (event.target === tabbable.at(-1) || tabbable.length === 0)) {
-        // Not prevented: the browser continues with the element after the trigger.
-        trigger?.focus();
+        // Not prevented: the browser continues with the element after the trigger, or after the
+        // surface if it is in the same place.
+        if (!this.isInline()) {
+          trigger?.focus();
+        }
         this.open.set(false);
       }
     }
@@ -314,6 +331,11 @@ export class FuiPopover implements FluentOverlayParent {
           : { left: origin.x, top: origin.y, width: 0, height: 0 };
       placeArrow(surface, rect, connectionPair);
     }
+  }
+
+  /** Whether the surface is actually rendered inside this element. */
+  private isInline(): boolean {
+    return this.hostElement.contains(this.surface()?.nativeElement ?? null);
   }
 
   private closeWithEscape(event: KeyboardEvent): void {

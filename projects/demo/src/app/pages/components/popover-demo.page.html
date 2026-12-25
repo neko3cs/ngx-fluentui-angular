@@ -48,6 +48,16 @@
       <button fuiButton type="button" fuiPopoverTrigger>openOnContext (right-click)</button>
       <ng-template fuiPopoverSurface aria-label="Context">Opened at the pointer</ng-template>
     </fui-popover>
+    <fui-popover inline>
+      <button fuiButton type="button" fuiPopoverTrigger>inline</button>
+      <ng-template fuiPopoverSurface aria-label="Inline"
+        ><button fuiButton type="button">Next to the trigger in the DOM</button></ng-template
+      >
+    </fui-popover>
+    <fui-popover coverTarget positioning="below-start">
+      <button fuiButton type="button" fuiPopoverTrigger>coverTarget</button>
+      <ng-template fuiPopoverSurface aria-label="Covering">Covers the trigger</ng-template>
+    </fui-popover>
   </div>
 
   <h3>Subtree theme &amp; RTL</h3>

@@ -55,3 +55,18 @@
   text-align: start;
   vertical-align: middle;
 }
+
+/* Space around the trigger for popovers on every side. */
+.sb-popover {
+  display: flex;
+  justify-content: center;
+  gap: 4px;
+  padding: 120px 0;
+}
+
+.sb-popover-matrix {
+  display: grid;
+  grid-template-columns: repeat(3, max-content);
+  gap: 88px 48px;
+  padding-top: 72px;
+}

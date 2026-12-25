@@ -1,9 +1,4 @@
-import {
-  CDK_CONNECTED_OVERLAY_DEFAULT_CONFIG,
-  type ConnectedPosition,
-  type FlexibleOverlayPopoverLocation,
-  OVERLAY_DEFAULT_CONFIG,
-} from '@angular/cdk/overlay';
+import type { ConnectedPosition } from '@angular/cdk/overlay';
 import {
   Directive,
   ElementRef,
@@ -16,6 +11,7 @@ import {
   signal,
   untracked,
 } from '@angular/core';
+import { injectPopupLocation } from '@neko3cs/ngx-fluentui-angular/core';
 import { FuiListboxBase, type FuiListboxValue } from './listbox-base';
 import type { FuiOption } from './option';
 
@@ -41,11 +37,6 @@ const PAGE_SIZE = 10;
 export abstract class FuiListboxControlBase<T extends FuiListboxValue> extends FuiListboxBase<T> {
   private readonly hostElement = inject<ElementRef<HTMLElement>>(ElementRef).nativeElement;
 
-  // `cdkConnectedOverlayUsePopover` has to be bound for `inlinePopup`, which discards the app's defaults.
-  private readonly defaultPopupLocation: FlexibleOverlayPopoverLocation | null =
-    inject(CDK_CONNECTED_OVERLAY_DEFAULT_CONFIG, { optional: true })?.usePopover ??
-    (inject(OVERLAY_DEFAULT_CONFIG, { optional: true })?.usePopover === false ? null : 'global');
-
   /** Visual appearance. Defaults to `'outline'`. */
   readonly appearance = input<FuiDropdownAppearance>('outline');
 
@@ -68,9 +59,7 @@ export abstract class FuiListboxControlBase<T extends FuiListboxValue> extends F
    */
   readonly inlinePopup = input(false, { transform: booleanAttribute });
 
-  protected readonly popupLocation = computed<FlexibleOverlayPopoverLocation | null>(() =>
-    this.inlinePopup() ? { type: 'parent', element: this.hostElement } : this.defaultPopupLocation,
-  );
+  protected readonly popupLocation = injectPopupLocation(this.inlinePopup);
 
   protected readonly showClear = computed(
     () =>

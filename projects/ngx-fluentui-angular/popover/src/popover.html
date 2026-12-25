@@ -8,6 +8,7 @@
   [cdkConnectedOverlayScrollStrategy]="scrollStrategy()"
   [cdkConnectedOverlayViewportMargin]="4"
   [cdkConnectedOverlayPush]="true"
+  [cdkConnectedOverlayUsePopover]="location()"
   (positionChange)="onPositionChange($event)"
   [cdkConnectedOverlayDisableClose]="true"
   (overlayKeydown)="$event.key === 'Escape' && onSurfaceKeyDown($event)"
@@ -29,7 +30,7 @@
     (mouseenter)="onMouseEnter()"
     (mouseleave)="onMouseLeave()"
   >
-    @if (withArrow()) {
+    @if (showArrow()) {
       <span class="fui-arrow"></span>
     }
     <ng-container [ngTemplateOutlet]="content()?.template ?? null" />

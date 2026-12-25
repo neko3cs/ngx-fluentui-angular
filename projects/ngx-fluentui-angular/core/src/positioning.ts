@@ -27,7 +27,20 @@ const FALLBACKS: Record<Side, readonly Side[]> = {
 /** Smallest distance in pixels between the arrow and the corners of the surface. */
 const ARROW_PADDING = 12;
 
-function toPosition(side: Side, align: string, offset: number, isRtl: boolean): ConnectedPosition {
+function toPosition(
+  side: Side,
+  align: string,
+  offset: number,
+  isRtl: boolean,
+  coverTarget: boolean,
+): ConnectedPosition {
+  if (coverTarget) {
+    // The far edges of the overlay and target meet, instead of the near ones.
+    const position = toPosition(side, align, 0, isRtl, false);
+    return side === 'above' || side === 'below'
+      ? { ...position, originY: position.overlayY }
+      : { ...position, originX: position.overlayX };
+  }
   if (side === 'above' || side === 'below') {
     const x = align === 'start' || align === 'end' ? align : 'center';
     return side === 'above'
@@ -42,14 +55,19 @@ function toPosition(side: Side, align: string, offset: number, isRtl: boolean): 
     : { originX: 'end', originY: y, overlayX: 'start', overlayY: y, offsetX };
 }
 
-/** Preferred position for `positioning`, followed by the ones to flip to. @internal */
+/**
+ * Preferred position for `positioning`, followed by the ones to flip to. With `coverTarget`, the
+ * overlay extends over the target from there, without an `offset`.
+ * @internal
+ */
 export function getConnectedPositions(
   positioning: FuiPositioning,
   offset: number,
   isRtl: boolean,
+  coverTarget = false,
 ): ConnectedPosition[] {
   const [side, align = ''] = positioning.split('-') as [Side, string?];
-  return [side, ...FALLBACKS[side]].map((s) => toPosition(s, align, offset, isRtl));
+  return [side, ...FALLBACKS[side]].map((s) => toPosition(s, align, offset, isRtl, coverTarget));
 }
 
 /** Points the `.fui-arrow` in `surface` at the center of `target`. @internal */

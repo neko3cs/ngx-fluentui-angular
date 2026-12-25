@@ -24,6 +24,8 @@ describe('FuiPopover', () => {
           appearance="brand"
           size="small"
           withArrow
+          [inline]="inline()"
+          [coverTarget]="coverTarget()"
           [trapFocus]="trapFocus()"
           [openOnHover]="openOnHover()"
           [openOnContext]="openOnContext()"
@@ -40,13 +42,15 @@ describe('FuiPopover', () => {
   class HostComponent {
     readonly theme = webDarkTheme;
     readonly open = signal(false);
+    readonly inline = signal(false);
+    readonly coverTarget = signal(false);
     readonly trapFocus = signal(false);
     readonly openOnHover = signal(false);
     readonly openOnContext = signal(false);
   }
 
   async function setup(
-    state: Partial<Record<'trapFocus' | 'openOnHover' | 'openOnContext', true>>,
+    state: Partial<Record<'inline' | 'trapFocus' | 'openOnHover' | 'openOnContext', true>>,
   ) {
     // JSDOM has no layout, so the CDK would consider every element invisible.
     vi.spyOn(TestBed.inject(InteractivityChecker), 'isVisible').mockReturnValue(true);
@@ -382,6 +386,78 @@ describe('FuiPopover', () => {
     fixture.componentInstance.open.set(false);
     await fixture.whenStable();
     expect(surface()).toBeNull();
+  });
+
+  it('hides the arrow with coverTarget', async () => {
+    const { fixture, host, click, trigger } = await setup({});
+    host.coverTarget.set(true);
+    await click(trigger);
+    expect(surface()!.querySelector('.fui-arrow')).toBeNull();
+    host.coverTarget.set(false);
+    await fixture.whenStable();
+    expect(surface()!.querySelector('.fui-arrow')).not.toBeNull();
+  });
+
+  describe('inline', () => {
+    // jsdom has no Popover API.
+    beforeEach(() => {
+      HTMLElement.prototype.showPopover = () => {};
+    });
+    afterEach(() => {
+      delete (HTMLElement.prototype as Partial<HTMLElement>).showPopover;
+    });
+
+    it('renders the surface after the trigger, with the theme and dir', async () => {
+      const { get, click, trigger } = await setup({ inline: true });
+      await click(trigger);
+      expect(trigger.closest('fui-popover')!.contains(surface())).toBe(true);
+      expect(
+        trigger.compareDocumentPosition(surface()!) & Node.DOCUMENT_POSITION_FOLLOWING,
+      ).toBeTruthy();
+      expect(surface()!.closest('.cdk-overlay-pane')!.getAttribute('dir')).toBe('rtl');
+      expect(document.activeElement).toBe(get('one'));
+    });
+
+    it('closes with Escape and outside clicks, but not with clicks inside', async () => {
+      const { fixture, host, get, click, trigger } = await setup({ inline: true });
+      await click(trigger);
+      await click(get('one'));
+      expect(host.open()).toBe(true);
+      expect(press(get('one'), 'Escape').defaultPrevented).toBe(true);
+      await fixture.whenStable();
+      expect(surface()).toBeNull();
+      expect(document.activeElement).toBe(trigger);
+
+      await click(trigger);
+      await click(get('before'));
+      expect(host.open()).toBe(false);
+    });
+
+    it('leaves the tab order after the surface to the browser', async () => {
+      const { fixture, host, get, click, trigger } = await setup({ inline: true });
+      await click(trigger);
+      get('two').focus();
+      expect(press(get('two'), 'Tab').defaultPrevented).toBe(false);
+      // The browser moves on from here, not from the trigger that the surface follows.
+      expect(document.activeElement).toBe(get('two'));
+      get('before').focus();
+      await fixture.whenStable();
+      expect(host.open()).toBe(false);
+      expect(document.activeElement).toBe(get('before'));
+    });
+
+    it('keeps the focus in the surface with trapFocus', async () => {
+      const { get, click, trigger } = await setup({ inline: true, trapFocus: true });
+      await click(trigger);
+      expect(surface()!.getAttribute('aria-modal')).toBe('true');
+      const [start, end] = document.querySelectorAll<HTMLElement>('.cdk-focus-trap-anchor');
+      end.focus();
+      expect(document.activeElement).toBe(get('one'));
+      start.focus();
+      expect(document.activeElement).toBe(get('two'));
+      await click(trigger);
+      expect(document.activeElement).toBe(trigger);
+    });
   });
 
   it('propagates the subtree theme and dir', async () => {
