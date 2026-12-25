@@ -150,6 +150,20 @@ describe('FuiDropdown', () => {
       }
     });
 
+    it('sizes the popup to the host, including its border', async () => {
+      const { fixture, el, btn, host } = await setup();
+      try {
+        host.getBoundingClientRect = () => new DOMRect(10, 20, 250, 32);
+        btn.getBoundingClientRect = () => new DOMRect(11, 21, 248, 30);
+        btn.click();
+        await fixture.whenStable();
+        const pane = document.querySelector<HTMLElement>('.cdk-overlay-pane')!;
+        expect(pane.style.width).toBe('250px');
+      } finally {
+        el.remove();
+      }
+    });
+
     it('opens on click, selects an option, closes and returns focus to the trigger', async () => {
       const { fixture, el, btn } = await setup();
       try {

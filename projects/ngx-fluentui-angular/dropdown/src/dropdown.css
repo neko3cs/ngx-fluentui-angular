@@ -5,7 +5,7 @@
   box-sizing: border-box;
   display: inline-flex;
   align-items: stretch;
-  min-width: 160px;
+  min-width: 250px;
   min-height: 32px;
   border: var(--strokeWidthThin) solid var(--colorNeutralStroke1);
   border-bottom-color: var(--colorNeutralStrokeAccessible);
@@ -59,6 +59,7 @@
   box-sizing: border-box;
   margin: 0;
   padding: 0 var(--spacingHorizontalMNudge);
+  padding-inline-start: calc(var(--spacingHorizontalMNudge) + var(--spacingHorizontalXXS));
   border: none;
   outline: none;
   background: transparent;
@@ -90,8 +91,7 @@
 
 :where(.fui-dropdown--underline) {
   background-color: transparent;
-  border-color: transparent;
-  border-bottom-color: var(--colorNeutralStrokeAccessible);
+  border-width: 0 0 var(--strokeWidthThin);
   border-radius: 0;
 }
 
@@ -138,6 +138,7 @@
 
 :where(.fui-dropdown--small) .fui-dropdown__trigger {
   padding: 0 var(--spacingHorizontalSNudge);
+  padding-inline-start: calc(var(--spacingHorizontalSNudge) + var(--spacingHorizontalXXS));
 }
 
 :where(.fui-dropdown--small) .fui-dropdown__chevron {
@@ -152,11 +153,26 @@
 
 :where(.fui-dropdown--large) .fui-dropdown__trigger {
   padding: 0 var(--spacingHorizontalM);
+  padding-inline-start: calc(var(--spacingHorizontalM) + var(--spacingHorizontalSNudge));
   gap: var(--spacingHorizontalSNudge);
 }
 
 :where(.fui-dropdown--large) .fui-dropdown__chevron {
   font-size: var(--fontSizeBase600);
+}
+
+/* Without a top border, Dropdown is 1px shorter in v9, while Combobox has a fixed height. */
+
+:where(.fui-dropdown--underline:not(.fui-combobox)) {
+  min-height: 31px;
+}
+
+:where(.fui-dropdown--underline.fui-dropdown--small:not(.fui-combobox)) {
+  min-height: 23px;
+}
+
+:where(.fui-dropdown--underline.fui-dropdown--large:not(.fui-combobox)) {
+  min-height: 39px;
 }
 
 /* States */
@@ -187,7 +203,7 @@
   cursor: default;
 }
 
-/* Underline keeps top/left/right transparent; only the bottom border carries state color. */
+/* Underline only has a bottom border, which carries the state color. */
 
 :where(.fui-dropdown--underline.fui-dropdown--invalid):not(:focus-within) {
   border-color: transparent;
