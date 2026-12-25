@@ -49,7 +49,11 @@
     <button
       fuiButton
       type="button"
-      (click)="toast.dismissAllToasts(); toast.dismissAllToasts('subtree')"
+      (click)="
+        toast.dismissAllToasts();
+        toast.dismissAllToasts('subtree');
+        toast.dismissAllToasts('inline')
+      "
     >
       Dismiss all
     </button>
@@ -58,6 +62,18 @@
     Hover or focus a toast to pause its timeout. <kbd class="demo-kbd">Delete</kbd> dismisses the
     focused toast, <kbd class="demo-kbd">Esc</kbd> dismisses all.
   </p>
+
+  <h3>Inline</h3>
+  <div class="demo-nested" style="position: relative; height: 200px; overflow: hidden">
+    <button
+      fuiButton
+      type="button"
+      (click)="toast.dispatchToast('Inside of this box', { toasterId: 'inline', intent: 'info' })"
+    >
+      Show inline
+    </button>
+    <fui-toaster inline toasterId="inline" limit="2" />
+  </div>
 
   <h3>Limit &amp; subtree theme</h3>
   <fui-fluent-provider [theme]="darkTheme" dir="rtl">

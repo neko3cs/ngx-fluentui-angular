@@ -4,11 +4,12 @@ import {
   createOverlayRef,
 } from '@angular/cdk/overlay';
 import { TemplatePortal } from '@angular/cdk/portal';
-import { DOCUMENT, isPlatformBrowser } from '@angular/common';
+import { DOCUMENT, NgTemplateOutlet, isPlatformBrowser } from '@angular/common';
 import {
   ChangeDetectionStrategy,
   Component,
   DestroyRef,
+  ElementRef,
   Injector,
   PLATFORM_ID,
   type Signal,
@@ -18,10 +19,12 @@ import {
   type WritableSignal,
   booleanAttribute,
   computed,
+  effect,
   inject,
   input,
   numberAttribute,
   signal,
+  untracked,
   viewChild,
 } from '@angular/core';
 import { bindFluentOverlayTheme } from '@neko3cs/ngx-fluentui-angular/theme';
@@ -65,20 +68,24 @@ const DETACH_DELAY_MS = 500;
  * {@link FuiToastService}. Render one per application, or several with different `toasterId`s.
  *
  * Toasts are rendered in a CDK overlay with the theme and `dir` of the `<fui-fluent-provider>`
- * around the toaster. While the focus is in a toast, timeouts are paused, Delete dismisses it and
+ * around the toaster, or in place with `inline`. While the focus is in a toast, timeouts are paused, Delete dismisses it and
  * Escape dismisses all toasts.
  */
 @Component({
   selector: 'fui-toaster',
-  imports: [FuiToastContainer],
+  imports: [FuiToastContainer, NgTemplateOutlet],
   changeDetection: ChangeDetectionStrategy.OnPush,
   encapsulation: ViewEncapsulation.None,
   styleUrl: './toaster.css',
   templateUrl: './toaster.html',
-  host: { '(document:keydown)': 'onDocumentKeyDown($event)' },
+  host: {
+    '[class.fui-toaster--inline]': 'inline()',
+    '(document:keydown)': 'onDocumentKeyDown($event)',
+  },
 })
 export class FuiToaster {
   private readonly document = inject(DOCUMENT);
+  private readonly hostElement = inject<ElementRef<HTMLElement>>(ElementRef).nativeElement;
   private readonly injector = inject(Injector);
   private readonly viewContainer = inject(ViewContainerRef);
   private readonly template = viewChild.required<TemplateRef<unknown>>('toasts');
@@ -98,6 +105,12 @@ export class FuiToaster {
   /** Default position of the toasts. Defaults to `'bottom-end'`. */
   readonly position = input<FuiToastPosition>('bottom-end');
 
+  /**
+   * Renders the toasts here in the DOM instead of in an overlay. They are placed at the edges of the
+   * closest positioned ancestor, e.g. with `position: relative`, instead of the viewport.
+   */
+  readonly inline = input(false, { transform: booleanAttribute });
+
   /** Default milliseconds until a toast is dismissed. Negative values keep it open. */
   readonly timeout = input(3000, { transform: numberAttribute });
 
@@ -112,7 +125,7 @@ export class FuiToaster {
   /** Whether timeouts are paused while the window is not focused. */
   readonly pauseOnWindowBlur = input(false, { transform: booleanAttribute });
 
-  /** Distance from the edges of the viewport, for all positions or for each of them. */
+  /** Distance from the edges of the viewport (or container with `inline`), for all positions or for each of them. */
   readonly offset = input<FuiToastOffset | Partial<Record<FuiToastPosition, FuiToastOffset>>>({});
 
   /** Returns whether a key press should move the focus to the most recent toast. */
@@ -154,6 +167,16 @@ export class FuiToaster {
         }
       });
       inject(DestroyRef).onDestroy(unsubscribe);
+
+      // Moves visible toasts when `inline` changes.
+      effect(() => {
+        this.inline();
+        untracked(() => {
+          if (this.visible().length > 0) {
+            this.updateOverlay(false);
+          }
+        });
+      });
     }
     inject(DestroyRef).onDestroy(() => {
       clearTimeout(this.detachTimer);
@@ -296,20 +319,29 @@ export class FuiToaster {
   }
 
   private elementOf(toast: ToastEntry): HTMLElement | null {
-    const items = this.overlayRef?.overlayElement.querySelectorAll<HTMLElement>('[data-toast-id]');
+    const items = this.container()?.querySelectorAll<HTMLElement>('[data-toast-id]');
     return (
       Array.from(items ?? []).find((item) => item.dataset['toastId'] === toast.toastId) ?? null
     );
   }
 
   private contains(node: Node | null): boolean {
-    return this.overlayRef?.overlayElement.contains(node) ?? false;
+    return this.container()?.contains(node) ?? false;
+  }
+
+  /** Element that the lists are rendered in. */
+  private container(): HTMLElement | undefined {
+    return this.inline() ? this.hostElement : this.overlayRef?.overlayElement;
   }
 
   // --- Overlay -------------------------------------------------------------------------------
 
   private updateOverlay(added: boolean): void {
     clearTimeout(this.detachTimer);
+    if (this.inline()) {
+      this.overlayRef?.detach();
+      return;
+    }
     if (this.visible().length === 0) {
       this.detachTimer = setTimeout(() => this.overlayRef?.detach(), DETACH_DELAY_MS);
       return;

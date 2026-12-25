@@ -74,3 +74,13 @@
 .sb-menu {
   width: 260px;
 }
+
+/* Container of inline toasts. */
+.sb-toast {
+  position: relative;
+  display: flex;
+  gap: 4px;
+  align-items: start;
+  height: 400px;
+  border: 1px dashed #888;
+}
