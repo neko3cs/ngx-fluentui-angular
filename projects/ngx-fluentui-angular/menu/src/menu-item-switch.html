@@ -1,0 +1,21 @@
+@if (customIcon() || list.showsIcons()) {
+  <span class="fui-menu-item__icon"><ng-content select="[fuiMenuItemIcon]" /></span>
+}
+<span class="fui-menu-item__content">
+  <span class="fui-menu-item__text"><ng-content /></span>
+  @if (subText()) {
+    <span class="fui-menu-item__sub-text">{{ subText() }}</span>
+  }
+</span>
+<span class="fui-menu-item__secondary"
+  >{{ secondaryContent() }}<ng-content select="[fuiMenuItemSecondaryContent]"
+/></span>
+<span
+  class="fui-menu-item__switch"
+  [class.fui-menu-item__switch--checked]="checked()"
+  aria-hidden="true"
+>
+  <svg class="fui-menu-item__thumb" viewBox="0 0 20 20" fill="currentColor">
+    <path d="M10 2a8 8 0 1 0 0 16 8 8 0 0 0 0-16Z" />
+  </svg>
+</span>

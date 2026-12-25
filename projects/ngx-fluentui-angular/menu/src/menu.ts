@@ -33,11 +33,22 @@ import {
   type FuiPositioning,
   FuiRestoreTargets,
   getConnectedPositions,
+  injectPopupLocation,
 } from '@neko3cs/ngx-fluentui-angular/core';
 import { FluentOverlayTheme } from '@neko3cs/ngx-fluentui-angular/theme';
+import { FuiMenuSafeZoneArea } from './safe-zone';
+import type { Point } from './safe-zone-geometry';
 
 /** Values of the checked checkbox and radio items by their `name`. */
 export type FuiCheckedValues = Readonly<Record<string, readonly string[]>>;
+
+/** Enables the safe zone of {@link FuiMenu}, optionally with another `timeout` in milliseconds. */
+export type FuiMenuSafeZone = boolean | { readonly timeout?: number };
+
+const DEFAULT_SAFE_ZONE_TIMEOUT = 300;
+
+/** Dispatched on the item under the pointer when the safe zone of another item is removed. */
+const SAFE_ZONE_TIMEOUT_EVENT = 'fuimenusafezonetimeout';
 
 /** Items in the DOM order. Those of open submenus are in other overlays. @internal */
 export const MENU_ITEM_SELECTOR =
@@ -65,7 +76,7 @@ export const MENU_LIST_OWNER = new InjectionToken<FuiMenu>('FuiMenuList owner');
  */
 @Component({
   selector: 'fui-menu',
-  imports: [CdkConnectedOverlay, FluentOverlayTheme, NgTemplateOutlet],
+  imports: [CdkConnectedOverlay, FluentOverlayTheme, FuiMenuSafeZoneArea, NgTemplateOutlet],
   changeDetection: ChangeDetectionStrategy.OnPush,
   encapsulation: ViewEncapsulation.None,
   styleUrl: './menu.css',
@@ -80,12 +91,14 @@ export class FuiMenu {
   private readonly triggerId = inject(FuiIdGenerator).next('menu-trigger');
   private readonly parent = inject(MENU_LIST_OWNER, { optional: true });
   protected readonly content = contentChild(FuiMenuPopover);
-  private readonly surface = viewChild<ElementRef<HTMLElement>>('surface');
+  protected readonly surface = viewChild<ElementRef<HTMLElement>>('surface');
 
   /** Whether this menu is nested in another one. @internal */
   readonly isSubmenu = this.parent !== null;
-  private readonly trigger = signal<HTMLElement | null>(null);
-  private readonly contextPoint = signal<{ x: number; y: number } | null>(null);
+  protected readonly trigger = signal<HTMLElement | null>(null);
+  /** Position of the pointer while it is on the trigger. Only tracked for the safe zone. */
+  protected readonly triggerPointer = signal<Point | null>(null);
+  private readonly contextPoint = signal<Point | null>(null);
   /** ID of the trigger, which names the list. @internal */
   readonly labelledBy = signal<string | null>(null);
 
@@ -117,6 +130,21 @@ export class FuiMenu {
   /** Closes the menu when the page is scrolled. Always the case with `openOnContext`. */
   readonly closeOnScroll = input(false, { transform: booleanAttribute });
 
+  /**
+   * Renders the menu inside this element instead of under `<body>`, so that it directly follows the
+   * trigger in the DOM. Ignored for submenus. It is read when the menu opens for the first time, and
+   * has no effect in browsers without the Popover API.
+   */
+  readonly inline = input(false, { transform: booleanAttribute });
+
+  /**
+   * Keeps a menu that opens on hover open while the pointer moves diagonally to it across other
+   * items, until it rests for `timeout` milliseconds (`300` by default). Set it on each submenu.
+   */
+  readonly safeZone = input<FuiMenuSafeZone, FuiMenuSafeZone | string>(false, {
+    transform: (value) => (typeof value === 'object' ? value : booleanAttribute(value)),
+  });
+
   /** Aligns items without an icon with those that have one. */
   readonly hasIcons = input(false, { transform: booleanAttribute });
 
@@ -137,6 +165,19 @@ export class FuiMenu {
       this.isRtl(),
     ),
   );
+  protected readonly location = injectPopupLocation(
+    computed(() => this.inline() && !this.isSubmenu),
+  );
+  /** `null` without a safe zone. */
+  protected readonly safeZoneTimeout = computed(() => {
+    const safeZone = this.safeZone();
+    if (!safeZone || !(this.openOnHover() || this.isSubmenu)) {
+      return null;
+    }
+    return (
+      (typeof safeZone === 'object' ? safeZone.timeout : undefined) ?? DEFAULT_SAFE_ZONE_TIMEOUT
+    );
+  });
   private readonly connected = viewChild(CdkConnectedOverlay);
   protected readonly scrollStrategy = computed(() =>
     this.closeOnScroll() || this.openOnContext()
@@ -155,6 +196,21 @@ export class FuiMenu {
         }
       },
     );
+
+    effect((onCleanup) => {
+      const trigger = this.trigger();
+      if (!trigger || !this.browser || this.safeZoneTimeout() === null) {
+        return;
+      }
+      const onMouseMove = (event: MouseEvent) =>
+        this.triggerPointer.set({ x: event.clientX, y: event.clientY });
+      // Not a host listener, which every trigger would run change detection for.
+      trigger.addEventListener('mousemove', onMouseMove);
+      onCleanup(() => {
+        trigger.removeEventListener('mousemove', onMouseMove);
+        this.triggerPointer.set(null);
+      });
+    });
 
     // Runs before the list is rendered, also when the menu is opened with `[open]`.
     effect(() => {
@@ -255,8 +311,17 @@ export class FuiMenu {
 
   /** @internal */
   onTriggerMouseLeave(): void {
+    this.triggerPointer.set(null);
     if (this.openOnHover() || this.isSubmenu) {
       this.scheduleClose();
+    }
+  }
+
+  /** The pointer already rests on the trigger, so that it does not have to wait again. @internal */
+  onOtherSafeZoneTimeout(): void {
+    if (this.isSubmenu && !this.isTriggerDisabled()) {
+      this.openedByHover = true;
+      this.setOpen(true);
     }
   }
 
@@ -282,6 +347,21 @@ export class FuiMenu {
   protected keepOpen(): void {
     clearTimeout(this.timer);
     this.parent?.keepOpen();
+  }
+
+  /** Closes the menu, and continues with the item that the safe zone has covered. */
+  protected onSafeZoneTimeout(pointer: Point | null): void {
+    this.setOpen(false);
+    const item = pointer
+      ? this.document
+          .elementsFromPoint(pointer.x, pointer.y)
+          .find((element): element is HTMLElement => element.matches(MENU_ITEM_SELECTOR))
+      : undefined;
+    if (item) {
+      // Like when it is hovered, which browsers only notice after a while.
+      item.focus({ preventScroll: true });
+      item.dispatchEvent(new CustomEvent(SAFE_ZONE_TIMEOUT_EVENT));
+    }
   }
 
   protected onSurfaceKeyDown(event: KeyboardEvent): void {
@@ -375,6 +455,7 @@ export class FuiMenu {
     '(keydown)': 'menu.onTriggerKeyDown($event)',
     '(mouseenter)': 'menu.onTriggerMouseEnter()',
     '(mouseleave)': 'menu.onTriggerMouseLeave()',
+    [`(${SAFE_ZONE_TIMEOUT_EVENT})`]: 'menu.onOtherSafeZoneTimeout()',
   },
 })
 export class FuiMenuTrigger {

@@ -1,0 +1,19 @@
+@if (shape(); as shape) {
+  <svg
+    [style.width.px]="shape.width"
+    [style.height.px]="shape.height"
+    [style.left.px]="shape.left"
+    [style.top.px]="shape.top"
+  >
+    <clipPath [attr.id]="clipPathId"><path [attr.d]="shape.clipPath" /></clipPath>
+    <g [attr.clip-path]="'url(#' + clipPathId + ')'">
+      <path
+        class="fui-menu-safe-zone__area"
+        [attr.d]="shape.path"
+        (mouseenter)="entered.emit(); onMove($event)"
+        (mousemove)="onMove($event)"
+        (mouseleave)="onLeave()"
+      />
+    </g>
+  </svg>
+}

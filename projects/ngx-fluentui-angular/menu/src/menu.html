@@ -8,6 +8,7 @@
   [cdkConnectedOverlayScrollStrategy]="scrollStrategy()"
   [cdkConnectedOverlayViewportMargin]="4"
   [cdkConnectedOverlayPush]="true"
+  [cdkConnectedOverlayUsePopover]="location()"
   [cdkConnectedOverlayDisableClose]="true"
   (overlayKeydown)="$event.key === 'Escape' && onSurfaceKeyDown($event)"
   (overlayOutsideClick)="onOutsideClick($event)"
@@ -23,4 +24,16 @@
   >
     <ng-container [ngTemplateOutlet]="content()?.template ?? null" />
   </div>
+  @if (safeZoneTimeout() !== null) {
+    @if (trigger(); as trigger) {
+      <fui-menu-safe-zone
+        [trigger]="trigger"
+        [surface]="surface"
+        [triggerPointer]="triggerPointer()"
+        [timeout]="safeZoneTimeout() ?? 0"
+        (entered)="keepOpen()"
+        (timedOut)="onSafeZoneTimeout($event)"
+      />
+    }
+  }
 </ng-template>
