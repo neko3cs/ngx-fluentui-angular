@@ -12,7 +12,7 @@
   [attr.aria-invalid]="resolvedInvalid() ? 'true' : null"
   [attr.aria-required]="resolvedRequired() ? 'true' : null"
   [attr.aria-readonly]="readonly() ? 'true' : null"
-  aria-haspopup="listbox"
+  [attr.aria-haspopup]="multiselect() ? 'menu' : 'listbox'"
   [attr.aria-expanded]="isOpen() ? 'true' : 'false'"
   [attr.aria-controls]="isOpen() ? listboxId : null"
   [attr.aria-activedescendant]="isOpen() ? activeOptionId() : null"
@@ -23,7 +23,7 @@
   (blur)="onTriggerBlur()"
 >
   <span class="fui-dropdown__value" [class.fui-dropdown__value--placeholder]="showPlaceholder()">{{
-    showPlaceholder() ? placeholder() : displayText()
+    showPlaceholder() ? placeholder() : selectedText()
   }}</span>
   <svg
     class="fui-dropdown__chevron"
@@ -40,10 +40,15 @@
   </svg>
 </button>
 @if (name()) {
-  <input type="hidden" [attr.name]="name()" [value]="value()" />
+  @for (selected of selectedValues(); track selected) {
+    <input type="hidden" [attr.name]="name()" [value]="selected" />
+  } @empty {
+    <input type="hidden" [attr.name]="name()" value="" />
+  }
 }
 <ng-template
   cdkConnectedOverlay
+  fuiOverlayTheme
   [cdkConnectedOverlayOrigin]="origin"
   [cdkConnectedOverlayOpen]="isOpen()"
   [cdkConnectedOverlayPositions]="positions"
@@ -54,10 +59,10 @@
   (detach)="onOverlayDetach()"
 >
   <div
-    role="listbox"
-    class="fui-dropdown__listbox"
-    [class.fui-dropdown__listbox--small]="resolvedSize() === 'small'"
-    [class.fui-dropdown__listbox--large]="resolvedSize() === 'large'"
+    [attr.role]="multiselect() ? 'menu' : 'listbox'"
+    class="fui-listbox"
+    [class.fui-listbox--small]="resolvedSize() === 'small'"
+    [class.fui-listbox--large]="resolvedSize() === 'large'"
     [attr.id]="listboxId"
     [attr.aria-label]="ariaLabel()"
     [attr.aria-labelledby]="resolvedAriaLabelledBy()"

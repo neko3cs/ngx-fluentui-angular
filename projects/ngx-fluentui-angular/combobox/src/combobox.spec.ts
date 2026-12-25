@@ -1,0 +1,262 @@
+import { Component, signal } from '@angular/core';
+import { TestBed } from '@angular/core/testing';
+import { FormField, disabled, form, readonly, required } from '@angular/forms/signals';
+import { FuiOption, FuiOptionGroup } from '@neko3cs/ngx-fluentui-angular/dropdown';
+import { FuiField } from '@neko3cs/ngx-fluentui-angular/field';
+import { press, renderOnServer } from '../../testing/test-utils';
+import { FuiCombobox, type FuiComboboxFilter } from './combobox';
+
+const visibleOptions = () =>
+  Array.from(
+    document.querySelectorAll<HTMLElement>('.cdk-overlay-container fui-option:not([hidden])'),
+  );
+
+describe('FuiCombobox', () => {
+  @Component({
+    selector: 'fui-ssr-root',
+    imports: [FuiCombobox, FuiOption, FuiOptionGroup],
+    template: `
+      <fui-combobox
+        aria-label="Fruit"
+        name="fruit"
+        placeholder="Pick"
+        [freeform]="freeform()"
+        [filter]="filter()"
+        [(value)]="value"
+        (queryChange)="queries.push($event)"
+      >
+        <fui-option-group label="A">
+          <fui-option value="1">Apple</fui-option>
+          <fui-option value="2">Apricot</fui-option>
+        </fui-option-group>
+        <fui-option-group label="B">
+          <fui-option value="3">Banana</fui-option>
+          <fui-option value="4" disabled>Blueberry</fui-option>
+        </fui-option-group>
+      </fui-combobox>
+    `,
+  })
+  class HostComponent {
+    readonly value = signal('');
+    readonly freeform = signal(false);
+    readonly filter = signal<FuiComboboxFilter | boolean>(false);
+    readonly queries: string[] = [];
+  }
+
+  async function setup(options: { freeform?: boolean; filter?: FuiComboboxFilter | boolean } = {}) {
+    const fixture = TestBed.createComponent(HostComponent);
+    const host = fixture.componentInstance;
+    host.freeform.set(options.freeform ?? false);
+    host.filter.set(options.filter ?? false);
+    document.body.appendChild(fixture.nativeElement);
+    await fixture.whenStable();
+    const input = (fixture.nativeElement as HTMLElement).querySelector<HTMLInputElement>(
+      'input[role="combobox"]',
+    )!;
+    const type = async (text: string) => {
+      input.value = text;
+      input.dispatchEvent(new Event('input'));
+      await fixture.whenStable();
+    };
+    const key = async (name: string) => {
+      const event = press(input, name);
+      await fixture.whenStable();
+      return event;
+    };
+    const blur = async () => {
+      input.dispatchEvent(new Event('blur'));
+      await fixture.whenStable();
+    };
+    const active = () =>
+      document.getElementById(input.getAttribute('aria-activedescendant') ?? '-')?.textContent;
+    return { fixture, host, input, type, key, blur, active };
+  }
+
+  afterEach(() => {
+    document.querySelectorAll('.cdk-overlay-container').forEach((el) => el.remove());
+  });
+
+  it('opens with a click or the keyboard and selects an option', async () => {
+    const { fixture, host, input, key, active } = await setup();
+    expect(input.getAttribute('aria-expanded')).toBe('false');
+    expect(input.placeholder).toBe('Pick');
+
+    input.click();
+    await fixture.whenStable();
+    expect(input.getAttribute('aria-expanded')).toBe('true');
+    const listbox = document.getElementById(input.getAttribute('aria-controls')!)!;
+    expect(listbox.getAttribute('role')).toBe('listbox');
+    expect(active()).toBe('Apple');
+
+    await key('ArrowDown');
+    expect(active()).toBe('Apricot');
+    expect((await key('Enter')).defaultPrevented).toBe(true);
+    expect([host.value(), input.value]).toEqual(['2', 'Apricot']);
+    expect(input.getAttribute('aria-expanded')).toBe('false');
+
+    await key('ArrowDown');
+    expect(active()).toBe('Apricot');
+    visibleOptions()[0].click();
+    await fixture.whenStable();
+    expect([host.value(), input.value]).toEqual(['1', 'Apple']);
+  });
+
+  it('highlights the option matching the typed text without filtering by default', async () => {
+    const { host, type, key, active } = await setup();
+    await type('ban');
+    expect(visibleOptions().length).toBe(4);
+    expect(active()).toBe('Banana');
+    await key('Enter');
+    expect(host.value()).toBe('3');
+    expect(host.queries).toEqual(['ban']);
+  });
+
+  it('types Space, but selects with it after navigating', async () => {
+    const { host, type, key } = await setup();
+    await type('ap');
+    expect((await key(' ')).defaultPrevented).toBe(false);
+    await key('ArrowDown');
+    expect((await key(' ')).defaultPrevented).toBe(true);
+    expect(host.value()).toBe('2');
+  });
+
+  it('reverts unmatched text, selects exact matches and clears on blur', async () => {
+    const { host, input, type, blur } = await setup();
+    host.value.set('1');
+    await type('nothing');
+    await blur();
+    expect([host.value(), input.value]).toEqual(['1', 'Apple']);
+
+    await type('banana');
+    await blur();
+    expect([host.value(), input.value]).toEqual(['3', 'Banana']);
+
+    await type('');
+    await blur();
+    expect([host.value(), input.value]).toEqual(['', '']);
+  });
+
+  it('accepts free text with freeform', async () => {
+    const { host, input, type, key, blur, active } = await setup({ freeform: true });
+    await type('Durian');
+    expect(host.value()).toBe('Durian');
+    expect(active()).toBeUndefined();
+    await key('Enter');
+    await blur();
+    expect([host.value(), input.value]).toEqual(['Durian', 'Durian']);
+
+    await type('apple');
+    expect(host.value()).toBe('1');
+    await blur();
+    expect(input.value).toBe('Apple');
+  });
+
+  it('filters options and groups, and shows a message without matches', async () => {
+    const { fixture, input, type, host } = await setup({ filter: true });
+    expect(input.getAttribute('aria-autocomplete')).toBe('list');
+    await type('AP');
+    expect(visibleOptions().map((o) => o.textContent)).toEqual(['Apple', 'Apricot']);
+    expect(
+      document.querySelectorAll('.cdk-overlay-container fui-option-group:not([hidden])').length,
+    ).toBe(1);
+
+    await type('zzz');
+    expect(visibleOptions()).toEqual([]);
+    expect(document.querySelector('.cdk-overlay-container')?.textContent).toContain(
+      "We couldn't find any matches",
+    );
+
+    host.filter.set((text, query) => text.includes(query));
+    await type('ana');
+    await fixture.whenStable();
+    expect(visibleOptions().map((o) => o.textContent)).toEqual(['Banana']);
+  });
+
+  it('closes with Escape without reaching ancestors', async () => {
+    const { fixture, input, key } = await setup();
+    const keydown = vi.fn();
+    (fixture.nativeElement as HTMLElement).addEventListener('keydown', keydown);
+    await key('ArrowDown');
+    keydown.mockClear();
+    await key('Escape');
+    expect(input.getAttribute('aria-expanded')).toBe('false');
+    expect(keydown).not.toHaveBeenCalled();
+  });
+
+  it('supports multiselect', async () => {
+    @Component({
+      imports: [FuiCombobox, FuiOption],
+      template: `
+        <fui-combobox multiselect filter [(value)]="value">
+          <fui-option value="a">Alpha</fui-option><fui-option value="b">Beta</fui-option>
+        </fui-combobox>
+      `,
+    })
+    class MultiHost {
+      readonly value = signal<string[]>(['a']);
+    }
+    const fixture = TestBed.createComponent(MultiHost);
+    document.body.appendChild(fixture.nativeElement);
+    await fixture.whenStable();
+    const input = (fixture.nativeElement as HTMLElement).querySelector('input')!;
+
+    input.value = 'be';
+    input.dispatchEvent(new Event('input'));
+    await fixture.whenStable();
+    press(input, 'Enter');
+    await fixture.whenStable();
+    expect(fixture.componentInstance.value()).toEqual(['a', 'b']);
+    expect([input.value, input.getAttribute('aria-expanded')]).toEqual(['', 'true']);
+    expect(visibleOptions().map((o) => o.getAttribute('aria-checked'))).toEqual(['true', 'true']);
+  });
+
+  it('syncs [formField] state and associates with <fui-field>', async () => {
+    @Component({
+      imports: [FormField, FuiCombobox, FuiField, FuiOption],
+      template: `
+        <fui-field label="Fruit" size="large">
+          <fui-combobox [formField]="f.fruit"
+            ><fui-option value="1">Apple</fui-option></fui-combobox
+          >
+        </fui-field>
+      `,
+    })
+    class FormHost {
+      readonly model = signal({ fruit: '', mode: '' });
+      readonly f = form(this.model, (p) => {
+        required(p.fruit);
+        disabled(p.fruit, ({ valueOf }) => valueOf(p.mode) === 'disabled');
+        readonly(p.fruit, ({ valueOf }) => valueOf(p.mode) === 'readonly');
+      });
+    }
+    const fixture = TestBed.createComponent(FormHost);
+    document.body.appendChild(fixture.nativeElement);
+    await fixture.whenStable();
+    const el = fixture.nativeElement as HTMLElement;
+    const input = el.querySelector('input')!;
+    const { model, f } = fixture.componentInstance;
+
+    expect(el.querySelector('label')!.htmlFor).toBe(input.id);
+    expect(el.querySelector('.fui-dropdown--large')).not.toBeNull();
+    input.dispatchEvent(new Event('blur'));
+    await fixture.whenStable();
+    expect(f.fruit().touched()).toBe(true);
+    expect(input.getAttribute('aria-invalid')).toBe('true');
+
+    model.set({ fruit: '1', mode: 'readonly' });
+    await fixture.whenStable();
+    expect([input.value, input.readOnly]).toEqual(['Apple', true]);
+    expect(input.hasAttribute('aria-invalid')).toBe(false);
+    input.click();
+    await fixture.whenStable();
+    expect(input.getAttribute('aria-expanded')).toBe('false');
+
+    model.set({ fruit: '1', mode: 'disabled' });
+    await fixture.whenStable();
+    expect(input.disabled).toBe(true);
+  });
+
+  it('renders on the server', async () => {
+    expect(await renderOnServer(HostComponent)).toContain('role="combobox"');
+  });
+});

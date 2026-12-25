@@ -4,6 +4,7 @@
 
 export * from '@neko3cs/ngx-fluentui-angular/button';
 export * from '@neko3cs/ngx-fluentui-angular/checkbox';
+export * from '@neko3cs/ngx-fluentui-angular/combobox';
 export * from '@neko3cs/ngx-fluentui-angular/core';
 export * from '@neko3cs/ngx-fluentui-angular/divider';
 export * from '@neko3cs/ngx-fluentui-angular/dropdown';

@@ -50,6 +50,7 @@
     ".": "./src/public-api.ts",
     "./button": "./button/public-api.ts",
     "./checkbox": "./checkbox/public-api.ts",
+    "./combobox": "./combobox/public-api.ts",
     "./core": "./core/public-api.ts",
     "./divider": "./divider/public-api.ts",
     "./dropdown": "./dropdown/public-api.ts",

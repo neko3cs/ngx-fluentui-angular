@@ -13,15 +13,22 @@ import {
   signal,
 } from '@angular/core';
 
-/** Internal contract between {@link FuiOption} and its enclosing `<fui-dropdown>`. */
+/**
+ * Internal contract between {@link FuiOption} and its enclosing dropdown or combobox.
+ * @internal
+ */
 export interface FuiDropdownHost {
-  /** Currently selected option value. */
-  readonly value: Signal<string>;
+  /** Whether several options can be selected. */
+  readonly multiselect: Signal<boolean>;
   /** `id` of the option currently highlighted via the keyboard / pointer. */
   readonly activeOptionId: Signal<string | null>;
   /** Generates a unique option `id`. */
   nextOptionId(): string;
-  /** Commits the selection of `option` and closes the popup. */
+  /** Whether `option` is selected. */
+  isSelected(option: FuiOption): boolean;
+  /** Whether `option` matches the current filter. */
+  isVisible(option: FuiOption): boolean;
+  /** Selects `option` and closes the popup, or toggles it with `multiselect`. */
   selectOption(option: FuiOption): void;
   /** Highlights `option` (pointer hover). */
   activateOption(option: FuiOption): void;
@@ -31,9 +38,9 @@ export interface FuiDropdownHost {
 export const FUI_DROPDOWN_HOST = new InjectionToken<FuiDropdownHost>('FUI_DROPDOWN_HOST');
 
 /**
- * Fluent 2 Option following `@fluentui/react-components` v9. Must be placed inside `<fui-dropdown>`.
- * Shows a checkmark when selected. Use `text` to set the label displayed in the dropdown trigger;
- * otherwise the projected text content is used.
+ * Fluent 2 Option following `@fluentui/react-components` v9. Must be placed inside `<fui-dropdown>`
+ * or `<fui-combobox>`. Shows a checkmark when selected (a checkbox with `multiselect`).
+ * Use `text` to set the label displayed in the trigger; otherwise the projected text content is used.
  */
 @Component({
   selector: 'fui-option',
@@ -42,9 +49,12 @@ export const FUI_DROPDOWN_HOST = new InjectionToken<FuiDropdownHost>('FUI_DROPDO
   templateUrl: './option.html',
   host: {
     class: 'fui-option',
-    role: 'option',
+    // Like React v9, multiselect popups are menus of checkable items rather than listboxes.
+    '[attr.role]': "multiselect() ? 'menuitemcheckbox' : 'option'",
     '[id]': 'id',
-    '[attr.aria-selected]': "selected() ? 'true' : 'false'",
+    '[attr.aria-selected]': 'multiselect() ? null : selected()',
+    '[attr.aria-checked]': 'multiselect() ? selected() : null',
+    '[attr.hidden]': "visible() ? null : ''",
     '[attr.aria-disabled]': "disabled() ? 'true' : null",
     '[class.fui-option--selected]': 'selected()',
     '[class.fui-option--disabled]': 'disabled()',
@@ -62,7 +72,7 @@ export class FuiOption {
   /** Unique `id`, referenced by the trigger's `aria-activedescendant`. */
   readonly id = this.dropdown.nextOptionId();
 
-  /** Option value written to the dropdown's `value` when selected. */
+  /** Option value written to the control's `value` when selected. */
   readonly value = input.required<string>();
 
   /** Label shown in the trigger when selected. Defaults to the projected text content. */
@@ -80,7 +90,10 @@ export class FuiOption {
     return this.readText();
   });
 
-  readonly selected = computed(() => this.dropdown.value() === this.value());
+  protected readonly multiselect = this.dropdown.multiselect;
+  readonly selected = computed(() => this.dropdown.isSelected(this));
+  /** Whether the option matches the current filter of the combobox. */
+  readonly visible = computed(() => this.dropdown.isVisible(this));
   readonly active = computed(() => this.dropdown.activeOptionId() === this.id);
 
   constructor() {
