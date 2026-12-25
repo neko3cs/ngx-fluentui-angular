@@ -64,6 +64,7 @@
     "./link": "./link/public-api.ts",
     "./message-bar": "./message-bar/public-api.ts",
     "./persona": "./persona/public-api.ts",
+    "./popover": "./popover/public-api.ts",
     "./progress": "./progress/public-api.ts",
     "./radio": "./radio/public-api.ts",
     "./select": "./select/public-api.ts",
@@ -75,6 +76,7 @@
     "./text": "./text/public-api.ts",
     "./textarea": "./textarea/public-api.ts",
     "./theme": "./theme/public-api.ts",
-    "./toast": "./toast/public-api.ts"
+    "./toast": "./toast/public-api.ts",
+    "./tooltip": "./tooltip/public-api.ts"
   }
 }
