@@ -5,6 +5,7 @@ import {
   ElementRef,
   ViewEncapsulation,
   computed,
+  inject,
   viewChild,
 } from '@angular/core';
 import type { FormValueControl } from '@angular/forms/signals';
@@ -34,12 +35,13 @@ export type { FuiDropdownAppearance, FuiDropdownSize } from './listbox-control-b
  */
 @Component({
   selector: 'fui-dropdown',
-  imports: [CdkOverlayOrigin, CdkConnectedOverlay, FluentOverlayTheme],
+  imports: [CdkConnectedOverlay, FluentOverlayTheme],
   changeDetection: ChangeDetectionStrategy.OnPush,
   encapsulation: ViewEncapsulation.None,
   styleUrls: ['./dropdown.css', './listbox.css'],
   templateUrl: './dropdown.html',
   providers: [{ provide: FUI_DROPDOWN_HOST, useExisting: FuiDropdown }],
+  hostDirectives: [CdkOverlayOrigin],
   host: {
     class: 'fui-dropdown',
     '[class.fui-dropdown--underline]': "appearance() === 'underline'",
@@ -57,6 +59,7 @@ export class FuiDropdown<T extends FuiListboxValue = string>
   extends FuiListboxControlBase<T>
   implements FormValueControl<T>
 {
+  protected readonly origin = inject(CdkOverlayOrigin);
   private search = '';
   private lastKey = 0;
   private readonly trigger = viewChild.required<ElementRef<HTMLButtonElement>>('trigger');
