@@ -1,4 +1,4 @@
-/* Popup and Option styles shared by Dropdown and Combobox (rendered in the CDK overlay) */
+/* Listbox and Option styles shared by Dropdown and Combobox (rendered in the CDK overlay) */
 
 :where(.fui-listbox) {
   box-sizing: border-box;
@@ -136,6 +136,40 @@
   font-size: var(--fontSizeBase200);
   font-weight: var(--fontWeightSemibold);
   line-height: var(--lineHeightBase200);
+}
+
+/* Standalone Listbox */
+
+:where(fui-listbox:not([hidden])) {
+  display: flex;
+  flex-direction: column;
+}
+
+:where(.fui-listbox--standalone) {
+  row-gap: var(--spacingHorizontalXXS);
+  min-width: 160px;
+  max-height: none;
+  border: none;
+  border-radius: 0;
+  outline: var(--strokeWidthThin) solid var(--colorTransparentStroke);
+  box-shadow: none;
+}
+
+/* Unlike in a popup, the active option is only indicated during keyboard navigation. */
+
+:where(.fui-listbox--standalone) :where(.fui-option--active:not(:hover, .fui-option--disabled)) {
+  background-color: transparent;
+  color: var(--colorNeutralForeground2);
+}
+
+:where(.fui-listbox--standalone:not(:focus-visible)) :where(.fui-option--active)::after {
+  content: none;
+}
+
+:where(.fui-listbox--disabled) :where(.fui-option) {
+  background-color: transparent;
+  color: var(--colorNeutralForegroundDisabled);
+  cursor: not-allowed;
 }
 
 @media (forced-colors: active) {

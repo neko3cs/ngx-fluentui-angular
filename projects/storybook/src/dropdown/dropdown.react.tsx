@@ -14,7 +14,7 @@ const options = DROPDOWN_OPTIONS.map(({ value, text, disabled }) => (
 
 export type ReactDropdownPlaygroundProps = Pick<
   DropdownProps,
-  'appearance' | 'size' | 'placeholder' | 'disabled' | 'multiselect'
+  'appearance' | 'size' | 'placeholder' | 'disabled' | 'multiselect' | 'clearable' | 'inlinePopup'
 > & { invalid: boolean };
 
 export function ReactDropdownPlayground({ invalid, ...props }: ReactDropdownPlaygroundProps) {

@@ -38,8 +38,8 @@ export interface FuiDropdownHost {
 export const FUI_DROPDOWN_HOST = new InjectionToken<FuiDropdownHost>('FUI_DROPDOWN_HOST');
 
 /**
- * Fluent 2 Option following `@fluentui/react-components` v9. Must be placed inside `<fui-dropdown>`
- * or `<fui-combobox>`. Shows a checkmark when selected (a checkbox with `multiselect`).
+ * Fluent 2 Option following `@fluentui/react-components` v9. Must be placed inside `<fui-dropdown>`,
+ * `<fui-combobox>` or `<fui-listbox>`. Shows a checkmark when selected (a checkbox with `multiselect`).
  * Use `text` to set the label displayed in the trigger; otherwise the projected text content is used.
  */
 @Component({

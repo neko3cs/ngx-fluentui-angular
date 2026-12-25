@@ -14,6 +14,7 @@ import { FuiField } from '@neko3cs/ngx-fluentui-angular/field';
 })
 export class ComboboxDemoPage {
   protected readonly fruits = ['Apple', 'Apricot', 'Banana', 'Cherry'];
+  protected readonly clearable = signal('Apple');
   protected readonly free = signal('');
   protected readonly many = signal<string[]>([]);
 

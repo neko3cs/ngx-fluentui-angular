@@ -1,0 +1,13 @@
+<!-- `disableAutoFocus` is only read once, so recreate the listbox when an input changes. -->
+@for (key of [multiselect() + ' ' + disableAutoFocus()]; track key) {
+  <fui-listbox
+    aria-label="Listbox"
+    [multiselect]="multiselect()"
+    [disableAutoFocus]="disableAutoFocus()"
+    [(value)]="value"
+  >
+    @for (option of options; track option.value) {
+      <fui-option [value]="option.value" [disabled]="option.disabled">{{ option.text }}</fui-option>
+    }
+  </fui-listbox>
+}

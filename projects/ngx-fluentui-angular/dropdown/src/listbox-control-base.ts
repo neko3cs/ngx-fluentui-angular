@@ -1,23 +1,23 @@
-import type { ConnectedPosition } from '@angular/cdk/overlay';
+import {
+  CDK_CONNECTED_OVERLAY_DEFAULT_CONFIG,
+  type ConnectedPosition,
+  type FlexibleOverlayPopoverLocation,
+  OVERLAY_DEFAULT_CONFIG,
+} from '@angular/cdk/overlay';
 import {
   Directive,
+  ElementRef,
   afterRenderEffect,
   booleanAttribute,
   computed,
-  contentChildren,
   effect,
   inject,
   input,
-  model,
   signal,
   untracked,
 } from '@angular/core';
-import { FuiIdGenerator } from '@neko3cs/ngx-fluentui-angular/core';
-import { FuiFormControlBase } from '@neko3cs/ngx-fluentui-angular/field';
-import { type FuiDropdownHost, FuiOption } from './option';
-
-/** Value of a listbox control: a `string`, or `string[]` with `multiselect`. */
-export type FuiListboxValue = string | readonly string[];
+import { FuiListboxBase, type FuiListboxValue } from './listbox-base';
+import type { FuiOption } from './option';
 
 /** Visual appearance for `FuiDropdown` / `FuiCombobox`, matching `@fluentui/react-components` v9. */
 export type FuiDropdownAppearance = 'outline' | 'underline' | 'filled-darker' | 'filled-lighter';
@@ -34,26 +34,17 @@ const POPUP_POSITIONS: ConnectedPosition[] = [
 const PAGE_SIZE = 10;
 
 /**
- * Selection, popup and active option handling shared by `FuiDropdown` and `FuiCombobox`.
- * Focus stays on the trigger and the active option is exposed through `aria-activedescendant`.
+ * Popup and trigger handling shared by `FuiDropdown` and `FuiCombobox`. The focus stays on the trigger.
  * @internal
  */
 @Directive()
-export abstract class FuiListboxControlBase<T extends FuiListboxValue>
-  extends FuiFormControlBase
-  implements FuiDropdownHost
-{
-  private readonly ids = inject(FuiIdGenerator);
-  protected readonly optionList = contentChildren(FuiOption, { descendants: true });
+export abstract class FuiListboxControlBase<T extends FuiListboxValue> extends FuiListboxBase<T> {
+  private readonly hostElement = inject<ElementRef<HTMLElement>>(ElementRef).nativeElement;
 
-  /**
-   * Value of the selected option (two-way bindable; synced by `[formField]`).
-   * With `multiselect`, bind an array of the selected values instead.
-   */
-  readonly value = model<T>('' as T);
-
-  /** Allows selecting several options. `value` becomes a `string[]`. */
-  readonly multiselect = input(false, { transform: booleanAttribute });
+  // `cdkConnectedOverlayUsePopover` has to be bound for `inlinePopup`, which discards the app's defaults.
+  private readonly defaultPopupLocation: FlexibleOverlayPopoverLocation | null =
+    inject(CDK_CONNECTED_OVERLAY_DEFAULT_CONFIG, { optional: true })?.usePopover ??
+    (inject(OVERLAY_DEFAULT_CONFIG, { optional: true })?.usePopover === false ? null : 'global');
 
   /** Visual appearance. Defaults to `'outline'`. */
   readonly appearance = input<FuiDropdownAppearance>('outline');
@@ -64,23 +55,35 @@ export abstract class FuiListboxControlBase<T extends FuiListboxValue>
   /** Text shown while no option is selected. */
   readonly placeholder = input<string>('');
 
+  /**
+   * Shows a button in place of the expand icon that clears the selection, while there is one. Unlike
+   * in React v9, it also works with `multiselect`.
+   */
+  readonly clearable = input(false, { transform: booleanAttribute });
+
+  /**
+   * Renders the popup inside this element instead of under `<body>`, so that it directly follows the
+   * trigger in the DOM. It is read when the popup opens for the first time, and has no effect in
+   * browsers without the Popover API.
+   */
+  readonly inlinePopup = input(false, { transform: booleanAttribute });
+
+  protected readonly popupLocation = computed<FlexibleOverlayPopoverLocation | null>(() =>
+    this.inlinePopup() ? { type: 'parent', element: this.hostElement } : this.defaultPopupLocation,
+  );
+
+  protected readonly showClear = computed(
+    () =>
+      this.clearable() && this.selectedValues().length > 0 && !this.disabled() && !this.readonly(),
+  );
+
   protected readonly isOpen = signal(false);
-  protected readonly activeId = signal<string | null>(null);
-  readonly activeOptionId = this.activeId.asReadonly();
   protected readonly listboxId = this.ids.next('listbox');
   protected readonly positions = POPUP_POSITIONS;
 
   protected readonly resolvedSize = computed<FuiDropdownSize>(
     () => this.size() ?? this.fieldContext?.size() ?? 'medium',
   );
-
-  protected readonly selectedValues = computed<readonly string[]>(() => {
-    const value: FuiListboxValue | null | undefined = this.value();
-    if (typeof value === 'string') {
-      return value === '' ? [] : [value];
-    }
-    return value ?? [];
-  });
 
   /** Label of the selected option, or the comma-separated labels with `multiselect`. */
   protected readonly selectedText = computed(() => {
@@ -128,41 +131,11 @@ export abstract class FuiListboxControlBase<T extends FuiListboxValue>
     this.triggerElement().focus(options);
   }
 
-  // --- FuiDropdownHost -----------------------------------------------------------------------
-
-  nextOptionId(): string {
-    return this.ids.next('option');
-  }
-
-  isSelected(option: FuiOption): boolean {
-    return this.multiselect()
-      ? this.selectedValues().includes(option.value())
-      : this.value() === option.value();
-  }
-
-  isVisible(_option: FuiOption): boolean {
-    return true;
-  }
-
-  selectOption(option: FuiOption): void {
-    if (this.disabled() || this.readonly() || option.disabled()) {
-      return;
-    }
-    if (this.multiselect()) {
-      const values = this.selectedValues();
-      const value = option.value();
-      this.activeId.set(option.id);
-      this.setValue(
-        values.includes(value) ? values.filter((v) => v !== value) : [...values, value],
-      );
-    } else {
-      this.setValue(option.value());
+  override selectOption(option: FuiOption): void {
+    super.selectOption(option);
+    if (!this.multiselect() && this.isSelectable(option)) {
       this.closePopup(true);
     }
-  }
-
-  activateOption(option: FuiOption): void {
-    this.activeId.set(option.id);
   }
 
   // --- Interaction ---------------------------------------------------------------------------
@@ -177,6 +150,18 @@ export abstract class FuiListboxControlBase<T extends FuiListboxValue>
     }
   }
 
+  protected clearSelection(): void {
+    this.setValue(this.multiselect() ? [] : '');
+  }
+
+  /** Closes the popup, and marks the control as touched unless the focus stays inside it. */
+  protected leave(event: FocusEvent): void {
+    this.closePopup(false);
+    if (!this.hostElement.contains(event.relatedTarget as Node | null)) {
+      this.touch.emit();
+    }
+  }
+
   /** Selects the active option, except with `multiselect`, before Tab moves the focus on. */
   protected commitOnTab(): void {
     const active = this.activeOption();
@@ -186,7 +171,7 @@ export abstract class FuiListboxControlBase<T extends FuiListboxValue>
 
   /** Moves the active option for navigation keys. Returns whether `key` was handled. */
   protected navigate(key: string): boolean {
-    const options = this.enabledOptions();
+    const options = this.navigableOptions();
     switch (key) {
       case 'ArrowDown':
         this.moveActive(1);
@@ -211,10 +196,6 @@ export abstract class FuiListboxControlBase<T extends FuiListboxValue>
     }
   }
 
-  protected setValue(value: FuiListboxValue): void {
-    this.value.set(value as T);
-  }
-
   protected openPopup(): void {
     if (this.disabled() || this.readonly() || this.isOpen()) {
       return;
@@ -234,22 +215,8 @@ export abstract class FuiListboxControlBase<T extends FuiListboxValue>
     }
   }
 
-  /** Option highlighted when the popup opens: the selected one, else the first. */
-  protected initialActiveOption(): FuiOption | undefined {
-    const enabled = this.enabledOptions();
-    return enabled.find((o) => this.isSelected(o)) ?? enabled[0];
-  }
-
-  protected activeOption(): FuiOption | undefined {
-    return this.enabledOptions().find((o) => o.id === this.activeId());
-  }
-
-  protected enabledOptions(): FuiOption[] {
-    return this.optionList().filter((o) => !o.disabled() && this.isVisible(o));
-  }
-
   private moveActive(delta: number): void {
-    const enabled = this.enabledOptions();
+    const enabled = this.navigableOptions();
     if (enabled.length === 0) {
       return;
     }
