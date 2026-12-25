@@ -1,0 +1,130 @@
+/* Fluent 2 Toast styles based on @fluentui/react-components v9 & @fluentui/tokens */
+
+.fui-toast {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  padding: 12px;
+  border: 1px solid var(--colorTransparentStroke);
+  border-radius: var(--borderRadiusMedium);
+  background-color: var(--colorNeutralBackground1);
+  color: var(--colorNeutralForeground1);
+  font-family: var(--fontFamilyBase);
+  font-size: var(--fontSizeBase300);
+  font-weight: var(--fontWeightSemibold);
+  line-height: 20px;
+  box-shadow: var(--shadow8);
+}
+
+/* The parts of the title are placed directly in the grid of the toast. */
+.fui-toast-title {
+  display: contents;
+}
+
+.fui-toast-title__media {
+  display: flex;
+  grid-column: 1;
+  padding-block-start: 2px;
+  padding-inline-end: 8px;
+  font-size: 16px;
+}
+
+.fui-toast-title__media > svg {
+  width: 1em;
+  height: 1em;
+}
+
+.fui-toast-title__media:empty,
+.fui-toast-title__action:empty,
+.fui-toast-body__subtitle:empty {
+  display: none;
+}
+
+.fui-toast-title__media--success {
+  color: var(--colorStatusSuccessForeground1);
+}
+
+.fui-toast-title__media--error {
+  color: var(--colorStatusDangerForeground1);
+}
+
+.fui-toast-title__media--warning {
+  color: var(--colorStatusWarningForeground1);
+}
+
+.fui-toast-title__media--info {
+  color: var(--colorNeutralForeground2);
+}
+
+.fui-toast-title__text {
+  grid-column: 2;
+  overflow-wrap: anywhere;
+}
+
+.fui-toast-title__action {
+  display: flex;
+  grid-column: 3;
+  align-items: start;
+  padding-inline-start: 12px;
+  color: var(--colorBrandForeground1);
+}
+
+.fui-toast-body {
+  grid-column: 2;
+  padding-top: 6px;
+  font-weight: var(--fontWeightRegular);
+  line-height: var(--lineHeightBase300);
+  overflow-wrap: anywhere;
+}
+
+.fui-toast-body__subtitle {
+  display: block;
+  padding-top: 4px;
+  color: var(--colorNeutralForeground2);
+  font-size: var(--fontSizeBase200);
+  line-height: var(--lineHeightBase200);
+}
+
+.fui-toast-footer {
+  display: flex;
+  grid-column: 2;
+  align-items: center;
+  gap: 14px;
+  padding-top: 16px;
+}
+
+/* Inverted */
+
+.fui-toast--inverted {
+  background-color: var(--colorNeutralBackgroundInverted);
+  color: var(--colorNeutralForegroundInverted2);
+}
+
+.fui-toast--inverted .fui-toast-body__subtitle {
+  color: var(--colorNeutralForegroundInverted2);
+}
+
+.fui-toast--inverted .fui-toast-title__action {
+  color: var(--colorBrandForegroundInverted);
+}
+
+.fui-toast--inverted .fui-toast-title__media--success {
+  color: var(--colorStatusSuccessForegroundInverted);
+}
+
+.fui-toast--inverted .fui-toast-title__media--error {
+  color: var(--colorStatusDangerForegroundInverted);
+}
+
+.fui-toast--inverted .fui-toast-title__media--warning {
+  color: var(--colorStatusWarningForegroundInverted);
+}
+
+.fui-toast--inverted .fui-toast-title__media--info {
+  color: var(--colorNeutralForegroundInverted2);
+}
+
+@media (forced-colors: active) {
+  .fui-toast {
+    border-color: CanvasText;
+  }
+}

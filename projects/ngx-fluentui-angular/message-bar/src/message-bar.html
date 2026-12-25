@@ -1,0 +1,9 @@
+<span class="fui-message-bar__icon" aria-hidden="true">
+  <ng-content select="[fuiMessageBarIcon]" />
+  @if (!customIcon()) {
+    <svg viewBox="0 0 20 20" fill="currentColor">
+      <path fill-rule="evenodd" [attr.d]="iconPath()" />
+    </svg>
+  }
+</span>
+<ng-content />

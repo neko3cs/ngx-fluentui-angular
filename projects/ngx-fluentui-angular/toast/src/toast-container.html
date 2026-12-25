@@ -1,0 +1,11 @@
+@if (text(); as title) {
+  <fui-toast><fui-toast-title>{{ title }}</fui-toast-title></fui-toast>
+} @else if (template(); as content) {
+  <ng-container
+    [ngTemplateOutlet]="content"
+    [ngTemplateOutletContext]="context"
+    [ngTemplateOutletInjector]="contentInjector"
+  />
+} @else if (component(); as content) {
+  <ng-container *ngComponentOutlet="content; injector: contentInjector" />
+}

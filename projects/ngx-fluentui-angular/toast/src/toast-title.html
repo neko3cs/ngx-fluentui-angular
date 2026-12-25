@@ -1,0 +1,13 @@
+<span
+  class="fui-toast-title__media"
+  [class]="intent() ? 'fui-toast-title__media--' + intent() : ''"
+>
+  <ng-content select="[fuiToastTitleMedia]" />
+  @if (iconPath() && !customMedia()) {
+    <svg viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+      <path fill-rule="evenodd" [attr.d]="iconPath()" />
+    </svg>
+  }
+</span>
+<span class="fui-toast-title__text" [attr.id]="toast?.titleId ?? null"><ng-content /></span>
+<span class="fui-toast-title__action"><ng-content select="[fuiToastTitleAction]" /></span>
