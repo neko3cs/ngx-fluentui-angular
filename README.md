@@ -13,7 +13,7 @@
   English | <a href="./README.ja.md">日本語</a>
 </p>
 
-> **Status:** `v0.2.0` MVP. This release covers the theme provider plus Button, Field, Input, Checkbox, and Dropdown. APIs may still change before `v1.0.0`, and additional components are tracked in [Issue #1](https://github.com/neko3cs/ngx-fluentui-angular/issues/1).
+> **Status:** `v0.1.1` MVP. This release covers the theme provider plus Button, Field, Input, Checkbox, and Dropdown. APIs may still change before `v1.0.0`, and additional components are tracked in [Issue #1](https://github.com/neko3cs/ngx-fluentui-angular/issues/1).
 
 > **Note:** This is an unofficial community project and is not affiliated with, endorsed by, or sponsored by Microsoft or Google.
 
@@ -144,7 +144,7 @@ export class ThemedOverlay {
 }
 ```
 
-## Components & Secondary Entry Points (v0.2.0)
+## Components & Secondary Entry Points (v0.1.1)
 
 Import from the secondary entry points below. The root entry point `@neko3cs/ngx-fluentui-angular` re-exports all of them.
 
