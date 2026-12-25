@@ -4,7 +4,7 @@ import {
   createCloseScrollStrategy,
   createRepositionScrollStrategy,
 } from '@angular/cdk/overlay';
-import { DOCUMENT, NgTemplateOutlet } from '@angular/common';
+import { isPlatformBrowser, DOCUMENT, NgTemplateOutlet } from '@angular/common';
 import {
   ChangeDetectionStrategy,
   Component,
@@ -12,13 +12,16 @@ import {
   Directive,
   ElementRef,
   Injector,
+  InjectionToken,
   TemplateRef,
   ViewEncapsulation,
   afterRenderEffect,
   booleanAttribute,
   computed,
   contentChild,
+  effect,
   inject,
+  PLATFORM_ID,
   input,
   model,
   numberAttribute,
@@ -28,6 +31,7 @@ import {
 import {
   FuiIdGenerator,
   type FuiPositioning,
+  FuiRestoreTargets,
   getConnectedPositions,
 } from '@neko3cs/ngx-fluentui-angular/core';
 import { FluentOverlayTheme } from '@neko3cs/ngx-fluentui-angular/theme';
@@ -49,6 +53,8 @@ export class FuiMenuPopover {
   readonly template = inject<TemplateRef<unknown>>(TemplateRef);
 }
 
+export const MENU_LIST_OWNER = new InjectionToken<FuiMenu>('FuiMenuList owner');
+
 /**
  * Fluent 2 Menu following `@fluentui/react-components` v9. Contains a `[fuiMenuTrigger]` element
  * and an `<ng-template fuiMenuPopover>`. A menu nested in the list of another one, with a
@@ -66,12 +72,13 @@ export class FuiMenuPopover {
   templateUrl: './menu.html',
 })
 export class FuiMenu {
+  protected readonly browser = isPlatformBrowser(inject(PLATFORM_ID));
   private readonly document = inject(DOCUMENT);
   private readonly hostElement = inject<ElementRef<HTMLElement>>(ElementRef).nativeElement;
   private readonly injector = inject(Injector);
   private readonly directionality = inject(Directionality);
   private readonly triggerId = inject(FuiIdGenerator).next('menu-trigger');
-  private readonly parent = inject(FuiMenu, { optional: true, skipSelf: true });
+  private readonly parent = inject(MENU_LIST_OWNER, { optional: true });
   protected readonly content = contentChild(FuiMenuPopover);
   private readonly surface = viewChild<ElementRef<HTMLElement>>('surface');
 
@@ -84,6 +91,7 @@ export class FuiMenu {
 
   /** Whether the surface has had the focus since it opened. */
   protected hadFocus = false;
+  private ignoreContextRelease = false;
   private openedByHover = false;
   private timer: ReturnType<typeof setTimeout> | undefined;
   private openSubmenu: FuiMenu | null = null;
@@ -129,6 +137,7 @@ export class FuiMenu {
       this.isRtl(),
     ),
   );
+  private readonly connected = viewChild(CdkConnectedOverlay);
   protected readonly scrollStrategy = computed(() =>
     this.closeOnScroll() || this.openOnContext()
       ? createCloseScrollStrategy(this.injector)
@@ -137,7 +146,31 @@ export class FuiMenu {
 
   constructor() {
     inject(DestroyRef).onDestroy(() => clearTimeout(this.timer));
+    inject(FuiRestoreTargets).track(
+      this.surface,
+      () => this.trigger(),
+      () => {
+        if (this.hadFocus) {
+          this.trigger()?.focus({ preventScroll: true });
+        }
+      },
+    );
 
+    // Runs before the list is rendered, also when the menu is opened with `[open]`.
+    effect(() => {
+      const trigger = this.openOnContext() ? null : this.trigger();
+      if (this.open()) {
+        if (trigger) {
+          trigger.id ||= this.triggerId;
+        }
+        this.labelledBy.set(trigger?.id ?? null);
+      }
+    });
+
+    afterRenderEffect(() => {
+      const strategy = this.scrollStrategy();
+      if (this.surface()) this.connected()?.overlayRef.updateScrollStrategy(strategy);
+    });
     afterRenderEffect((onCleanup) => {
       const surface = this.surface()?.nativeElement;
       if (!surface) {
@@ -152,15 +185,8 @@ export class FuiMenu {
         clearTimeout(this.timer);
         this.openedByHover = false;
         this.contextPoint.set(null);
+        this.ignoreContextRelease = false;
         this.parent?.unsetOpenSubmenu(this);
-        // The focus is lost when the focused item is removed, but not when the user moved it.
-        const active = this.document.activeElement;
-        if (
-          this.hadFocus &&
-          (!active || active === this.document.body || surface.contains(active))
-        ) {
-          this.trigger()?.focus({ preventScroll: true });
-        }
       });
     });
   }
@@ -188,6 +214,7 @@ export class FuiMenu {
   onTriggerContextMenu(event: MouseEvent): void {
     if (this.openOnContext() && !this.isTriggerDisabled()) {
       event.preventDefault();
+      this.ignoreContextRelease = true;
       this.contextPoint.set({ x: event.clientX, y: event.clientY });
       this.setOpen(true);
     }
@@ -244,7 +271,11 @@ export class FuiMenu {
 
   /** Closes this menu and the ones it is nested in. @internal */
   closeAll(): void {
-    this.root().setOpen(false);
+    const root = this.root();
+    // Restore before an item opens a modal in the same render.
+    if (this.surface()?.nativeElement.contains(this.document.activeElement))
+      root.trigger()?.focus({ preventScroll: true });
+    root.setOpen(false);
   }
 
   /** Cancels closing while the pointer is in this menu or one of its submenus. */
@@ -254,7 +285,8 @@ export class FuiMenu {
   }
 
   protected onSurfaceKeyDown(event: KeyboardEvent): void {
-    if (event.defaultPrevented) {
+    // Escape and Tab can also belong to an IME composition in the surface.
+    if (event.defaultPrevented || event.isComposing) {
       return;
     }
     const closeKey = this.isRtl() ? 'ArrowRight' : 'ArrowLeft';
@@ -271,6 +303,9 @@ export class FuiMenu {
   }
 
   protected onOutsideClick(event: MouseEvent): void {
+    const ignore = this.ignoreContextRelease;
+    this.ignoreContextRelease = false;
+    if (ignore && event.type === 'auxclick' && event.button === 2) return;
     const isOnTrigger = this.trigger()?.contains(event.target as Node) ?? false;
     if (!isOnTrigger || this.openOnContext()) {
       this.setOpen(false);
@@ -279,11 +314,6 @@ export class FuiMenu {
 
   private setOpen(open: boolean): void {
     clearTimeout(this.timer);
-    const trigger = this.trigger();
-    if (open && trigger && !this.openOnContext()) {
-      trigger.id ||= this.triggerId;
-      this.labelledBy.set(trigger.id);
-    }
     this.open.set(open);
   }
 

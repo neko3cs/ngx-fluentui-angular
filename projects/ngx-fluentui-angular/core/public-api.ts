@@ -7,4 +7,5 @@ export { FuiIdGenerator } from './src/id-generator';
 export * from './src/version';
 export { FuiAnnouncer, type FuiPoliteness } from './src/announcer';
 export { FUI_INTENT_ICON_PATHS, type FuiIntent } from './src/intent-icons';
+export { FuiRestoreTargets } from './src/restore-targets';
 export { type FuiPositioning, getConnectedPositions, placeArrow } from './src/positioning';

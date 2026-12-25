@@ -26,7 +26,7 @@ describe('FuiCombobox', () => {
         (queryChange)="queries.push($event)"
       >
         <fui-option-group label="A">
-          <fui-option value="1">Apple</fui-option>
+          @if (showApple()) {<fui-option value="1">Apple</fui-option>}
           <fui-option value="2">Apricot</fui-option>
         </fui-option-group>
         <fui-option-group label="B">
@@ -40,6 +40,7 @@ describe('FuiCombobox', () => {
     readonly value = signal('');
     readonly freeform = signal(false);
     readonly filter = signal<FuiComboboxFilter | boolean>(false);
+    readonly showApple = signal(true);
     readonly queries: string[] = [];
   }
 
@@ -72,6 +73,23 @@ describe('FuiCombobox', () => {
     return { fixture, host, input, type, key, blur, active };
   }
 
+  it('commits the replacement option without trapping Tab', async () => {
+    const { fixture, host, type, key, active } = await setup();
+    await type('ap');
+    host.showApple.set(false);
+    await fixture.whenStable();
+    expect(active()).toBe('Apricot');
+    expect((await key('Tab')).defaultPrevented).toBe(false);
+    expect(host.value()).toBe('2');
+  });
+  it('clears the freeform draft on external updates', async () => {
+    const { fixture, host, input, type } = await setup({ freeform: true });
+    input.focus();
+    await type('ap');
+    host.value.set('3');
+    await fixture.whenStable();
+    expect(input.value).toBe('Banana');
+  });
   afterEach(() => {
     document.querySelectorAll('.cdk-overlay-container').forEach((el) => el.remove());
   });
@@ -243,6 +261,18 @@ describe('FuiCombobox', () => {
     expect(f.fruit().touched()).toBe(true);
     expect(input.getAttribute('aria-invalid')).toBe('true');
 
+    input.value = 'draft';
+    input.dispatchEvent(new Event('input'));
+    await fixture.whenStable();
+    f().reset();
+    await fixture.whenStable();
+    expect(input.value).toBe('');
+    // Also before the typed text has been rendered.
+    input.value = 'draft';
+    input.dispatchEvent(new Event('input'));
+    f().reset();
+    await fixture.whenStable();
+    expect(input.value).toBe('');
     model.set({ fruit: '1', mode: 'readonly' });
     await fixture.whenStable();
     expect([input.value, input.readOnly]).toEqual(['Apple', true]);

@@ -1,6 +1,7 @@
 @if (presenceOnly()) {
   <fui-presence-badge
     class="fui-persona__media"
+    [aria-label]="presenceLabel()"
     [status]="presence() ?? 'unknown'"
     [outOfOffice]="outOfOffice()"
     [size]="presenceSize()"

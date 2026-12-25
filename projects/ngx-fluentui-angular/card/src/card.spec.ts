@@ -103,6 +103,12 @@ describe('FuiCard', () => {
     card.querySelector('button')!.click();
     expect(host.selected()).toBe(true);
 
+    press(checkbox, 'Enter');
+    await fixture.whenStable();
+    expect(host.selected()).toBe(false);
+    press(checkbox, 'Enter');
+    await fixture.whenStable();
+    expect(host.selected()).toBe(true);
     checkbox.click();
     await fixture.whenStable();
     expect(host.selected()).toBe(false);

@@ -1,3 +1,4 @@
+import { FuiIdGenerator } from './id-generator';
 import { DOCUMENT, isPlatformBrowser } from '@angular/common';
 import { Injectable, type OnDestroy, PLATFORM_ID, inject } from '@angular/core';
 
@@ -16,8 +17,10 @@ const INITIAL_DELAY_MS = 100;
  */
 @Injectable({ providedIn: 'root' })
 export class FuiAnnouncer implements OnDestroy {
+  private readonly ids = inject(FuiIdGenerator);
   private readonly document = inject(DOCUMENT);
   private readonly isBrowser = isPlatformBrowser(inject(PLATFORM_ID));
+  private owner: Element | null = null;
   private readonly regions = new Map<FuiPoliteness, HTMLElement>();
   private readonly queue: { message: string; politeness: FuiPoliteness }[] = [];
   private timer: ReturnType<typeof setTimeout> | undefined;
@@ -35,11 +38,25 @@ export class FuiAnnouncer implements OnDestroy {
   }
 
   ngOnDestroy(): void {
+    this.clearOwner();
     clearTimeout(this.timer);
     this.regions.forEach((region) => region.remove());
   }
 
+  private clearOwner(): void {
+    if (!this.owner) return;
+    const ids = new Set([...this.regions.values()].map((r) => r.id));
+    const remaining = this.owner
+      .getAttribute('aria-owns')
+      ?.split(/\s+/)
+      .filter((id) => !ids.has(id))
+      .join(' ');
+    if (remaining) this.owner.setAttribute('aria-owns', remaining);
+    else this.owner.removeAttribute('aria-owns');
+    this.owner = null;
+  }
   private showNext(): void {
+    this.clearOwner();
     this.regions.forEach((region) => (region.textContent = ''));
     const assertive = this.queue.findIndex((item) => item.politeness === 'assertive');
     const [next] = this.queue.splice(Math.max(0, assertive), 1);
@@ -47,7 +64,17 @@ export class FuiAnnouncer implements OnDestroy {
       this.timer = undefined;
       return;
     }
-    this.regions.get(next.politeness)!.textContent = next.message;
+    const region = this.regions.get(next.politeness)!;
+    // Expose the live region to assistive technology scoped to a modal.
+    const modal = this.document.querySelectorAll('[aria-modal="true"]');
+    const active = modal[modal.length - 1];
+    if (active) {
+      this.owner = active;
+      const owns = new Set(active.getAttribute('aria-owns')?.split(/\s+/).filter(Boolean));
+      owns.add(region.id);
+      active.setAttribute('aria-owns', [...owns].join(' '));
+    }
+    region.textContent = next.message;
     this.timer = setTimeout(() => this.showNext(), MESSAGE_DURATION_MS);
   }
 
@@ -57,6 +84,7 @@ export class FuiAnnouncer implements OnDestroy {
     }
     for (const politeness of ['assertive', 'polite'] as const) {
       const region = this.document.createElement('div');
+      region.id = this.ids.next('announcer');
       region.className = 'fui-announcer';
       region.setAttribute('aria-live', politeness);
       region.setAttribute('aria-atomic', 'true');

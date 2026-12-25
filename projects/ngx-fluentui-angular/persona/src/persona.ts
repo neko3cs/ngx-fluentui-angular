@@ -87,6 +87,9 @@ export class FuiPersona {
   /** Presence status, shown on the avatar. */
   readonly presence = input<FuiPresenceStatus | undefined>(undefined);
 
+  /** Accessible label of the presence. Defaults to the status in English. */
+  readonly presenceLabel = input<string | undefined>(undefined);
+
   /** Shows the out-of-office variant of the presence. */
   readonly outOfOffice = input(false, { transform: booleanAttribute });
 
@@ -99,6 +102,6 @@ export class FuiPersona {
   /** The name is already readable as text, so the avatar only announces the presence. */
   protected readonly avatarLabel = computed(() => {
     const presence = this.presence();
-    return presence ? getPresenceLabel(presence, this.outOfOffice()) : '';
+    return presence ? (this.presenceLabel() ?? getPresenceLabel(presence, this.outOfOffice())) : '';
   });
 }

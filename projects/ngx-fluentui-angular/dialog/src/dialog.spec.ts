@@ -1,3 +1,15 @@
+import {
+  FuiMenu,
+  FuiMenuTrigger,
+  FuiMenuPopover,
+  FuiMenuList,
+  FuiMenuItem,
+} from '@neko3cs/ngx-fluentui-angular/menu';
+import {
+  FuiPopover,
+  FuiPopoverTrigger,
+  FuiPopoverSurface,
+} from '@neko3cs/ngx-fluentui-angular/popover';
 import { InteractivityChecker } from '@angular/cdk/a11y';
 import { Component, signal } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
@@ -90,6 +102,114 @@ describe('FuiDialog', () => {
     document.querySelectorAll('.cdk-overlay-container').forEach((el) => el.remove());
   });
 
+  it('handles Escape on body but leaves IME cancellation alone', async () => {
+    const { fixture, host, click } = await setup();
+    await click('trigger');
+    document.body.dispatchEvent(
+      new KeyboardEvent('keydown', { key: 'Escape', isComposing: true, bubbles: true }),
+    );
+    expect(host.open()).toBe(true);
+    press(document.body, 'Escape');
+    await fixture.whenStable();
+    expect(host.open()).toBe(false);
+  });
+  @Component({
+    imports: [
+      FuiMenu,
+      FuiMenuTrigger,
+      FuiMenuPopover,
+      FuiMenuList,
+      FuiMenuItem,
+      FuiDialog,
+      FuiDialogSurface,
+      FuiDialogTrigger,
+      FuiPopover,
+      FuiPopoverTrigger,
+      FuiPopoverSurface,
+    ],
+    template: `
+      <fui-dialog [(open)]="before">
+        <ng-template fuiDialogSurface aria-label="before">
+          <button fuiDialogTrigger>Close</button>
+        </ng-template>
+      </fui-dialog>
+      <fui-dialog>
+        <fui-menu>
+          <button fuiMenuTrigger id="launch">Menu</button>
+          <ng-template fuiMenuPopover>
+            <fui-menu-list>
+              <fui-menu-item id="before" (click)="before.set(true)">Before</fui-menu-item>
+              <fui-menu-item id="after" (click)="after.set(true)">After</fui-menu-item>
+              <fui-menu-item id="direct" fuiDialogTrigger>Direct</fui-menu-item>
+              <fui-dialog>
+                <fui-menu-item id="persistent" persistOnClick fuiDialogTrigger
+                  >Persistent</fui-menu-item
+                >
+                <ng-template fuiDialogSurface aria-label="menu">
+                  <input />
+                </ng-template>
+              </fui-dialog>
+            </fui-menu-list>
+          </ng-template>
+        </fui-menu>
+        <ng-template fuiDialogSurface aria-label="direct">
+          <button fuiDialogTrigger>Close</button>
+        </ng-template>
+      </fui-dialog>
+      <fui-dialog [(open)]="after">
+        <ng-template fuiDialogSurface aria-label="after">
+          <button fuiDialogTrigger>Close</button>
+        </ng-template>
+      </fui-dialog>
+      <fui-popover>
+        <button fuiPopoverTrigger id="pop">Popover</button>
+        <ng-template fuiPopoverSurface>
+          <fui-dialog>
+            <button fuiDialogTrigger id="edit">Edit</button>
+            <ng-template fuiDialogSurface aria-label="popover">
+              <input />
+            </ng-template>
+          </fui-dialog>
+        </ng-template>
+      </fui-popover>
+    `,
+  })
+  class OverlayHost {
+    readonly before = signal(false);
+    readonly after = signal(false);
+  }
+  async function overlays() {
+    const fixture = TestBed.createComponent(OverlayHost);
+    document.body.appendChild(fixture.nativeElement);
+    await fixture.whenStable();
+    return async (selector: string) => {
+      const el = document.querySelector<HTMLElement>(selector)!;
+      el.focus();
+      el.click();
+      await fixture.whenStable();
+    };
+  }
+  it.each(['before', 'after', 'direct'])(
+    'returns focus to the menu launcher for %s',
+    async (id) => {
+      const click = await overlays();
+      await click('#launch');
+      await click('#' + id);
+      await click('.fui-dialog-surface button');
+      expect(document.activeElement?.id).toBe('launch');
+    },
+  );
+  it.each([
+    ['#launch', '#persistent'],
+    ['#pop', '#edit'],
+  ])('keeps %s open on clicks inside its dialog', async (trigger, edit) => {
+    const click = await overlays();
+    await click(trigger);
+    await click(edit);
+    await click('.fui-dialog-surface input');
+    expect(document.querySelector(edit)).not.toBeNull();
+    expect(surfaces()).toHaveLength(1);
+  });
   it('opens as a named modal, focuses the first control and restores the focus', async () => {
     const { host, get, click } = await setup();
     expect(surfaces()).toEqual([]);
@@ -195,6 +315,126 @@ describe('FuiDialog', () => {
     await click('nested-trigger');
     await click('nested-close');
     expect(surfaces().length).toBe(1);
+  });
+
+  it('non-modal: leaves Escape in the page alone', async () => {
+    const { fixture, host, get, click } = await setup('non-modal');
+    await click('trigger');
+    get('other').focus();
+    expect(press(get('other'), 'Escape').defaultPrevented).toBe(false);
+    expect(host.open()).toBe(true);
+
+    press(get('close'), 'Escape');
+    await fixture.whenStable();
+    expect(host.open()).toBe(false);
+  });
+
+  describe('stacked dialogs', () => {
+    @Component({
+      imports: [FuiDialog, FuiDialogSurface],
+      template: `
+        <button id="opener" type="button">Open</button>
+        <fui-dialog [(open)]="first">
+          <ng-template fuiDialogSurface aria-label="First">
+            <button id="in-first" type="button">First</button>
+          </ng-template>
+        </fui-dialog>
+        <fui-dialog [modalType]="secondType()" [(open)]="second">
+          <ng-template fuiDialogSurface aria-label="Second">
+            <button id="in-second" type="button">Second</button>
+          </ng-template>
+        </fui-dialog>
+      `,
+    })
+    class StackHost {
+      readonly first = signal(false);
+      readonly second = signal(false);
+      readonly secondType = signal<FuiModalType>('modal');
+    }
+
+    async function setupStack() {
+      vi.spyOn(TestBed.inject(InteractivityChecker), 'isVisible').mockReturnValue(true);
+      const fixture = TestBed.createComponent(StackHost);
+      document.body.appendChild(fixture.nativeElement);
+      await fixture.whenStable();
+      document.getElementById('opener')!.focus();
+      const set = async (state: { first?: boolean; second?: boolean }) => {
+        if (state.first !== undefined) fixture.componentInstance.first.set(state.first);
+        if (state.second !== undefined) fixture.componentInstance.second.set(state.second);
+        await fixture.whenStable();
+      };
+      const focused = () => document.activeElement!.id;
+      return { fixture, host: fixture.componentInstance, set, focused };
+    }
+
+    it('reopens above a dialog that was opened during its exit animation', async () => {
+      const { fixture, host, set, focused } = await setupStack();
+      await set({ first: true });
+      await set({ first: false, second: true });
+      await set({ first: true });
+      expect(surfaces().map((s) => s.getAttribute('aria-label'))).toEqual(['Second', 'First']);
+      expect(focused()).toBe('in-first');
+
+      press(document.body, 'Escape');
+      await fixture.whenStable();
+      expect([host.first(), host.second()]).toEqual([false, true]);
+      expect(focused()).toBe('in-second');
+    });
+
+    it.each([
+      ['together', [{ first: false, second: false }]],
+      ['from the bottom', [{ first: false }, { second: false }]],
+      ['from the top', [{ second: false }, { first: false }]],
+    ])('returns the focus to the opener when they close %s', async (_, steps) => {
+      const { set, focused } = await setupStack();
+      await set({ first: true });
+      await set({ second: true });
+      expect(focused()).toBe('in-second');
+      for (const step of steps) {
+        await set(step);
+      }
+      expect(surfaces()).toEqual([]);
+      expect(focused()).toBe('opener');
+    });
+
+    it.each(['first', 'second'] as const)(
+      'returns the focus to the opener after replacing the %s dialog',
+      async (from) => {
+        const { set, focused } = await setupStack();
+        const to = from === 'first' ? 'second' : 'first';
+        await set({ [from]: true });
+        await set({ [from]: false, [to]: true });
+        expect(focused()).toBe('in-' + to);
+        await set({ [to]: false });
+        expect(focused()).toBe('opener');
+      },
+    );
+
+    it('does not move the focus when the modalType changes', async () => {
+      const { fixture, host, set, focused } = await setupStack();
+      const traps = () => document.querySelectorAll('.cdk-focus-trap-anchor').length;
+      await set({ second: true });
+      await set({ first: true });
+      expect([focused(), traps()]).toEqual(['in-first', 4]);
+      host.secondType.set('non-modal');
+      await fixture.whenStable();
+      expect([focused(), traps()]).toEqual(['in-first', 2]);
+      await set({ first: false });
+      expect(focused()).toBe('in-second');
+      await set({ second: false });
+      expect(focused()).toBe('opener');
+    });
+
+    it('closes the dialog with the focus below a non-modal one with Escape', async () => {
+      const { fixture, host, set } = await setupStack();
+      host.secondType.set('non-modal');
+      await set({ first: true });
+      await set({ second: true });
+      document.getElementById('in-first')!.focus();
+      press(document.activeElement!, 'Escape');
+      await fixture.whenStable();
+      expect([host.first(), host.second()]).toEqual([false, true]);
+    });
   });
 
   it('focuses the surface without focusable content', async () => {

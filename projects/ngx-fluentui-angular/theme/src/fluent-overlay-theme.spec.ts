@@ -18,7 +18,11 @@ import { TestBed } from '@angular/core/testing';
 import { type PartialTheme, webDarkTheme, webLightTheme } from '@fluentui/tokens';
 import { CdkConnectedOverlay, CdkOverlayOrigin } from '@angular/cdk/overlay';
 import { FluentProvider } from './fluent-provider';
-import { FluentOverlayTheme, bindFluentOverlayTheme } from './fluent-overlay-theme';
+import {
+  FLUENT_OVERLAY_PARENT,
+  FluentOverlayTheme,
+  bindFluentOverlayTheme,
+} from './fluent-overlay-theme';
 import { FLUENT_THEME_SCOPE } from './fluent-theme-scope';
 import { provideFluentTheme } from './provide-fluent-theme';
 import { getThemeScopeId } from './theme-css-vars';
@@ -115,6 +119,23 @@ describe('FluentProvider Directionality', () => {
 });
 
 describe('bindFluentOverlayTheme', () => {
+  it('tells an enclosing overlay when the overlay is attached and detached', async () => {
+    const remove = vi.fn();
+    const addChildOverlay = vi.fn(() => remove);
+    TestBed.configureTestingModule({
+      providers: [{ provide: FLUENT_OVERLAY_PARENT, useValue: { addChildOverlay } }],
+    });
+    const { fixture } = setup();
+    await fixture.whenStable();
+    const opener = fixture.componentInstance.opener();
+    const ref = opener.open();
+    expect([addChildOverlay.mock.calls.length, remove.mock.calls.length]).toEqual([1, 0]);
+    ref.detach();
+    opener.unbind!();
+    expect(remove).toHaveBeenCalledTimes(1);
+    ref.dispose();
+  });
+
   it('applies the accumulated theme scope and dir to an Overlay.create overlay', async () => {
     const { fixture, doc } = setup();
     fixture.componentInstance.outerDir.set('rtl');

@@ -37,6 +37,20 @@ describe('FuiAnnouncer', () => {
     expect(live()).toEqual([null, null]);
   });
 
+  it('associates live messages with a modal while retaining its other owned elements', () => {
+    const modal = document.createElement('div');
+    modal.setAttribute('aria-modal', 'true');
+    modal.setAttribute('aria-owns', 'existing');
+    document.body.appendChild(modal);
+    try {
+      TestBed.inject(FuiAnnouncer).announce('saved', 'polite');
+      vi.advanceTimersByTime(100);
+      const region = document.querySelector('.fui-announcer[aria-live="polite"]')!;
+      expect(modal.getAttribute('aria-owns')).toBe('existing ' + region.id);
+    } finally {
+      modal.remove();
+    }
+  });
   it('does nothing on the server', () => {
     TestBed.configureTestingModule({ providers: [{ provide: PLATFORM_ID, useValue: 'server' }] });
     TestBed.inject(FuiAnnouncer).announce('one', 'polite');

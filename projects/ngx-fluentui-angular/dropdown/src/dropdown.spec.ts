@@ -50,6 +50,65 @@ describe('FuiDropdown', () => {
       readonly touches = signal(0);
     }
 
+    it('searches by prefix and commits on Tab', async () => {
+      const { btn, fixture } = await setup();
+      press(btn, 'b');
+      await fixture.whenStable();
+      expect(press(btn, 'Tab').defaultPrevented).toBe(false);
+      expect(fixture.componentInstance.selected()).toBe('b');
+    });
+
+    it('cycles through the enabled matches when a letter is repeated', async () => {
+      @Component({
+        imports: [FuiDropdown, FuiOption],
+        template: `
+          <fui-dropdown [(value)]="selected">
+            <fui-option value="1">Apple</fui-option>
+            <fui-option value="2">Banana</fui-option>
+            <fui-option value="3" disabled>Blueberry</fui-option>
+            <fui-option value="4">Cherry</fui-option>
+            <fui-option value="5">Blackberry</fui-option>
+          </fui-dropdown>
+        `,
+      })
+      class CycleHost {
+        readonly selected = signal('');
+      }
+      vi.useFakeTimers({ toFake: ['Date'] });
+      try {
+        const fixture = TestBed.createComponent(CycleHost);
+        document.body.appendChild(fixture.nativeElement);
+        await fixture.whenStable();
+        const btn = trigger(fixture.nativeElement as HTMLElement);
+        const type = async (text: string, pause = 500) => {
+          vi.advanceTimersByTime(pause);
+          [...text].forEach((key) => press(btn, key));
+          await fixture.whenStable();
+          return document.querySelector('.fui-option--active')!.textContent!.trim();
+        };
+        expect(await type('b')).toBe('Banana');
+        expect(await type('b')).toBe('Blackberry');
+        expect(await type('b')).toBe('Banana');
+        // Quickly, too, and from an option between the matches.
+        expect(await type('bb')).toBe('Banana');
+        expect(await type('c')).toBe('Cherry');
+        expect(await type('b')).toBe('Blackberry');
+        // Several different letters are still a prefix, which the active option may match already.
+        expect(await type('bl')).toBe('Blackberry');
+        expect(await type('ba')).toBe('Banana');
+        expect(await type('n', 100)).toBe('Banana');
+        expect(await type('x')).toBe('Banana');
+
+        // A closed dropdown opens at the selected option if it matches.
+        fixture.componentInstance.selected.set('5');
+        press(btn, 'Escape');
+        await fixture.whenStable();
+        expect(await type('b')).toBe('Blackberry');
+      } finally {
+        vi.useRealTimers();
+      }
+    });
+
     async function setup() {
       const fixture = TestBed.createComponent(HostComponent);
       document.body.appendChild(fixture.nativeElement);

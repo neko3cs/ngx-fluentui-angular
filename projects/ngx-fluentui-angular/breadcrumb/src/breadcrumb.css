@@ -49,7 +49,7 @@
   height: var(--fui-breadcrumb-divider-size);
 }
 
-[dir='rtl'] .fui-breadcrumb-divider__icon {
+.fui-breadcrumb-divider__icon:dir(rtl) {
   transform: scaleX(-1);
 }
 

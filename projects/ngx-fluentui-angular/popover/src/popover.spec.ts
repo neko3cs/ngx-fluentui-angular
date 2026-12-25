@@ -1,6 +1,12 @@
 import { InteractivityChecker } from '@angular/cdk/a11y';
 import { Component, signal } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
+import {
+  FuiDialog,
+  FuiDialogSurface,
+  type FuiModalType,
+} from '@neko3cs/ngx-fluentui-angular/dialog';
+import { FuiDropdown, FuiOption } from '@neko3cs/ngx-fluentui-angular/dropdown';
 import { FluentProvider, webDarkTheme } from '@neko3cs/ngx-fluentui-angular/theme';
 import { press, renderOnServer } from '../../testing/test-utils';
 import { FuiPopover, FuiPopoverSurface, FuiPopoverTrigger } from './popover';
@@ -101,6 +107,14 @@ describe('FuiPopover', () => {
     document.body.removeEventListener('keydown', keydown);
   });
 
+  it('leaves the keys of an IME composition alone', async () => {
+    const { host, get, click, trigger } = await setup({});
+    await click(trigger);
+    press(get('one'), 'Escape', { isComposing: true });
+    press(get('two'), 'Tab', { isComposing: true });
+    expect(host.open()).toBe(true);
+  });
+
   it('closes on outside clicks, keeping the focus the user moved', async () => {
     const { host, get, click, trigger } = await setup({});
     await click(trigger);
@@ -149,6 +163,18 @@ describe('FuiPopover', () => {
     expect(document.querySelector('.cdk-focus-trap-anchor')).toBeNull();
   });
 
+  it('returns the focus after trapFocus has changed while it was open', async () => {
+    const { fixture, host, get, click, trigger } = await setup({});
+    await click(trigger);
+    expect(document.activeElement).toBe(get('one'));
+    host.trapFocus.set(true);
+    await fixture.whenStable();
+    expect(document.activeElement).toBe(get('one'));
+    host.open.set(false);
+    await fixture.whenStable();
+    expect(document.activeElement).toBe(trigger);
+  });
+
   it('opens on hover without taking the focus, and closes after a delay', async () => {
     const { fixture, host, get, trigger } = await setup({ openOnHover: true });
     vi.useFakeTimers({ toFake: ['setTimeout', 'clearTimeout'] });
@@ -171,6 +197,158 @@ describe('FuiPopover', () => {
     fixture.detectChanges();
     expect(surface()).toBeNull();
     expect(document.activeElement).toBe(get('before'));
+  });
+
+  describe('with other overlays', () => {
+    @Component({
+      imports: [
+        FuiDialog,
+        FuiDialogSurface,
+        FuiDropdown,
+        FuiOption,
+        FuiPopover,
+        FuiPopoverSurface,
+        FuiPopoverTrigger,
+      ],
+      template: `
+        <input id="other" />
+        <fui-dialog [modalType]="modalType()" [(open)]="before">
+          <ng-template fuiDialogSurface aria-label="Before"><button>Close</button></ng-template>
+        </fui-dialog>
+        <fui-popover [openOnHover]="openOnHover()" [(open)]="open">
+          <button id="trigger" type="button" fuiPopoverTrigger>Open</button>
+          <ng-template fuiPopoverSurface aria-label="Details">
+            <button id="opener" type="button">Opener</button>
+            <fui-dropdown id="child" aria-label="Child">
+              <fui-option value="a">A</fui-option>
+            </fui-dropdown>
+          </ng-template>
+        </fui-popover>
+        <fui-dialog [modalType]="modalType()" [(open)]="after">
+          <ng-template fuiDialogSurface aria-label="After"><button>Close</button></ng-template>
+        </fui-dialog>
+        <fui-dropdown id="unrelated" aria-label="Unrelated">
+          <fui-option value="a">A</fui-option>
+        </fui-dropdown>
+      `,
+    })
+    class OverlaysHost {
+      readonly openOnHover = signal(false);
+      readonly modalType = signal<FuiModalType>('modal');
+      readonly open = signal(false);
+      readonly before = signal(false);
+      readonly after = signal(false);
+    }
+
+    async function setupOverlays() {
+      vi.spyOn(TestBed.inject(InteractivityChecker), 'isVisible').mockReturnValue(true);
+      const fixture = TestBed.createComponent(OverlaysHost);
+      document.body.appendChild(fixture.nativeElement);
+      await fixture.whenStable();
+      const get = (id: string) => document.getElementById(id)!;
+      return { fixture, host: fixture.componentInstance, get };
+    }
+
+    async function setupHover() {
+      const { fixture, host, get } = await setupOverlays();
+      host.openOnHover.set(true);
+      await fixture.whenStable();
+      vi.useFakeTimers({ toFake: ['setTimeout', 'clearTimeout'] });
+      const run = (action: () => void) => {
+        action();
+        fixture.detectChanges();
+      };
+      const mouse = (el: Element, type: 'enter' | 'leave') =>
+        run(() => el.dispatchEvent(new MouseEvent(`mouse${type}`)));
+      const wait = (ms: number) => run(() => vi.advanceTimersByTime(ms));
+      const key = (id: string, name: string) => run(() => press(get(id), name));
+      const listboxes = () => document.querySelectorAll('.fui-listbox').length;
+      mouse(get('trigger'), 'enter');
+      return { host, get, mouse, wait, key, listboxes };
+    }
+
+    it('hovered: stays open while an overlay of its content is open', async () => {
+      const { host, get, mouse, wait, key, listboxes } = await setupHover();
+      key('child', 'ArrowDown');
+      mouse(surface()!, 'leave');
+      wait(5000);
+      expect([host.open(), listboxes()]).toEqual([true, 1]);
+      key('child', 'Escape');
+      wait(499);
+      expect([host.open(), listboxes()]).toEqual([true, 0]);
+      wait(1);
+      expect(host.open()).toBe(false);
+
+      // The pointer has come back in the meantime.
+      mouse(get('trigger'), 'enter');
+      key('child', 'ArrowDown');
+      mouse(surface()!, 'leave');
+      wait(1000);
+      mouse(surface()!, 'enter');
+      key('child', 'Escape');
+      wait(5000);
+      expect(host.open()).toBe(true);
+    });
+
+    it('hovered: closes while an unrelated overlay is open', async () => {
+      const { host, mouse, wait, key, listboxes } = await setupHover();
+      key('unrelated', 'ArrowDown');
+      mouse(surface()!, 'leave');
+      wait(500);
+      expect([host.open(), listboxes()]).toEqual([false, 1]);
+    });
+
+    describe.each(['before', 'after'] as const)('and an independent dialog %s it', (dialog) => {
+      async function openBoth(modalType: FuiModalType) {
+        const { fixture, host, get } = await setupOverlays();
+        host.modalType.set(modalType);
+        get('trigger').click();
+        await fixture.whenStable();
+        get('opener').focus();
+        host[dialog].set(true);
+        await fixture.whenStable();
+        expect(document.activeElement!.closest('.fui-dialog-surface')).not.toBeNull();
+        return { fixture, host, get };
+      }
+
+      it.each([
+        ['together', false],
+        ['one after the other', true],
+      ])('returns the focus to the trigger when they close %s', async (_, separately) => {
+        const { fixture, host, get } = await openBoth('modal');
+        host.open.set(false);
+        if (separately) {
+          await fixture.whenStable();
+          expect(document.activeElement!.closest('.fui-dialog-surface')).not.toBeNull();
+        }
+        host[dialog].set(false);
+        await fixture.whenStable();
+        expect(document.activeElement).toBe(get('trigger'));
+      });
+
+      it('returns the focus to the trigger when the dialog replaces it', async () => {
+        const { fixture, host, get } = await setupOverlays();
+        get('trigger').click();
+        await fixture.whenStable();
+        get('opener').focus();
+        host.open.set(false);
+        host[dialog].set(true);
+        await fixture.whenStable();
+        expect(document.activeElement!.closest('.fui-dialog-surface')).not.toBeNull();
+        host[dialog].set(false);
+        await fixture.whenStable();
+        expect(document.activeElement).toBe(get('trigger'));
+      });
+
+      it('keeps the focus that the user moved', async () => {
+        const { fixture, host, get } = await openBoth('non-modal');
+        get('other').focus();
+        host.open.set(false);
+        host[dialog].set(false);
+        await fixture.whenStable();
+        expect(document.activeElement).toBe(get('other'));
+      });
+    });
   });
 
   it('opens on the context menu instead of clicks with openOnContext', async () => {

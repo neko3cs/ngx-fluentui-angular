@@ -3,7 +3,12 @@
  */
 
 export { FLUENT_SUBTREE_THEME, FluentProvider } from './src/fluent-provider';
-export { FluentOverlayTheme, bindFluentOverlayTheme } from './src/fluent-overlay-theme';
+export {
+  FLUENT_OVERLAY_PARENT,
+  type FluentOverlayParent,
+  FluentOverlayTheme,
+  bindFluentOverlayTheme,
+} from './src/fluent-overlay-theme';
 export { FLUENT_THEME_SCOPE } from './src/fluent-theme-scope';
 export { FluentThemeService } from './src/fluent-theme.service';
 export { provideFluentTheme } from './src/provide-fluent-theme';

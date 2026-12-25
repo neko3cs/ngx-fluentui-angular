@@ -1,6 +1,10 @@
+import { isPlatformServer } from '@angular/common';
 import {
   ChangeDetectionStrategy,
   Component,
+  inject,
+  PLATFORM_ID,
+  type AfterViewChecked,
   ElementRef,
   ViewEncapsulation,
   afterEveryRender,
@@ -43,7 +47,10 @@ export type FuiSelectSize = 'small' | 'medium' | 'large';
     '[class.fui-select--invalid]': 'resolvedInvalid()',
   },
 })
-export class FuiSelect extends FuiFormControlBase implements FormValueControl<string> {
+export class FuiSelect
+  extends FuiFormControlBase
+  implements FormValueControl<string>, AfterViewChecked
+{
   private readonly nativeSelect = viewChild.required<ElementRef<HTMLSelectElement>>('nativeSelect');
 
   /** Value of the selected option (two-way bindable; synced by `[formField]`). */
@@ -59,6 +66,20 @@ export class FuiSelect extends FuiFormControlBase implements FormValueControl<st
     () => this.size() ?? this.fieldContext?.size() ?? 'medium',
   );
 
+  private readonly server = isPlatformServer(inject(PLATFORM_ID));
+  ngAfterViewChecked(): void {
+    if (!this.server) return;
+    // Browsers read the selected attribute before hydration runs.
+    let found = false;
+    for (const option of Array.from(this.nativeSelect().nativeElement.querySelectorAll('option'))) {
+      const selected =
+        !found && (option.getAttribute('value') ?? option.textContent.trim()) === this.value();
+      if (selected) {
+        option.setAttribute('selected', '');
+        found = true;
+      } else option.removeAttribute('selected');
+    }
+  }
   constructor() {
     super();
     // Options are projected and may change at any time, so sync the selection after each render.

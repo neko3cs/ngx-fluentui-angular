@@ -1,4 +1,4 @@
-import { Component, type TemplateRef, inject, signal, viewChild } from '@angular/core';
+import { Component, effect, type TemplateRef, inject, signal, viewChild } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
 import { FuiAnnouncer } from '@neko3cs/ngx-fluentui-angular/core';
 import { FluentProvider, webDarkTheme } from '@neko3cs/ngx-fluentui-angular/theme';
@@ -62,6 +62,21 @@ describe('FuiToaster', () => {
     readonly shortcut = (event: KeyboardEvent) => event.ctrlKey && event.key === 'm';
   }
 
+  it.each([0, 1])('dispatches once from an effect with %i existing toasts', async (count) => {
+    const { service, render } = await setup();
+    if (count) service.dispatchToast('existing');
+    let runs = 0;
+    TestBed.runInInjectionContext(() =>
+      effect(() => {
+        if (++runs < 3) service.dispatchToast('effect');
+      }),
+    );
+    render();
+    render();
+    expect(runs).toBe(1);
+    expect(toasts()).toHaveLength(count + 1);
+  });
+
   async function setup() {
     vi.useFakeTimers({ toFake: ['setTimeout', 'clearTimeout', 'Date'] });
     const announce = vi.spyOn(TestBed.inject(FuiAnnouncer), 'announce');
@@ -83,6 +98,22 @@ describe('FuiToaster', () => {
     document.querySelectorAll('.cdk-overlay-container').forEach((el) => el.remove());
   });
 
+  it('raises the existing pane without restarting toast timeouts', async () => {
+    const { service, render, wait } = await setup();
+    service.dispatchToast('first', { timeout: 1000 });
+    render();
+    const first = toasts()[0];
+    const pane = first.closest('.cdk-overlay-pane')!.parentElement!;
+    const other = document.createElement('div');
+    pane.after(other);
+    wait(600);
+    service.dispatchToast('second', { timeout: -1 });
+    render();
+    expect(pane.previousElementSibling).toBe(other);
+    expect(toasts()).toContain(first);
+    wait(500);
+    expect(titles()).toEqual(['second']);
+  });
   it('shows a text toast, announces it and dismisses it after the timeout', async () => {
     const { service, announce, render, wait } = await setup();
     const statuses: string[] = [];
@@ -291,6 +322,10 @@ describe('FuiToaster', () => {
     render();
     expect(titles()).toEqual(['a', 'b']);
     expect(document.activeElement).toBe(b);
+
+    press(a, 'Escape', { isComposing: true });
+    render();
+    expect(titles()).toEqual(['a', 'b']);
 
     const keydown = vi.fn();
     document.addEventListener('keydown', keydown);

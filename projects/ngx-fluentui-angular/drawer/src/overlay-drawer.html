@@ -24,7 +24,6 @@
       [attr.aria-modal]="isModal() ? 'true' : null"
       [attr.aria-label]="content()?.ariaLabel() ?? null"
       [attr.aria-labelledby]="content()?.ariaLabel() ? null : titleId"
-      (keydown)="onKeyDown($event)"
     >
       <ng-container
         [ngTemplateOutlet]="content()?.template ?? null"

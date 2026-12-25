@@ -3,12 +3,14 @@
   cdkConnectedOverlay
   fuiOverlayTheme
   [cdkConnectedOverlayOrigin]="origin()"
-  [cdkConnectedOverlayOpen]="open()"
+  [cdkConnectedOverlayOpen]="browser && open()"
   [cdkConnectedOverlayPositions]="positions()"
   [cdkConnectedOverlayScrollStrategy]="scrollStrategy()"
   [cdkConnectedOverlayViewportMargin]="4"
   [cdkConnectedOverlayPush]="true"
   (positionChange)="onPositionChange($event)"
+  [cdkConnectedOverlayDisableClose]="true"
+  (overlayKeydown)="$event.key === 'Escape' && onSurfaceKeyDown($event)"
   (overlayOutsideClick)="onOutsideClick($event)"
   (detach)="open.set(false)"
 >

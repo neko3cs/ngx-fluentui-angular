@@ -194,7 +194,7 @@ Import from the secondary entry points below. The root entry point `@neko3cs/ngx
 
 ## Signal Forms Integration
 
-`<fui-input>`, `<fui-dropdown>`, and `<fui-checkbox>` bind directly with `[formField]` from `@angular/forms/signals`, and `<fui-field>` displays the label, required marker, and validation message:
+`<fui-input>`, `<fui-textarea>`, `<fui-select>`, `<fui-dropdown>`, `<fui-combobox>`, `<fui-radio-group>`, `<fui-slider>`, `<fui-spin-button>`, `<fui-switch>`, `<fui-checkbox>` bind directly with `[formField]` from `@angular/forms/signals`, and `<fui-field>` displays the label, required marker, and validation message:
 
 ```ts
 import { ChangeDetectionStrategy, Component, signal } from '@angular/core';

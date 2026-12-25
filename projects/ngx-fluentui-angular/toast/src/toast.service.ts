@@ -1,4 +1,4 @@
-import { Injectable, type Signal, type TemplateRef, type Type } from '@angular/core';
+import { untracked, Injectable, type Signal, type TemplateRef, type Type } from '@angular/core';
 import type { FuiIntent, FuiPoliteness } from '@neko3cs/ngx-fluentui-angular/core';
 
 /** Meaning of a toast, matching `@fluentui/react-components` v9. */
@@ -144,6 +144,6 @@ export class FuiToastService {
   }
 
   private send(command: FuiToastCommand): void {
-    this.listeners.forEach((listener) => listener(command));
+    untracked(() => this.listeners.forEach((listener) => listener(command)));
   }
 }

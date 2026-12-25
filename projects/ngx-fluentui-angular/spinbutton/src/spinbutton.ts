@@ -5,6 +5,8 @@ import {
   ElementRef,
   ViewEncapsulation,
   computed,
+  effect,
+  DOCUMENT,
   inject,
   input,
   linkedSignal,
@@ -21,8 +23,8 @@ export type FuiSpinButtonAppearance = 'outline' | 'underline' | 'filled-darker' 
 /** Size variant for {@link FuiSpinButton}. */
 export type FuiSpinButtonSize = 'small' | 'medium';
 
-// Repeat rate while a stepper is held down: accelerates from 150ms to 80ms within a second (v9).
-const SPIN_DELAY_MS = 150;
+// Repeat rate while a stepper is held down: accelerates from 300ms to 80ms within a second (v9).
+const SPIN_DELAY_MS = 300;
 const MIN_SPIN_DELAY_MS = 80;
 const SPIN_ACCELERATION_MS = 1000;
 
@@ -93,7 +95,7 @@ export class FuiSpinButton extends FuiFormControlBase implements FormValueContro
   );
   protected readonly formattedValue = computed(() => {
     const value = this.value();
-    return value === null ? '' : this.displayWith()(value);
+    return value == null ? '' : this.displayWith()(value);
   });
   /** Text in the input: the formatted value, or what the user is typing. */
   protected readonly text = linkedSignal(() => this.formattedValue());
@@ -106,14 +108,28 @@ export class FuiSpinButton extends FuiFormControlBase implements FormValueContro
     return value !== null && max !== undefined && value >= max;
   });
 
+  readonly incrementLabel = input('Increment value');
+  readonly decrementLabel = input('Decrement value');
+  private readonly document = inject(DOCUMENT);
+  private readonly release = () => this.stopSpin();
   constructor() {
     super();
+    effect(() => {
+      if (this.disabled() || this.readonly()) this.stopSpin();
+    });
     inject(DestroyRef).onDestroy(() => this.stopSpin());
   }
 
   /** Focuses the inner native `<input>`. */
   focus(options?: FocusOptions): void {
     this.nativeInput().nativeElement.focus(options);
+  }
+
+  /** Discards the typed text. Called by Signal Forms when the form is reset. */
+  reset(): void {
+    this.text.set(this.formattedValue());
+    // The discarded text may never have been rendered, in which case the binding sees no change.
+    this.nativeInput().nativeElement.value = this.text();
   }
 
   protected onInput(event: Event): void {
@@ -126,7 +142,7 @@ export class FuiSpinButton extends FuiFormControlBase implements FormValueContro
   }
 
   protected onKeyDown(event: KeyboardEvent): void {
-    if (event.altKey || event.ctrlKey || event.metaKey) {
+    if (event.isComposing || event.altKey || event.ctrlKey || event.metaKey) {
       return;
     }
     switch (event.key) {
@@ -154,6 +170,10 @@ export class FuiSpinButton extends FuiFormControlBase implements FormValueContro
         }
         this.setValue(this.max()!);
         break;
+      case 'Escape':
+        if (this.text() === this.formattedValue()) return;
+        this.reset();
+        break;
       case 'Enter':
         // Not prevented, so that Enter still submits the form (with the committed value).
         this.commitText();
@@ -169,9 +189,14 @@ export class FuiSpinButton extends FuiFormControlBase implements FormValueContro
       return;
     }
     this.stopSpin();
+    this.document.addEventListener('mouseup', this.release, true);
     const startedAt = Date.now();
     const spin = (): void => {
       this.stepBy(direction * this.step());
+      if (this.disabled() || this.readonly() || (direction > 0 ? this.atMax() : this.atMin())) {
+        this.stopSpin();
+        return;
+      }
       const progress = Math.min(1, (Date.now() - startedAt) / SPIN_ACCELERATION_MS);
       const delay = SPIN_DELAY_MS + (MIN_SPIN_DELAY_MS - SPIN_DELAY_MS) * progress;
       this.spinTimer = setTimeout(spin, delay);
@@ -181,6 +206,7 @@ export class FuiSpinButton extends FuiFormControlBase implements FormValueContro
 
   protected stopSpin(): void {
     clearTimeout(this.spinTimer);
+    this.document.removeEventListener('mouseup', this.release, true);
   }
 
   /** Handles clicks that no mouse press preceded (assistive technologies). */
@@ -206,11 +232,9 @@ export class FuiSpinButton extends FuiFormControlBase implements FormValueContro
         this.value.set(null);
       }
     } else if (!Number.isNaN(parsed)) {
-      this.setValue(parsed, this.precision() ?? decimalPlaces(parsed));
+      this.setValue(parsed, this.precision() ?? decimalPlaces(this.step()));
     }
-    this.text.set(this.formattedValue());
-    // Rejected text may never have been rendered, in which case the binding sees no change.
-    this.nativeInput().nativeElement.value = this.text();
+    this.reset();
   }
 
   private setValue(value: number, places = this.precision() ?? this.stepPrecision()): void {

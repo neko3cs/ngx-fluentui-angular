@@ -27,10 +27,9 @@
   class="fui-spin-button__button fui-spin-button__button--increment"
   type="button"
   tabindex="-1"
-  aria-label="Increment value"
+  [attr.aria-label]="incrementLabel()"
   [disabled]="disabled() || readonly() || atMax()"
   (mousedown)="startSpin($event, 1)"
-  (mouseup)="stopSpin()"
   (mouseleave)="stopSpin()"
   (click)="onStepperClick($event, 1)"
 >
@@ -44,10 +43,9 @@
   class="fui-spin-button__button fui-spin-button__button--decrement"
   type="button"
   tabindex="-1"
-  aria-label="Decrement value"
+  [attr.aria-label]="decrementLabel()"
   [disabled]="disabled() || readonly() || atMin()"
   (mousedown)="startSpin($event, -1)"
-  (mouseup)="stopSpin()"
   (mouseleave)="stopSpin()"
   (click)="onStepperClick($event, -1)"
 >

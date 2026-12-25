@@ -6,6 +6,8 @@
     [attr.aria-labelledby]="labelledBy()"
     [checked]="selected()"
     [disabled]="disabled()"
+    #selection
+    (keydown.enter)="$event.preventDefault(); selection.click()"
     (change)="onCheckboxChange($event)"
   />
 }

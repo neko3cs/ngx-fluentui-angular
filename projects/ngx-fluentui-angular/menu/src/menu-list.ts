@@ -1,11 +1,13 @@
 import { isPlatformBrowser } from '@angular/common';
 import {
+  type AfterViewChecked,
   ChangeDetectionStrategy,
   Component,
   DestroyRef,
   Directive,
   ElementRef,
   PLATFORM_ID,
+  SecurityContext,
   ViewEncapsulation,
   booleanAttribute,
   computed,
@@ -16,8 +18,15 @@ import {
   model,
   signal,
 } from '@angular/core';
+import { DomSanitizer, type SafeUrl } from '@angular/platform-browser';
 import { FuiIdGenerator } from '@neko3cs/ngx-fluentui-angular/core';
-import { type FuiCheckedValues, FuiMenu, FuiMenuTrigger, MENU_ITEM_SELECTOR } from './menu';
+import {
+  type FuiCheckedValues,
+  FuiMenu,
+  FuiMenuTrigger,
+  MENU_LIST_OWNER,
+  MENU_ITEM_SELECTOR,
+} from './menu';
 
 const optionalBoolean = (value: unknown): boolean | undefined =>
   value === undefined ? undefined : booleanAttribute(value);
@@ -38,6 +47,7 @@ export class FuiMenuItemSecondaryContent {}
  */
 @Component({
   selector: 'fui-menu-list',
+  providers: [{ provide: MENU_LIST_OWNER, useFactory: () => inject(FuiMenu, { optional: true }) }],
   changeDetection: ChangeDetectionStrategy.OnPush,
   encapsulation: ViewEncapsulation.None,
   styleUrl: './menu.css',
@@ -194,10 +204,10 @@ export abstract class FuiMenuItemBase {
           event.stopImmediatePropagation();
         }
       };
-      this.element.addEventListener('click', blockWhenDisabled, true);
-      destroyRef.onDestroy(() =>
-        this.element.removeEventListener('click', blockWhenDisabled, true),
-      );
+      for (const type of ['click', 'auxclick']) {
+        this.element.addEventListener(type, blockWhenDisabled, true);
+        destroyRef.onDestroy(() => this.element.removeEventListener(type, blockWhenDisabled, true));
+      }
     }
   }
 
@@ -240,8 +250,45 @@ export abstract class FuiMenuItemBase {
   templateUrl: './menu-item.html',
   host: { class: 'fui-menu-item', role: 'menuitem' },
 })
-export class FuiMenuItem extends FuiMenuItemBase {
+export class FuiMenuItem extends FuiMenuItemBase implements AfterViewChecked {
+  private readonly sanitizer = inject(DomSanitizer);
+  private hasHrefInput = false;
+  /** `href` set with `[attr.href]` or `routerLink` that was removed from the disabled item. */
+  private removedHref: string | null = null;
+
+  /**
+   * Link target of `<a fuiMenuItem>`. Removed from the element while the item is disabled.
+   *
+   * `[attr.href]` works too, but the DOM does not tell when it becomes `null` on a disabled item: the
+   * last link comes back when the item is enabled again.
+   */
+  readonly href = input<string | SafeUrl | null | undefined>(undefined);
   protected readonly checked = signal(false).asReadonly();
+
+  /** Runs after `[attr.href]` and `routerLink` have written the attribute. */
+  ngAfterViewChecked(): void {
+    const href = this.href();
+    const current = this.element.getAttribute('href');
+    this.hasHrefInput ||= href !== undefined;
+    let url: string | null;
+    if (this.hasHrefInput) {
+      url = this.sanitizer.sanitize(SecurityContext.URL, href ?? null);
+    } else {
+      url = current ?? this.removedHref;
+      this.removedHref = this.disabled() ? url : null;
+    }
+    if (this.disabled()) {
+      url = null;
+    }
+    if (url === current) {
+      return;
+    }
+    if (url === null) {
+      this.element.removeAttribute('href');
+    } else {
+      this.element.setAttribute('href', url);
+    }
+  }
 }
 
 /** Item that toggles `value` in the checked values of `name`. */

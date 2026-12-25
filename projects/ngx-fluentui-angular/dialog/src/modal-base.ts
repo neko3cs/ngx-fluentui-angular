@@ -1,6 +1,7 @@
 import { FocusTrapFactory, InteractivityChecker } from '@angular/cdk/a11y';
 import {
   type OverlayRef,
+  OverlayKeyboardDispatcher,
   createBlockScrollStrategy,
   createGlobalPositionStrategy,
   createOverlayRef,
@@ -9,6 +10,7 @@ import { TemplatePortal } from '@angular/cdk/portal';
 import { DOCUMENT } from '@angular/common';
 import {
   DestroyRef,
+  Injectable,
   Directive,
   ElementRef,
   Injector,
@@ -22,7 +24,7 @@ import {
   untracked,
   viewChild,
 } from '@angular/core';
-import { FuiIdGenerator } from '@neko3cs/ngx-fluentui-angular/core';
+import { FuiIdGenerator, FuiRestoreTargets } from '@neko3cs/ngx-fluentui-angular/core';
 import { bindFluentOverlayTheme } from '@neko3cs/ngx-fluentui-angular/theme';
 
 /**
@@ -43,6 +45,18 @@ const TABBABLE_CANDIDATES =
   'a[href], area[href], button, input, select, textarea, summary, iframe, audio[controls], ' +
   'video[controls], [contenteditable], [tabindex]';
 
+@Injectable({ providedIn: 'root' })
+class ModalScrollLock {
+  private readonly strategy = createBlockScrollStrategy(inject(Injector));
+  private count = 0;
+  acquire() {
+    if (++this.count === 1) this.strategy.enable();
+    return () => {
+      if (--this.count === 0) this.strategy.disable();
+    };
+  }
+}
+
 /**
  * Overlay, focus, scroll and dismissal handling shared by `FuiDialog` and `FuiOverlayDrawer`.
  *
@@ -61,6 +75,8 @@ export abstract class FuiModalBase {
   private overlayRef: OverlayRef | null = null;
   private detachTimer: ReturnType<typeof setTimeout> | undefined;
   private triggerElement: HTMLElement | null = null;
+  /** Element that had the focus when it was opened. */
+  private restoreTarget: HTMLElement | null = null;
 
   /** ID of the title, which names the surface. */
   readonly titleId = inject(FuiIdGenerator).next('dialog-title');
@@ -80,7 +96,8 @@ export abstract class FuiModalBase {
 
   constructor() {
     const focusTraps = inject(FocusTrapFactory);
-    const scrollBlock = createBlockScrollStrategy(this.injector);
+    const scrollBlock = inject(ModalScrollLock);
+    const restoreTargets = inject(FuiRestoreTargets);
 
     afterRenderEffect(() => {
       if (this.open()) {
@@ -92,29 +109,34 @@ export abstract class FuiModalBase {
 
     afterRenderEffect((onCleanup) => {
       if (this.open() && this.isModal()) {
-        scrollBlock.enable();
-        onCleanup(() => scrollBlock.disable());
+        onCleanup(scrollBlock.acquire());
       }
     });
 
     afterRenderEffect((onCleanup) => {
       const surface = this.surface()?.nativeElement;
+      if (surface && this.isModal()) {
+        const trap = focusTraps.create(surface);
+        onCleanup(() => trap.destroy());
+      }
+    });
+
+    restoreTargets.track(
+      this.surface,
+      () => this.restoreTarget,
+      () => {
+        const target = restoreTargets.resolve(this.restoreTarget);
+        (target?.isConnected ? target : this.triggerElement)?.focus({ preventScroll: true });
+      },
+    );
+    afterRenderEffect(() => {
+      const surface = this.surface()?.nativeElement;
       if (!surface) {
         return;
       }
       const active = this.document.activeElement as HTMLElement | null;
-      const restoreTarget = active && active !== this.document.body ? active : this.triggerElement;
-      const trap = this.isModal() ? focusTraps.create(surface) : null;
+      this.restoreTarget = active && active !== this.document.body ? active : this.triggerElement;
       (this.firstTabbable(surface) ?? surface).focus({ preventScroll: true });
-
-      onCleanup(() => {
-        trap?.destroy();
-        // Do not take the focus back when the user has moved it out of a non-modal dialog.
-        const current = this.document.activeElement;
-        if (!current || current === this.document.body || surface.contains(current)) {
-          restoreTarget?.focus({ preventScroll: true });
-        }
-      });
     });
 
     inject(DestroyRef).onDestroy(() => {
@@ -139,32 +161,42 @@ export abstract class FuiModalBase {
     }
   }
 
-  protected onKeyDown(event: KeyboardEvent): void {
-    if (event.key === 'Escape' && !event.defaultPrevented) {
+  private readonly keyboard = inject(OverlayKeyboardDispatcher);
+  private onKeyDown(event: KeyboardEvent): void {
+    if (event.key === 'Escape' && !event.isComposing && !event.defaultPrevented) {
       // Keep Escape from also closing an enclosing dialog, popover, etc.
       event.preventDefault();
-      event.stopPropagation();
+      event.stopImmediatePropagation();
       this.open.set(false);
     }
   }
 
   private attach(): void {
     clearTimeout(this.detachTimer);
-    this.overlayRef ??= createOverlayRef(this.injector, {
+    // The last overlay may still show its exit animation below others that were opened since.
+    this.overlayRef?.dispose();
+    this.overlayRef = createOverlayRef(this.injector, {
       panelClass: 'fui-modal-pane',
       positionStrategy: createGlobalPositionStrategy(this.injector),
       width: '100%',
       height: '100%',
+      // The page stays usable next to a non-modal dialog, so its key presses are left alone.
+      eventPredicate: (event) =>
+        event.type !== 'keydown' ||
+        this.isModal() ||
+        (this.surface()?.nativeElement.contains(event.target as Node) ?? false),
     });
-    if (!this.overlayRef.hasAttached()) {
-      this.overlayRef.attach(new TemplatePortal(this.modalTemplate(), this.viewContainer));
-      bindFluentOverlayTheme(this.overlayRef, this.injector);
-    }
+    // Register the pane for CDK outside-click hit testing in parent overlays.
+    this.overlayRef.outsidePointerEvents().subscribe();
+    this.overlayRef.keydownEvents().subscribe((event) => this.onKeyDown(event));
+    this.overlayRef.attach(new TemplatePortal(this.modalTemplate(), this.viewContainer));
+    bindFluentOverlayTheme(this.overlayRef, this.injector);
   }
 
   private scheduleDetach(): void {
     clearTimeout(this.detachTimer);
     if (this.overlayRef?.hasAttached()) {
+      this.keyboard.remove(this.overlayRef);
       this.detachTimer = setTimeout(() => this.overlayRef?.detach(), DETACH_DELAY_MS);
     }
   }

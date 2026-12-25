@@ -105,7 +105,7 @@ describe('FuiSpinButton', () => {
     await type('abc');
     expect([host.value(), input.value]).toEqual([10, '10']);
     await type('2.5');
-    expect(host.value()).toBe(2.5);
+    expect(host.value()).toBe(3);
     await type('');
     expect([host.value(), input.value]).toEqual([null, '']);
     expect(input.hasAttribute('aria-valuenow')).toBe(false);
@@ -135,17 +135,32 @@ describe('FuiSpinButton', () => {
     expect([host.value(), input.value]).toEqual([6, '6 pt']);
   });
 
+  it('ignores IME navigation and cancels a draft on Escape', async () => {
+    const { fixture, host, input } = await setup();
+    input.value = '9';
+    input.dispatchEvent(new Event('input'));
+    input.dispatchEvent(new KeyboardEvent('keydown', { key: 'ArrowUp', isComposing: true }));
+    expect(host.value()).toBe(3);
+    expect(press(input, 'Escape').defaultPrevented).toBe(true);
+    await fixture.whenStable();
+    expect(input.value).toBe('3');
+  });
   it('spins while a stepper is held and stops at the bounds', async () => {
     const { fixture, host, increment, decrement } = await setup();
     vi.useFakeTimers();
     increment.dispatchEvent(new MouseEvent('mousedown', { button: 0 }));
     expect(host.value()).toBe(4);
-    vi.advanceTimersByTime(3000);
+    vi.advanceTimersByTime(299);
+    expect(host.value()).toBe(4);
+    vi.advanceTimersByTime(2701);
     expect(host.value()).toBe(10);
-    increment.dispatchEvent(new MouseEvent('mouseup'));
+    host.value.set(5);
+    vi.advanceTimersByTime(500);
+    expect(host.value()).toBe(5);
+    host.value.set(10);
 
     decrement.dispatchEvent(new MouseEvent('mousedown', { button: 0 }));
-    decrement.dispatchEvent(new MouseEvent('mouseup'));
+    document.dispatchEvent(new MouseEvent('mouseup'));
     vi.advanceTimersByTime(3000);
     expect(host.value()).toBe(9);
 
@@ -195,6 +210,15 @@ describe('FuiSpinButton', () => {
     await fixture.whenStable();
     expect(model().qty).toBe(1);
     expect(input.hasAttribute('aria-invalid')).toBe(false);
+
+    input.value = '4';
+    input.dispatchEvent(new Event('input'));
+    f().reset();
+    await fixture.whenStable();
+    expect(input.value).toBe('1');
+    input.dispatchEvent(new Event('blur'));
+    await fixture.whenStable();
+    expect([model().qty, f.qty().dirty()]).toEqual([1, false]);
 
     model.update((m) => ({ ...m, mode: 'readonly' }));
     await fixture.whenStable();
