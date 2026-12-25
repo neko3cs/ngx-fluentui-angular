@@ -1,0 +1,120 @@
+/* Fluent 2 Breadcrumb styles based on @fluentui/react-components v9 & @fluentui/tokens */
+
+.fui-breadcrumb {
+  display: block;
+}
+
+.fui-breadcrumb__list {
+  --fui-breadcrumb-divider-size: 16px;
+
+  display: flex;
+  align-items: center;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-family: var(--fontFamilyBase);
+  font-size: var(--fontSizeBase300);
+  line-height: var(--lineHeightBase300);
+}
+
+.fui-breadcrumb__list--small {
+  --fui-breadcrumb-divider-size: 12px;
+
+  font-size: var(--fontSizeBase200);
+  line-height: var(--lineHeightBase200);
+}
+
+.fui-breadcrumb__list--large {
+  --fui-breadcrumb-divider-size: 20px;
+
+  font-size: var(--fontSizeBase400);
+  line-height: var(--lineHeightBase400);
+}
+
+.fui-breadcrumb-item {
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  color: var(--colorNeutralForeground2);
+  white-space: nowrap;
+}
+
+.fui-breadcrumb-divider {
+  display: flex;
+  color: var(--colorNeutralForeground2);
+}
+
+.fui-breadcrumb-divider__icon {
+  width: var(--fui-breadcrumb-divider-size);
+  height: var(--fui-breadcrumb-divider-size);
+}
+
+[dir='rtl'] .fui-breadcrumb-divider__icon {
+  transform: scaleX(-1);
+}
+
+/* Buttons */
+
+.fui-button.fui-breadcrumb-button {
+  min-width: 0;
+  height: 32px;
+  padding: var(--spacingHorizontalSNudge);
+  font-size: var(--fontSizeBase300);
+  font-weight: var(--fontWeightRegular);
+  line-height: var(--lineHeightBase300);
+  white-space: nowrap;
+}
+
+.fui-breadcrumb-button .fui-button__icon.fui-button__icon {
+  width: 16px;
+  height: 16px;
+  margin-inline-end: var(--spacingHorizontalXS);
+  font-size: 16px;
+}
+
+.fui-button.fui-breadcrumb-button--small {
+  height: 24px;
+  font-size: var(--fontSizeBase200);
+  line-height: var(--lineHeightBase200);
+}
+
+.fui-breadcrumb-button--small .fui-button__icon.fui-button__icon {
+  width: 12px;
+  height: 12px;
+  font-size: 12px;
+}
+
+.fui-button.fui-breadcrumb-button--large {
+  height: 40px;
+  padding: var(--spacingHorizontalS);
+  font-size: var(--fontSizeBase400);
+  line-height: var(--lineHeightBase400);
+}
+
+.fui-breadcrumb-button--large .fui-button__icon.fui-button__icon {
+  width: 20px;
+  height: 20px;
+  font-size: 20px;
+}
+
+/* The current page is not interactive, but not dimmed like a disabled button either. */
+.fui-button.fui-breadcrumb-button.fui-breadcrumb-button--current.fui-breadcrumb-button--current.fui-breadcrumb-button--current {
+  background-color: var(--colorTransparentBackground);
+  color: var(--colorNeutralForeground2);
+  font-weight: var(--fontWeightSemibold);
+  cursor: auto;
+}
+
+.fui-breadcrumb-button--current.fui-breadcrumb-button--current.fui-breadcrumb-button--current
+  .fui-button__icon.fui-button__icon {
+  color: inherit;
+}
+
+@media (forced-colors: active) {
+  .fui-button.fui-breadcrumb-button.fui-breadcrumb-button--current.fui-breadcrumb-button--current.fui-breadcrumb-button--current:not(
+      :focus-visible
+    ) {
+    border-color: transparent;
+    color: CanvasText;
+  }
+}

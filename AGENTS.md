@@ -17,6 +17,7 @@ Run `npm run build:lib` before `npm run typecheck`, `npm run test:demo`, or `npm
 When code diverges from `docs/`, treat `docs/` as authoritative and handle the mismatch as a code defect.
 
 - `docs/architecture.md` — Overall architecture, secondary entry points, React v9 → Angular API translation rules, and ADR index.
+- `docs/parity.md` — Component parity matrix against `@fluentui/react-components` v9. Update the status here when adding or extending a component.
 - `docs/tests.md` — Testing strategy (Zoneless, Signal Forms, ARIA/keyboard, SSR) and PR completion criteria.
 - `docs/adr/` — Accepted Architecture Decision Records (`ADR-001` through `ADR-004`).
 
@@ -24,12 +25,13 @@ When code diverges from `docs/`, treat `docs/` as authoritative and handle the m
 
 - **Do not propose wrapping `@fluentui/web-components` or a hybrid Shadow DOM + Light DOM approach.** We chose Angular-native Light DOM tracking `@fluentui/react-components` v9 (`ADR-001`) because `@fluentui/web-components` v3 lacks key enterprise components (Table/DataGrid, Drawer, Toast, DatePicker, Breadcrumb) and mixing Shadow DOM / Light DOM breaks styling and SSR consistency.
 - **Do not implement `ControlValueAccessor` alongside Signal Forms (`FormValueControl` / `FormCheckboxControl`) on the same class.** Signal Forms is the primary form interface (`ADR-002`).
-- **Do not introduce `dev-process-kit` `requirements.md` or `docs/scenarios/`.** This library intentionally maintains only `docs/architecture.md`, `docs/adr/`, and `docs/tests.md`.
+- **Do not introduce `dev-process-kit` `requirements.md` or `docs/scenarios/`.** This library intentionally maintains only `docs/architecture.md`, `docs/parity.md`, `docs/adr/`, and `docs/tests.md`.
 
 ## Implicit Constraints
 
 - **Fluent 2 behavior takes precedence over `@angular/aria` defaults:** When `@angular/aria` conflicts with `@fluentui/react-components` v9 behavior (e.g., `disabledFocusable`, specific overlay/focus rules), implement custom logic internally while preserving the Fluent 2 public API (`ADR-003`).
 - **Secondary entry points (Angular 22 / `@angular/build:library`):** Declare secondary entry points in `projects/ngx-fluentui-angular/package.json` under `"exports"` (do not add legacy `ng-package.json` files).
+- **Separate component files:** Keep template, styles, logic and tests in `<name>.html` / `.css` / `.ts` / `.spec.ts`. Do not use inline `template` / `styles`, except for test host components in specs (`docs/architecture.md`).
 - **Documentation language override:** Keep `README.md` in **English** for international users and maintain the Japanese version in `README.ja.md` (keep both in sync when updating README content).
 
 ## Distribution / Operational Policy

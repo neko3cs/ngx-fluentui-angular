@@ -1,0 +1,132 @@
+/* Fluent 2 Text styles based on @fluentui/react-components v9 & @fluentui/tokens */
+
+.fui-text {
+  display: inline;
+  margin: 0;
+  overflow: visible;
+  text-overflow: clip;
+  white-space: normal;
+}
+
+.fui-text--size-100 {
+  font-size: var(--fontSizeBase100);
+  line-height: var(--lineHeightBase100);
+}
+
+.fui-text--size-200 {
+  font-size: var(--fontSizeBase200);
+  line-height: var(--lineHeightBase200);
+}
+
+.fui-text--size-300 {
+  font-size: var(--fontSizeBase300);
+  line-height: var(--lineHeightBase300);
+}
+
+.fui-text--size-400 {
+  font-size: var(--fontSizeBase400);
+  line-height: var(--lineHeightBase400);
+}
+
+.fui-text--size-500 {
+  font-size: var(--fontSizeBase500);
+  line-height: var(--lineHeightBase500);
+}
+
+.fui-text--size-600 {
+  font-size: var(--fontSizeBase600);
+  line-height: var(--lineHeightBase600);
+}
+
+.fui-text--size-700 {
+  font-size: var(--fontSizeHero700);
+  line-height: var(--lineHeightHero700);
+}
+
+.fui-text--size-800 {
+  font-size: var(--fontSizeHero800);
+  line-height: var(--lineHeightHero800);
+}
+
+.fui-text--size-900 {
+  font-size: var(--fontSizeHero900);
+  line-height: var(--lineHeightHero900);
+}
+
+.fui-text--size-1000 {
+  font-size: var(--fontSizeHero1000);
+  line-height: var(--lineHeightHero1000);
+}
+
+.fui-text--regular {
+  font-weight: var(--fontWeightRegular);
+}
+
+.fui-text--medium {
+  font-weight: var(--fontWeightMedium);
+}
+
+.fui-text--semibold {
+  font-weight: var(--fontWeightSemibold);
+}
+
+.fui-text--bold {
+  font-weight: var(--fontWeightBold);
+}
+
+.fui-text--font-base {
+  font-family: var(--fontFamilyBase);
+}
+
+.fui-text--font-numeric {
+  font-family: var(--fontFamilyNumeric);
+}
+
+.fui-text--font-monospace {
+  font-family: var(--fontFamilyMonospace);
+}
+
+.fui-text--align-start {
+  text-align: start;
+}
+
+.fui-text--align-center {
+  text-align: center;
+}
+
+.fui-text--align-end {
+  text-align: end;
+}
+
+.fui-text--align-justify {
+  text-align: justify;
+}
+
+.fui-text--italic {
+  font-style: italic;
+}
+
+.fui-text--underline {
+  text-decoration-line: underline;
+}
+
+.fui-text--strikethrough {
+  text-decoration-line: line-through;
+}
+
+.fui-text--underline.fui-text--strikethrough {
+  text-decoration-line: line-through underline;
+}
+
+.fui-text--truncate {
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.fui-text--nowrap {
+  white-space: nowrap;
+}
+
+.fui-text--block {
+  display: block;
+}

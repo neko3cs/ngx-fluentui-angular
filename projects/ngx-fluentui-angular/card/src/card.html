@@ -1,0 +1,12 @@
+@if (selectable()) {
+  <input
+    class="fui-card__checkbox"
+    type="checkbox"
+    [attr.aria-label]="selectLabel() || null"
+    [attr.aria-labelledby]="labelledBy()"
+    [checked]="selected()"
+    [disabled]="disabled()"
+    (change)="onCheckboxChange($event)"
+  />
+}
+<ng-content />

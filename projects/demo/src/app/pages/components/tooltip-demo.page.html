@@ -1,0 +1,67 @@
+<h1 class="demo-page-title">Tooltip</h1>
+<p class="demo-lead">
+  <code>&#64;neko3cs/ngx-fluentui-angular/tooltip</code> — apply <code>fuiTooltip</code> to a
+  focusable element. Shown on hover and focus, hidden with <kbd class="demo-kbd">Esc</kbd>.
+</p>
+
+<section class="demo-card" aria-label="Tooltip showcase">
+  <h3>Relationship</h3>
+  <div class="demo-row">
+    <button fuiButton type="button" iconOnly fuiTooltip="Add item" fuiTooltipRelationship="label">
+      <svg fuiButtonIcon viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+        <path [attr.d]="plusPath" />
+      </svg>
+    </button>
+    <button
+      fuiButton
+      type="button"
+      fuiTooltip="Saves a copy on this device"
+      fuiTooltipRelationship="description"
+    >
+      description
+    </button>
+    <button fuiButton type="button" [fuiTooltip]="rich" fuiTooltipRelationship="description">
+      Template
+    </button>
+    <ng-template #rich>A <strong>rich</strong> description</ng-template>
+  </div>
+
+  <h3>Appearance &amp; arrow</h3>
+  <div class="demo-row">
+    <button
+      fuiButton
+      type="button"
+      fuiTooltip="Normal with an arrow"
+      fuiTooltipRelationship="description"
+      fuiTooltipWithArrow
+    >
+      normal
+    </button>
+    <button
+      fuiButton
+      type="button"
+      fuiTooltip="Inverted with an arrow"
+      fuiTooltipRelationship="description"
+      fuiTooltipWithArrow
+      fuiTooltipAppearance="inverted"
+    >
+      inverted
+    </button>
+  </div>
+
+  <h3>Positioning</h3>
+  <div class="demo-row">
+    @for (positioning of positionings; track positioning) {
+      <button
+        fuiButton
+        type="button"
+        [fuiTooltip]="positioning"
+        fuiTooltipRelationship="inaccessible"
+        fuiTooltipWithArrow
+        [fuiTooltipPositioning]="positioning"
+      >
+        {{ positioning }}
+      </button>
+    }
+  </div>
+</section>

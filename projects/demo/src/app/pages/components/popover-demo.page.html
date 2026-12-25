@@ -1,0 +1,60 @@
+<h1 class="demo-page-title">Popover</h1>
+<p class="demo-lead">
+  <code>&#64;neko3cs/ngx-fluentui-angular/popover</code> — a <code>fuiPopoverTrigger</code> button
+  and an <code>ng-template fuiPopoverSurface</code> in <code>fui-popover</code>.
+</p>
+
+<section class="demo-card" aria-label="Popover showcase">
+  <h3>Appearance &amp; size</h3>
+  <div class="demo-row">
+    @for (variant of variants; track variant.appearance) {
+      <fui-popover withArrow [appearance]="variant.appearance" [size]="variant.size">
+        <button fuiButton type="button" fuiPopoverTrigger>
+          {{ variant.appearance }}, {{ variant.size }}
+        </button>
+        <ng-template fuiPopoverSurface [aria-label]="variant.appearance"
+          >Popover content</ng-template
+        >
+      </fui-popover>
+    }
+  </div>
+
+  <h3>Behavior</h3>
+  <div class="demo-row">
+    <fui-popover trapFocus withArrow positioning="below-start" [(open)]="open">
+      <button fuiButton type="button" fuiPopoverTrigger>trapFocus</button>
+      <ng-template fuiPopoverSurface aria-labelledby="popover-title">
+        <h3 id="popover-title" style="margin-top: 0">Rename</h3>
+        <fui-field label="Name"><fui-input /></fui-field>
+        <div class="demo-row" style="margin: 12px 0 0">
+          <button fuiButton type="button" appearance="primary" (click)="open.set(false)">
+            Save
+          </button>
+          <button fuiButton type="button" (click)="open.set(false)">Cancel</button>
+        </div>
+      </ng-template>
+    </fui-popover>
+    <fui-popover withArrow>
+      <button fuiButton type="button" fuiPopoverTrigger>Without trapFocus</button>
+      <ng-template fuiPopoverSurface aria-label="Links">
+        <button fuiButton type="button">One</button> <button fuiButton type="button">Two</button>
+      </ng-template>
+    </fui-popover>
+    <fui-popover openOnHover>
+      <button fuiButton type="button" fuiPopoverTrigger>openOnHover</button>
+      <ng-template fuiPopoverSurface aria-label="Hovered">Opened by hovering</ng-template>
+    </fui-popover>
+    <fui-popover openOnContext positioning="after-top">
+      <button fuiButton type="button" fuiPopoverTrigger>openOnContext (right-click)</button>
+      <ng-template fuiPopoverSurface aria-label="Context">Opened at the pointer</ng-template>
+    </fui-popover>
+  </div>
+
+  <h3>Subtree theme &amp; RTL</h3>
+  <fui-fluent-provider class="demo-nested" [theme]="darkTheme" dir="rtl">
+    <fui-popover withArrow positioning="after">
+      <button fuiButton type="button" fuiPopoverTrigger>after (dark, RTL)</button>
+      <ng-template fuiPopoverSurface aria-label="Dark">Popover content</ng-template>
+    </fui-popover>
+  </fui-fluent-provider>
+</section>

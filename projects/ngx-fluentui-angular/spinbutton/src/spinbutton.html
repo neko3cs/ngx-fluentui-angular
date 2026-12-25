@@ -1,0 +1,59 @@
+<input
+  #nativeInput
+  class="fui-spin-button__input"
+  type="text"
+  role="spinbutton"
+  autocomplete="off"
+  [attr.id]="resolvedId()"
+  [attr.name]="name() || null"
+  [attr.placeholder]="placeholder() || null"
+  [attr.aria-label]="ariaLabel()"
+  [attr.aria-labelledby]="resolvedAriaLabelledBy()"
+  [attr.aria-describedby]="resolvedAriaDescribedBy()"
+  [attr.aria-invalid]="resolvedInvalid() ? 'true' : null"
+  [attr.aria-valuemin]="min() ?? null"
+  [attr.aria-valuemax]="max() ?? null"
+  [attr.aria-valuenow]="value()"
+  [attr.aria-valuetext]="formattedValue() || null"
+  [required]="resolvedRequired()"
+  [disabled]="disabled()"
+  [readOnly]="readonly()"
+  [value]="text()"
+  (input)="onInput($event)"
+  (keydown)="onKeyDown($event)"
+  (blur)="onBlur()"
+/>
+<button
+  class="fui-spin-button__button fui-spin-button__button--increment"
+  type="button"
+  tabindex="-1"
+  aria-label="Increment value"
+  [disabled]="disabled() || readonly() || atMax()"
+  (mousedown)="startSpin($event, 1)"
+  (mouseup)="stopSpin()"
+  (mouseleave)="stopSpin()"
+  (click)="onStepperClick($event, 1)"
+>
+  <svg viewBox="0 0 16 16" width="1em" height="1em" fill="currentColor" aria-hidden="true">
+    <path
+      d="M3.15 10.35a.5.5 0 0 1 0-.7l4.5-4.5a.5.5 0 0 1 .7 0l4.5 4.5a.5.5 0 0 1-.7.7L8 6.21l-4.15 4.14a.5.5 0 0 1-.7 0Z"
+    />
+  </svg>
+</button>
+<button
+  class="fui-spin-button__button fui-spin-button__button--decrement"
+  type="button"
+  tabindex="-1"
+  aria-label="Decrement value"
+  [disabled]="disabled() || readonly() || atMin()"
+  (mousedown)="startSpin($event, -1)"
+  (mouseup)="stopSpin()"
+  (mouseleave)="stopSpin()"
+  (click)="onStepperClick($event, -1)"
+>
+  <svg viewBox="0 0 16 16" width="1em" height="1em" fill="currentColor" aria-hidden="true">
+    <path
+      d="M3.15 5.65c.2-.2.5-.2.7 0L8 9.79l4.15-4.14a.5.5 0 0 1 .7.7l-4.5 4.5a.5.5 0 0 1-.7 0l-4.5-4.5a.5.5 0 0 1 0-.7Z"
+    />
+  </svg>
+</button>

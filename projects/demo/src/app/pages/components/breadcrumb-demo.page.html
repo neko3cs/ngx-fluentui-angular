@@ -1,0 +1,69 @@
+<h1 class="demo-page-title">Breadcrumb</h1>
+<p class="demo-lead">
+  <code>&#64;neko3cs/ngx-fluentui-angular/breadcrumb</code> — links to the parent pages of the
+  current page.
+</p>
+
+<section class="demo-card" aria-label="Breadcrumb showcase">
+  <h3>Size</h3>
+  <fui-breadcrumb size="small" aria-label="small">
+    <li fuiBreadcrumbItem><a fuiBreadcrumbButton routerLink="/">Home</a></li>
+    <li fuiBreadcrumbDivider></li>
+    <li fuiBreadcrumbItem>
+      <a fuiBreadcrumbButton routerLink="/components"
+        ><svg fuiButtonIcon viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+          <path [attr.d]="folderPath" /></svg
+        >Components</a
+      >
+    </li>
+    <li fuiBreadcrumbDivider></li>
+    <li fuiBreadcrumbItem>
+      <a fuiBreadcrumbButton routerLink="/components/breadcrumb" current>Breadcrumb</a>
+    </li> </fui-breadcrumb
+  ><fui-breadcrumb size="medium" aria-label="medium">
+    <li fuiBreadcrumbItem><a fuiBreadcrumbButton routerLink="/">Home</a></li>
+    <li fuiBreadcrumbDivider></li>
+    <li fuiBreadcrumbItem>
+      <a fuiBreadcrumbButton routerLink="/components"
+        ><svg fuiButtonIcon viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+          <path [attr.d]="folderPath" /></svg
+        >Components</a
+      >
+    </li>
+    <li fuiBreadcrumbDivider></li>
+    <li fuiBreadcrumbItem>
+      <a fuiBreadcrumbButton routerLink="/components/breadcrumb" current>Breadcrumb</a>
+    </li> </fui-breadcrumb
+  ><fui-breadcrumb size="large" aria-label="large">
+    <li fuiBreadcrumbItem><a fuiBreadcrumbButton routerLink="/">Home</a></li>
+    <li fuiBreadcrumbDivider></li>
+    <li fuiBreadcrumbItem>
+      <a fuiBreadcrumbButton routerLink="/components"
+        ><svg fuiButtonIcon viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+          <path [attr.d]="folderPath" /></svg
+        >Components</a
+      >
+    </li>
+    <li fuiBreadcrumbDivider></li>
+    <li fuiBreadcrumbItem>
+      <a fuiBreadcrumbButton routerLink="/components/breadcrumb" current>Breadcrumb</a>
+    </li>
+  </fui-breadcrumb>
+  <h3>focusMode="arrow"</h3>
+  <p class="demo-meta">One tab stop; arrow keys move between the links.</p>
+  <fui-breadcrumb size="medium" aria-label="medium, arrow" focusMode="arrow">
+    <li fuiBreadcrumbItem><a fuiBreadcrumbButton routerLink="/">Home</a></li>
+    <li fuiBreadcrumbDivider></li>
+    <li fuiBreadcrumbItem>
+      <a fuiBreadcrumbButton routerLink="/components"
+        ><svg fuiButtonIcon viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+          <path [attr.d]="folderPath" /></svg
+        >Components</a
+      >
+    </li>
+    <li fuiBreadcrumbDivider></li>
+    <li fuiBreadcrumbItem>
+      <a fuiBreadcrumbButton routerLink="/components/breadcrumb" current>Breadcrumb</a>
+    </li>
+  </fui-breadcrumb>
+</section>

@@ -1,0 +1,35 @@
+<ng-content />
+<ng-template #modal>
+  @if (open()) {
+    @if (isModal()) {
+      <div
+        class="fui-modal-backdrop"
+        [class.fui-modal-backdrop--nested]="isNested"
+        aria-hidden="true"
+        animate.enter="fui-modal-backdrop--enter"
+        animate.leave="fui-modal-backdrop--leave"
+        (mousedown)="$event.preventDefault()"
+        (click)="onBackdropClick()"
+      ></div>
+    }
+    <div
+      #surface
+      tabindex="-1"
+      [class]="
+        'fui-drawer fui-drawer--overlay fui-drawer--' + position() + ' fui-drawer--' + size()
+      "
+      animate.enter="fui-drawer--enter"
+      animate.leave="fui-drawer--leave"
+      [attr.role]="role()"
+      [attr.aria-modal]="isModal() ? 'true' : null"
+      [attr.aria-label]="content()?.ariaLabel() ?? null"
+      [attr.aria-labelledby]="content()?.ariaLabel() ? null : titleId"
+      (keydown)="onKeyDown($event)"
+    >
+      <ng-container
+        [ngTemplateOutlet]="content()?.template ?? null"
+        [ngTemplateOutletInjector]="contentInjector"
+      />
+    </div>
+  }
+</ng-template>

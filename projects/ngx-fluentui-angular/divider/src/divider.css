@@ -1,0 +1,100 @@
+/* Fluent 2 Divider styles based on @fluentui/react-components v9 & @fluentui/tokens */
+
+.fui-divider {
+  --fui-divider-color: var(--colorNeutralStroke2);
+
+  box-sizing: border-box;
+  position: relative;
+  display: flex;
+  flex-grow: 1;
+  align-items: center;
+  width: 100%;
+  color: var(--colorNeutralForeground2);
+  font-family: var(--fontFamilyBase);
+  font-size: var(--fontSizeBase200);
+  font-weight: var(--fontWeightRegular);
+  line-height: var(--lineHeightBase200);
+  text-align: center;
+}
+
+.fui-divider::before,
+.fui-divider::after {
+  content: '';
+  box-sizing: border-box;
+  flex-grow: 1;
+  min-width: 8px;
+  border-top: var(--strokeWidthThin) solid var(--fui-divider-color);
+}
+
+.fui-divider__content {
+  margin-inline: 12px;
+}
+
+.fui-divider__content:empty {
+  display: none;
+}
+
+.fui-divider--start:has(> .fui-divider__content:not(:empty))::before,
+.fui-divider--end:has(> .fui-divider__content:not(:empty))::after {
+  max-width: 8px;
+}
+
+.fui-divider--inset {
+  padding-inline: 12px;
+}
+
+/* Vertical */
+
+.fui-divider--vertical {
+  flex-direction: column;
+  width: auto;
+  min-height: 20px;
+}
+
+.fui-divider--vertical:has(> .fui-divider__content:not(:empty)) {
+  min-height: 84px;
+}
+
+.fui-divider--vertical::before,
+.fui-divider--vertical::after {
+  min-width: 0;
+  min-height: 8px;
+  border-top: none;
+  border-inline-end: var(--strokeWidthThin) solid var(--fui-divider-color);
+}
+
+.fui-divider--vertical .fui-divider__content {
+  margin-block: 12px;
+  margin-inline: 0;
+}
+
+.fui-divider--vertical.fui-divider--start:has(> .fui-divider__content:not(:empty))::before,
+.fui-divider--vertical.fui-divider--end:has(> .fui-divider__content:not(:empty))::after {
+  max-width: none;
+  max-height: 8px;
+}
+
+.fui-divider--vertical.fui-divider--inset {
+  margin-block: 12px;
+  padding-inline: 0;
+}
+
+/* Appearances */
+
+.fui-divider--subtle {
+  --fui-divider-color: var(--colorNeutralStroke3);
+
+  color: var(--colorNeutralForeground3);
+}
+
+.fui-divider--brand {
+  --fui-divider-color: var(--colorBrandStroke1);
+
+  color: var(--colorBrandForeground1);
+}
+
+.fui-divider--strong {
+  --fui-divider-color: var(--colorNeutralStroke1);
+
+  color: var(--colorNeutralForeground1);
+}

@@ -1,0 +1,131 @@
+/*
+ * Fluent 2 ToggleButton styles, layered on top of button.css.
+ * Hovered and pressed colors are the same as the unchecked button, so only the rest state differs.
+ */
+
+.fui-toggle-button--checked:not(:hover, :active, .fui-button--disabled, [aria-disabled='true']) {
+  background-color: var(--colorNeutralBackground1Selected);
+  color: var(--colorNeutralForeground1Selected);
+}
+
+.fui-button.fui-button--outline.fui-toggle-button--checked {
+  border-width: var(--strokeWidthThicker);
+}
+
+.fui-button--outline.fui-toggle-button--checked:not(
+    :hover,
+    :active,
+    .fui-button--disabled,
+    [aria-disabled='true']
+  ) {
+  background-color: var(--colorTransparentBackgroundSelected);
+}
+
+.fui-button--primary.fui-toggle-button--checked:not(
+    :hover,
+    :active,
+    .fui-button--disabled,
+    [aria-disabled='true']
+  ) {
+  background-color: var(--colorBrandBackgroundSelected);
+  color: var(--colorNeutralForegroundOnBrand);
+}
+
+.fui-button--subtle.fui-toggle-button--checked:not(
+    :hover,
+    :active,
+    .fui-button--disabled,
+    [aria-disabled='true']
+  ) {
+  background-color: var(--colorSubtleBackgroundSelected);
+  color: var(--colorNeutralForeground2Selected);
+}
+
+.fui-button--transparent.fui-toggle-button--checked:not(
+    :hover,
+    :active,
+    .fui-button--disabled,
+    [aria-disabled='true']
+  ) {
+  background-color: var(--colorTransparentBackgroundSelected);
+  color: var(--colorNeutralForeground2BrandSelected);
+}
+
+.fui-button--subtle.fui-toggle-button--checked:not(
+    .fui-button--disabled,
+    [aria-disabled='true'],
+    .fui-toggle-button--accessible
+  )
+  .fui-button__icon {
+  color: var(--colorNeutralForeground2BrandSelected);
+}
+
+/* isAccessible: brand colors for every appearance */
+
+.fui-button.fui-toggle-button--checked.fui-toggle-button--accessible:not(
+    .fui-button--disabled,
+    [aria-disabled='true']
+  ) {
+  border-width: var(--strokeWidthThin);
+  background-color: var(--colorBrandBackground);
+  color: var(--colorNeutralForegroundOnBrand);
+}
+
+.fui-button.fui-toggle-button--checked.fui-toggle-button--accessible:not(
+    .fui-button--disabled,
+    [aria-disabled='true']
+  ):hover {
+  background-color: var(--colorBrandBackgroundHover);
+}
+
+.fui-button.fui-toggle-button--checked.fui-toggle-button--accessible:not(
+    .fui-button--disabled,
+    [aria-disabled='true']
+  ):active {
+  background-color: var(--colorBrandBackgroundPressed);
+}
+
+.fui-button.fui-toggle-button--checked.fui-toggle-button--accessible:not(
+    .fui-button--disabled,
+    [aria-disabled='true'],
+    :focus-visible
+  ) {
+  border-color: transparent;
+}
+
+.fui-button--primary.fui-toggle-button--checked.fui-toggle-button--accessible:not(
+    .fui-button--disabled,
+    [aria-disabled='true']
+  ) {
+  outline: var(--strokeWidthThin) solid var(--colorNeutralForegroundOnBrand);
+  outline-offset: calc(var(--strokeWidthThicker) * -1);
+}
+
+.fui-toggle-button--checked.fui-toggle-button--accessible:not(
+    .fui-button--disabled,
+    [aria-disabled='true']
+  )
+  .fui-button__icon.fui-button__icon {
+  color: inherit;
+}
+
+@media (forced-colors: active) {
+  .fui-button.fui-toggle-button--checked:not(.fui-button--disabled, [aria-disabled='true']) {
+    border-color: Highlight;
+    background-color: Highlight;
+    color: HighlightText;
+  }
+
+  .fui-button.fui-toggle-button--checked:not(.fui-button--disabled, [aria-disabled='true']):is(
+      :hover,
+      :active
+    ) {
+    background-color: HighlightText;
+    color: Highlight;
+  }
+
+  .fui-toggle-button--checked:not(.fui-button--disabled, [aria-disabled='true'])
+    .fui-button__icon.fui-button__icon {
+    color: inherit;
+  }
+}

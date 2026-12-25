@@ -1,0 +1,43 @@
+<h1 class="demo-page-title">Persona</h1>
+<p class="demo-lead">
+  <code>&#64;neko3cs/ngx-fluentui-angular/persona</code> — an avatar with up to four lines of text.
+</p>
+
+<section class="demo-card" aria-label="Persona showcase">
+  <h3>Size</h3>
+  <div class="demo-row">
+    <fui-persona
+      size="extra-small"
+      name="Kevin Sturgis"
+      secondaryText="extra-small"
+      presence="available"
+    />
+    <fui-persona size="small" name="Kevin Sturgis" secondaryText="small" presence="available" />
+    <fui-persona size="medium" name="Kevin Sturgis" secondaryText="medium" presence="available" />
+    <fui-persona size="large" name="Kevin Sturgis" secondaryText="large" presence="available" />
+    <fui-persona
+      size="extra-large"
+      name="Kevin Sturgis"
+      secondaryText="extra-large"
+      presence="available"
+    />
+    <fui-persona size="huge" name="Kevin Sturgis" secondaryText="huge" presence="available" />
+  </div>
+  <h3>Text position</h3>
+  <div class="demo-row">
+    <fui-persona textPosition="after" name="Kevin Sturgis" secondaryText="after" />
+    <fui-persona textPosition="before" name="Kevin Sturgis" secondaryText="before" />
+    <fui-persona textPosition="below" name="Kevin Sturgis" secondaryText="below" />
+  </div>
+  <h3>Lines &amp; presence only</h3>
+  <div class="demo-row">
+    <fui-persona
+      size="huge"
+      name="Kevin Sturgis"
+      secondaryText="Engineer"
+      tertiaryText="Tokyo"
+      quaternaryText="9:00"
+      textAlignment="center"
+    /><fui-persona presenceOnly name="Kevin Sturgis" secondaryText="Busy" presence="busy" />
+  </div>
+</section>

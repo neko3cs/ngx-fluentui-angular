@@ -1,0 +1,54 @@
+<h1 class="demo-page-title">Radio</h1>
+<p class="demo-lead">
+  <code>&#64;neko3cs/ngx-fluentui-angular/radio</code> — <code>fui-radio-group</code> is a Signal
+  Forms <code>FormValueControl&lt;string&gt;</code>.
+</p>
+
+<section class="demo-card" aria-label="Radio showcase">
+  <h3>vertical</h3>
+  <fui-radio-group layout="vertical" aria-label="vertical" value="apple"
+    ><fui-radio value="apple" label="Apple" /><fui-radio value="banana" label="Banana" /><fui-radio
+      value="cherry"
+      label="Cherry"
+      disabled /><fui-radio value="date" label="Date"
+  /></fui-radio-group>
+  <h3>horizontal</h3>
+  <fui-radio-group layout="horizontal" aria-label="horizontal" value="apple"
+    ><fui-radio value="apple" label="Apple" /><fui-radio value="banana" label="Banana" /><fui-radio
+      value="cherry"
+      label="Cherry"
+      disabled /><fui-radio value="date" label="Date"
+  /></fui-radio-group>
+  <h3>horizontal-stacked</h3>
+  <fui-radio-group layout="horizontal-stacked" aria-label="horizontal-stacked" value="apple"
+    ><fui-radio value="apple" label="Apple" /><fui-radio value="banana" label="Banana" /><fui-radio
+      value="cherry"
+      label="Cherry"
+      disabled /><fui-radio value="date" label="Date"
+  /></fui-radio-group>
+  <h3>disabled</h3>
+  <fui-radio-group disabled layout="horizontal" aria-label="disabled" value="a"
+    ><fui-radio value="a" label="A" /><fui-radio value="b" label="B"
+  /></fui-radio-group>
+</section>
+<section class="demo-card" aria-label="Radio Signal Forms">
+  <h3>Signal Forms + &lt;fui-field&gt;</h3>
+  <form class="demo-field-grid" (submit)="$event.preventDefault(); f().markAsTouched()">
+    <fui-field
+      label="Size"
+      [required]="f.size().required()"
+      [validationMessage]="
+        f.size().touched() && f.size().invalid() ? f.size().errors()[0].message : undefined
+      "
+      ><fui-radio-group [formField]="f.size">
+        @for (size of sizes; track size) {<fui-radio
+            [value]="size"
+            [label]="size"
+          />}</fui-radio-group
+    ></fui-field>
+    <div class="demo-row">
+      <button fuiButton type="submit" appearance="primary">Submit</button
+      ><span class="demo-meta">Model: {{ model() | json }}</span>
+    </div>
+  </form>
+</section>

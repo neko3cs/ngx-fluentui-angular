@@ -2,6 +2,8 @@
 
 `@neko3cs/ngx-fluentui-angular` のアーキテクチャ方針、パッケージ構成、および `@fluentui/react-components`（v9 / Fluent 2）から Angular ネイティブ実装への変換規約を定義します。
 
+コンポーネントごとの実装状況は [コンポーネント対応表](./parity.md) を参照してください。
+
 ---
 
 ## 1. 全体構成
@@ -34,6 +36,7 @@ flowchart LR
 ngx-fluentui-angular/
 ├── docs/
 │   ├── architecture.md
+│   ├── parity.md               # React v9 とのコンポーネント対応表
 │   ├── tests.md
 │   └── adr/
 └── projects/
@@ -44,6 +47,8 @@ ngx-fluentui-angular/
     │   ├── input/                  # セカンダリエントリーポイント: /input
     │   ├── dropdown/               # セカンダリエントリーポイント: /dropdown
     │   ├── checkbox/               # セカンダリエントリーポイント: /checkbox
+    │   ├── core/                   # 共通の内部基盤（ID 生成・ボタン / リンクの共通挙動・読み上げ通知・ポップアップの配置）
+    │   ├── .../                    # その他のコンポーネント（一覧は parity.md）
     │   ├── schematics/             # ng add スケマティック（CommonJS）
     │   └── src/                    # ルートエントリーポイント（共通 re-export）
     └── demo/                       # 動作確認・ショーケース・GitHub Pages 用アプリ
@@ -91,11 +96,28 @@ ngx-fluentui-angular/
   * スロットや複合的な内部構造を持つ部品（`Field`, `Input`, `Dropdown`, `Checkbox` 等）は**要素セレクタ**（`<fui-field>`, `<fui-input>`, `<fui-dropdown>`, `<fui-checkbox>` 等）とする。
 * **CSS カプセル化**: コンポーネントのスタイルは **`ViewEncapsulation.None`** を採用し、すべてのクラス名に **`.fui-*`** プレフィックスを付与する。`<ng-content>` で投影された子要素へのスタイル適用を容易にし、非推奨の `::ng-deep` を回避する。
 
+### ファイル構成規約
+
+コンポーネントは、テンプレート・スタイル・ロジック・テストを原則として別ファイルに分離します。
+
+| ファイル | 役割 |
+| :--- | :--- |
+| `<name>.ts` | クラス定義、Signal Inputs / Outputs、ホストバインディング、ロジック |
+| `<name>.html` | テンプレート（`templateUrl` で参照） |
+| `<name>.css` | スタイル（`styleUrl` で参照） |
+| `<name>.spec.ts` | Vitest の単体・コンポーネントテスト |
+
+* **理由**: Fluent 2 のプリミティブは、1 つのホスト要素に状態の組み合わせ（appearance / size / shape / disabled / focus-visible / forced-colors）とネイティブ要素との境界責務（SSR ハイドレーション・ARIA・キーボード）が集中し、コードが厚くなりやすい。コンポーネントを無理に細分化せず、役割ごとにファイルを分けることで、見通し・エディタ支援・差分レビューのしやすさを保つ。
+* **インライン記述の禁止**: `template` / `styles` のインライン記述は、内容が `<ng-content />` だけの場合も含めて使用しない（`projects/demo` も同様）。例外は `.spec.ts` 内のテスト用ホストコンポーネントのみ。
+* **ディレクティブ**: テンプレートを持たないため `.html` は作らない。スタイルが必要な部品は、テンプレートが `<ng-content />` だけでも `@Component` とする（`styleUrl` は `@Component` でのみ使えるため）。
+* **複合部品**: 同じエントリーポイント内の親子部品（例: `Card` と `CardHeader`）は、スタイルを親の `.css` にまとめてよい。
+
 ### フォームコントロール規約
 
 * **値入力系**（`Input`, `Textarea`, `Dropdown`, `Combobox`, `RadioGroup`, `Slider`, `DatePicker` 等）: `@angular/forms/signals` の **`FormValueControl<T>`** を実装する。
 * **真偽値系**（`Checkbox`, `Switch`）: `@angular/forms/signals` の **`FormCheckboxControl`** を実装する。
 * 同一クラス上で `ControlValueAccessor` と `FormValueControl` / `FormCheckboxControl` を二重実装しない。
+* 新しいフォームコントロールは `/field` の `FuiFormControlBase` を継承し、Signal Forms の状態と `Field` への関連付けを共通化する。
 * `Field` コンポーネントはラベル・必須表示・ヒント・バリデーションエラー表示を担い、内包する入力コントロールと `aria-invalid` / `aria-describedby` を関連付ける。
 
 ### テーマ・`dir` の Overlay 伝播

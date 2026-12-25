@@ -1,0 +1,21 @@
+<ng-template #toasts>
+  @for (list of lists(); track list.position) {
+    <div
+      [attr.role]="list.toasts.length > 0 ? 'list' : null"
+      [class]="'fui-toaster__list fui-toaster__list--' + list.position"
+      [style.--fui-toaster-horizontal]="list.horizontal"
+      [style.--fui-toaster-vertical]="list.vertical"
+      (focusin)="onFocusIn($event)"
+      (focusout)="onFocusOut($event)"
+      (keydown.escape)="onEscape($event)"
+    >
+      @for (toast of list.toasts; track toast.toastId) {
+        <fui-toast-container
+          [attr.data-toast-id]="toast.toastId"
+          [entry]="toast"
+          [paused]="hasFocus()"
+        />
+      }
+    </div>
+  }
+</ng-template>

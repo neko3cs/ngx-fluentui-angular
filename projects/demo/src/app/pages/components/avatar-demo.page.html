@@ -1,0 +1,64 @@
+<h1 class="demo-page-title">Avatar</h1>
+<p class="demo-lead">
+  <code>&#64;neko3cs/ngx-fluentui-angular/avatar</code> — <code>fui-avatar</code> and
+  <code>fui-avatar-group</code>.
+</p>
+
+<section class="demo-card" aria-label="Avatar showcase">
+  <h3>Content</h3>
+  <div class="demo-row">
+    <fui-avatar name="Katri Athokas" image="favicon.svg" /><fui-avatar
+      name="Katri Athokas"
+    /><fui-avatar name="Katri Athokas" image="missing.png" /><fui-avatar aria-label="Guest" />
+  </div>
+  <h3>Size</h3>
+  <div class="demo-row">
+    <fui-avatar name="Mona Kane" presence="available" [size]="16" />
+    <fui-avatar name="Mona Kane" presence="available" [size]="20" />
+    <fui-avatar name="Mona Kane" presence="available" [size]="24" />
+    <fui-avatar name="Mona Kane" presence="available" [size]="28" />
+    <fui-avatar name="Mona Kane" presence="available" [size]="32" />
+    <fui-avatar name="Mona Kane" presence="available" [size]="40" />
+    <fui-avatar name="Mona Kane" presence="available" [size]="48" />
+    <fui-avatar name="Mona Kane" presence="available" [size]="56" />
+    <fui-avatar name="Mona Kane" presence="available" [size]="72" />
+    <fui-avatar name="Mona Kane" presence="available" [size]="96" />
+    <fui-avatar name="Mona Kane" presence="available" [size]="128" />
+  </div>
+  <h3>Color</h3>
+  <div class="demo-row">
+    <fui-avatar name="Mona Kane" color="brand" /><fui-avatar name="Mona Kane" color="colorful" />
+    <fui-avatar name="Cecil Folk" color="colorful" />
+    <fui-avatar name="Allan Munger" color="colorful" />
+    <fui-avatar name="Daisy Phillips" color="colorful" />
+    <fui-avatar name="Erik Nason" color="colorful" />
+  </div>
+  <h3>Shape &amp; active</h3>
+  <div class="demo-row">
+    <fui-avatar name="Mona Kane" shape="square" [size]="48" /><fui-avatar
+      name="Mona Kane"
+      active="active"
+      [size]="48"
+    /><fui-avatar
+      name="Mona Kane"
+      active="active"
+      activeAppearance="ring-shadow"
+      [size]="48"
+    /><fui-avatar name="Mona Kane" active="inactive" [size]="48" />
+  </div>
+  <h3>AvatarGroup</h3>
+  <div class="demo-row">
+    <fui-avatar-group layout="spread" aria-label="spread" [size]="48"
+      ><fui-avatar-group-item name="Mona Kane" /><fui-avatar-group-item
+        name="Cecil Folk" /><fui-avatar-group-item name="Allan Munger"
+    /></fui-avatar-group>
+    <fui-avatar-group layout="stack" aria-label="stack" [size]="48"
+      ><fui-avatar-group-item name="Mona Kane" /><fui-avatar-group-item
+        name="Cecil Folk" /><fui-avatar-group-item name="Allan Munger"
+    /></fui-avatar-group>
+    <fui-avatar-group layout="pie" aria-label="pie" [size]="48"
+      ><fui-avatar-group-item name="Mona Kane" /><fui-avatar-group-item
+        name="Cecil Folk" /><fui-avatar-group-item name="Allan Munger"
+    /></fui-avatar-group>
+  </div>
+</section>

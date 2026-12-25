@@ -1,0 +1,90 @@
+/* Fluent 2 ProgressBar styles based on @fluentui/react-components v9 & @fluentui/tokens */
+
+.fui-progress-bar {
+  display: block;
+  width: 100%;
+  height: 2px;
+  overflow: hidden;
+  border-radius: var(--borderRadiusMedium);
+  background-color: var(--colorNeutralBackground6);
+}
+
+.fui-progress-bar--large {
+  height: 4px;
+}
+
+.fui-progress-bar--square {
+  border-radius: var(--borderRadiusNone);
+}
+
+.fui-progress-bar__bar {
+  height: 100%;
+  border-radius: inherit;
+  background-color: var(--colorCompoundBrandBackground);
+  transition: width 0.3s ease;
+}
+
+.fui-progress-bar--error .fui-progress-bar__bar {
+  background-color: var(--colorPaletteRedBackground3);
+}
+
+.fui-progress-bar--warning .fui-progress-bar__bar {
+  background-color: var(--colorPaletteDarkOrangeBackground3);
+}
+
+.fui-progress-bar--success .fui-progress-bar__bar {
+  background-color: var(--colorPaletteGreenBackground3);
+}
+
+.fui-progress-bar--indeterminate .fui-progress-bar__bar {
+  position: relative;
+  max-width: 33%;
+  background-image: linear-gradient(
+    to right,
+    var(--colorNeutralBackground6) 0%,
+    var(--colorTransparentBackground) 50%,
+    var(--colorNeutralBackground6) 100%
+  );
+  animation: fui-progress-bar-indeterminate 3s linear infinite;
+}
+
+@keyframes fui-progress-bar-indeterminate {
+  from {
+    inset-inline-start: -33%;
+  }
+
+  to {
+    inset-inline-start: 100%;
+  }
+}
+
+@keyframes fui-progress-bar-pulse {
+  50% {
+    opacity: 0.4;
+  }
+}
+
+/* Fade the full bar instead of moving it. */
+@media (prefers-reduced-motion: reduce) {
+  .fui-progress-bar__bar {
+    transition-duration: 0.01ms;
+  }
+
+  .fui-progress-bar--indeterminate .fui-progress-bar__bar {
+    max-width: 100%;
+    background-image: none;
+    animation-name: fui-progress-bar-pulse;
+  }
+}
+
+@media (forced-colors: active) {
+  .fui-progress-bar {
+    background-color: CanvasText;
+    forced-color-adjust: none;
+  }
+
+  .fui-progress-bar .fui-progress-bar__bar {
+    background-color: Highlight;
+    background-image: none;
+  }
+}

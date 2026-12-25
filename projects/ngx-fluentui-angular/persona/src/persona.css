@@ -1,0 +1,92 @@
+/* Fluent 2 Persona styles based on @fluentui/react-components v9 & @fluentui/tokens */
+
+.fui-persona {
+  --fui-persona-gap: var(--spacingHorizontalS);
+
+  display: inline-flex;
+  align-items: flex-start;
+  gap: var(--fui-persona-gap);
+  font-family: var(--fontFamilyBase);
+}
+
+.fui-persona--extra-small {
+  --fui-persona-gap: var(--spacingHorizontalSNudge);
+}
+
+.fui-persona:is(.fui-persona--large, .fui-persona--extra-large) {
+  --fui-persona-gap: var(--spacingHorizontalMNudge);
+}
+
+.fui-persona--huge {
+  --fui-persona-gap: var(--spacingHorizontalM);
+}
+
+.fui-persona--align-center {
+  align-items: center;
+}
+
+.fui-persona--before {
+  flex-direction: row-reverse;
+}
+
+.fui-persona--below {
+  flex-direction: column;
+  align-items: center;
+}
+
+.fui-persona__text {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+.fui-persona--before .fui-persona__text {
+  align-items: flex-end;
+}
+
+.fui-persona--below .fui-persona__text {
+  align-items: center;
+  text-align: center;
+}
+
+/* A presence badge is much smaller than an avatar, so center it on the first line. */
+.fui-persona:not(.fui-persona--below, .fui-persona--align-center) > .fui-presence-badge {
+  align-self: flex-start;
+  margin-block: auto;
+}
+
+.fui-persona:not(.fui-persona--below, .fui-persona--align-center):has(
+    > .fui-presence-badge + .fui-persona__text > :nth-child(2)
+  )
+  > .fui-presence-badge {
+  margin-block: 2px 0;
+}
+
+.fui-persona__primary {
+  color: var(--colorNeutralForeground1);
+  font-size: var(--fontSizeBase300);
+  font-weight: var(--fontWeightRegular);
+  line-height: var(--lineHeightBase300);
+}
+
+.fui-persona__secondary {
+  color: var(--colorNeutralForeground2);
+  font-size: var(--fontSizeBase200);
+  font-weight: var(--fontWeightRegular);
+  line-height: var(--lineHeightBase200);
+}
+
+.fui-persona:is(.fui-persona--extra-large, .fui-persona--huge) .fui-persona__primary {
+  font-size: var(--fontSizeBase400);
+  font-weight: var(--fontWeightSemibold);
+  line-height: var(--lineHeightBase400);
+}
+
+.fui-persona:is(.fui-persona--extra-large, .fui-persona--huge) .fui-persona__secondary {
+  font-size: var(--fontSizeBase300);
+  line-height: var(--lineHeightBase300);
+}
+
+.fui-persona__primary + .fui-persona__secondary {
+  margin-top: -2px;
+}

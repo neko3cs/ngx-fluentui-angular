@@ -1,0 +1,31 @@
+<ng-content />
+<ng-template #modal>
+  @if (open()) {
+    @if (isModal()) {
+      <div
+        class="fui-modal-backdrop"
+        [class.fui-modal-backdrop--nested]="isNested"
+        aria-hidden="true"
+        animate.enter="fui-modal-backdrop--enter"
+        animate.leave="fui-modal-backdrop--leave"
+        (mousedown)="$event.preventDefault()"
+        (click)="onBackdropClick()"
+      ></div>
+    }
+    <div
+      #surface
+      class="fui-dialog-surface"
+      tabindex="-1"
+      animate.enter="fui-dialog-surface--enter"
+      animate.leave="fui-dialog-surface--leave"
+      [attr.role]="role()"
+      [attr.aria-modal]="isModal() ? 'true' : null"
+      [attr.aria-label]="content()?.ariaLabel() ?? null"
+      [attr.aria-labelledby]="labelledBy()"
+      [attr.aria-describedby]="content()?.ariaDescribedBy() ?? null"
+      (keydown)="onKeyDown($event)"
+    >
+      <ng-container [ngTemplateOutlet]="content()?.template ?? null" />
+    </div>
+  }
+</ng-template>

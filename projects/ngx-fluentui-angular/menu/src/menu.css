@@ -1,0 +1,186 @@
+/* Fluent 2 Menu styles based on @fluentui/react-components v9 & @fluentui/tokens */
+
+fui-menu {
+  display: contents;
+}
+
+.fui-menu-popover {
+  box-sizing: border-box;
+  width: max-content;
+  min-width: 138px;
+  max-width: 300px;
+  max-height: calc(100vh - 8px);
+  padding: 4px;
+  overflow: hidden auto;
+  border: 1px solid var(--colorTransparentStroke);
+  border-radius: var(--borderRadiusMedium);
+  background-color: var(--colorNeutralBackground1);
+  color: var(--colorNeutralForeground1);
+  box-shadow: var(--shadow16);
+  animation: fui-menu-enter var(--durationSlower) var(--curveDecelerateMid);
+}
+
+@keyframes fui-menu-enter {
+  from {
+    opacity: 0;
+  }
+}
+
+.fui-menu-list,
+.fui-menu-group {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  font-family: var(--fontFamilyBase);
+  font-size: var(--fontSizeBase300);
+  font-weight: var(--fontWeightRegular);
+  line-height: var(--lineHeightBase300);
+}
+
+.fui-menu-divider {
+  display: block;
+  margin: 4px -5px;
+  border-bottom: var(--strokeWidthThin) solid var(--colorNeutralStroke2);
+}
+
+.fui-menu-group-header {
+  display: flex;
+  align-items: center;
+  height: 32px;
+  padding-inline: 8px;
+  color: var(--colorNeutralForeground3);
+  font-size: var(--fontSizeBase200);
+  font-weight: var(--fontWeightSemibold);
+}
+
+/* Item */
+
+.fui-menu-item {
+  position: relative;
+  box-sizing: border-box;
+  display: flex;
+  flex-shrink: 0;
+  gap: 4px;
+  align-items: start;
+  max-width: 290px;
+  min-height: 32px;
+  padding: var(--spacingVerticalSNudge);
+  border-radius: var(--borderRadiusMedium);
+  outline: none;
+  background-color: var(--colorNeutralBackground1);
+  color: var(--colorNeutralForeground2);
+  text-decoration: none;
+  cursor: pointer;
+  user-select: none;
+}
+
+.fui-menu-item:focus-visible {
+  outline: var(--strokeWidthThick) solid var(--colorStrokeFocus2);
+}
+
+.fui-menu-item:is(:hover, [aria-expanded='true']) {
+  background-color: var(--colorNeutralBackground1Hover);
+  color: var(--colorNeutralForeground2Hover);
+}
+
+.fui-menu-item:is(:hover, [aria-expanded='true']) .fui-menu-item__icon {
+  color: var(--colorNeutralForeground2BrandSelected);
+}
+
+.fui-menu-item:active {
+  background-color: var(--colorNeutralBackground1Pressed);
+  color: var(--colorNeutralForeground2Pressed);
+}
+
+.fui-menu-item__checkmark {
+  display: inline-flex;
+  flex-shrink: 0;
+  width: 16px;
+  margin-top: 2px;
+}
+
+.fui-menu-item__icon,
+.fui-menu-item__submenu {
+  display: inline-flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  width: 20px;
+  height: 20px;
+  font-size: 20px;
+  line-height: 0;
+}
+
+.fui-menu-item__icon > svg {
+  width: 1em;
+  height: 1em;
+}
+
+[dir='rtl'] .fui-menu-item__submenu {
+  transform: scaleX(-1);
+}
+
+.fui-menu-item__content {
+  display: flex;
+  flex-direction: column;
+  flex-grow: 1;
+  padding-inline: 2px;
+}
+
+.fui-menu-item__sub-text {
+  color: var(--colorNeutralForeground3);
+  font-size: var(--fontSizeBase100);
+  line-height: var(--lineHeightBase100);
+}
+
+.fui-menu-item__secondary {
+  padding-inline: 2px;
+  color: var(--colorNeutralForeground3);
+  font-size: var(--fontSizeBase200);
+}
+
+.fui-menu-item__secondary:empty {
+  display: none;
+}
+
+.fui-menu-item--multiline :is(.fui-menu-item__secondary, .fui-menu-item__submenu) {
+  align-self: center;
+}
+
+/* Disabled */
+
+.fui-menu-item.fui-menu-item--disabled.fui-menu-item--disabled,
+.fui-menu-item--disabled.fui-menu-item--disabled.fui-menu-item--disabled
+  :is(.fui-menu-item__icon, .fui-menu-item__sub-text, .fui-menu-item__secondary) {
+  background-color: var(--colorNeutralBackground1);
+  color: var(--colorNeutralForegroundDisabled);
+  cursor: not-allowed;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .fui-menu-popover {
+    animation-duration: 0.01ms;
+  }
+}
+
+@media (forced-colors: active) {
+  .fui-menu-popover {
+    border-color: CanvasText;
+  }
+
+  .fui-menu-item:not(.fui-menu-item--disabled):is(:hover, [aria-expanded='true']),
+  .fui-menu-item:not(.fui-menu-item--disabled):is(:hover, [aria-expanded='true'])
+    :is(.fui-menu-item__icon, .fui-menu-item__sub-text, .fui-menu-item__secondary) {
+    background-color: Highlight;
+    color: HighlightText;
+    forced-color-adjust: none;
+  }
+
+  .fui-menu-item:focus-visible {
+    outline-color: Highlight;
+  }
+
+  .fui-menu-item.fui-menu-item--disabled.fui-menu-item--disabled {
+    color: GrayText;
+  }
+}

@@ -1,0 +1,69 @@
+<h1 class="demo-page-title">MessageBar</h1>
+<p class="demo-lead">
+  <code>&#64;neko3cs/ngx-fluentui-angular/message-bar</code> — inline messages announced to screen
+  readers when they appear.
+</p>
+
+<section class="demo-card" aria-label="MessageBar showcase">
+  <h3>Intent &amp; dismissal</h3>
+  <fui-message-bar-group animate="both">
+    @for (intent of visible(); track intent) {
+      <fui-message-bar [intent]="intent">
+        <fui-message-bar-body>
+          <fui-message-bar-title>{{ intent }}</fui-message-bar-title>Descriptive text of the
+          message.
+          <a
+            fuiLink
+            href="https://fluent2.microsoft.design"
+            target="_blank"
+            rel="noopener noreferrer"
+            >Link</a
+          >
+        </fui-message-bar-body>
+        <fui-message-bar-actions>
+          <button fuiButton type="button" size="small">Action</button>
+          <button
+            fuiMessageBarContainerAction
+            fuiButton
+            type="button"
+            size="small"
+            appearance="transparent"
+            iconOnly
+            [attr.aria-label]="'Dismiss ' + intent"
+            (click)="dismiss(intent)"
+          >
+            <svg fuiButtonIcon viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+              <path [attr.d]="dismissPath" />
+            </svg>
+          </button>
+        </fui-message-bar-actions>
+      </fui-message-bar>
+    }
+  </fui-message-bar-group>
+  <div class="demo-row">
+    <button fuiButton type="button" (click)="visible.set(intents)">Show all</button>
+  </div>
+
+  <h3>Layout</h3>
+  <p class="demo-meta">The default <code>auto</code> layout wraps when the text does not fit.</p>
+  @for (width of ['100%', '320px']; track width) {
+    <fui-message-bar [style.width]="width" style="margin-bottom: 8px">
+      <fui-message-bar-body>
+        <fui-message-bar-title>auto</fui-message-bar-title>This message is {{ width }} wide and has
+        an action.
+      </fui-message-bar-body>
+      <fui-message-bar-actions
+        ><button fuiButton type="button" size="small">Action</button></fui-message-bar-actions
+      >
+    </fui-message-bar>
+  }
+  <fui-message-bar layout="multiline" shape="square">
+    <fui-message-bar-body>
+      <fui-message-bar-title>multiline, square</fui-message-bar-title>The action is always on its
+      own line.
+    </fui-message-bar-body>
+    <fui-message-bar-actions
+      ><button fuiButton type="button" size="small">Action</button></fui-message-bar-actions
+    >
+  </fui-message-bar>
+</section>

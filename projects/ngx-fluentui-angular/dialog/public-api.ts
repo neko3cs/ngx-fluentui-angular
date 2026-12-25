@@ -1,0 +1,20 @@
+/*
+ * Public API Surface of @neko3cs/ngx-fluentui-angular/dialog
+ */
+
+export {
+  FuiDialog,
+  FuiDialogActions,
+  type FuiDialogActionsPosition,
+  FuiDialogBody,
+  FuiDialogContent,
+  FuiDialogSurface,
+  FuiDialogTitle,
+  FuiDialogTitleAction,
+} from './src/dialog';
+export {
+  FuiDialogTrigger,
+  type FuiDialogTriggerAction,
+  FuiModalBase,
+  type FuiModalType,
+} from './src/modal-base';

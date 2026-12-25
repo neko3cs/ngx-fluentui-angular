@@ -1,0 +1,59 @@
+/* Arrow of overlay surfaces. The surface sets --fui-arrow-height, and placeArrow() the rest. */
+
+.fui-arrow {
+  --fui-arrow-edge: calc(var(--fui-arrow-height) * 1.414);
+
+  position: absolute;
+  box-sizing: border-box;
+  width: var(--fui-arrow-edge);
+  height: var(--fui-arrow-edge);
+  border: 1px solid var(--colorTransparentStroke);
+  border-top-left-radius: var(--borderRadiusSmall);
+  background-color: inherit;
+  clip-path: polygon(0 0, 100% 0, 0 100%);
+  pointer-events: none;
+}
+
+[data-fui-side='above'] > .fui-arrow,
+[data-fui-side='below'] > .fui-arrow {
+  left: calc(var(--fui-arrow-position) - var(--fui-arrow-edge) / 2);
+}
+
+[data-fui-side='before'] > .fui-arrow,
+[data-fui-side='after'] > .fui-arrow {
+  top: calc(var(--fui-arrow-position) - var(--fui-arrow-edge) / 2);
+}
+
+[data-fui-side='above'] > .fui-arrow {
+  bottom: calc(var(--fui-arrow-edge) / -2);
+  transform: rotate(225deg);
+}
+
+[data-fui-side='below'] > .fui-arrow {
+  top: calc(var(--fui-arrow-edge) / -2);
+  transform: rotate(45deg);
+}
+
+[data-fui-side='before'] > .fui-arrow {
+  inset-inline-end: calc(var(--fui-arrow-edge) / -2);
+  transform: rotate(135deg);
+}
+
+[data-fui-side='after'] > .fui-arrow {
+  inset-inline-start: calc(var(--fui-arrow-edge) / -2);
+  transform: rotate(-45deg);
+}
+
+[dir='rtl'] > [data-fui-side='before'] > .fui-arrow {
+  transform: rotate(-45deg);
+}
+
+[dir='rtl'] > [data-fui-side='after'] > .fui-arrow {
+  transform: rotate(135deg);
+}
+
+@media (forced-colors: active) {
+  .fui-arrow {
+    border-color: CanvasText;
+  }
+}

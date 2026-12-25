@@ -1,0 +1,30 @@
+<h1 class="demo-page-title">ProgressBar</h1>
+<p class="demo-lead">
+  <code>&#64;neko3cs/ngx-fluentui-angular/progress</code> — determinate or indeterminate progress.
+</p>
+
+<section class="demo-card" aria-label="ProgressBar showcase">
+  <h3>Color</h3>
+  <div class="demo-field-grid">
+    <fui-progress-bar color="brand" thickness="large" value="0.6" aria-label="brand" />
+    <fui-progress-bar color="success" thickness="large" value="0.6" aria-label="success" />
+    <fui-progress-bar color="warning" thickness="large" value="0.6" aria-label="warning" />
+    <fui-progress-bar color="error" thickness="large" value="0.6" aria-label="error" />
+  </div>
+  <h3>Indeterminate</h3>
+  <div class="demo-field-grid">
+    <fui-progress-bar aria-label="indeterminate" /><fui-progress-bar
+      thickness="large"
+      shape="square"
+      aria-label="indeterminate, large"
+    />
+  </div>
+  <h3>In a field</h3>
+  <div class="demo-field-grid">
+    <fui-field label="Copying" hint="3 of 10 files"
+      ><fui-progress-bar value="3" max="10" /></fui-field
+    ><fui-field label="Upload" validationMessage="Upload failed."
+      ><fui-progress-bar value="0.7"
+    /></fui-field>
+  </div>
+</section>

@@ -1,0 +1,67 @@
+/* Fluent 2 Popover styles based on @fluentui/react-components v9 & @fluentui/tokens */
+
+fui-popover {
+  display: contents;
+}
+
+.fui-popover-surface {
+  --fui-arrow-height: 8px;
+
+  position: relative;
+  box-sizing: border-box;
+  padding: 16px;
+  border: 1px solid var(--colorTransparentStroke);
+  border-radius: var(--borderRadiusMedium);
+  outline: none;
+  background-color: var(--colorNeutralBackground1);
+  color: var(--colorNeutralForeground1);
+  font-family: var(--fontFamilyBase);
+  font-size: var(--fontSizeBase300);
+  font-weight: var(--fontWeightRegular);
+  line-height: var(--lineHeightBase300);
+  filter: drop-shadow(0 0 2px var(--colorNeutralShadowAmbient))
+    drop-shadow(0 8px 16px var(--colorNeutralShadowKey));
+  animation: fui-popover-enter var(--durationSlower) var(--curveDecelerateMid);
+}
+
+.fui-popover-surface:focus-visible {
+  outline: var(--strokeWidthThick) solid var(--colorStrokeFocus2);
+}
+
+.fui-popover-surface--small {
+  --fui-arrow-height: 6px;
+
+  padding: 12px;
+}
+
+.fui-popover-surface--large {
+  padding: 20px;
+}
+
+.fui-popover-surface--inverted {
+  background-color: var(--colorNeutralBackgroundStatic);
+  color: var(--colorNeutralForegroundStaticInverted);
+}
+
+.fui-popover-surface--brand {
+  background-color: var(--colorBrandBackground);
+  color: var(--colorNeutralForegroundOnBrand);
+}
+
+@keyframes fui-popover-enter {
+  from {
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .fui-popover-surface {
+    animation-duration: 0.01ms;
+  }
+}
+
+@media (forced-colors: active) {
+  .fui-popover-surface {
+    border-color: CanvasText;
+  }
+}

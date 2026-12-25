@@ -1,0 +1,35 @@
+<ng-content />
+<ng-template
+  cdkConnectedOverlay
+  fuiOverlayTheme
+  [cdkConnectedOverlayOrigin]="origin()"
+  [cdkConnectedOverlayOpen]="open()"
+  [cdkConnectedOverlayPositions]="positions()"
+  [cdkConnectedOverlayScrollStrategy]="scrollStrategy()"
+  [cdkConnectedOverlayViewportMargin]="4"
+  [cdkConnectedOverlayPush]="true"
+  (positionChange)="onPositionChange($event)"
+  (overlayOutsideClick)="onOutsideClick($event)"
+  (detach)="open.set(false)"
+>
+  <div
+    #surface
+    tabindex="-1"
+    [class]="'fui-popover-surface fui-popover-surface--' + size()"
+    [class.fui-popover-surface--inverted]="appearance() === 'inverted'"
+    [class.fui-popover-surface--brand]="appearance() === 'brand'"
+    [attr.role]="trapFocus() ? 'dialog' : 'group'"
+    [attr.aria-modal]="trapFocus() ? 'true' : null"
+    [attr.aria-label]="content()?.ariaLabel() ?? null"
+    [attr.aria-labelledby]="content()?.ariaLabelledBy() ?? null"
+    (focusin)="hadFocus = true"
+    (keydown)="onSurfaceKeyDown($event)"
+    (mouseenter)="onMouseEnter()"
+    (mouseleave)="onMouseLeave()"
+  >
+    @if (withArrow()) {
+      <span class="fui-arrow"></span>
+    }
+    <ng-container [ngTemplateOutlet]="content()?.template ?? null" />
+  </div>
+</ng-template>

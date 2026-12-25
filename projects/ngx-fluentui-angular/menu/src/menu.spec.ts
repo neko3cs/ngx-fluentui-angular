@@ -1,0 +1,373 @@
+import { Component, signal } from '@angular/core';
+import { TestBed } from '@angular/core/testing';
+import { FluentProvider, webDarkTheme } from '@neko3cs/ngx-fluentui-angular/theme';
+import { press, renderOnServer } from '../../testing/test-utils';
+import { type FuiCheckedValues, FuiMenu, FuiMenuPopover, FuiMenuTrigger } from './menu';
+import {
+  FuiMenuDivider,
+  FuiMenuGroup,
+  FuiMenuGroupHeader,
+  FuiMenuItem,
+  FuiMenuItemCheckbox,
+  FuiMenuItemIcon,
+  FuiMenuItemRadio,
+  FuiMenuItemSecondaryContent,
+  FuiMenuList,
+} from './menu-list';
+
+const surfaces = () => [...document.querySelectorAll<HTMLElement>('.fui-menu-popover')];
+const byId = (id: string) => document.getElementById(id)!;
+
+describe('FuiMenu', () => {
+  const imports = [
+    FluentProvider,
+    FuiMenu,
+    FuiMenuDivider,
+    FuiMenuGroup,
+    FuiMenuGroupHeader,
+    FuiMenuItem,
+    FuiMenuItemCheckbox,
+    FuiMenuItemIcon,
+    FuiMenuItemRadio,
+    FuiMenuItemSecondaryContent,
+    FuiMenuList,
+    FuiMenuPopover,
+    FuiMenuTrigger,
+  ];
+
+  @Component({
+    selector: 'fui-ssr-root',
+    imports,
+    template: `
+      <button id="before" type="button">Before</button>
+      <fui-fluent-provider [theme]="theme" [dir]="dir()">
+        <fui-menu
+          [openOnHover]="openOnHover()"
+          [openOnContext]="openOnContext()"
+          [persistOnItemClick]="persist()"
+          [(open)]="open"
+          [(checkedValues)]="checked"
+        >
+          <button id="trigger" type="button" fuiMenuTrigger>Menu</button>
+          <ng-template fuiMenuPopover>
+            <fui-menu-list>
+              <fui-menu-item
+                id="new"
+                subText="Description"
+                secondaryContent="Ctrl+N"
+                (click)="clicks.push('new')"
+              >
+                <i fuiMenuItemIcon></i>New
+              </fui-menu-item>
+              <fui-menu-item id="open" disabled (click)="clicks.push('open')">Open</fui-menu-item>
+              <a id="link" fuiMenuItem href="#link">Link</a>
+              <fui-menu-divider />
+              <fui-menu>
+                <fui-menu-item id="more" fuiMenuTrigger>More</fui-menu-item>
+                <ng-template fuiMenuPopover>
+                  <fui-menu-list>
+                    <fui-menu-item id="sub1" (click)="clicks.push('sub1')">Sub 1</fui-menu-item>
+                    <fui-menu-item id="sub2">Sub 2</fui-menu-item>
+                  </fui-menu-list>
+                </ng-template>
+              </fui-menu>
+              <fui-menu-group>
+                <fui-menu-group-header>View</fui-menu-group-header>
+                <fui-menu-item-checkbox id="ruler" name="show" value="ruler">
+                  Ruler<b fuiMenuItemSecondaryContent>R</b>
+                </fui-menu-item-checkbox>
+                <fui-menu-item-checkbox id="grid" name="show" value="grid"
+                  >Grid</fui-menu-item-checkbox
+                >
+                <fui-menu-item-radio id="small" name="size" value="s">Small</fui-menu-item-radio>
+                <fui-menu-item-radio id="large" name="size" value="l">Large</fui-menu-item-radio>
+              </fui-menu-group>
+            </fui-menu-list>
+          </ng-template>
+        </fui-menu>
+      </fui-fluent-provider>
+    `,
+  })
+  class HostComponent {
+    readonly theme = webDarkTheme;
+    readonly dir = signal<'ltr' | 'rtl'>('ltr');
+    readonly open = signal(false);
+    readonly openOnHover = signal(false);
+    readonly openOnContext = signal(false);
+    readonly persist = signal(false);
+    readonly checked = signal<FuiCheckedValues>({ size: ['s'] });
+    readonly clicks: string[] = [];
+  }
+
+  async function setup() {
+    const fixture = TestBed.createComponent(HostComponent);
+    document.body.appendChild(fixture.nativeElement);
+    await fixture.whenStable();
+    const click = async (id: string) => {
+      byId(id).click();
+      await fixture.whenStable();
+    };
+    const key = async (name: string) => {
+      const event = press(document.activeElement!, name);
+      await fixture.whenStable();
+      return event;
+    };
+    const focused = () => document.activeElement!.id;
+    return { fixture, host: fixture.componentInstance, click, key, focused };
+  }
+
+  afterEach(() => {
+    vi.useRealTimers();
+    TestBed.resetTestingModule();
+    document.querySelectorAll('.cdk-overlay-container').forEach((el) => el.remove());
+  });
+
+  it('opens a menu named by the trigger and focuses the first item', async () => {
+    const { click, focused } = await setup();
+    const trigger = byId('trigger');
+    expect(trigger.getAttribute('aria-haspopup')).toBe('menu');
+    expect(trigger.getAttribute('aria-expanded')).toBe('false');
+    await click('trigger');
+
+    expect(trigger.getAttribute('aria-expanded')).toBe('true');
+    const list = surfaces()[0].querySelector('[role="menu"]')!;
+    expect(list.getAttribute('aria-labelledby')).toBe('trigger');
+    expect(focused()).toBe('new');
+    const item = byId('new');
+    expect(item.getAttribute('role')).toBe('menuitem');
+    expect(item.querySelector('.fui-menu-item__icon i')).not.toBeNull();
+    expect(item.querySelector('.fui-menu-item__sub-text')!.textContent).toBe('Description');
+    expect(item.querySelector('.fui-menu-item__secondary')!.textContent).toBe('Ctrl+N');
+    const group = surfaces()[0].querySelector('[role="group"]')!;
+    expect(byId(group.getAttribute('aria-labelledby')!).textContent).toBe('View');
+
+    await click('trigger');
+    expect(surfaces()).toEqual([]);
+    expect(focused()).toBe('trigger');
+  });
+
+  it('navigates with arrow keys, Home, End and first letters', async () => {
+    const { key, focused } = await setup();
+    byId('trigger').focus();
+    expect((await key('ArrowDown')).defaultPrevented).toBe(true);
+    const visited = [];
+    for (const name of ['ArrowUp', 'ArrowDown', 'ArrowDown', 'End', 'Home', 'l', 'l', 's', 'x']) {
+      await key(name);
+      visited.push(focused());
+    }
+    // Disabled items can be focused, like in React v9.
+    expect(visited).toEqual([
+      'large',
+      'new',
+      'open',
+      'large',
+      'new',
+      'link',
+      'large',
+      'small',
+      'small',
+    ]);
+  });
+
+  it('activates items with Enter and Space, closing the menu', async () => {
+    const { host, click, key, focused } = await setup();
+    for (const name of ['Enter', ' ']) {
+      await click('trigger');
+      await key(name);
+      expect(surfaces()).toEqual([]);
+      expect(focused()).toBe('trigger');
+    }
+    expect(host.clicks).toEqual(['new', 'new']);
+  });
+
+  it('suppresses clicks on disabled items and can stay open', async () => {
+    const { fixture, host, click } = await setup();
+    await click('trigger');
+    await click('open');
+    expect(byId('open').getAttribute('aria-disabled')).toBe('true');
+    expect(host.clicks).toEqual([]);
+    expect(surfaces().length).toBe(1);
+
+    host.persist.set(true);
+    await fixture.whenStable();
+    await click('new');
+    expect(host.clicks).toEqual(['new']);
+    expect(surfaces().length).toBe(1);
+  });
+
+  it('closes with Escape without reaching ancestors, and with outside clicks', async () => {
+    const { host, click, key, focused } = await setup();
+    await click('trigger');
+    const keydown = vi.fn();
+    document.body.addEventListener('keydown', keydown);
+    await key('Escape');
+    document.body.removeEventListener('keydown', keydown);
+    expect(host.open()).toBe(false);
+    expect(focused()).toBe('trigger');
+    expect(keydown).not.toHaveBeenCalled();
+
+    await click('trigger');
+    byId('before').focus();
+    await click('before');
+    expect(host.open()).toBe(false);
+    expect(focused()).toBe('before');
+  });
+
+  it('closes with Tab, continuing from the trigger', async () => {
+    const { host, click, key, focused } = await setup();
+    await click('trigger');
+    byId('more').focus();
+    await key('ArrowRight');
+    expect(focused()).toBe('sub1');
+    expect((await key('Tab')).defaultPrevented).toBe(false);
+    expect(host.open()).toBe(false);
+    expect(surfaces()).toEqual([]);
+    expect(focused()).toBe('trigger');
+  });
+
+  it('toggles checkbox items and selects radio items without closing', async () => {
+    const { host, click } = await setup();
+    await click('trigger');
+    expect(byId('small').getAttribute('aria-checked')).toBe('true');
+    await click('ruler');
+    await click('grid');
+    await click('ruler');
+    await click('large');
+    expect(host.checked()).toEqual({ show: ['grid'], size: ['l'] });
+    const checked = ['ruler', 'grid', 'small', 'large'].map((id) =>
+      byId(id).getAttribute('aria-checked'),
+    );
+    expect(checked).toEqual(['false', 'true', 'false', 'true']);
+    expect(surfaces().length).toBe(1);
+  });
+
+  it('opens and closes submenus with the keyboard', async () => {
+    const { fixture, host, click, key, focused } = await setup();
+    await click('trigger');
+    const more = byId('more');
+    expect(more.getAttribute('aria-haspopup')).toBe('menu');
+    expect(more.querySelector('.fui-menu-item__submenu')).not.toBeNull();
+    more.focus();
+    for (const [open, close] of [
+      ['ArrowRight', 'ArrowLeft'],
+      ['Enter', 'Escape'],
+    ]) {
+      await key(open);
+      expect(surfaces().length).toBe(2);
+      expect(more.getAttribute('aria-expanded')).toBe('true');
+      expect(focused()).toBe('sub1');
+      await key('ArrowDown');
+      expect(focused()).toBe('sub2');
+      await key(close);
+      expect(surfaces().length).toBe(1);
+      expect(focused()).toBe('more');
+    }
+
+    host.dir.set('rtl');
+    await fixture.whenStable();
+    await key('ArrowLeft');
+    expect(focused()).toBe('sub1');
+    await click('sub1');
+    expect(host.clicks).toEqual(['sub1']);
+    expect(host.open()).toBe(false);
+    expect(focused()).toBe('trigger');
+  });
+
+  it('opens submenus on hover and closes them when another item is hovered', async () => {
+    const { fixture, click, focused } = await setup();
+    await click('trigger');
+    vi.useFakeTimers({ toFake: ['setTimeout', 'clearTimeout'] });
+    const mouse = (el: HTMLElement, type: 'enter' | 'leave', wait = 0) => {
+      el.dispatchEvent(new MouseEvent(`mouse${type}`));
+      vi.advanceTimersByTime(wait);
+      TestBed.tick();
+    };
+    mouse(byId('more'), 'enter', 499);
+    expect(surfaces().length).toBe(1);
+    mouse(byId('more'), 'enter', 500);
+    expect(surfaces().length).toBe(2);
+    // Hovering does not move the focus into the submenu.
+    expect(focused()).toBe('more');
+
+    mouse(byId('more'), 'leave', 300);
+    mouse(surfaces()[1], 'enter', 1000);
+    expect(surfaces().length).toBe(2);
+
+    mouse(byId('new'), 'enter', 499);
+    expect(surfaces().length).toBe(2);
+    mouse(surfaces()[0], 'enter', 1);
+    expect(surfaces().length).toBe(1);
+    expect(focused()).toBe('new');
+    fixture.destroy();
+  });
+
+  it('opens on hover or on the context menu when asked', async () => {
+    const { fixture, host, click } = await setup();
+    host.openOnContext.set(true);
+    await fixture.whenStable();
+    const trigger = byId('trigger');
+    expect(trigger.hasAttribute('aria-haspopup')).toBe(false);
+    await click('trigger');
+    expect(host.open()).toBe(false);
+    const event = new MouseEvent('contextmenu', { bubbles: true, cancelable: true });
+    trigger.dispatchEvent(event);
+    await fixture.whenStable();
+    expect(event.defaultPrevented).toBe(true);
+    expect(surfaces().length).toBe(1);
+
+    host.open.set(false);
+    host.openOnContext.set(false);
+    host.openOnHover.set(true);
+    await fixture.whenStable();
+    vi.useFakeTimers({ toFake: ['setTimeout', 'clearTimeout'] });
+    trigger.dispatchEvent(new MouseEvent('mouseenter'));
+    vi.advanceTimersByTime(500);
+    expect(host.open()).toBe(true);
+    trigger.dispatchEvent(new MouseEvent('mouseleave'));
+    vi.advanceTimersByTime(500);
+    expect(host.open()).toBe(false);
+  });
+
+  it('propagates the subtree theme and dir', async () => {
+    const { fixture, host, click } = await setup();
+    host.dir.set('rtl');
+    await fixture.whenStable();
+    await click('trigger');
+    const pane = surfaces()[0].closest('.cdk-overlay-pane')!;
+    expect(pane.getAttribute('data-fui-theme-scope')).toBeTruthy();
+    expect(pane.getAttribute('dir')).toBe('rtl');
+  });
+
+  it('a list on its own is one tab stop with its own checked values', async () => {
+    @Component({
+      imports: [FuiMenuItem, FuiMenuItemCheckbox, FuiMenuList],
+      template: `
+        <fui-menu-list aria-label="Tools" hasIcons hasCheckmarks [(checkedValues)]="checked">
+          <fui-menu-item id="cut">Cut</fui-menu-item>
+          <fui-menu-item-checkbox id="bold" name="style" value="b">Bold</fui-menu-item-checkbox>
+        </fui-menu-list>
+      `,
+    })
+    class ListHost {
+      readonly checked = signal<FuiCheckedValues>({});
+    }
+    const fixture = TestBed.createComponent(ListHost);
+    document.body.appendChild(fixture.nativeElement);
+    await fixture.whenStable();
+    const tabIndexes = () => ['cut', 'bold'].map((id) => byId(id).tabIndex);
+    expect(tabIndexes()).toEqual([0, -1]);
+    expect(byId('cut').querySelector('.fui-menu-item__icon')).not.toBeNull();
+    expect(byId('cut').querySelector('.fui-menu-item__checkmark')).not.toBeNull();
+
+    byId('cut').focus();
+    press(byId('cut'), 'ArrowDown');
+    press(byId('bold'), ' ');
+    await fixture.whenStable();
+    expect(tabIndexes()).toEqual([-1, 0]);
+    expect(fixture.componentInstance.checked()).toEqual({ style: ['b'] });
+  });
+
+  it('renders the trigger on the server', async () => {
+    expect(await renderOnServer(HostComponent)).toContain('aria-haspopup="menu"');
+  });
+});

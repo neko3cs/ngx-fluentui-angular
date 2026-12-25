@@ -1,0 +1,204 @@
+import { InteractivityChecker } from '@angular/cdk/a11y';
+import { Component, signal } from '@angular/core';
+import { TestBed } from '@angular/core/testing';
+import { FuiDialogTrigger } from '@neko3cs/ngx-fluentui-angular/dialog';
+import { FluentProvider, webDarkTheme } from '@neko3cs/ngx-fluentui-angular/theme';
+import { press, renderOnServer } from '../../testing/test-utils';
+import {
+  FuiDrawer,
+  FuiDrawerContent,
+  type FuiDrawerPosition,
+  type FuiDrawerSize,
+  type FuiDrawerType,
+  FuiInlineDrawer,
+  FuiOverlayDrawer,
+} from './drawer';
+import {
+  FuiDrawerBody,
+  FuiDrawerFooter,
+  FuiDrawerHeader,
+  FuiDrawerHeaderAction,
+  FuiDrawerHeaderNavigation,
+  FuiDrawerHeaderTitle,
+} from './drawer-parts';
+
+const drawer = () => document.querySelector<HTMLElement>('.fui-drawer');
+const PARTS = [
+  FuiDrawerBody,
+  FuiDrawerContent,
+  FuiDrawerFooter,
+  FuiDrawerHeader,
+  FuiDrawerHeaderAction,
+  FuiDrawerHeaderNavigation,
+  FuiDrawerHeaderTitle,
+];
+const CONTENT = `
+  <ng-template fuiDrawerContent>
+    <fui-drawer-header>
+      <fui-drawer-header-navigation>Back</fui-drawer-header-navigation>
+      <fui-drawer-header-title>Title<i fuiDrawerHeaderAction></i></fui-drawer-header-title>
+    </fui-drawer-header>
+    <fui-drawer-body>Body</fui-drawer-body>
+    <fui-drawer-footer>
+      <button id="close" type="button" (click)="open.set(false)">Close</button>
+    </fui-drawer-footer>
+  </ng-template>
+`;
+
+describe('Drawer', () => {
+  @Component({
+    selector: 'fui-ssr-root',
+    imports: [FluentProvider, FuiDialogTrigger, FuiOverlayDrawer, ...PARTS],
+    template: `
+      <fui-fluent-provider [theme]="theme" dir="rtl">
+        <fui-overlay-drawer [position]="position()" [size]="size()" [(open)]="open">
+          <button id="trigger" type="button" fuiDialogTrigger>Open</button>
+          ${CONTENT}
+        </fui-overlay-drawer>
+      </fui-fluent-provider>
+    `,
+  })
+  class OverlayHost {
+    readonly theme = webDarkTheme;
+    readonly open = signal(false);
+    readonly position = signal<FuiDrawerPosition>('end');
+    readonly size = signal<FuiDrawerSize>('medium');
+  }
+
+  @Component({
+    imports: [FuiInlineDrawer, ...PARTS],
+    template: `
+      <fui-inline-drawer position="bottom" size="full" separator [(open)]="open">
+        ${CONTENT}
+      </fui-inline-drawer>
+    `,
+  })
+  class InlineHost {
+    readonly open = signal(true);
+  }
+
+  @Component({
+    imports: [FuiDrawer, ...PARTS],
+    template: `<fui-drawer separator [type]="type()" [(open)]="open">${CONTENT}</fui-drawer>`,
+  })
+  class SwitchHost {
+    readonly open = signal(true);
+    readonly type = signal<FuiDrawerType>('overlay');
+  }
+
+  async function render<T>(component: new () => T) {
+    vi.spyOn(TestBed.inject(InteractivityChecker), 'isVisible').mockReturnValue(true);
+    const fixture = TestBed.createComponent(component);
+    document.body.appendChild(fixture.nativeElement);
+    await fixture.whenStable();
+    return { fixture, host: fixture.componentInstance };
+  }
+
+  afterEach(() => {
+    TestBed.resetTestingModule();
+    document.querySelectorAll('.cdk-overlay-container').forEach((el) => el.remove());
+  });
+
+  it('overlay: opens as a named modal at the given edge and restores the focus', async () => {
+    const { fixture, host } = await render(OverlayHost);
+    const trigger = document.getElementById('trigger')!;
+    trigger.focus();
+    trigger.click();
+    await fixture.whenStable();
+
+    for (const name of ['overlay', 'end', 'medium']) {
+      expect(drawer()!.classList).toContain(`fui-drawer--${name}`);
+    }
+    expect(drawer()!.getAttribute('role')).toBe('dialog');
+    expect(drawer()!.getAttribute('aria-modal')).toBe('true');
+    expect(document.getElementById(drawer()!.getAttribute('aria-labelledby')!)!.textContent).toBe(
+      'Title',
+    );
+    expect(drawer()!.querySelector('.fui-drawer-header-title__action i')).not.toBeNull();
+    expect(drawer()!.closest('.cdk-overlay-pane')!.getAttribute('dir')).toBe('rtl');
+    expect(
+      drawer()!.closest('.cdk-overlay-pane')!.getAttribute('data-fui-theme-scope'),
+    ).toBeTruthy();
+    expect(document.activeElement).toBe(document.getElementById('close'));
+
+    press(document.activeElement!, 'Escape');
+    await fixture.whenStable();
+    expect(host.open()).toBe(false);
+    expect(drawer()).toBeNull();
+    expect(document.activeElement).toBe(trigger);
+
+    trigger.click();
+    await fixture.whenStable();
+    document.querySelector<HTMLElement>('.fui-modal-backdrop')!.click();
+    expect(host.open()).toBe(false);
+  });
+
+  it('inline: renders in place without dialog semantics', async () => {
+    const { fixture, host } = await render(InlineHost);
+    expect((fixture.nativeElement as HTMLElement).contains(drawer())).toBe(true);
+    for (const name of ['inline', 'bottom', 'full', 'separator']) {
+      expect(drawer()!.classList).toContain(`fui-drawer--${name}`);
+    }
+    expect(drawer()!.hasAttribute('role')).toBe(false);
+    expect(drawer()!.querySelector('h2')!.hasAttribute('id')).toBe(false);
+    expect(document.activeElement).toBe(document.body);
+
+    host.open.set(false);
+    await fixture.whenStable();
+    expect(drawer()).toBeNull();
+  });
+
+  it('switches between overlay and inline with the same content', async () => {
+    const { fixture, host } = await render(SwitchHost);
+    const overlay = drawer()!;
+    expect(overlay.classList).toContain('fui-drawer--overlay');
+    expect(overlay.querySelector('h2')!.id).toBe(overlay.getAttribute('aria-labelledby'));
+
+    host.type.set('inline');
+    await fixture.whenStable();
+    expect(document.querySelector('.fui-drawer--overlay')).toBeNull();
+    expect(drawer()!.className).toContain('fui-drawer--inline');
+    expect(drawer()!.textContent).toContain('Body');
+
+    document.getElementById('close')!.click();
+    await fixture.whenStable();
+    expect([host.open(), drawer()]).toEqual([false, null]);
+  });
+
+  it('separates the header and footer while content is scrolled out of view', async () => {
+    const { fixture } = await render(InlineHost);
+    const body = document.querySelector('.fui-drawer-body')!;
+    const separators = async (scrollTop: number, scrollHeight = 300) => {
+      Object.defineProperties(body, {
+        scrollTop: { value: scrollTop, configurable: true },
+        scrollHeight: { value: scrollHeight, configurable: true },
+        clientHeight: { value: 100, configurable: true },
+      });
+      body.dispatchEvent(new Event('scroll'));
+      await fixture.whenStable();
+      return [
+        document.querySelector('.fui-drawer-header--separator') !== null,
+        document.querySelector('.fui-drawer-footer--separator') !== null,
+      ];
+    };
+    expect(await separators(0)).toEqual([false, true]);
+    expect(await separators(50)).toEqual([true, true]);
+    expect(await separators(199)).toEqual([true, false]);
+    expect(await separators(0, 100)).toEqual([false, false]);
+  });
+
+  it('renders on the server', async () => {
+    @Component({
+      selector: 'fui-ssr-root',
+      imports: [FuiInlineDrawer, FuiDrawerBody, FuiDrawerContent],
+      template: `
+        <fui-inline-drawer [open]="true">
+          <ng-template fuiDrawerContent><fui-drawer-body>Inline</fui-drawer-body></ng-template>
+        </fui-inline-drawer>
+      `,
+    })
+    class SsrInline {}
+    expect(await renderOnServer(SsrInline)).toContain('Inline');
+    expect(await renderOnServer(OverlayHost)).toContain('id="trigger"');
+  });
+});

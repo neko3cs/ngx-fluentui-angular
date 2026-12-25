@@ -1,0 +1,33 @@
+/* Fluent 2 Tooltip styles based on @fluentui/react-components v9 & @fluentui/tokens */
+
+.fui-tooltip {
+  --fui-arrow-height: 6px;
+
+  position: relative;
+  box-sizing: border-box;
+  display: block;
+  max-width: 240px;
+  padding: 4px 11px 6px;
+  border: 1px solid var(--colorTransparentStroke);
+  border-radius: var(--borderRadiusMedium);
+  background-color: var(--colorNeutralBackground1);
+  color: var(--colorNeutralForeground1);
+  font-family: var(--fontFamilyBase);
+  font-size: var(--fontSizeBase200);
+  line-height: var(--lineHeightBase200);
+  overflow-wrap: break-word;
+  filter: drop-shadow(0 0 2px var(--colorNeutralShadowAmbient))
+    drop-shadow(0 4px 8px var(--colorNeutralShadowKey));
+  cursor: default;
+}
+
+.fui-tooltip--inverted {
+  background-color: var(--colorNeutralBackgroundStatic);
+  color: var(--colorNeutralForegroundStaticInverted);
+}
+
+@media (forced-colors: active) {
+  .fui-tooltip {
+    border-color: CanvasText;
+  }
+}

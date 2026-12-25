@@ -1,0 +1,17 @@
+@if (type() === 'overlay') {
+  <fui-overlay-drawer
+    [content]="content()"
+    [position]="position()"
+    [size]="size()"
+    [modalType]="modalType()"
+    [(open)]="open"
+  />
+} @else {
+  <fui-inline-drawer
+    [content]="content()"
+    [position]="position()"
+    [size]="size()"
+    [separator]="separator()"
+    [(open)]="open"
+  />
+}

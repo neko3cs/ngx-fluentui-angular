@@ -1,0 +1,26 @@
+<label class="fui-switch__root">
+  <input
+    #nativeInput
+    class="fui-switch__input"
+    type="checkbox"
+    role="switch"
+    [attr.id]="resolvedId()"
+    [attr.name]="name() || null"
+    [attr.aria-label]="ariaLabel()"
+    [attr.aria-labelledby]="resolvedAriaLabelledBy()"
+    [attr.aria-describedby]="resolvedAriaDescribedBy()"
+    [attr.aria-invalid]="resolvedInvalid() ? 'true' : null"
+    [attr.aria-readonly]="readonly() ? 'true' : null"
+    [attr.aria-checked]="checked() ? 'true' : 'false'"
+    [required]="resolvedRequired()"
+    [disabled]="disabled()"
+    [checked]="checked()"
+    (click)="onClick($event)"
+    (change)="onChange($event)"
+    (blur)="touch.emit()"
+  />
+  <span class="fui-switch__indicator" aria-hidden="true">
+    <span class="fui-switch__thumb"></span>
+  </span>
+  <span class="fui-switch__label">{{ label() }}<ng-content /></span>
+</label>

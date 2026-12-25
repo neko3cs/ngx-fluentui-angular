@@ -1,0 +1,26 @@
+<input
+  #nativeInput
+  class="fui-slider__input"
+  type="range"
+  [attr.id]="resolvedId()"
+  [attr.name]="name() || null"
+  [attr.min]="resolvedMin()"
+  [attr.max]="resolvedMax()"
+  [attr.step]="step() ?? 1"
+  [attr.value]="value()"
+  [attr.aria-label]="ariaLabel()"
+  [attr.aria-labelledby]="resolvedAriaLabelledBy()"
+  [attr.aria-describedby]="resolvedAriaDescribedBy()"
+  [attr.aria-invalid]="resolvedInvalid() ? 'true' : null"
+  [attr.aria-orientation]="vertical() ? 'vertical' : null"
+  [attr.aria-readonly]="readonly() ? 'true' : null"
+  [attr.aria-valuemin]="resolvedMin()"
+  [attr.aria-valuemax]="resolvedMax()"
+  [attr.aria-valuenow]="value()"
+  [attr.aria-valuetext]="valueText() || null"
+  [disabled]="disabled()"
+  (input)="onInput($event)"
+  (blur)="touch.emit()"
+/>
+<div class="fui-slider__rail" aria-hidden="true"></div>
+<div class="fui-slider__thumb" aria-hidden="true"></div>

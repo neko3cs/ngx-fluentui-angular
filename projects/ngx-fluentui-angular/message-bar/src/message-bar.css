@@ -1,0 +1,155 @@
+/* Fluent 2 MessageBar styles based on @fluentui/react-components v9 & @fluentui/tokens */
+
+.fui-message-bar {
+  box-sizing: border-box;
+  display: grid;
+  grid-template-areas: 'icon body secondary-actions actions';
+  grid-template-rows: 1fr;
+  grid-template-columns: auto 1fr auto auto;
+  align-items: center;
+  min-height: 36px;
+  padding-inline-start: var(--spacingHorizontalM);
+  border: var(--strokeWidthThin) solid var(--colorNeutralStroke1);
+  border-radius: var(--borderRadiusMedium);
+  background-color: var(--colorNeutralBackground3);
+  color: var(--colorNeutralForeground1);
+  font-family: var(--fontFamilyBase);
+  font-size: var(--fontSizeBase300);
+  font-weight: var(--fontWeightRegular);
+  line-height: var(--lineHeightBase300);
+  white-space: nowrap;
+}
+
+.fui-message-bar--square {
+  border-radius: 0;
+}
+
+.fui-message-bar__icon {
+  display: flex;
+  grid-area: icon;
+  align-items: center;
+  margin-inline-end: var(--spacingHorizontalS);
+  color: var(--colorNeutralForeground3);
+  font-size: var(--fontSizeBase500);
+}
+
+.fui-message-bar__icon > svg {
+  width: 1em;
+  height: 1em;
+}
+
+.fui-message-bar-body {
+  grid-area: body;
+  padding-inline-end: var(--spacingHorizontalM);
+}
+
+.fui-message-bar-title {
+  margin-inline-end: 0.5ch;
+  font-weight: var(--fontWeightSemibold);
+}
+
+/* The two parts are placed directly in the grid of the message bar. */
+.fui-message-bar-actions {
+  display: contents;
+}
+
+.fui-message-bar-actions__secondary {
+  display: flex;
+  grid-area: secondary-actions;
+  column-gap: var(--spacingHorizontalM);
+  padding-inline-end: var(--spacingHorizontalM);
+}
+
+.fui-message-bar-actions__container {
+  display: flex;
+  grid-area: actions;
+  padding-inline-end: var(--spacingHorizontalM);
+}
+
+.fui-message-bar-actions__secondary:empty,
+.fui-message-bar-actions__container:empty {
+  display: none;
+}
+
+/* Multiline */
+
+.fui-message-bar--multiline {
+  grid-template-areas:
+    'icon body actions'
+    'secondary-actions secondary-actions secondary-actions';
+  grid-template-rows: auto;
+  grid-template-columns: auto 1fr auto;
+  align-items: start;
+  padding-block: var(--spacingVerticalMNudge) var(--spacingVerticalS);
+  white-space: normal;
+}
+
+.fui-message-bar--multiline .fui-message-bar-actions__secondary {
+  justify-content: end;
+  margin-top: var(--spacingVerticalMNudge);
+}
+
+/* Intents */
+
+.fui-message-bar--success {
+  border-color: var(--colorStatusSuccessBorder1);
+  background-color: var(--colorStatusSuccessBackground1);
+}
+
+.fui-message-bar--success .fui-message-bar__icon {
+  color: var(--colorStatusSuccessForeground1);
+}
+
+.fui-message-bar--warning {
+  border-color: var(--colorStatusWarningBorder1);
+  background-color: var(--colorStatusWarningBackground1);
+}
+
+.fui-message-bar--warning .fui-message-bar__icon {
+  color: var(--colorStatusWarningForeground3);
+}
+
+.fui-message-bar--error {
+  border-color: var(--colorStatusDangerBorder1);
+  background-color: var(--colorStatusDangerBackground1);
+}
+
+.fui-message-bar--error .fui-message-bar__icon {
+  color: var(--colorStatusDangerForeground1);
+}
+
+/* Group */
+
+.fui-message-bar-group {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacingVerticalS);
+}
+
+.fui-message-bar--enter {
+  animation: fui-message-bar-enter var(--durationSlower) var(--curveDecelerateMid);
+}
+
+.fui-message-bar--leave {
+  animation: fui-message-bar-leave var(--durationSlower) var(--curveAccelerateMid) forwards;
+}
+
+@keyframes fui-message-bar-enter {
+  from {
+    transform: translateY(-100%);
+    opacity: 0;
+  }
+}
+
+@keyframes fui-message-bar-leave {
+  to {
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .fui-message-bar--enter,
+  .fui-message-bar--leave {
+    animation-duration: 0.01ms;
+  }
+}

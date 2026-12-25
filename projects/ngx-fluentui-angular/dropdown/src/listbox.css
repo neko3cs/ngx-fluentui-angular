@@ -1,0 +1,160 @@
+/* Popup and Option styles shared by Dropdown and Combobox (rendered in the CDK overlay) */
+
+:where(.fui-listbox) {
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  max-height: 300px;
+  padding: var(--spacingHorizontalXS);
+  overflow-y: auto;
+  border: var(--strokeWidthThin) solid var(--colorTransparentStroke);
+  border-radius: var(--borderRadiusMedium);
+  background-color: var(--colorNeutralBackground1);
+  box-shadow: var(--shadow16);
+  color: var(--colorNeutralForeground1);
+  font-family: var(--fontFamilyBase);
+  font-size: var(--fontSizeBase300);
+  line-height: var(--lineHeightBase300);
+}
+
+:where(.fui-listbox--small) {
+  font-size: var(--fontSizeBase200);
+  line-height: var(--lineHeightBase200);
+}
+
+:where(.fui-listbox--large) {
+  font-size: var(--fontSizeBase400);
+  line-height: var(--lineHeightBase400);
+}
+
+:where(.fui-option) {
+  position: relative;
+  box-sizing: border-box;
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  gap: var(--spacingHorizontalXS);
+  min-height: 32px;
+  padding: var(--spacingVerticalSNudge) var(--spacingHorizontalS);
+  border-radius: var(--borderRadiusMedium);
+  color: var(--colorNeutralForeground2);
+  cursor: pointer;
+  user-select: none;
+}
+
+:where(.fui-option:not(.fui-option--disabled)):hover,
+:where(.fui-option--active:not(.fui-option--disabled)) {
+  background-color: var(--colorNeutralBackground1Hover);
+  color: var(--colorNeutralForeground2Hover);
+}
+
+:where(.fui-option:not(.fui-option--disabled)):active {
+  background-color: var(--colorNeutralBackground1Pressed);
+  color: var(--colorNeutralForeground2Pressed);
+}
+
+:where(.fui-option--active)::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border: var(--strokeWidthThick) solid var(--colorStrokeFocus2);
+  border-radius: var(--borderRadiusMedium);
+  pointer-events: none;
+}
+
+:where(.fui-option--disabled) {
+  color: var(--colorNeutralForegroundDisabled);
+  cursor: not-allowed;
+}
+
+:where(.fui-option) .fui-option__check {
+  display: inline-flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  width: 1em;
+  height: 1em;
+  font-size: var(--fontSizeBase400);
+}
+
+:where(.fui-option) .fui-option__text {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+:where(.fui-option[hidden]) {
+  display: none;
+}
+
+/* Multiselect checkbox */
+
+:where(.fui-option) .fui-option__check--box {
+  box-sizing: border-box;
+  width: 16px;
+  height: 16px;
+  border: var(--strokeWidthThin) solid var(--colorNeutralStrokeAccessible);
+  border-radius: var(--borderRadiusSmall);
+  font-size: 12px;
+}
+
+:where(.fui-option--selected) .fui-option__check--box {
+  border-color: var(--colorCompoundBrandBackground);
+  background-color: var(--colorCompoundBrandBackground);
+  color: var(--colorNeutralForegroundInverted);
+}
+
+:where(.fui-option--disabled) .fui-option__check--box {
+  border-color: var(--colorNeutralForegroundDisabled);
+  background-color: transparent;
+  color: var(--colorNeutralForegroundDisabled);
+}
+
+/* Option group */
+
+:where(.fui-option-group) {
+  display: flex;
+  flex-direction: column;
+  flex-shrink: 0;
+  row-gap: var(--spacingHorizontalXXS);
+}
+
+:where(.fui-option-group[hidden]) {
+  display: none;
+}
+
+:where(.fui-option-group:not(:last-child))::after {
+  content: '';
+  margin: 0 calc(var(--spacingHorizontalXS) * -1) var(--spacingVerticalXS);
+  padding-bottom: var(--spacingHorizontalXS);
+  border-bottom: var(--strokeWidthThin) solid var(--colorNeutralStroke2);
+}
+
+:where(.fui-option-group__label) {
+  padding: var(--spacingHorizontalS) var(--spacingHorizontalSNudge);
+  color: var(--colorNeutralForeground3);
+  font-size: var(--fontSizeBase200);
+  font-weight: var(--fontWeightSemibold);
+  line-height: var(--lineHeightBase200);
+}
+
+@media (forced-colors: active) {
+  :where(.fui-listbox) {
+    border-color: CanvasText;
+  }
+
+  :where(.fui-option--active)::after {
+    border-color: Highlight;
+  }
+
+  :where(.fui-option--disabled) {
+    color: GrayText;
+  }
+
+  :where(.fui-option--selected:not(.fui-option--disabled)) .fui-option__check--box {
+    border-color: Highlight;
+    background-color: Highlight;
+    color: HighlightText;
+    forced-color-adjust: none;
+  }
+}

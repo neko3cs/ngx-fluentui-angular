@@ -1,0 +1,16 @@
+<label class="fui-radio__root">
+  <input
+    #nativeInput
+    class="fui-radio__input"
+    type="radio"
+    [attr.name]="group.radioName()"
+    [attr.value]="value()"
+    [required]="group.radioRequired()"
+    [disabled]="isDisabled()"
+    [checked]="checked()"
+    (click)="onClick($event)"
+    (change)="onChange()"
+  />
+  <span class="fui-radio__indicator" aria-hidden="true"></span>
+  <span class="fui-radio__label">{{ label() }}<ng-content /></span>
+</label>

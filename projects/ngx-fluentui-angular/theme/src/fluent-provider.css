@@ -1,0 +1,13 @@
+:where(fui-fluent-provider:not([hidden])) {
+  display: block;
+}
+
+.fui-fluent-provider {
+  color: var(--colorNeutralForeground1);
+  background-color: var(--colorNeutralBackground1);
+  font-family: var(--fontFamilyBase);
+  font-size: var(--fontSizeBase300);
+  font-weight: var(--fontWeightRegular);
+  line-height: var(--lineHeightBase300);
+  text-align: start;
+}

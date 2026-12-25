@@ -1,0 +1,74 @@
+<input
+  #nativeInput
+  class="fui-combobox__input"
+  type="text"
+  role="combobox"
+  autocomplete="off"
+  [attr.id]="resolvedId()"
+  [attr.placeholder]="placeholder() || null"
+  [attr.aria-label]="ariaLabel()"
+  [attr.aria-labelledby]="resolvedAriaLabelledBy()"
+  [attr.aria-describedby]="resolvedAriaDescribedBy()"
+  [attr.aria-invalid]="resolvedInvalid() ? 'true' : null"
+  [attr.aria-autocomplete]="filter() ? 'list' : 'none'"
+  [attr.aria-haspopup]="multiselect() ? 'menu' : 'listbox'"
+  [attr.aria-expanded]="isOpen() ? 'true' : 'false'"
+  [attr.aria-controls]="isOpen() ? listboxId : null"
+  [attr.aria-activedescendant]="isOpen() ? activeOptionId() : null"
+  [attr.aria-required]="resolvedRequired() ? 'true' : null"
+  [disabled]="disabled()"
+  [readOnly]="readonly()"
+  [value]="text()"
+  (input)="onInput($event)"
+  (click)="onClick()"
+  (keydown)="onKeyDown($event)"
+  (blur)="onBlur()"
+/>
+<span class="fui-combobox__icon" aria-hidden="true" (mousedown)="onIconMouseDown($event)">
+  <svg viewBox="0 0 20 20" width="1em" height="1em" fill="currentColor">
+    <path
+      d="M15.85 7.65c.2.2.2.5 0 .7l-5.46 5.49a.55.55 0 0 1-.78 0L4.15 8.35a.5.5 0 1 1 .7-.7L10 12.8l5.15-5.16c.2-.2.5-.2.7 0Z"
+    />
+  </svg>
+</span>
+@if (name()) {
+  @for (selected of selectedValues(); track selected) {
+    <input type="hidden" [attr.name]="name()" [value]="selected" />
+  } @empty {
+    <input type="hidden" [attr.name]="name()" value="" />
+  }
+}
+<ng-template
+  cdkConnectedOverlay
+  fuiOverlayTheme
+  [cdkConnectedOverlayOrigin]="origin"
+  [cdkConnectedOverlayOpen]="isOpen() && !(isEmpty() && !noOptionsMessage())"
+  [cdkConnectedOverlayPositions]="positions"
+  [cdkConnectedOverlayMatchWidth]="true"
+  [cdkConnectedOverlayPush]="true"
+  [cdkConnectedOverlayFlexibleDimensions]="true"
+  (overlayOutsideClick)="onOutsideClick($event)"
+  (detach)="onOverlayDetach()"
+>
+  <div
+    class="fui-listbox"
+    [class.fui-listbox--small]="resolvedSize() === 'small'"
+    [class.fui-listbox--large]="resolvedSize() === 'large'"
+    [attr.role]="multiselect() ? 'menu' : 'listbox'"
+    [attr.id]="listboxId"
+    [attr.aria-label]="ariaLabel()"
+    [attr.aria-labelledby]="resolvedAriaLabelledBy()"
+    (mousedown)="$event.preventDefault()"
+  >
+    <ng-content />
+    @if (isEmpty()) {
+      <div
+        class="fui-option fui-option--disabled"
+        aria-disabled="true"
+        [attr.role]="multiselect() ? 'menuitem' : 'option'"
+      >
+        {{ noOptionsMessage() }}
+      </div>
+    }
+  </div>
+</ng-template>

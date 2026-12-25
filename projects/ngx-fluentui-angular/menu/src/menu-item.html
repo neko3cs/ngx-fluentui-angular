@@ -1,0 +1,32 @@
+@if (checked() || list.showsCheckmarks()) {
+  <span class="fui-menu-item__checkmark" aria-hidden="true">
+    @if (checked()) {
+      <svg viewBox="0 0 16 16" fill="currentColor">
+        <path
+          d="M14.05 3.49c.28.3.27.77-.04 1.06l-7.93 7.47A.85.85 0 0 1 4.9 12L2.22 9.28a.75.75 0 1 1 1.06-1.06l2.24 2.27 7.47-7.04a.75.75 0 0 1 1.06.04Z"
+        />
+      </svg>
+    }
+  </span>
+}
+@if (customIcon() || list.showsIcons()) {
+  <span class="fui-menu-item__icon"><ng-content select="[fuiMenuItemIcon]" /></span>
+}
+<span class="fui-menu-item__content">
+  <span class="fui-menu-item__text"><ng-content /></span>
+  @if (subText()) {
+    <span class="fui-menu-item__sub-text">{{ subText() }}</span>
+  }
+</span>
+<span class="fui-menu-item__secondary"
+  >{{ secondaryContent() }}<ng-content select="[fuiMenuItemSecondaryContent]"
+/></span>
+@if (submenuTrigger) {
+  <span class="fui-menu-item__submenu" aria-hidden="true">
+    <svg viewBox="0 0 20 20" fill="currentColor">
+      <path
+        d="M7.65 4.15c.2-.2.5-.2.7 0l5.49 5.46c.21.22.21.57 0 .78l-5.49 5.46a.5.5 0 0 1-.7-.7L12.8 10 7.65 4.85a.5.5 0 0 1 0-.7Z"
+      />
+    </svg>
+  </span>
+}

@@ -1,0 +1,97 @@
+<h1 class="demo-page-title">Combobox</h1>
+<p class="demo-lead">
+  <code>&#64;neko3cs/ngx-fluentui-angular/combobox</code> — a text input with
+  <code>fui-option</code> children, usable with Signal Forms.
+</p>
+
+<section class="demo-card" aria-label="Combobox showcase">
+  <h3>Modes</h3>
+  <div class="demo-field-grid">
+    <fui-combobox placeholder="Options only" aria-label="Options only">
+      @for (fruit of fruits; track fruit) {<fui-option [value]="fruit">{{
+          fruit
+        }}</fui-option>}</fui-combobox
+    ><fui-combobox filter placeholder="filter" aria-label="Filter">
+      @for (fruit of fruits; track fruit) {<fui-option [value]="fruit">{{
+          fruit
+        }}</fui-option>}</fui-combobox
+    ><fui-combobox freeform placeholder="freeform" aria-label="Freeform" [(value)]="free">
+      @for (fruit of fruits; track fruit) {<fui-option [value]="fruit">{{
+          fruit
+        }}</fui-option>}</fui-combobox
+    ><fui-combobox
+      multiselect
+      filter
+      aria-label="Multiselect"
+      [placeholder]="many().join(', ') || 'multiselect'"
+      [(value)]="many"
+    >
+      @for (fruit of fruits; track fruit) {<fui-option [value]="fruit">{{ fruit }}</fui-option>}
+    </fui-combobox>
+  </div>
+  <p class="demo-meta">freeform: "{{ free() }}" · multiselect: {{ many() | json }}</p>
+  <h3>Groups</h3>
+  <div class="demo-field-grid">
+    <fui-combobox filter placeholder="Land or sea" aria-label="Groups"
+      ><fui-option-group label="Land"
+        ><fui-option value="cat">Cat</fui-option
+        ><fui-option value="dog" disabled>Dog</fui-option></fui-option-group
+      ><fui-option-group label="Sea"
+        ><fui-option value="fish">Fish</fui-option></fui-option-group
+      ></fui-combobox
+    >
+  </div>
+  <h3>Appearance &amp; size</h3>
+  <div class="demo-field-grid">
+    <fui-combobox appearance="outline" size="small" placeholder="outline" aria-label="outline">
+      @for (fruit of fruits; track fruit) {<fui-option [value]="fruit">{{ fruit }}</fui-option>}
+    </fui-combobox>
+    <fui-combobox
+      appearance="underline"
+      size="medium"
+      placeholder="underline"
+      aria-label="underline"
+    >
+      @for (fruit of fruits; track fruit) {<fui-option [value]="fruit">{{ fruit }}</fui-option>}
+    </fui-combobox>
+    <fui-combobox
+      appearance="filled-darker"
+      size="large"
+      placeholder="filled-darker"
+      aria-label="filled-darker"
+    >
+      @for (fruit of fruits; track fruit) {<fui-option [value]="fruit">{{ fruit }}</fui-option>}
+    </fui-combobox>
+    <fui-combobox
+      appearance="filled-lighter"
+      size="medium"
+      placeholder="filled-lighter"
+      aria-label="filled-lighter"
+    >
+      @for (fruit of fruits; track fruit) {<fui-option [value]="fruit">{{ fruit }}</fui-option>}
+    </fui-combobox>
+  </div>
+  <h3>Disabled</h3>
+  <div class="demo-field-grid">
+    <fui-combobox disabled placeholder="disabled" aria-label="disabled" />
+  </div>
+</section>
+<section class="demo-card" aria-label="Combobox Signal Forms">
+  <h3>Signal Forms + &lt;fui-field&gt;</h3>
+  <form class="demo-field-grid" (submit)="$event.preventDefault(); f().markAsTouched()">
+    <fui-field
+      label="Fruit"
+      [required]="f.fruit().required()"
+      [validationMessage]="
+        f.fruit().touched() && f.fruit().invalid() ? f.fruit().errors()[0].message : undefined
+      "
+      ><fui-combobox [formField]="f.fruit" filter>
+        @for (fruit of fruits; track fruit) {<fui-option [value]="fruit">{{ fruit }}</fui-option>}
+      </fui-combobox></fui-field
+    >
+    <div class="demo-row">
+      <button fuiButton type="submit" appearance="primary">Submit</button
+      ><span class="demo-meta">Model: {{ model() | json }}</span>
+    </div>
+  </form>
+</section>

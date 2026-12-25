@@ -49,7 +49,8 @@
           "builder": "@angular/build:unit-test",
           "options": {
             "tsConfig": "projects/ngx-fluentui-angular/tsconfig.spec.json",
-            "exclude": ["schematics/**"]
+            "exclude": ["schematics/**"],
+            "isolate": true
           }
         }
       }
@@ -58,8 +59,8 @@
       "projectType": "application",
       "schematics": {
         "@schematics/angular:component": {
-          "inlineStyle": true,
-          "inlineTemplate": true
+          "inlineStyle": false,
+          "inlineTemplate": false
         }
       },
       "root": "projects/demo",

@@ -63,22 +63,8 @@ export const FLUENT_SUBTREE_THEME = new InjectionToken<Signal<Theme>>('FLUENT_SU
     '[attr.dir]': 'dir() ?? null',
     '[attr.data-fui-theme-scope]': 'ownScopeId()',
   },
-  styles: `
-    :where(fui-fluent-provider:not([hidden])) {
-      display: block;
-    }
-
-    .fui-fluent-provider {
-      color: var(--colorNeutralForeground1);
-      background-color: var(--colorNeutralBackground1);
-      font-family: var(--fontFamilyBase);
-      font-size: var(--fontSizeBase300);
-      font-weight: var(--fontWeightRegular);
-      line-height: var(--lineHeightBase300);
-      text-align: start;
-    }
-  `,
-  template: `<ng-content />`,
+  styleUrl: './fluent-provider.css',
+  templateUrl: './fluent-provider.html',
 })
 export class FluentProvider {
   private readonly hostElement = inject<ElementRef<HTMLElement>>(ElementRef).nativeElement;

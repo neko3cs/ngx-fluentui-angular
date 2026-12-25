@@ -1,0 +1,104 @@
+<h1 class="demo-page-title">TabList</h1>
+<p class="demo-lead">
+  <code>&#64;neko3cs/ngx-fluentui-angular/tabs</code> — <code>fui-tab-list</code> with
+  <code>fuiTab</code> buttons.
+</p>
+
+<section class="demo-card" aria-label="TabList showcase">
+  <h3>With panels</h3>
+  <fui-tab-list aria-label="Panels" [(selectedValue)]="selected">
+    @for (tab of panels; track tab) {<button
+        fuiTab
+        [value]="tab"
+        [id]="'tab-' + tab"
+        aria-controls="panel"
+      >
+        {{ tab }}
+      </button>}
+  </fui-tab-list>
+  <div
+    id="panel"
+    role="tabpanel"
+    tabindex="0"
+    [attr.aria-labelledby]="'tab-' + selected()"
+    style="padding: 12px"
+  >
+    Panel: {{ selected() }}
+  </div>
+  <h3>Size</h3>
+  <fui-tab-list aria-label="small" size="small" [(selectedValue)]="selected"
+    ><button fuiTab value="overview">Overview</button
+    ><button fuiTab value="activity">Activity</button
+    ><button fuiTab value="members" disabled>Members</button
+    ><button fuiTab value="settings">Settings</button></fui-tab-list
+  ><fui-tab-list aria-label="medium" size="medium" [(selectedValue)]="selected"
+    ><button fuiTab value="overview">Overview</button
+    ><button fuiTab value="activity">Activity</button
+    ><button fuiTab value="members" disabled>Members</button
+    ><button fuiTab value="settings">Settings</button></fui-tab-list
+  ><fui-tab-list aria-label="large" size="large" [(selectedValue)]="selected"
+    ><button fuiTab value="overview">Overview</button
+    ><button fuiTab value="activity">Activity</button
+    ><button fuiTab value="members" disabled>Members</button
+    ><button fuiTab value="settings">Settings</button></fui-tab-list
+  >
+  <h3>Subtle, icons</h3>
+  <fui-tab-list aria-label="subtle" appearance="subtle" [(selectedValue)]="selected"
+    ><button fuiTab value="overview">
+      <svg fuiTabIcon viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+        <path [attr.d]="iconPath" /></svg
+      >Overview</button
+    ><button fuiTab value="activity">
+      <svg fuiTabIcon viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+        <path [attr.d]="iconPath" /></svg
+      >Activity</button
+    ><button fuiTab value="members" disabled>
+      <svg fuiTabIcon viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+        <path [attr.d]="iconPath" /></svg
+      >Members</button
+    ><button fuiTab value="settings">
+      <svg fuiTabIcon viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+        <path [attr.d]="iconPath" /></svg
+      >Settings
+    </button></fui-tab-list
+  >
+  <h3>Vertical, selectTabOnFocus</h3>
+  <div class="demo-row">
+    <fui-tab-list aria-label="vertical" vertical selectTabOnFocus [(selectedValue)]="selected"
+      ><button fuiTab value="overview">Overview</button
+      ><button fuiTab value="activity">Activity</button
+      ><button fuiTab value="members" disabled>Members</button
+      ><button fuiTab value="settings">Settings</button></fui-tab-list
+    ><fui-tab-list
+      aria-label="vertical subtle"
+      vertical
+      appearance="subtle"
+      size="large"
+      [(selectedValue)]="selected"
+      ><button fuiTab value="overview">
+        <svg fuiTabIcon viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+          <path [attr.d]="iconPath" /></svg
+        >Overview</button
+      ><button fuiTab value="activity">
+        <svg fuiTabIcon viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+          <path [attr.d]="iconPath" /></svg
+        >Activity</button
+      ><button fuiTab value="members" disabled>
+        <svg fuiTabIcon viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+          <path [attr.d]="iconPath" /></svg
+        >Members</button
+      ><button fuiTab value="settings">
+        <svg fuiTabIcon viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+          <path [attr.d]="iconPath" /></svg
+        >Settings
+      </button></fui-tab-list
+    >
+  </div>
+  <h3>Disabled</h3>
+  <fui-tab-list aria-label="disabled" disabled [(selectedValue)]="selected"
+    ><button fuiTab value="overview">Overview</button
+    ><button fuiTab value="activity">Activity</button
+    ><button fuiTab value="members" disabled>Members</button
+    ><button fuiTab value="settings">Settings</button></fui-tab-list
+  >
+</section>

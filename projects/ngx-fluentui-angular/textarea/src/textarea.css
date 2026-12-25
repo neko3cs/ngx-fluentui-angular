@@ -1,0 +1,151 @@
+/* Fluent 2 Textarea styles based on @fluentui/react-components v9 & @fluentui/tokens */
+
+.fui-textarea {
+  position: relative;
+  box-sizing: border-box;
+  display: inline-flex;
+  margin: 0;
+  padding: 0 0 var(--strokeWidthThick);
+  border: var(--strokeWidthThin) solid var(--colorNeutralStroke1);
+  border-bottom-color: var(--colorNeutralStrokeAccessible);
+  border-radius: var(--borderRadiusMedium);
+  background-color: var(--colorNeutralBackground1);
+  vertical-align: top;
+}
+
+.fui-textarea::after {
+  content: '';
+  position: absolute;
+  inset: auto -1px -1px;
+  box-sizing: border-box;
+  height: max(var(--strokeWidthThick), var(--borderRadiusMedium));
+  border-bottom: var(--strokeWidthThick) solid var(--colorCompoundBrandStroke);
+  border-bottom-right-radius: var(--borderRadiusMedium);
+  border-bottom-left-radius: var(--borderRadiusMedium);
+  clip-path: inset(calc(100% - var(--strokeWidthThick)) 0 0 0);
+  transform: scaleX(0);
+  transition: transform var(--durationUltraFast) var(--curveAccelerateMid);
+  pointer-events: none;
+}
+
+.fui-textarea:focus-within::after {
+  transform: scaleX(1);
+  transition: transform var(--durationNormal) var(--curveDecelerateMid);
+}
+
+.fui-textarea:focus-within:active::after {
+  border-bottom-color: var(--colorCompoundBrandStrokePressed);
+}
+
+.fui-textarea:hover {
+  border-color: var(--colorNeutralStroke1Hover);
+  border-bottom-color: var(--colorNeutralStrokeAccessibleHover);
+}
+
+.fui-textarea:is(:active, :focus-within) {
+  border-color: var(--colorNeutralStroke1Pressed);
+  border-bottom-color: var(--colorNeutralStrokeAccessiblePressed);
+}
+
+.fui-textarea:focus-within {
+  border-bottom-color: var(--colorCompoundBrandStroke);
+}
+
+.fui-textarea__textarea {
+  box-sizing: border-box;
+  flex-grow: 1;
+  height: 100%;
+  min-width: 0;
+  min-height: 52px;
+  max-height: 260px;
+  margin: 0;
+  padding: var(--spacingVerticalSNudge)
+    calc(var(--spacingHorizontalMNudge) + var(--spacingHorizontalXXS));
+  border: none;
+  outline: none;
+  background-color: transparent;
+  color: var(--colorNeutralForeground1);
+  font-family: var(--fontFamilyBase);
+  font-size: var(--fontSizeBase300);
+  font-weight: var(--fontWeightRegular);
+  line-height: var(--lineHeightBase300);
+}
+
+.fui-textarea__textarea::placeholder {
+  color: var(--colorNeutralForeground4);
+  opacity: 1;
+}
+
+/* Sizes */
+
+.fui-textarea--small .fui-textarea__textarea {
+  min-height: 40px;
+  max-height: 200px;
+  padding: var(--spacingVerticalXS)
+    calc(var(--spacingHorizontalSNudge) + var(--spacingHorizontalXXS));
+  font-size: var(--fontSizeBase200);
+  line-height: var(--lineHeightBase200);
+}
+
+.fui-textarea--large .fui-textarea__textarea {
+  min-height: 64px;
+  max-height: 320px;
+  padding: var(--spacingVerticalS) calc(var(--spacingHorizontalM) + var(--spacingHorizontalXXS));
+  font-size: var(--fontSizeBase400);
+  line-height: var(--lineHeightBase400);
+}
+
+/* Appearances */
+
+.fui-textarea:is(.fui-textarea--filled-darker, .fui-textarea--filled-lighter) {
+  border-color: var(--colorTransparentStroke);
+}
+
+.fui-textarea:is(.fui-textarea--filled-darker, .fui-textarea--filled-lighter):is(
+    :hover,
+    :focus-within
+  ) {
+  border-color: var(--colorTransparentStrokeInteractive);
+}
+
+.fui-textarea--filled-darker {
+  background-color: var(--colorNeutralBackground3);
+}
+
+/* States */
+
+.fui-textarea.fui-textarea--invalid:not(:focus-within) {
+  border-color: var(--colorPaletteRedBorder2);
+}
+
+.fui-textarea.fui-textarea--disabled.fui-textarea--disabled {
+  border-color: var(--colorNeutralStrokeDisabled);
+  background-color: var(--colorTransparentBackground);
+}
+
+.fui-textarea--disabled::after {
+  display: none;
+}
+
+.fui-textarea--disabled .fui-textarea__textarea,
+.fui-textarea--disabled .fui-textarea__textarea::placeholder {
+  color: var(--colorNeutralForegroundDisabled);
+  cursor: not-allowed;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .fui-textarea::after,
+  .fui-textarea:focus-within::after {
+    transition-duration: 0.01ms;
+  }
+}
+
+@media (forced-colors: active) {
+  .fui-textarea::after {
+    border-bottom-color: Highlight;
+  }
+
+  .fui-textarea.fui-textarea--disabled.fui-textarea--disabled {
+    border-color: GrayText;
+  }
+}
