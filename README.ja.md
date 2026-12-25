@@ -13,7 +13,7 @@
   <a href="./README.md">English</a> | 日本語
 </p>
 
-> **Status:** `v0.1.0` MVP です。初回リリースではテーマプロバイダーと Button / Field / Input / Checkbox / Dropdown を提供します。`v1.0.0` までは API が変更される可能性があります。追加コンポーネントは [Issue #1](https://github.com/neko3cs/ngx-fluentui-angular/issues/1) で管理しています。
+> **Status:** `v0.2.0` MVP です。このリリースではテーマプロバイダーと Button / Field / Input / Checkbox / Dropdown を提供します。`v1.0.0` までは API が変更される可能性があります。追加コンポーネントは [Issue #1](https://github.com/neko3cs/ngx-fluentui-angular/issues/1) で管理しています。
 
 > **Note:** 本プロジェクトは非公式のコミュニティプロジェクトであり、Microsoft または Google と提携・承認・後援関係にはありません。
 
@@ -144,7 +144,7 @@ export class ThemedOverlay {
 }
 ```
 
-## 提供コンポーネントとセカンダリエントリーポイント（v0.1.0）
+## 提供コンポーネントとセカンダリエントリーポイント（v0.2.0）
 
 以下のセカンダリエントリーポイントからインポートします。ルートの `@neko3cs/ngx-fluentui-angular` はすべてを再エクスポートします。
 
