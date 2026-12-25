@@ -1,0 +1,31 @@
+<h1 class="demo-page-title">Text</h1>
+<p class="demo-lead">
+  <code>&#64;neko3cs/ngx-fluentui-angular/text</code> — apply <code>fuiText</code> to the element
+  with the right semantics.
+</p>
+
+<section class="demo-card" aria-label="Text showcase">
+  <h3>Presets</h3>
+  <p fuiText preset="caption2" block>caption2</p>
+  <p fuiText preset="caption1" block>caption1</p>
+  <p fuiText preset="body1" block>body1</p>
+  <p fuiText preset="body1Strong" block>body1Strong</p>
+  <p fuiText preset="body2" block>body2</p>
+  <p fuiText preset="subtitle2" block>subtitle2</p>
+  <p fuiText preset="subtitle1" block>subtitle1</p>
+  <p fuiText preset="title3" block>title3</p>
+  <p fuiText preset="title2" block>title2</p>
+  <p fuiText preset="title1" block>title1</p>
+  <p fuiText preset="largeTitle" block>largeTitle</p>
+  <p fuiText preset="display" block>display</p>
+  <h3>Styles</h3>
+  <div class="demo-row">
+    <span fuiText italic>italic</span><span fuiText underline>underline</span
+    ><span fuiText strikethrough>strikethrough</span><span fuiText font="monospace">monospace</span
+    ><span fuiText weight="bold" [size]="500">size 500, bold</span>
+  </div>
+  <h3>Truncate</h3>
+  <p fuiText block truncate [wrap]="false" style="max-width: 200px">
+    This long text does not wrap and ends with an ellipsis.
+  </p>
+</section>

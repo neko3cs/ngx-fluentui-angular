@@ -1,0 +1,91 @@
+<h1 class="demo-page-title">Toast</h1>
+<p class="demo-lead">
+  <code>&#64;neko3cs/ngx-fluentui-angular/toast</code> — temporary notifications dispatched with
+  <code>FuiToastService</code> and shown by <code>fui-toaster</code>.
+</p>
+
+<fui-toaster />
+
+<section class="demo-card" aria-label="Toast showcase">
+  <h3>Intent</h3>
+  <div class="demo-row">
+    @for (intent of intents; track intent) {
+      <button
+        fuiButton
+        type="button"
+        (click)="toast.dispatchToast('This is ' + intent, { intent })"
+      >
+        {{ intent }}
+      </button>
+    }
+  </div>
+
+  <h3>Position</h3>
+  <div class="demo-row">
+    @for (position of positions; track position) {
+      <button
+        fuiButton
+        type="button"
+        (click)="toast.dispatchToast(position, { position, intent: 'info' })"
+      >
+        {{ position }}
+      </button>
+    }
+  </div>
+
+  <h3>Content &amp; timeout</h3>
+  <div class="demo-row">
+    <button
+      fuiButton
+      type="button"
+      (click)="toast.dispatchToast(rich, { intent: 'success', timeout: -1 })"
+    >
+      Rich, stays open
+    </button>
+    <button fuiButton type="button" (click)="toast.dispatchToast(inverted, { intent: 'warning' })">
+      Inverted
+    </button>
+    <button fuiButton type="button" (click)="save()">Update in place</button>
+    <button
+      fuiButton
+      type="button"
+      (click)="toast.dismissAllToasts(); toast.dismissAllToasts('subtree')"
+    >
+      Dismiss all
+    </button>
+  </div>
+  <p class="demo-meta">
+    Hover or focus a toast to pause its timeout. <kbd class="demo-kbd">Delete</kbd> dismisses the
+    focused toast, <kbd class="demo-kbd">Esc</kbd> dismisses all.
+  </p>
+
+  <h3>Limit &amp; subtree theme</h3>
+  <fui-fluent-provider [theme]="darkTheme" dir="rtl">
+    <fui-toaster toasterId="subtree" position="bottom-end" limit="2" />
+  </fui-fluent-provider>
+  <button fuiButton type="button" (click)="dispatchInSubtree()">
+    Dispatch 3 toasts (limit 2, dark, RTL)
+  </button>
+</section>
+
+<ng-template #rich>
+  <fui-toast>
+    <fui-toast-title
+      >Email sent<a fuiLink fuiToastTitleAction href="#undo" (click)="$event.preventDefault()"
+        >Undo</a
+      ></fui-toast-title
+    >
+    <fui-toast-body
+      >Your message was delivered.<span fuiToastBodySubtitle>Just now</span></fui-toast-body
+    >
+    <fui-toast-footer
+      ><button fuiLink type="button" fuiToastTrigger>Dismiss</button></fui-toast-footer
+    >
+  </fui-toast>
+</ng-template>
+<ng-template #inverted>
+  <fui-toast appearance="inverted">
+    <fui-toast-title>Low disk space</fui-toast-title>
+    <fui-toast-body>Free up some space.</fui-toast-body>
+  </fui-toast>
+</ng-template>

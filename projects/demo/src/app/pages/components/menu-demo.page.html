@@ -1,0 +1,213 @@
+<h1 class="demo-page-title">Menu</h1>
+<p class="demo-lead">
+  <code>&#64;neko3cs/ngx-fluentui-angular/menu</code> — a <code>fuiMenuTrigger</code> and an
+  <code>ng-template fuiMenuPopover</code> in <code>fui-menu</code>.
+</p>
+
+<section class="demo-card" aria-label="Menu showcase">
+  <p class="demo-meta">Last action: {{ last() }}</p>
+  <h3>MenuButton, icons, submenu</h3>
+  <div class="demo-row">
+    <fui-menu hasIcons
+      ><button fuiMenuButton type="button" fuiMenuTrigger>File</button>
+      <ng-template fuiMenuPopover
+        ><fui-menu-list>
+          <fui-menu-item secondaryContent="Ctrl+N" (click)="last.set('New')"
+            ><svg fuiMenuItemIcon viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+              <path [attr.d]="iconPath" /></svg
+            >New</fui-menu-item
+          >
+          <fui-menu-item subText="From this device" (click)="last.set('Open')">Open</fui-menu-item>
+          <fui-menu-item disabled>Disabled</fui-menu-item>
+          <fui-menu
+            ><fui-menu-item fuiMenuTrigger>Export</fui-menu-item
+            ><ng-template fuiMenuPopover
+              ><fui-menu-list>
+                <fui-menu-item (click)="last.set('PDF')">PDF</fui-menu-item>
+                <fui-menu
+                  ><fui-menu-item fuiMenuTrigger>Image</fui-menu-item
+                  ><ng-template fuiMenuPopover
+                    ><fui-menu-list
+                      ><fui-menu-item (click)="last.set('PNG')">PNG</fui-menu-item
+                      ><fui-menu-item (click)="last.set('SVG')">SVG</fui-menu-item></fui-menu-list
+                    ></ng-template
+                  ></fui-menu
+                >
+              </fui-menu-list></ng-template
+            ></fui-menu
+          >
+          <fui-menu-divider /><a
+            fuiMenuItem
+            href="https://react.fluentui.dev"
+            target="_blank"
+            rel="noopener noreferrer"
+            >Link</a
+          >
+          <fui-menu-item (click)="dialogOpen.set(true)">Open a dialog</fui-menu-item>
+        </fui-menu-list></ng-template
+      ></fui-menu
+    >
+    <fui-menu [(checkedValues)]="checked"
+      ><button fuiMenuButton type="button" appearance="subtle" fuiMenuTrigger>View</button>
+      <ng-template fuiMenuPopover
+        ><fui-menu-list hasCheckmarks>
+          <fui-menu-group
+            ><fui-menu-group-header>Show</fui-menu-group-header
+            ><fui-menu-item-checkbox name="show" value="ruler">Ruler</fui-menu-item-checkbox
+            ><fui-menu-item-checkbox name="show" value="grid"
+              >Grid</fui-menu-item-checkbox
+            ></fui-menu-group
+          >
+          <fui-menu-divider /><fui-menu-group
+            ><fui-menu-group-header>Size</fui-menu-group-header
+            ><fui-menu-item-radio name="size" value="small">Small</fui-menu-item-radio
+            ><fui-menu-item-radio name="size" value="large"
+              >Large</fui-menu-item-radio
+            ></fui-menu-group
+          >
+        </fui-menu-list></ng-template
+      ></fui-menu
+    ><span class="demo-meta">{{ checked() | json }}</span>
+  </div>
+  <h3>MenuButton variants</h3>
+  <div class="demo-row">
+    <fui-menu
+      ><button fuiMenuButton type="button" appearance="secondary" fuiMenuTrigger>secondary</button
+      ><ng-template fuiMenuPopover
+        ><fui-menu-list
+          ><fui-menu-item (click)="last.set('New')">New</fui-menu-item
+          ><fui-menu-item (click)="last.set('Open')">Open</fui-menu-item></fui-menu-list
+        ></ng-template
+      ></fui-menu
+    ><fui-menu
+      ><button fuiMenuButton type="button" appearance="primary" fuiMenuTrigger>primary</button
+      ><ng-template fuiMenuPopover
+        ><fui-menu-list
+          ><fui-menu-item (click)="last.set('New')">New</fui-menu-item
+          ><fui-menu-item (click)="last.set('Open')">Open</fui-menu-item></fui-menu-list
+        ></ng-template
+      ></fui-menu
+    ><fui-menu
+      ><button fuiMenuButton type="button" appearance="outline" fuiMenuTrigger>outline</button
+      ><ng-template fuiMenuPopover
+        ><fui-menu-list
+          ><fui-menu-item (click)="last.set('New')">New</fui-menu-item
+          ><fui-menu-item (click)="last.set('Open')">Open</fui-menu-item></fui-menu-list
+        ></ng-template
+      ></fui-menu
+    ><fui-menu
+      ><button fuiMenuButton type="button" appearance="subtle" fuiMenuTrigger>subtle</button
+      ><ng-template fuiMenuPopover
+        ><fui-menu-list
+          ><fui-menu-item (click)="last.set('New')">New</fui-menu-item
+          ><fui-menu-item (click)="last.set('Open')">Open</fui-menu-item></fui-menu-list
+        ></ng-template
+      ></fui-menu
+    ><fui-menu
+      ><button fuiMenuButton type="button" appearance="transparent" fuiMenuTrigger>
+        transparent</button
+      ><ng-template fuiMenuPopover
+        ><fui-menu-list
+          ><fui-menu-item (click)="last.set('New')">New</fui-menu-item
+          ><fui-menu-item (click)="last.set('Open')">Open</fui-menu-item></fui-menu-list
+        ></ng-template
+      ></fui-menu
+    ><button fuiMenuButton type="button" disabled>disabled</button>
+  </div>
+  <h3>SplitButton</h3>
+  <div class="demo-row">
+    <fui-menu positioning="below-end"
+      ><fui-split-button appearance="secondary"
+        ><button fuiButton type="button" (click)="last.set('secondary')">secondary</button
+        ><button fuiMenuButton type="button" iconOnly fuiMenuTrigger></button></fui-split-button
+      ><ng-template fuiMenuPopover
+        ><fui-menu-list
+          ><fui-menu-item (click)="last.set('New')">New</fui-menu-item
+          ><fui-menu-item (click)="last.set('Open')">Open</fui-menu-item></fui-menu-list
+        ></ng-template
+      ></fui-menu
+    ><fui-menu positioning="below-end"
+      ><fui-split-button appearance="primary"
+        ><button fuiButton type="button" (click)="last.set('primary')">primary</button
+        ><button fuiMenuButton type="button" iconOnly fuiMenuTrigger></button></fui-split-button
+      ><ng-template fuiMenuPopover
+        ><fui-menu-list
+          ><fui-menu-item (click)="last.set('New')">New</fui-menu-item
+          ><fui-menu-item (click)="last.set('Open')">Open</fui-menu-item></fui-menu-list
+        ></ng-template
+      ></fui-menu
+    ><fui-menu positioning="below-end"
+      ><fui-split-button appearance="outline"
+        ><button fuiButton type="button" (click)="last.set('outline')">outline</button
+        ><button fuiMenuButton type="button" iconOnly fuiMenuTrigger></button></fui-split-button
+      ><ng-template fuiMenuPopover
+        ><fui-menu-list
+          ><fui-menu-item (click)="last.set('New')">New</fui-menu-item
+          ><fui-menu-item (click)="last.set('Open')">Open</fui-menu-item></fui-menu-list
+        ></ng-template
+      ></fui-menu
+    ><fui-menu positioning="below-end"
+      ><fui-split-button appearance="subtle"
+        ><button fuiButton type="button" (click)="last.set('subtle')">subtle</button
+        ><button fuiMenuButton type="button" iconOnly fuiMenuTrigger></button></fui-split-button
+      ><ng-template fuiMenuPopover
+        ><fui-menu-list
+          ><fui-menu-item (click)="last.set('New')">New</fui-menu-item
+          ><fui-menu-item (click)="last.set('Open')">Open</fui-menu-item></fui-menu-list
+        ></ng-template
+      ></fui-menu
+    ><fui-split-button appearance="primary" size="small" shape="circular"
+      ><button fuiButton type="button" disabled>disabled</button
+      ><button fuiMenuButton type="button" iconOnly disabled></button
+    ></fui-split-button>
+  </div>
+  <h3>Hover, context menu, subtree theme</h3>
+  <div class="demo-row">
+    <fui-menu openOnHover
+      ><button fuiButton type="button" fuiMenuTrigger>openOnHover</button
+      ><ng-template fuiMenuPopover
+        ><fui-menu-list
+          ><fui-menu-item (click)="last.set('New')">New</fui-menu-item
+          ><fui-menu-item (click)="last.set('Open')">Open</fui-menu-item></fui-menu-list
+        ></ng-template
+      ></fui-menu
+    ><fui-menu openOnContext
+      ><button fuiButton type="button" fuiMenuTrigger>Right-click</button
+      ><ng-template fuiMenuPopover
+        ><fui-menu-list
+          ><fui-menu-item (click)="last.set('New')">New</fui-menu-item
+          ><fui-menu-item (click)="last.set('Open')">Open</fui-menu-item></fui-menu-list
+        ></ng-template
+      ></fui-menu
+    >
+  </div>
+  <fui-fluent-provider class="demo-nested" [theme]="darkTheme" dir="rtl"
+    ><fui-menu
+      ><button fuiMenuButton type="button" fuiMenuTrigger>Dark, RTL</button
+      ><ng-template fuiMenuPopover
+        ><fui-menu-list
+          ><fui-menu-item>Item</fui-menu-item
+          ><fui-menu
+            ><fui-menu-item fuiMenuTrigger>Submenu</fui-menu-item
+            ><ng-template fuiMenuPopover
+              ><fui-menu-list
+                ><fui-menu-item (click)="last.set('New')">New</fui-menu-item
+                ><fui-menu-item (click)="last.set('Open')">Open</fui-menu-item></fui-menu-list
+              ></ng-template
+            ></fui-menu
+          ></fui-menu-list
+        ></ng-template
+      ></fui-menu
+    ></fui-fluent-provider
+  >
+  <fui-dialog [(open)]="dialogOpen"
+    ><ng-template fuiDialogSurface
+      ><fui-dialog-body
+        ><fui-dialog-title>Opened from a menu</fui-dialog-title
+        ><fui-dialog-actions
+          ><button fuiButton type="button" fuiDialogTrigger>Close</button></fui-dialog-actions
+        ></fui-dialog-body
+      ></ng-template
+    ></fui-dialog
+  >
+</section>

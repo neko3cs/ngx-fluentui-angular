@@ -1,0 +1,103 @@
+<h1 class="demo-page-title">Drawer</h1>
+<p class="demo-lead">
+  <code>&#64;neko3cs/ngx-fluentui-angular/drawer</code> — <code>fui-overlay-drawer</code>,
+  <code>fui-inline-drawer</code>, and <code>fui-drawer</code> to switch between them.
+</p>
+
+<section class="demo-card" aria-label="Drawer showcase">
+  <h3>Overlay</h3>
+  <div class="demo-row">
+    @for (variant of variants; track $index) {
+      <fui-overlay-drawer [position]="variant.position" [size]="variant.size">
+        <button fuiButton type="button" fuiDialogTrigger>
+          {{ variant.position }}, {{ variant.size }}
+        </button>
+        <ng-template fuiDrawerContent>
+          <fui-drawer-header>
+            <fui-drawer-header-title>
+              {{ variant.position }}
+              <button
+                fuiDrawerHeaderAction
+                fuiButton
+                type="button"
+                appearance="subtle"
+                iconOnly
+                aria-label="Close"
+                fuiDialogTrigger
+              >
+                <svg fuiButtonIcon viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+                  <path [attr.d]="dismissPath" />
+                </svg>
+              </button>
+            </fui-drawer-header-title>
+          </fui-drawer-header>
+          <fui-drawer-body>
+            @for (line of lines; track line) {
+              <p>Paragraph {{ line }}</p>
+            }
+          </fui-drawer-body>
+          <fui-drawer-footer
+            ><button fuiButton type="button" appearance="primary" fuiDialogTrigger>
+              Done
+            </button></fui-drawer-footer
+          >
+        </ng-template>
+      </fui-overlay-drawer>
+    }
+  </div>
+
+  <h3>Inline</h3>
+  <div class="demo-row">
+    <button fuiButton type="button" (click)="inlineOpen.set(!inlineOpen())">Toggle</button>
+  </div>
+  <div
+    style="
+      display: flex;
+      height: 240px;
+      overflow: hidden;
+      border: 1px solid var(--colorNeutralStroke2);
+    "
+  >
+    <fui-inline-drawer separator [(open)]="inlineOpen">
+      <ng-template fuiDrawerContent>
+        <fui-drawer-header
+          ><fui-drawer-header-title>Inline</fui-drawer-header-title></fui-drawer-header
+        >
+        <fui-drawer-body>Drawer content</fui-drawer-body>
+      </ng-template>
+    </fui-inline-drawer>
+    <p style="padding: 16px">Page content</p>
+  </div>
+
+  <h3>Switching type</h3>
+  <div class="demo-row">
+    <button fuiButton type="button" (click)="switchOpen.set(!switchOpen())">
+      Toggle {{ type() }} drawer
+    </button>
+    <button fuiButton type="button" (click)="type.set(type() === 'inline' ? 'overlay' : 'inline')">
+      Switch type
+    </button>
+  </div>
+  <div
+    style="
+      display: flex;
+      height: 160px;
+      overflow: hidden;
+      border: 1px solid var(--colorNeutralStroke2);
+    "
+  >
+    <p style="flex: 1; padding: 16px">Page content</p>
+    <fui-drawer position="end" separator [type]="type()" [(open)]="switchOpen">
+      <ng-template fuiDrawerContent>
+        <fui-drawer-header
+          ><fui-drawer-header-title>{{ type() }}</fui-drawer-header-title></fui-drawer-header
+        >
+        <fui-drawer-body
+          ><button fuiButton type="button" (click)="switchOpen.set(false)">
+            Close
+          </button></fui-drawer-body
+        >
+      </ng-template>
+    </fui-drawer>
+  </div>
+</section>

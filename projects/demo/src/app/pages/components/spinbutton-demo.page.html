@@ -1,0 +1,57 @@
+<h1 class="demo-page-title">SpinButton</h1>
+<p class="demo-lead">
+  <code>&#64;neko3cs/ngx-fluentui-angular/spinbutton</code> — a Signal Forms
+  <code>FormValueControl&lt;number | null&gt;</code>.
+</p>
+
+<section class="demo-card" aria-label="SpinButton showcase">
+  <h3>Appearance</h3>
+  <div class="demo-field-grid">
+    <fui-spin-button appearance="outline" aria-label="outline" [value]="10" />
+    <fui-spin-button appearance="underline" aria-label="underline" [value]="10" />
+    <fui-spin-button appearance="filled-darker" aria-label="filled-darker" [value]="10" />
+    <fui-spin-button appearance="filled-lighter" aria-label="filled-lighter" [value]="10" />
+  </div>
+  <h3>Size</h3>
+  <div class="demo-field-grid">
+    <fui-spin-button size="small" aria-label="small" [value]="1" /><fui-spin-button
+      aria-label="medium"
+      [value]="1"
+    />
+  </div>
+  <h3>Bounds, step &amp; format</h3>
+  <div class="demo-field-grid">
+    <fui-spin-button
+      aria-label="0 to 10"
+      min="0"
+      max="10"
+      stepPage="5"
+      [value]="9"
+    /><fui-spin-button aria-label="step 0.1" step="0.1" [value]="0.2" /><fui-spin-button
+      aria-label="points"
+      [displayWith]="points"
+      [value]="12"
+    />
+  </div>
+  <h3>Disabled</h3>
+  <div class="demo-field-grid"><fui-spin-button disabled aria-label="disabled" [value]="1" /></div>
+</section>
+<section class="demo-card" aria-label="SpinButton Signal Forms">
+  <h3>Signal Forms + &lt;fui-field&gt;</h3>
+  <form class="demo-field-grid" (submit)="$event.preventDefault(); f().markAsTouched()">
+    <fui-field
+      label="Quantity"
+      [required]="f.quantity().required()"
+      [validationMessage]="
+        f.quantity().touched() && f.quantity().invalid()
+          ? f.quantity().errors()[0].message
+          : undefined
+      "
+      ><fui-spin-button [formField]="f.quantity"
+    /></fui-field>
+    <div class="demo-row">
+      <button fuiButton type="submit" appearance="primary">Submit</button
+      ><span class="demo-meta">Model: {{ model() | json }}</span>
+    </div>
+  </form>
+</section>

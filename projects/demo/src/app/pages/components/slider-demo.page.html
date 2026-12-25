@@ -1,0 +1,45 @@
+<h1 class="demo-page-title">Slider</h1>
+<p class="demo-lead">
+  <code>&#64;neko3cs/ngx-fluentui-angular/slider</code> — a Signal Forms
+  <code>FormValueControl&lt;number&gt;</code>.
+</p>
+
+<section class="demo-card" aria-label="Slider showcase">
+  <h3>Size</h3>
+  <div class="demo-row">
+    <fui-slider size="small" aria-label="small" [(value)]="value" /><fui-slider
+      aria-label="medium"
+      [(value)]="value"
+    /><span class="demo-meta">{{ value() }}</span>
+  </div>
+  <h3>Step</h3>
+  <div class="demo-row"><fui-slider step="20" aria-label="step" [value]="40" /></div>
+  <h3>Vertical</h3>
+  <div class="demo-row">
+    <fui-slider vertical aria-label="vertical" [(value)]="value" /><fui-slider
+      vertical
+      step="25"
+      aria-label="vertical step"
+      [value]="25"
+    />
+  </div>
+  <h3>Disabled</h3>
+  <div class="demo-row"><fui-slider disabled aria-label="disabled" [value]="30" /></div>
+</section>
+<section class="demo-card" aria-label="Slider Signal Forms">
+  <h3>Signal Forms + &lt;fui-field&gt;</h3>
+  <form class="demo-field-grid" (submit)="$event.preventDefault(); f().markAsTouched()">
+    <fui-field
+      label="Level (3 or more)"
+      [required]="f.level().required()"
+      [validationMessage]="
+        f.level().touched() && f.level().invalid() ? f.level().errors()[0].message : undefined
+      "
+      ><fui-slider [formField]="f.level"
+    /></fui-field>
+    <div class="demo-row">
+      <button fuiButton type="submit" appearance="primary">Submit</button
+      ><span class="demo-meta">Model: {{ model() | json }}</span>
+    </div>
+  </form>
+</section>

@@ -48,6 +48,174 @@ export const routes: Routes = [
         loadComponent: () =>
           import('./pages/components/dropdown-demo.page').then((m) => m.DropdownDemoPage),
       },
+      {
+        path: 'label',
+        title: 'Label — ngx-fluentui-angular',
+        loadComponent: () =>
+          import('./pages/components/label-demo.page').then((m) => m.LabelDemoPage),
+      },
+      {
+        path: 'text',
+        title: 'Text — ngx-fluentui-angular',
+        loadComponent: () =>
+          import('./pages/components/text-demo.page').then((m) => m.TextDemoPage),
+      },
+      {
+        path: 'divider',
+        title: 'Divider — ngx-fluentui-angular',
+        loadComponent: () =>
+          import('./pages/components/divider-demo.page').then((m) => m.DividerDemoPage),
+      },
+      {
+        path: 'link',
+        title: 'Link — ngx-fluentui-angular',
+        loadComponent: () =>
+          import('./pages/components/link-demo.page').then((m) => m.LinkDemoPage),
+      },
+      {
+        path: 'textarea',
+        title: 'Textarea — ngx-fluentui-angular',
+        loadComponent: () =>
+          import('./pages/components/textarea-demo.page').then((m) => m.TextareaDemoPage),
+      },
+      {
+        path: 'switch',
+        title: 'Switch — ngx-fluentui-angular',
+        loadComponent: () =>
+          import('./pages/components/switch-demo.page').then((m) => m.SwitchDemoPage),
+      },
+      {
+        path: 'radio',
+        title: 'Radio — ngx-fluentui-angular',
+        loadComponent: () =>
+          import('./pages/components/radio-demo.page').then((m) => m.RadioDemoPage),
+      },
+      {
+        path: 'slider',
+        title: 'Slider — ngx-fluentui-angular',
+        loadComponent: () =>
+          import('./pages/components/slider-demo.page').then((m) => m.SliderDemoPage),
+      },
+      {
+        path: 'spinbutton',
+        title: 'SpinButton — ngx-fluentui-angular',
+        loadComponent: () =>
+          import('./pages/components/spinbutton-demo.page').then((m) => m.SpinbuttonDemoPage),
+      },
+      {
+        path: 'select',
+        title: 'Select — ngx-fluentui-angular',
+        loadComponent: () =>
+          import('./pages/components/select-demo.page').then((m) => m.SelectDemoPage),
+      },
+      {
+        path: 'combobox',
+        title: 'Combobox — ngx-fluentui-angular',
+        loadComponent: () =>
+          import('./pages/components/combobox-demo.page').then((m) => m.ComboboxDemoPage),
+      },
+      {
+        path: 'badge',
+        title: 'Badge — ngx-fluentui-angular',
+        loadComponent: () =>
+          import('./pages/components/badge-demo.page').then((m) => m.BadgeDemoPage),
+      },
+      {
+        path: 'avatar',
+        title: 'Avatar — ngx-fluentui-angular',
+        loadComponent: () =>
+          import('./pages/components/avatar-demo.page').then((m) => m.AvatarDemoPage),
+      },
+      {
+        path: 'persona',
+        title: 'Persona — ngx-fluentui-angular',
+        loadComponent: () =>
+          import('./pages/components/persona-demo.page').then((m) => m.PersonaDemoPage),
+      },
+      {
+        path: 'image',
+        title: 'Image — ngx-fluentui-angular',
+        loadComponent: () =>
+          import('./pages/components/image-demo.page').then((m) => m.ImageDemoPage),
+      },
+      {
+        path: 'card',
+        title: 'Card — ngx-fluentui-angular',
+        loadComponent: () =>
+          import('./pages/components/card-demo.page').then((m) => m.CardDemoPage),
+      },
+      {
+        path: 'spinner',
+        title: 'Spinner — ngx-fluentui-angular',
+        loadComponent: () =>
+          import('./pages/components/spinner-demo.page').then((m) => m.SpinnerDemoPage),
+      },
+      {
+        path: 'progress',
+        title: 'ProgressBar — ngx-fluentui-angular',
+        loadComponent: () =>
+          import('./pages/components/progress-demo.page').then((m) => m.ProgressDemoPage),
+      },
+      {
+        path: 'skeleton',
+        title: 'Skeleton — ngx-fluentui-angular',
+        loadComponent: () =>
+          import('./pages/components/skeleton-demo.page').then((m) => m.SkeletonDemoPage),
+      },
+      {
+        path: 'message-bar',
+        title: 'MessageBar — ngx-fluentui-angular',
+        loadComponent: () =>
+          import('./pages/components/message-bar-demo.page').then((m) => m.MessageBarDemoPage),
+      },
+      {
+        path: 'toast',
+        title: 'Toast — ngx-fluentui-angular',
+        loadComponent: () =>
+          import('./pages/components/toast-demo.page').then((m) => m.ToastDemoPage),
+      },
+      {
+        path: 'tooltip',
+        title: 'Tooltip — ngx-fluentui-angular',
+        loadComponent: () =>
+          import('./pages/components/tooltip-demo.page').then((m) => m.TooltipDemoPage),
+      },
+      {
+        path: 'popover',
+        title: 'Popover — ngx-fluentui-angular',
+        loadComponent: () =>
+          import('./pages/components/popover-demo.page').then((m) => m.PopoverDemoPage),
+      },
+      {
+        path: 'dialog',
+        title: 'Dialog — ngx-fluentui-angular',
+        loadComponent: () =>
+          import('./pages/components/dialog-demo.page').then((m) => m.DialogDemoPage),
+      },
+      {
+        path: 'drawer',
+        title: 'Drawer — ngx-fluentui-angular',
+        loadComponent: () =>
+          import('./pages/components/drawer-demo.page').then((m) => m.DrawerDemoPage),
+      },
+      {
+        path: 'breadcrumb',
+        title: 'Breadcrumb — ngx-fluentui-angular',
+        loadComponent: () =>
+          import('./pages/components/breadcrumb-demo.page').then((m) => m.BreadcrumbDemoPage),
+      },
+      {
+        path: 'tabs',
+        title: 'TabList — ngx-fluentui-angular',
+        loadComponent: () =>
+          import('./pages/components/tabs-demo.page').then((m) => m.TabsDemoPage),
+      },
+      {
+        path: 'menu',
+        title: 'Menu — ngx-fluentui-angular',
+        loadComponent: () =>
+          import('./pages/components/menu-demo.page').then((m) => m.MenuDemoPage),
+      },
     ],
   },
   { path: '**', redirectTo: '' },

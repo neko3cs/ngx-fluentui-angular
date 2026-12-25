@@ -1,0 +1,47 @@
+.shell {
+  display: grid;
+  grid-template-columns: 200px minmax(0, 1fr);
+  gap: var(--spacingHorizontalXXL);
+}
+
+.sidebar ul {
+  position: sticky;
+  top: var(--spacingVerticalL);
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacingVerticalXS);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.sidebar a {
+  display: block;
+  padding: var(--spacingVerticalS) var(--spacingHorizontalM);
+  border-radius: var(--borderRadiusMedium);
+  color: var(--colorNeutralForeground2);
+  text-decoration: none;
+}
+
+.sidebar a:hover {
+  background: var(--colorNeutralBackground2Hover);
+}
+
+.sidebar a.active {
+  background: var(--colorNeutralBackground2Selected);
+  color: var(--colorNeutralForeground1);
+  font-weight: var(--fontWeightSemibold);
+  box-shadow: inset 3px 0 0 var(--colorBrandBackground);
+}
+
+@media (max-width: 768px) {
+  .shell {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .sidebar ul {
+    position: static;
+    flex-direction: row;
+    flex-wrap: wrap;
+  }
+}

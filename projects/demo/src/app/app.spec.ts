@@ -201,6 +201,66 @@ describe('App', () => {
       expect(el.querySelectorAll('fui-dropdown').length).toBeGreaterThan(5);
     });
 
+    it.each([
+      ['label', 'Label'],
+      ['text', 'Text'],
+      ['divider', 'Divider'],
+      ['link', 'Link'],
+      ['textarea', 'Textarea'],
+      ['switch', 'Switch'],
+      ['radio', 'Radio'],
+      ['slider', 'Slider'],
+      ['spinbutton', 'SpinButton'],
+      ['select', 'Select'],
+      ['combobox', 'Combobox'],
+      ['badge', 'Badge'],
+      ['avatar', 'Avatar'],
+      ['persona', 'Persona'],
+      ['image', 'Image'],
+      ['card', 'Card'],
+      ['spinner', 'Spinner'],
+      ['progress', 'ProgressBar'],
+      ['skeleton', 'Skeleton'],
+      ['message-bar', 'MessageBar'],
+      ['toast', 'Toast'],
+      ['tooltip', 'Tooltip'],
+      ['popover', 'Popover'],
+      ['dialog', 'Dialog'],
+      ['drawer', 'Drawer'],
+      ['breadcrumb', 'Breadcrumb'],
+      ['tabs', 'TabList'],
+      ['menu', 'Menu'],
+    ])('renders the %s page', async (path, title) => {
+      const { el } = await renderAt(`/components/${path}`);
+      expect(el.querySelector('h1')?.textContent).toBe(title);
+      expect(el.querySelector(`section[aria-label="${title} showcase"]`)).not.toBeNull();
+    });
+
+    it('renders CompoundButton and ToggleButton on the Button page', async () => {
+      const { root, el } = await renderAt('/components/button');
+      expect(el.querySelector('.fui-compound-button__secondary')?.textContent).toContain(
+        'Secondary content',
+      );
+      const toggle = clickByText(el, '.fui-toggle-button', 'Unchecked');
+      await root.whenStable();
+      expect(toggle.getAttribute('aria-pressed')).toBe('true');
+    });
+
+    it('dismisses a MessageBar and dispatches a Toast', async () => {
+      const { root, el } = await renderAt('/components/message-bar');
+      el.querySelector<HTMLElement>('[aria-label="Dismiss warning"]')!.click();
+      await root.whenStable();
+      expect(el.querySelector('.fui-message-bar--warning')).toBeNull();
+
+      await TestBed.inject(Router).navigateByUrl('/components/toast');
+      await root.whenStable();
+      clickByText(el, 'button.fui-button', 'success');
+      await root.whenStable();
+      expect(document.querySelector('.fui-toast-container')?.textContent).toContain(
+        'This is success',
+      );
+    });
+
     it('redirects unknown URLs to the home page', async () => {
       const { el } = await renderAt('/does-not-exist');
       expect(el.querySelector('app-home-page')).not.toBeNull();

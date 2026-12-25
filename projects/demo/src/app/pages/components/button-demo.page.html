@@ -1,0 +1,120 @@
+<h1 class="demo-page-title">Button</h1>
+<p class="demo-lead">
+  <code>&#64;neko3cs/ngx-fluentui-angular/button</code> — apply <code>fuiButton</code> to
+  <code>button</code> or <code>a</code>.
+</p>
+
+<section class="demo-card" aria-label="Button showcase">
+  <p class="demo-meta">Action count: {{ clicks() }}</p>
+
+  <h3>Appearance</h3>
+  <div class="demo-row">
+    <button fuiButton type="button" (click)="inc()">Secondary</button>
+    <button fuiButton type="button" appearance="primary" (click)="inc()">Primary</button>
+    <button fuiButton type="button" appearance="outline" (click)="inc()">Outline</button>
+    <button fuiButton type="button" appearance="subtle" (click)="inc()">Subtle</button>
+    <button fuiButton type="button" appearance="transparent" (click)="inc()">Transparent</button>
+  </div>
+
+  <h3>Size</h3>
+  <div class="demo-row">
+    <button fuiButton type="button" size="small" (click)="inc()">Small</button>
+    <button fuiButton type="button" size="medium" (click)="inc()">Medium</button>
+    <button fuiButton type="button" size="large" (click)="inc()">Large</button>
+  </div>
+
+  <h3>Shape</h3>
+  <div class="demo-row">
+    <button fuiButton type="button" shape="rounded" (click)="inc()">Rounded</button>
+    <button fuiButton type="button" shape="circular" (click)="inc()">Circular</button>
+    <button fuiButton type="button" shape="square" (click)="inc()">Square</button>
+  </div>
+
+  <h3>Icon</h3>
+  <div class="demo-row">
+    <button fuiButton type="button" appearance="primary" (click)="inc()">
+      <svg fuiButtonIcon viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+        <path [attr.d]="plusPath" />
+      </svg>
+      Icon Before
+    </button>
+    <button fuiButton type="button" iconPosition="after" (click)="inc()">
+      <svg fuiButtonIcon viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+        <path [attr.d]="arrowPath" />
+      </svg>
+      Icon After
+    </button>
+    <button fuiButton type="button" iconOnly aria-label="Add item" (click)="inc()">
+      <svg fuiButtonIcon viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+        <path [attr.d]="plusPath" />
+      </svg>
+    </button>
+  </div>
+
+  <h3>disabled vs disabledFocusable</h3>
+  <p class="demo-meta">
+    <code>disabled</code> removes the button from the tab order;
+    <code>disabledFocusable</code> keeps it focusable but suppresses clicks. Neither button
+    increases the counter above.
+  </p>
+  <div class="demo-row">
+    <button fuiButton type="button" disabled (click)="inc()">Disabled</button>
+    <button fuiButton type="button" disabledFocusable (click)="inc()">Disabled Focusable</button>
+    <button fuiButton type="button" appearance="primary" disabledFocusable (click)="inc()">
+      Primary Disabled Focusable
+    </button>
+  </div>
+
+  <h3>CompoundButton</h3>
+  <div class="demo-row">
+    <button fuiCompoundButton type="button" secondaryContent="Secondary content" (click)="inc()">
+      Compound
+    </button>
+    <button
+      fuiCompoundButton
+      type="button"
+      appearance="primary"
+      secondaryContent="With an icon"
+      (click)="inc()"
+    >
+      <svg fuiButtonIcon viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+        <path [attr.d]="plusPath" /></svg
+      >Primary
+    </button>
+    <button
+      fuiCompoundButton
+      type="button"
+      size="small"
+      appearance="outline"
+      secondaryContent="small"
+    >
+      Outline
+    </button>
+    <button fuiCompoundButton type="button" disabled secondaryContent="Cannot be clicked">
+      Disabled
+    </button>
+  </div>
+
+  <h3>ToggleButton</h3>
+  <div class="demo-row">
+    <button fuiToggleButton type="button" [(checked)]="toggled">
+      {{ toggled() ? 'Checked' : 'Unchecked' }}
+    </button>
+    <button fuiToggleButton type="button" appearance="primary" [checked]="true">primary</button>
+    <button fuiToggleButton type="button" appearance="outline" [checked]="true">outline</button>
+    <button fuiToggleButton type="button" appearance="subtle" [checked]="true">subtle</button>
+    <button fuiToggleButton type="button" appearance="transparent" [checked]="true">
+      transparent
+    </button>
+    <button fuiToggleButton type="button" isAccessible [checked]="true">isAccessible</button>
+    <button fuiToggleButton type="button" disabledFocusable [checked]="true">
+      disabledFocusable
+    </button>
+  </div>
+
+  <h3>Link buttons</h3>
+  <div class="demo-row">
+    <a fuiButton href="#button-link" (click)="onAnchor($event)">Anchor Button</a>
+    <a fuiButton href="#button-link-disabled" disabled (click)="inc()">Disabled Anchor</a>
+  </div>
+</section>

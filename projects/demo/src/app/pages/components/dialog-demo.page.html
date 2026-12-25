@@ -1,0 +1,111 @@
+<h1 class="demo-page-title">Dialog</h1>
+<p class="demo-lead">
+  <code>&#64;neko3cs/ngx-fluentui-angular/dialog</code> — a <code>fuiDialogTrigger</code> button and
+  an <code>ng-template fuiDialogSurface</code> in <code>fui-dialog</code>.
+</p>
+
+<section class="demo-card" aria-label="Dialog showcase">
+  <h3>modalType</h3>
+  <div class="demo-row">
+    @for (type of types; track type) {
+      <fui-dialog [modalType]="type">
+        <button fuiButton type="button" fuiDialogTrigger>{{ type }}</button>
+        <ng-template fuiDialogSurface>
+          <fui-dialog-body>
+            <fui-dialog-title>Dialog: {{ type }}</fui-dialog-title>
+            <fui-dialog-content>
+              A modal dialog closes when the backdrop is clicked, an alert dialog does not, and a
+              non-modal dialog leaves the page usable. Escape closes all of them.
+            </fui-dialog-content>
+            <fui-dialog-actions>
+              <button fuiButton type="button" appearance="secondary" fuiDialogTrigger>Close</button>
+              <button fuiButton type="button" appearance="primary">Do something</button>
+            </fui-dialog-actions>
+          </fui-dialog-body>
+        </ng-template>
+      </fui-dialog>
+    }
+  </div>
+
+  <h3>Form, long content &amp; nesting</h3>
+  <div class="demo-row">
+    <fui-dialog [(open)]="formOpen">
+      <button fuiButton type="button" fuiDialogTrigger>Form</button>
+      <ng-template fuiDialogSurface>
+        <form (submit)="$event.preventDefault(); formOpen.set(false)">
+          <fui-dialog-body>
+            <fui-dialog-title>Edit profile</fui-dialog-title>
+            <fui-dialog-content>
+              <fui-field label="Name"><fui-input /></fui-field>
+              <fui-field label="Pet">
+                <fui-dropdown placeholder="Select a pet"
+                  ><fui-option value="cat">Cat</fui-option
+                  ><fui-option value="dog">Dog</fui-option></fui-dropdown
+                >
+              </fui-field>
+            </fui-dialog-content>
+            <fui-dialog-actions>
+              <button fuiButton type="button" fuiDialogTrigger>Cancel</button>
+              <button fuiButton type="submit" appearance="primary">Save</button>
+            </fui-dialog-actions>
+          </fui-dialog-body>
+        </form>
+      </ng-template>
+    </fui-dialog>
+    <fui-dialog>
+      <button fuiButton type="button" fuiDialogTrigger>Long content</button>
+      <ng-template fuiDialogSurface>
+        <fui-dialog-body>
+          <fui-dialog-title>Long content</fui-dialog-title>
+          <fui-dialog-content>
+            @for (line of lines; track line) {
+              <p>Paragraph {{ line }}</p>
+            }
+          </fui-dialog-content>
+          <fui-dialog-actions
+            ><button fuiButton type="button" fuiDialogTrigger>Close</button></fui-dialog-actions
+          >
+        </fui-dialog-body>
+      </ng-template>
+    </fui-dialog>
+    <fui-dialog>
+      <button fuiButton type="button" fuiDialogTrigger>Nested</button>
+      <ng-template fuiDialogSurface>
+        <fui-dialog-body>
+          <fui-dialog-title>Outer</fui-dialog-title>
+          <fui-dialog-content>
+            <fui-dialog modalType="alert">
+              <button fuiButton type="button" fuiDialogTrigger>Open inner</button>
+              <ng-template fuiDialogSurface>
+                <fui-dialog-body>
+                  <fui-dialog-title>Inner</fui-dialog-title>
+                  <fui-dialog-actions
+                    ><button fuiButton type="button" fuiDialogTrigger>
+                      Close inner
+                    </button></fui-dialog-actions
+                  >
+                </fui-dialog-body>
+              </ng-template>
+            </fui-dialog>
+          </fui-dialog-content>
+        </fui-dialog-body>
+      </ng-template>
+    </fui-dialog>
+  </div>
+
+  <h3>Subtree theme &amp; RTL</h3>
+  <fui-fluent-provider class="demo-nested" [theme]="darkTheme" dir="rtl">
+    <fui-dialog>
+      <button fuiButton type="button" fuiDialogTrigger>Dark, RTL</button>
+      <ng-template fuiDialogSurface>
+        <fui-dialog-body>
+          <fui-dialog-title>Dark, RTL</fui-dialog-title>
+          <fui-dialog-content>Dialog content</fui-dialog-content>
+          <fui-dialog-actions
+            ><button fuiButton type="button" fuiDialogTrigger>Close</button></fui-dialog-actions
+          >
+        </fui-dialog-body>
+      </ng-template>
+    </fui-dialog>
+  </fui-fluent-provider>
+</section>

@@ -1,0 +1,19 @@
+import { JsonPipe } from '@angular/common';
+import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
+import { FormField, form, required } from '@angular/forms/signals';
+import { FuiButton } from '@neko3cs/ngx-fluentui-angular/button';
+import { FuiField } from '@neko3cs/ngx-fluentui-angular/field';
+import { FuiSwitch } from '@neko3cs/ngx-fluentui-angular/switch';
+
+@Component({
+  changeDetection: ChangeDetectionStrategy.OnPush,
+  imports: [JsonPipe, FormField, FuiButton, FuiField, FuiSwitch],
+  selector: 'app-switch-demo-page',
+  templateUrl: './switch-demo.page.html',
+})
+export class SwitchDemoPage {
+  protected readonly model = signal({ accepted: false });
+  protected readonly f = form(this.model, (path) => {
+    required(path.accepted, { message: 'This field is required.' });
+  });
+}
