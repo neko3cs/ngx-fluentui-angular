@@ -57,7 +57,7 @@
 | `react-persona` | `Persona` | `/persona` | `FuiPersona` `fui-persona` | Implemented | |
 | `react-image` | `Image` | `/image` | `FuiImage` `img[fuiImage]` | Implemented | |
 | `react-card` | `Card`, `CardHeader`, `CardPreview`, `CardFooter` | `/card` | `FuiCard` `fui-card`<br>`FuiCardHeader` `fui-card-header`<br>`FuiCardPreview` `fui-card-preview`<br>`FuiCardFooter` `fui-card-footer` | Partial | `focusMode`、`floatingAction` は未対応 |
-| `react-spinner` | `Spinner` | `/spinner` | `FuiSpinner` `fui-spinner` | Partial | `delay` は未対応 |
+| `react-spinner` | `Spinner` | `/spinner` | `FuiSpinner` `fui-spinner` | Implemented | |
 | `react-progress` | `ProgressBar` | `/progress` | `FuiProgressBar` `fui-progress-bar` | Implemented | |
 | `react-skeleton` | `Skeleton`, `SkeletonItem` | `/skeleton` | `FuiSkeleton` `fui-skeleton`<br>`FuiSkeletonItem` `fui-skeleton-item` | Implemented | |
 | `react-tags` | `Tag`, `TagGroup`, `InteractionTag` | — | — | Planned (Phase 3) | |
