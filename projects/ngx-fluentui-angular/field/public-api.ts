@@ -17,3 +17,4 @@ export {
   type FuiFieldValidationState,
 } from './src/field-context';
 export { type FuiAriaInvalidValue, FuiFieldControl } from './src/field-control';
+export { FuiFormControlBase } from './src/form-control-base';

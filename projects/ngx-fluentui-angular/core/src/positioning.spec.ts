@@ -1,0 +1,44 @@
+import { getConnectedPositions, placeArrow } from './positioning';
+
+describe('getConnectedPositions', () => {
+  it('returns the preferred position first and flips to the opposite side', () => {
+    expect(getConnectedPositions('above-start', 4, false)).toEqual([
+      { originX: 'start', originY: 'top', overlayX: 'start', overlayY: 'bottom', offsetY: -4 },
+      { originX: 'start', originY: 'bottom', overlayX: 'start', overlayY: 'top', offsetY: 4 },
+    ]);
+    expect(getConnectedPositions('after-top', 4, false).map((p) => [p.originX, p.originY])).toEqual(
+      [
+        ['end', 'top'],
+        ['start', 'top'],
+        ['center', 'top'],
+        ['center', 'bottom'],
+      ],
+    );
+  });
+
+  it('mirrors horizontal offsets in RTL', () => {
+    const offsets = (isRtl: boolean) =>
+      (['before', 'after'] as const).map((p) => getConnectedPositions(p, 4, isRtl)[0].offsetX);
+    expect(offsets(false)).toEqual([-4, 4]);
+    expect(offsets(true)).toEqual([4, -4]);
+  });
+});
+
+describe('placeArrow', () => {
+  it('points at the center of the target within the surface', () => {
+    const surface = document.createElement('div');
+    surface.getBoundingClientRect = () => new DOMRect(100, 100, 200, 50);
+    const arrow = () => [surface.dataset['fuiSide'], surface.style.cssText];
+    const [above, below] = getConnectedPositions('above', 0, false);
+    const [before, after] = getConnectedPositions('before', 0, false);
+
+    placeArrow(surface, { left: 150, top: 160, width: 20, height: 20 }, above);
+    expect(arrow()).toEqual(['above', '--fui-arrow-position: 60px;']);
+    placeArrow(surface, { left: 0, top: 0, width: 20, height: 20 }, below);
+    expect(arrow()).toEqual(['below', '--fui-arrow-position: 12px;']);
+    placeArrow(surface, { left: 310, top: 115, width: 20, height: 20 }, before);
+    expect(arrow()).toEqual(['before', '--fui-arrow-position: 25px;']);
+    placeArrow(surface, { left: 0, top: 500, width: 20, height: 20 }, after);
+    expect(arrow()).toEqual(['after', '--fui-arrow-position: 38px;']);
+  });
+});

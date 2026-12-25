@@ -2,4 +2,9 @@
  * Public API Surface of @neko3cs/ngx-fluentui-angular/core
  */
 
+export { FuiActionElement } from './src/action-element';
+export { FuiIdGenerator } from './src/id-generator';
 export * from './src/version';
+export { FuiAnnouncer, type FuiPoliteness } from './src/announcer';
+export { FUI_INTENT_ICON_PATHS, type FuiIntent } from './src/intent-icons';
+export { type FuiPositioning, getConnectedPositions, placeArrow } from './src/positioning';
