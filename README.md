@@ -146,7 +146,12 @@ export class ThemedOverlay {
 
 ## Components & Secondary Entry Points
 
-Import from the secondary entry points below. The root entry point `@neko3cs/ngx-fluentui-angular` re-exports all of them. `v0.1.1` on npm contains `/theme`, `/button` (`FuiButton` only), `/field`, `/input`, `/checkbox`, `/dropdown` (single select only), and `/core`; the rest ships with `v0.2.0`.
+Version `0.2.0` adds 28 secondary entry points. Import components from the paths below or from `@neko3cs/ngx-fluentui-angular`, which re-exports them.
+
+**Upgrading from v0.1.1**
+
+- Dropdown and Combobox use a string for single selection and a readonly string array for `multiselect`. If you read `value()` through `viewChild(FuiDropdown)`, narrow the result with `typeof value === "string"` before using string methods. Angular template checking does not enforce the relationship between `multiselect` and the value type.
+- Update custom CSS and test selectors from `.fui-dropdown__listbox` to `.fui-listbox`. In single-select mode, Tab commits the active option in an open popup.
 
 | Entry point    | Public symbols                                                                                                                                                                                                                                                                                                                                                                                                 | Selectors                                                                                                                                                                                                                                                                               | Signal Forms                                               |
 | -------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------- |
