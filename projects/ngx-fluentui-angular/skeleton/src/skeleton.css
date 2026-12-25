@@ -1,0 +1,97 @@
+/* Fluent 2 Skeleton styles based on @fluentui/react-components v9 & @fluentui/tokens */
+
+.fui-skeleton {
+  display: block;
+}
+
+.fui-skeleton-item {
+  position: relative;
+  display: block;
+  width: 100%;
+  height: var(--fui-skeleton-item-size);
+  overflow: hidden;
+  border-radius: 4px;
+  background-color: var(--colorNeutralStencil1);
+}
+
+.fui-skeleton-item:is(.fui-skeleton-item--square, .fui-skeleton-item--circle) {
+  flex-shrink: 0;
+  width: var(--fui-skeleton-item-size);
+}
+
+.fui-skeleton-item--square {
+  border-radius: 0;
+}
+
+.fui-skeleton-item--circle {
+  border-radius: 50%;
+}
+
+.fui-skeleton-item::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image: linear-gradient(
+    to right,
+    var(--colorNeutralStencil1) 0%,
+    var(--colorNeutralStencil2) 50%,
+    var(--colorNeutralStencil1) 100%
+  );
+  transform: translate(-100%);
+  animation: fui-skeleton-wave 3s ease-in-out infinite;
+}
+
+.fui-skeleton-item--translucent {
+  background-color: var(--colorNeutralStencil1Alpha);
+}
+
+.fui-skeleton-item--translucent::after {
+  background-image: linear-gradient(
+    to right,
+    transparent 0%,
+    var(--colorNeutralStencil1Alpha) 50%,
+    transparent 100%
+  );
+}
+
+.fui-skeleton-item--pulse {
+  background-color: transparent;
+}
+
+.fui-skeleton-item--pulse::after {
+  background-color: var(--colorNeutralStencil1);
+  background-image: none;
+  transform: none;
+  animation: fui-skeleton-pulse 1s ease-in-out infinite;
+}
+
+.fui-skeleton-item--pulse.fui-skeleton-item--translucent::after {
+  background-color: var(--colorNeutralStencil1Alpha);
+}
+
+@keyframes fui-skeleton-wave {
+  to {
+    transform: translate(100%);
+  }
+}
+
+@keyframes fui-skeleton-pulse {
+  50% {
+    opacity: 0.4;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .fui-skeleton-item::after,
+  .fui-skeleton-item--pulse::after {
+    animation-duration: 0.01ms;
+    animation-iteration-count: 1;
+  }
+}
+
+@media (forced-colors: active) {
+  .fui-skeleton-item {
+    outline: 1px solid GrayText;
+    outline-offset: -1px;
+  }
+}

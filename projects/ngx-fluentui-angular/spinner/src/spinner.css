@@ -1,0 +1,186 @@
+/* Fluent 2 Spinner styles based on @fluentui/react-components v9 & @fluentui/tokens */
+
+.fui-spinner {
+  --fui-spinner-size: 32px;
+  --fui-spinner-stroke: var(--strokeWidthThicker);
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-width: min-content;
+  overflow: hidden;
+  color: var(--colorNeutralForeground1);
+  font-family: var(--fontFamilyBase);
+  font-size: var(--fontSizeBase400);
+  font-weight: var(--fontWeightSemibold);
+  line-height: var(--lineHeightBase400);
+}
+
+.fui-spinner--label-before {
+  flex-direction: row-reverse;
+}
+
+.fui-spinner--label-below {
+  flex-direction: column;
+}
+
+.fui-spinner--label-above {
+  flex-direction: column-reverse;
+}
+
+/* A ring (cut out with the mask) whose tail grows and shrinks while it rotates. */
+.fui-spinner__spinner {
+  position: relative;
+  flex-shrink: 0;
+  width: var(--fui-spinner-size);
+  height: var(--fui-spinner-size);
+  background-color: var(--colorBrandStroke2Contrast);
+  color: var(--colorBrandStroke1);
+  mask-image: radial-gradient(
+    closest-side,
+    transparent calc(100% - var(--fui-spinner-stroke) - 1px),
+    white calc(100% - var(--fui-spinner-stroke)) calc(100% - 1px),
+    transparent 100%
+  );
+  animation: fui-spinner-rotate 1.5s linear infinite;
+}
+
+.fui-spinner__tail {
+  position: absolute;
+  display: block;
+  width: 100%;
+  height: 100%;
+  mask-image: conic-gradient(transparent 105deg, white 105deg);
+  animation: fui-spinner-tail 1.5s var(--curveEasyEase) infinite;
+}
+
+.fui-spinner__tail::before,
+.fui-spinner__tail::after {
+  content: '';
+  position: absolute;
+  display: block;
+  width: 100%;
+  height: 100%;
+  background-image: conic-gradient(currentColor 135deg, transparent 135deg);
+  animation: fui-spinner-tail-before 1.5s var(--curveEasyEase) infinite;
+}
+
+.fui-spinner__tail::after {
+  animation-name: fui-spinner-tail-after;
+}
+
+@keyframes fui-spinner-rotate {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes fui-spinner-tail {
+  0% {
+    transform: rotate(-135deg);
+  }
+
+  50% {
+    transform: rotate(0deg);
+  }
+
+  100% {
+    transform: rotate(225deg);
+  }
+}
+
+@keyframes fui-spinner-tail-before {
+  50% {
+    transform: rotate(105deg);
+  }
+}
+
+@keyframes fui-spinner-tail-after {
+  50% {
+    transform: rotate(225deg);
+  }
+}
+
+/* Appearances */
+
+.fui-spinner--inverted {
+  color: var(--colorNeutralForegroundStaticInverted);
+}
+
+.fui-spinner--inverted .fui-spinner__spinner {
+  background-color: var(--colorNeutralStrokeAlpha2);
+  color: var(--colorNeutralStrokeOnBrand2);
+}
+
+/* Sizes */
+
+.fui-spinner:is(
+  .fui-spinner--extra-tiny,
+  .fui-spinner--tiny,
+  .fui-spinner--extra-small,
+  .fui-spinner--small
+) {
+  --fui-spinner-stroke: var(--strokeWidthThick);
+
+  font-size: var(--fontSizeBase300);
+  font-weight: var(--fontWeightRegular);
+  line-height: var(--lineHeightBase300);
+}
+
+.fui-spinner.fui-spinner--extra-tiny {
+  --fui-spinner-size: 16px;
+}
+
+.fui-spinner.fui-spinner--tiny {
+  --fui-spinner-size: 20px;
+}
+
+.fui-spinner.fui-spinner--extra-small {
+  --fui-spinner-size: 24px;
+}
+
+.fui-spinner.fui-spinner--small {
+  --fui-spinner-size: 28px;
+}
+
+.fui-spinner--large {
+  --fui-spinner-size: 36px;
+}
+
+.fui-spinner--extra-large {
+  --fui-spinner-size: 40px;
+}
+
+.fui-spinner--huge {
+  --fui-spinner-size: 44px;
+  --fui-spinner-stroke: var(--strokeWidthThickest);
+
+  font-size: var(--fontSizeBase500);
+  line-height: var(--lineHeightBase500);
+}
+
+/* Like React v9, keep a slow rotation as the loading indication but stop the tail animation. */
+@media (prefers-reduced-motion: reduce) {
+  .fui-spinner__spinner {
+    animation-duration: 1.8s;
+  }
+
+  .fui-spinner__tail {
+    background-image: conic-gradient(transparent 120deg, currentColor 360deg);
+    animation: none;
+  }
+
+  .fui-spinner__tail::before,
+  .fui-spinner__tail::after {
+    content: none;
+  }
+}
+
+@media (forced-colors: active) {
+  .fui-spinner .fui-spinner__spinner {
+    background-color: HighlightText;
+    color: Highlight;
+    forced-color-adjust: none;
+  }
+}
