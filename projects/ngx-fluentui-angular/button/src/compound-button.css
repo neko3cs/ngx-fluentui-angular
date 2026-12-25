@@ -1,0 +1,106 @@
+/* Fluent 2 CompoundButton styles, layered on top of button.css */
+
+.fui-button.fui-compound-button {
+  height: auto;
+  padding: 14px var(--spacingHorizontalM) var(--spacingHorizontalL);
+}
+
+.fui-compound-button__content {
+  display: flex;
+  flex-direction: column;
+  text-align: start;
+}
+
+.fui-button--icon-only > .fui-compound-button__content,
+.fui-compound-button__secondary:empty {
+  display: none;
+}
+
+.fui-compound-button__secondary {
+  color: var(--colorNeutralForeground2);
+  font-size: var(--fontSizeBase200);
+  font-weight: var(--fontWeightRegular);
+  line-height: 100%;
+}
+
+.fui-compound-button:hover .fui-compound-button__secondary {
+  color: var(--colorNeutralForeground2Hover);
+}
+
+.fui-compound-button:active .fui-compound-button__secondary {
+  color: var(--colorNeutralForeground2Pressed);
+}
+
+.fui-compound-button .fui-button__icon {
+  width: 40px;
+  height: 40px;
+  margin-inline-end: var(--spacingHorizontalM);
+  font-size: 40px;
+}
+
+.fui-compound-button.fui-button--icon-after .fui-button__icon {
+  margin-inline: var(--spacingHorizontalM) 0;
+}
+
+/* Sizes */
+
+.fui-button--small.fui-compound-button {
+  padding: var(--spacingHorizontalS) var(--spacingHorizontalS) var(--spacingHorizontalMNudge);
+  font-size: var(--fontSizeBase300);
+  line-height: var(--lineHeightBase300);
+}
+
+.fui-button--large.fui-compound-button {
+  padding: 18px var(--spacingHorizontalL) var(--spacingHorizontalXL);
+}
+
+.fui-button--large .fui-compound-button__secondary {
+  font-size: var(--fontSizeBase300);
+}
+
+.fui-button--icon-only.fui-compound-button {
+  min-width: 52px;
+  max-width: 52px;
+  padding: var(--spacingHorizontalSNudge);
+}
+
+.fui-button--small.fui-button--icon-only.fui-compound-button {
+  min-width: 48px;
+  max-width: 48px;
+  padding: var(--spacingHorizontalXS);
+}
+
+.fui-button--large.fui-button--icon-only.fui-compound-button {
+  min-width: 56px;
+  max-width: 56px;
+  padding: var(--spacingHorizontalS);
+}
+
+.fui-button--icon-only.fui-compound-button .fui-button__icon {
+  margin-inline: 0;
+}
+
+/* Appearances */
+
+.fui-button--transparent:hover .fui-compound-button__secondary {
+  color: var(--colorNeutralForeground2BrandHover);
+}
+
+.fui-button--transparent:active .fui-compound-button__secondary {
+  color: var(--colorNeutralForeground2BrandPressed);
+}
+
+.fui-button--primary.fui-compound-button .fui-compound-button__secondary {
+  color: var(--colorNeutralForegroundOnBrand);
+}
+
+.fui-compound-button.fui-button--disabled .fui-compound-button__secondary,
+.fui-compound-button[aria-disabled='true'] .fui-compound-button__secondary {
+  color: var(--colorNeutralForegroundDisabled);
+}
+
+@media (forced-colors: active) {
+  .fui-compound-button.fui-compound-button .fui-compound-button__secondary {
+    color: inherit;
+  }
+}
