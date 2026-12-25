@@ -1,0 +1,45 @@
+/* Overlay pane and backdrop shared by Dialog and OverlayDrawer */
+
+/* The pane covers the viewport, but only the backdrop and surface receive pointer events. */
+.cdk-overlay-pane.fui-modal-pane {
+  pointer-events: none;
+}
+
+.fui-modal-backdrop {
+  position: fixed;
+  inset: 0;
+  background-color: var(--colorBackgroundOverlay);
+  pointer-events: auto;
+}
+
+.fui-modal-backdrop--nested {
+  background-color: var(--colorTransparentBackground);
+}
+
+.fui-modal-backdrop--enter {
+  animation: fui-modal-fade-in var(--durationGentle) var(--curveLinear);
+}
+
+.fui-modal-backdrop--leave {
+  pointer-events: none;
+  animation: fui-modal-fade-out var(--durationGentle) var(--curveLinear) forwards;
+}
+
+@keyframes fui-modal-fade-in {
+  from {
+    opacity: 0;
+  }
+}
+
+@keyframes fui-modal-fade-out {
+  to {
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .fui-modal-backdrop--enter,
+  .fui-modal-backdrop--leave {
+    animation-duration: 0.01ms;
+  }
+}

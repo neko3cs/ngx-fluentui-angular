@@ -1,0 +1,10 @@
+@if (open()) {
+  <div
+    [class]="'fui-drawer fui-drawer--inline fui-drawer--' + position() + ' fui-drawer--' + size()"
+    [class.fui-drawer--separator]="separator()"
+    animate.enter="fui-drawer--enter"
+    animate.leave="fui-drawer--leave"
+  >
+    <ng-container [ngTemplateOutlet]="content()?.template ?? null" />
+  </div>
+}
