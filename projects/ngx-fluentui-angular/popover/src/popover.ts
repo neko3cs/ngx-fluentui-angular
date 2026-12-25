@@ -6,7 +6,7 @@ import {
   createCloseScrollStrategy,
   createRepositionScrollStrategy,
 } from '@angular/cdk/overlay';
-import { isPlatformBrowser, DOCUMENT, NgTemplateOutlet } from '@angular/common';
+import { isPlatformBrowser, NgTemplateOutlet } from '@angular/common';
 import {
   ChangeDetectionStrategy,
   Component,
@@ -31,10 +31,15 @@ import {
 } from '@angular/core';
 import {
   type FuiPositioning,
+  FuiRestoreTargets,
   getConnectedPositions,
   placeArrow,
 } from '@neko3cs/ngx-fluentui-angular/core';
-import { FluentOverlayTheme } from '@neko3cs/ngx-fluentui-angular/theme';
+import {
+  FLUENT_OVERLAY_PARENT,
+  type FluentOverlayParent,
+  FluentOverlayTheme,
+} from '@neko3cs/ngx-fluentui-angular/theme';
 
 /** Color variant for {@link FuiPopover}, matching `@fluentui/react-components` v9. */
 export type FuiPopoverAppearance = 'normal' | 'inverted' | 'brand';
@@ -50,7 +55,11 @@ const TABBABLE_CANDIDATES =
  * Content of {@link FuiPopover}, rendered while it is open:
  * `<ng-template fuiPopoverSurface aria-label="Details">...</ng-template>`.
  */
-@Directive({ selector: 'ng-template[fuiPopoverSurface]' })
+@Directive({
+  selector: 'ng-template[fuiPopoverSurface]',
+  // Provided here rather than by the popover, to leave out overlays of the trigger.
+  providers: [{ provide: FLUENT_OVERLAY_PARENT, useExisting: forwardRef(() => FuiPopover) }],
+})
 export class FuiPopoverSurface {
   /** @internal */
   readonly template = inject<TemplateRef<unknown>>(TemplateRef);
@@ -69,6 +78,9 @@ export class FuiPopoverSurface {
  * The first focusable element of the surface is focused when it opens (except by hovering), and the
  * trigger when it closes. Escape and clicks outside close it. With `trapFocus`, the surface is a
  * modal dialog that keeps the focus; otherwise Tab moves on to the element after the trigger.
+ *
+ * With `openOnHover`, it also closes when the pointer leaves, but not while an overlay of its
+ * content (e.g. a dropdown or dialog) is open.
  */
 @Component({
   selector: 'fui-popover',
@@ -78,9 +90,8 @@ export class FuiPopoverSurface {
   styleUrls: ['../../core/src/arrow.css', './popover.css'],
   templateUrl: './popover.html',
 })
-export class FuiPopover {
+export class FuiPopover implements FluentOverlayParent {
   protected readonly browser = isPlatformBrowser(inject(PLATFORM_ID));
-  private readonly document = inject(DOCUMENT);
   private readonly hostElement = inject<ElementRef<HTMLElement>>(ElementRef).nativeElement;
   private readonly injector = inject(Injector);
   private readonly directionality = inject(Directionality);
@@ -96,6 +107,9 @@ export class FuiPopover {
   protected hadFocus = false;
   private openedByHover = false;
   private leaveTimer: ReturnType<typeof setTimeout> | undefined;
+  /** Whether the pointer is no longer over the trigger or surface after it entered them. */
+  private isLeft = false;
+  private openChildOverlays = 0;
   private readonly contextPoint = signal<{ x: number; y: number } | null>(null);
 
   /** Whether the popover is open (two-way bindable). */
@@ -154,6 +168,15 @@ export class FuiPopover {
   constructor() {
     const focusTraps = inject(FocusTrapFactory);
     inject(DestroyRef).onDestroy(() => clearTimeout(this.leaveTimer));
+    inject(FuiRestoreTargets).track(
+      this.surface,
+      () => this.trigger()?.element ?? null,
+      () => {
+        if (this.hadFocus) {
+          this.trigger()?.element.focus({ preventScroll: true });
+        }
+      },
+    );
 
     afterRenderEffect(() => {
       const strategy = this.scrollStrategy();
@@ -166,7 +189,8 @@ export class FuiPopover {
       }
       const trapFocus = this.trapFocus();
       const trap = trapFocus ? focusTraps.create(surface) : null;
-      this.hadFocus = false;
+      // Not simply `false`, because this also runs when `trapFocus` changes.
+      this.hadFocus = surface.contains(surface.ownerDocument.activeElement);
       if (!this.openedByHover) {
         const first = this.tabbableElements()[0] ?? (trapFocus ? surface : null);
         first?.focus({ preventScroll: true });
@@ -175,14 +199,7 @@ export class FuiPopover {
         trap?.destroy();
         this.contextPoint.set(null);
         this.openedByHover = false;
-        // The focus is lost when the focused element is removed, but not when the user moved it.
-        const active = this.document.activeElement;
-        if (
-          this.hadFocus &&
-          (!active || active === this.document.body || surface.contains(active))
-        ) {
-          this.trigger()?.element.focus({ preventScroll: true });
-        }
+        this.isLeft = false;
       });
     });
   }
@@ -227,6 +244,7 @@ export class FuiPopover {
   /** @internal */
   onMouseEnter(): void {
     clearTimeout(this.leaveTimer);
+    this.isLeft = false;
     if (this.openOnHover() && !this.open()) {
       this.openedByHover = true;
       this.open.set(true);
@@ -237,14 +255,31 @@ export class FuiPopover {
   onMouseLeave(): void {
     clearTimeout(this.leaveTimer);
     if (this.openOnHover()) {
-      this.leaveTimer = setTimeout(() => this.open.set(false), this.mouseLeaveDelay());
+      this.isLeft = true;
+      this.leaveTimer = setTimeout(() => {
+        if (this.openChildOverlays === 0) {
+          this.open.set(false);
+        }
+      }, this.mouseLeaveDelay());
     }
+  }
+
+  /** @internal */
+  addChildOverlay(): () => void {
+    this.openChildOverlays++;
+    return () => {
+      this.openChildOverlays--;
+      if (this.isLeft && this.open()) {
+        this.onMouseLeave();
+      }
+    };
   }
 
   // --- Surface -------------------------------------------------------------------------------
 
   protected onSurfaceKeyDown(event: KeyboardEvent): void {
-    if (event.defaultPrevented) {
+    // Escape and Tab can also belong to an IME composition in the surface.
+    if (event.defaultPrevented || event.isComposing) {
       return;
     }
     if (event.key === 'Escape') {

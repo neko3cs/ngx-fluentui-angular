@@ -76,10 +76,6 @@ export class FuiCombobox<T extends FuiListboxValue = string>
     this.value();
     return null;
   });
-  reset(): void {
-    this.query.set(null);
-    this.isNavigating = false;
-  }
   /** Whether the last key navigated the options, in which case Space selects instead of typing. */
   private isNavigating = false;
 
@@ -115,6 +111,11 @@ export class FuiCombobox<T extends FuiListboxValue = string>
   protected readonly isEmpty = computed(
     () => !this.optionList().some((option) => this.isVisible(option)),
   );
+
+  /** Discards the typed text. Called by Signal Forms when the form is reset. */
+  reset(): void {
+    this.showSelection();
+  }
 
   override isVisible(option: FuiOption): boolean {
     const [filter, query] = [this.filter(), this.query()];

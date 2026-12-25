@@ -4,6 +4,7 @@ import { isPlatformBrowser } from '@angular/common';
 import {
   DestroyRef,
   Directive,
+  InjectionToken,
   Injector,
   PLATFORM_ID,
   effect,
@@ -15,6 +16,17 @@ import { FLUENT_THEME_SCOPE } from './fluent-theme-scope';
 
 const THEME_SCOPE_ATTR = 'data-fui-theme-scope';
 
+/** Overlay that has to know which overlays are opened from its content. @internal */
+export interface FluentOverlayParent {
+  /** Called when one is attached. Returns the function to call when it is detached. */
+  addChildOverlay(): () => void;
+}
+
+/** Provided to the content of a {@link FluentOverlayParent}. @internal */
+export const FLUENT_OVERLAY_PARENT = new InjectionToken<FluentOverlayParent>(
+  'FLUENT_OVERLAY_PARENT',
+);
+
 /**
  * Propagates the effective Fluent theme scope (`data-fui-theme-scope`) and text direction (`dir`)
  * of the current injector position to a CDK overlay, keeping them in sync while it is open.
@@ -23,6 +35,8 @@ const THEME_SCOPE_ATTR = 'data-fui-theme-scope';
  * subtree. It does not add `.fui-fluent-provider` to the overlay so transparent overlays stay
  * intact. Returns an idempotent cleanup function; cleanup also runs on overlay detachment and
  * when the injector's `DestroyRef` is destroyed. No-op on the server.
+ *
+ * It also makes the overlay known to the `FuiPopover` that contains the injector position, if any.
  */
 export function bindFluentOverlayTheme(overlayRef: OverlayRef, injector?: Injector): () => void {
   const resolver = injector ?? inject(Injector);
@@ -59,6 +73,9 @@ export function bindFluentOverlayTheme(overlayRef: OverlayRef, injector?: Inject
 
   untracked(apply);
   const effectRef = effect(apply, { injector: resolver });
+  const removeFromParent = resolver
+    .get(FLUENT_OVERLAY_PARENT, null, { optional: true })
+    ?.addChildOverlay();
 
   let detachSubscription: Subscription | undefined;
   let unregisterDestroy: (() => void) | undefined;
@@ -70,6 +87,7 @@ export function bindFluentOverlayTheme(overlayRef: OverlayRef, injector?: Inject
     }
     cleaned = true;
     effectRef.destroy();
+    removeFromParent?.();
     detachSubscription?.unsubscribe();
     unregisterDestroy?.();
   };

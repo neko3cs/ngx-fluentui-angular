@@ -10,7 +10,7 @@
   [cdkConnectedOverlayPush]="true"
   (positionChange)="onPositionChange($event)"
   [cdkConnectedOverlayDisableClose]="true"
-  (overlayKeydown)="$event.key === 'Escape' && !$event.isComposing && onSurfaceKeyDown($event)"
+  (overlayKeydown)="$event.key === 'Escape' && onSurfaceKeyDown($event)"
   (overlayOutsideClick)="onOutsideClick($event)"
   (detach)="open.set(false)"
 >

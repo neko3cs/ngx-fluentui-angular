@@ -87,8 +87,9 @@ export class FuiTabList {
   /** Prevents the layout from shifting when a tab becomes bold. Defaults to `true`. */
   readonly reserveSelectedTabSpace = input(true, { transform: booleanAttribute });
 
-  /** Tab in the tab order: the selected one, else the first enabled one. @internal */
+  /** Tab that has the focus. @internal */
   readonly focused = signal<FuiTab | null>(null);
+  /** Tab in the tab order: the focused one, else the selected or first enabled one. @internal */
   readonly tabStop = computed(() => {
     const enabled = this.tabs().filter((tab) => !tab.isDisabled());
     return (

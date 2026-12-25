@@ -47,7 +47,7 @@ ngx-fluentui-angular/
     │   ├── input/                  # セカンダリエントリーポイント: /input
     │   ├── dropdown/               # セカンダリエントリーポイント: /dropdown
     │   ├── checkbox/               # セカンダリエントリーポイント: /checkbox
-    │   ├── core/                   # 共通の内部基盤（ID 生成・ボタン / リンクの共通挙動・読み上げ通知・ポップアップの配置）
+    │   ├── core/                   # 共通の内部基盤（ID 生成・ボタン / リンクの共通挙動・読み上げ通知・ポップアップの配置・フォーカスの復元先）
     │   ├── .../                    # その他のコンポーネント（一覧は parity.md）
     │   ├── schematics/             # ng add スケマティック（CommonJS）
     │   └── src/                    # ルートエントリーポイント（共通 re-export）
@@ -125,6 +125,7 @@ ngx-fluentui-angular/
 * `FluentProvider` は `@angular/cdk/bidi` の `Directionality` を提供する。`dir` 入力が指定されていればその値、未指定なら親 `Directionality`（なければ `'ltr'`）を継承し、実効値が変わったときのみ `change` を emit する。
 * ネストした `FluentProvider` の `theme` オーバーライドは祖先分も含めて累積され、`data-fui-theme-scope` / `<style>` は累積結果から生成される。`theme` 未指定の `FluentProvider` は親のスコープ ID を継承する。実効スコープ ID は DI トークン `FLUENT_THEME_SCOPE`（`Signal<string | null>`）として公開する。
 * CDK Overlay は `<body>` 直下に描画され Provider の DOM 子孫にならないため、`bindFluentOverlayTheme(overlayRef, injector?)` または `CdkConnectedOverlay` と併用する `fuiOverlayTheme` ディレクティブで、`overlayElement` に `data-fui-theme-scope` と `dir` のみを同期する（`.fui-fluent-provider` は付与しない）。
+* 同じ関数・ディレクティブは、`FuiPopover` の中身から開いた Overlay を、内部用の DI トークン `FLUENT_OVERLAY_PARENT` で親へ通知する。ホバーで開いた `FuiPopover` は、子の Overlay が開いている間は閉じない。
 * `FluentProvider` の要素に `[dir]` を付ける場合、CDK の `BidiModule`（`Dir`）を同じ要素へ適用しないこと（`Directionality` が競合する）。
 
 ### ランタイム規約（Zoneless & SSR）

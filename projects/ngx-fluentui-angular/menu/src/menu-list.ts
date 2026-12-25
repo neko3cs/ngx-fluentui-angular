@@ -1,11 +1,13 @@
 import { isPlatformBrowser } from '@angular/common';
 import {
+  type AfterViewChecked,
   ChangeDetectionStrategy,
   Component,
   DestroyRef,
   Directive,
   ElementRef,
   PLATFORM_ID,
+  SecurityContext,
   ViewEncapsulation,
   booleanAttribute,
   computed,
@@ -16,6 +18,7 @@ import {
   model,
   signal,
 } from '@angular/core';
+import { DomSanitizer, type SafeUrl } from '@angular/platform-browser';
 import { FuiIdGenerator } from '@neko3cs/ngx-fluentui-angular/core';
 import {
   type FuiCheckedValues,
@@ -245,11 +248,47 @@ export abstract class FuiMenuItemBase {
   changeDetection: ChangeDetectionStrategy.OnPush,
   encapsulation: ViewEncapsulation.None,
   templateUrl: './menu-item.html',
-  host: { class: 'fui-menu-item', role: 'menuitem', '[attr.href]': 'disabled() ? null : href()' },
+  host: { class: 'fui-menu-item', role: 'menuitem' },
 })
-export class FuiMenuItem extends FuiMenuItemBase {
-  readonly href = input<string | null>(null);
+export class FuiMenuItem extends FuiMenuItemBase implements AfterViewChecked {
+  private readonly sanitizer = inject(DomSanitizer);
+  private hasHrefInput = false;
+  /** `href` set with `[attr.href]` or `routerLink` that was removed from the disabled item. */
+  private removedHref: string | null = null;
+
+  /**
+   * Link target of `<a fuiMenuItem>`. Removed from the element while the item is disabled.
+   *
+   * `[attr.href]` works too, but the DOM does not tell when it becomes `null` on a disabled item: the
+   * last link comes back when the item is enabled again.
+   */
+  readonly href = input<string | SafeUrl | null | undefined>(undefined);
   protected readonly checked = signal(false).asReadonly();
+
+  /** Runs after `[attr.href]` and `routerLink` have written the attribute. */
+  ngAfterViewChecked(): void {
+    const href = this.href();
+    const current = this.element.getAttribute('href');
+    this.hasHrefInput ||= href !== undefined;
+    let url: string | null;
+    if (this.hasHrefInput) {
+      url = this.sanitizer.sanitize(SecurityContext.URL, href ?? null);
+    } else {
+      url = current ?? this.removedHref;
+      this.removedHref = this.disabled() ? url : null;
+    }
+    if (this.disabled()) {
+      url = null;
+    }
+    if (url === current) {
+      return;
+    }
+    if (url === null) {
+      this.element.removeAttribute('href');
+    } else {
+      this.element.setAttribute('href', url);
+    }
+  }
 }
 
 /** Item that toggles `value` in the checked values of `name`. */

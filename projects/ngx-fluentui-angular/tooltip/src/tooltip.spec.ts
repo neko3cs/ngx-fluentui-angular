@@ -1,5 +1,10 @@
 import { Component, signal } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
+import {
+  FuiPopover,
+  FuiPopoverSurface,
+  FuiPopoverTrigger,
+} from '@neko3cs/ngx-fluentui-angular/popover';
 import { FluentProvider, webDarkTheme } from '@neko3cs/ngx-fluentui-angular/theme';
 import { press, renderOnServer } from '../../testing/test-utils';
 import { FuiTooltip, type FuiTooltipRelationship } from './tooltip';
@@ -189,6 +194,38 @@ describe('FuiTooltip', () => {
     expect(texts()).toEqual(['Second']);
     fixture.destroy();
     expect(texts()).toEqual([]);
+  });
+
+  it('keeps an enclosing popover open when the tooltip is clicked', async () => {
+    @Component({
+      imports: [FuiPopover, FuiPopoverSurface, FuiPopoverTrigger, FuiTooltip],
+      template: `
+        <fui-popover [(open)]="open">
+          <button type="button" fuiPopoverTrigger>Open</button>
+          <ng-template fuiPopoverSurface>
+            <button
+              type="button"
+              fuiTooltip="Help"
+              fuiTooltipRelationship="description"
+              #tooltip="fuiTooltip"
+              (click)="tooltip.show()"
+            ></button>
+          </ng-template>
+        </fui-popover>
+      `,
+    })
+    class PopoverHost {
+      readonly open = signal(true);
+    }
+    const fixture = TestBed.createComponent(PopoverHost);
+    document.body.appendChild(fixture.nativeElement);
+    await fixture.whenStable();
+    document.querySelector<HTMLElement>('.fui-popover-surface button')!.click();
+    await fixture.whenStable();
+    surfaces()[0].click();
+    expect(fixture.componentInstance.open()).toBe(true);
+    document.body.click();
+    expect(fixture.componentInstance.open()).toBe(false);
   });
 
   it('propagates the subtree theme and dir', async () => {

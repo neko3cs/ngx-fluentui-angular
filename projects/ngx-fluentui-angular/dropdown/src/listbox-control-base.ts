@@ -103,11 +103,13 @@ export abstract class FuiListboxControlBase<T extends FuiListboxValue>
       }
     });
 
-    // Keep the highlighted option visible while navigating with the keyboard.
+    // Highlight another option when the highlighted one is removed, hidden or disabled.
     effect(() => {
       if (this.isOpen() && !this.activeOption())
         this.activeId.set(this.initialActiveOption()?.id ?? null);
     });
+
+    // Keep the highlighted option visible while navigating with the keyboard.
     afterRenderEffect(() => {
       const id = this.activeId();
       if (this.isOpen() && id) {
@@ -175,12 +177,14 @@ export abstract class FuiListboxControlBase<T extends FuiListboxValue>
     }
   }
 
-  /** Moves the active option for navigation keys. Returns whether `key` was handled. */
+  /** Selects the active option, except with `multiselect`, before Tab moves the focus on. */
   protected commitOnTab(): void {
     const active = this.activeOption();
     if (active && !this.multiselect()) this.selectOption(active);
     this.closePopup(false);
   }
+
+  /** Moves the active option for navigation keys. Returns whether `key` was handled. */
   protected navigate(key: string): boolean {
     const options = this.enabledOptions();
     switch (key) {

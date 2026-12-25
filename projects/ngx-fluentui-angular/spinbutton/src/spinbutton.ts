@@ -23,7 +23,7 @@ export type FuiSpinButtonAppearance = 'outline' | 'underline' | 'filled-darker' 
 /** Size variant for {@link FuiSpinButton}. */
 export type FuiSpinButtonSize = 'small' | 'medium';
 
-// Repeat rate while a stepper is held down: accelerates from 150ms to 80ms within a second (v9).
+// Repeat rate while a stepper is held down: accelerates from 300ms to 80ms within a second (v9).
 const SPIN_DELAY_MS = 300;
 const MIN_SPIN_DELAY_MS = 80;
 const SPIN_ACCELERATION_MS = 1000;
@@ -125,6 +125,13 @@ export class FuiSpinButton extends FuiFormControlBase implements FormValueContro
     this.nativeInput().nativeElement.focus(options);
   }
 
+  /** Discards the typed text. Called by Signal Forms when the form is reset. */
+  reset(): void {
+    this.text.set(this.formattedValue());
+    // The discarded text may never have been rendered, in which case the binding sees no change.
+    this.nativeInput().nativeElement.value = this.text();
+  }
+
   protected onInput(event: Event): void {
     this.text.set((event.target as HTMLInputElement).value);
   }
@@ -165,8 +172,7 @@ export class FuiSpinButton extends FuiFormControlBase implements FormValueContro
         break;
       case 'Escape':
         if (this.text() === this.formattedValue()) return;
-        this.text.set(this.formattedValue());
-        this.nativeInput().nativeElement.value = this.text();
+        this.reset();
         break;
       case 'Enter':
         // Not prevented, so that Enter still submits the form (with the committed value).
@@ -228,9 +234,7 @@ export class FuiSpinButton extends FuiFormControlBase implements FormValueContro
     } else if (!Number.isNaN(parsed)) {
       this.setValue(parsed, this.precision() ?? decimalPlaces(this.step()));
     }
-    this.text.set(this.formattedValue());
-    // Rejected text may never have been rendered, in which case the binding sees no change.
-    this.nativeInput().nativeElement.value = this.text();
+    this.reset();
   }
 
   private setValue(value: number, places = this.precision() ?? this.stepPrecision()): void {

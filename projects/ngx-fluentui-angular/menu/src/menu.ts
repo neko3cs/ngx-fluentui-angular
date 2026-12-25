@@ -19,6 +19,7 @@ import {
   booleanAttribute,
   computed,
   contentChild,
+  effect,
   inject,
   PLATFORM_ID,
   input,
@@ -30,6 +31,7 @@ import {
 import {
   FuiIdGenerator,
   type FuiPositioning,
+  FuiRestoreTargets,
   getConnectedPositions,
 } from '@neko3cs/ngx-fluentui-angular/core';
 import { FluentOverlayTheme } from '@neko3cs/ngx-fluentui-angular/theme';
@@ -144,6 +146,26 @@ export class FuiMenu {
 
   constructor() {
     inject(DestroyRef).onDestroy(() => clearTimeout(this.timer));
+    inject(FuiRestoreTargets).track(
+      this.surface,
+      () => this.trigger(),
+      () => {
+        if (this.hadFocus) {
+          this.trigger()?.focus({ preventScroll: true });
+        }
+      },
+    );
+
+    // Runs before the list is rendered, also when the menu is opened with `[open]`.
+    effect(() => {
+      const trigger = this.openOnContext() ? null : this.trigger();
+      if (this.open()) {
+        if (trigger) {
+          trigger.id ||= this.triggerId;
+        }
+        this.labelledBy.set(trigger?.id ?? null);
+      }
+    });
 
     afterRenderEffect(() => {
       const strategy = this.scrollStrategy();
@@ -165,14 +187,6 @@ export class FuiMenu {
         this.contextPoint.set(null);
         this.ignoreContextRelease = false;
         this.parent?.unsetOpenSubmenu(this);
-        // The focus is lost when the focused item is removed, but not when the user moved it.
-        const active = this.document.activeElement;
-        if (
-          this.hadFocus &&
-          (!active || active === this.document.body || surface.contains(active))
-        ) {
-          this.trigger()?.focus({ preventScroll: true });
-        }
       });
     });
   }
@@ -271,7 +285,8 @@ export class FuiMenu {
   }
 
   protected onSurfaceKeyDown(event: KeyboardEvent): void {
-    if (event.defaultPrevented) {
+    // Escape and Tab can also belong to an IME composition in the surface.
+    if (event.defaultPrevented || event.isComposing) {
       return;
     }
     const closeKey = this.isRtl() ? 'ArrowRight' : 'ArrowLeft';
@@ -299,11 +314,6 @@ export class FuiMenu {
 
   private setOpen(open: boolean): void {
     clearTimeout(this.timer);
-    const trigger = this.trigger();
-    if (open && trigger && !this.openOnContext()) {
-      trigger.id ||= this.triggerId;
-      this.labelledBy.set(trigger.id);
-    }
     this.open.set(open);
   }
 

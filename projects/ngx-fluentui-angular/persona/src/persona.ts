@@ -85,8 +85,10 @@ export class FuiPersona {
   readonly avatarShape = input<FuiAvatarShape>('circular');
 
   /** Presence status, shown on the avatar. */
-  readonly presenceLabel = input<string | undefined>(undefined);
   readonly presence = input<FuiPresenceStatus | undefined>(undefined);
+
+  /** Accessible label of the presence. Defaults to the status in English. */
+  readonly presenceLabel = input<string | undefined>(undefined);
 
   /** Shows the out-of-office variant of the presence. */
   readonly outOfOffice = input(false, { transform: booleanAttribute });

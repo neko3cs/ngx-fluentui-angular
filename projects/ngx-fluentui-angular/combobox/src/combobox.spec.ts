@@ -267,6 +267,12 @@ describe('FuiCombobox', () => {
     f().reset();
     await fixture.whenStable();
     expect(input.value).toBe('');
+    // Also before the typed text has been rendered.
+    input.value = 'draft';
+    input.dispatchEvent(new Event('input'));
+    f().reset();
+    await fixture.whenStable();
+    expect(input.value).toBe('');
     model.set({ fruit: '1', mode: 'readonly' });
     await fixture.whenStable();
     expect([input.value, input.readOnly]).toEqual(['Apple', true]);

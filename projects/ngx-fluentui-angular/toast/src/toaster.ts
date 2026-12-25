@@ -176,6 +176,10 @@ export class FuiToaster {
   }
 
   protected onEscape(event: Event): void {
+    // Escape can also cancel an IME composition in a toast.
+    if ((event as KeyboardEvent).isComposing) {
+      return;
+    }
     // Keep Escape from also closing an enclosing or underlying dialog, popover, etc.
     event.preventDefault();
     event.stopPropagation();

@@ -323,6 +323,10 @@ describe('FuiToaster', () => {
     expect(titles()).toEqual(['a', 'b']);
     expect(document.activeElement).toBe(b);
 
+    press(a, 'Escape', { isComposing: true });
+    render();
+    expect(titles()).toEqual(['a', 'b']);
+
     const keydown = vi.fn();
     document.addEventListener('keydown', keydown);
     a.focus();

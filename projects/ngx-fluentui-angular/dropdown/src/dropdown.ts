@@ -10,7 +10,7 @@ import {
 import type { FormValueControl } from '@angular/forms/signals';
 import { FluentOverlayTheme } from '@neko3cs/ngx-fluentui-angular/theme';
 import { FuiListboxControlBase, type FuiListboxValue } from './listbox-control-base';
-import { FUI_DROPDOWN_HOST } from './option';
+import { FUI_DROPDOWN_HOST, type FuiOption } from './option';
 
 export type { FuiDropdownAppearance, FuiDropdownSize } from './listbox-control-base';
 
@@ -100,8 +100,7 @@ export class FuiDropdown<T extends FuiListboxValue = string>
       const key = event.key.toLowerCase();
       this.search = now - this.lastKey < 500 ? this.search + key : key;
       this.lastKey = now;
-      const options = this.enabledOptions();
-      const match = options.find((o) => o.label().toLowerCase().startsWith(this.search));
+      const match = this.findMatch();
       if (match) {
         event.preventDefault();
         this.openPopup();
@@ -137,5 +136,26 @@ export class FuiDropdown<T extends FuiListboxValue = string>
       return;
     }
     event.preventDefault();
+  }
+
+  /**
+   * Next option from the active one that starts with the typed text. Typing the same letter again
+   * moves on to the next one, like in React v9.
+   */
+  private findMatch(): FuiOption | undefined {
+    const options = this.enabledOptions();
+    const current = this.activeOption() ?? this.initialActiveOption();
+    const active = current ? options.indexOf(current) : 0;
+    const next = this.isOpen() ? active + 1 : active;
+    const find = (text: string, from: number): FuiOption | undefined =>
+      [...options.slice(from), ...options.slice(0, from)].find((option) =>
+        option.label().toLowerCase().startsWith(text),
+      );
+    const [letter] = this.search;
+    const isRepeated = [...this.search].every((char) => char === letter);
+    return (
+      find(this.search, this.search.length === 1 ? next : active) ??
+      (isRepeated ? find(letter, next) : undefined)
+    );
   }
 }

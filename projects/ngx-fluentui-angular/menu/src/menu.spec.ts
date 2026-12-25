@@ -1,5 +1,7 @@
 import { Component, signal } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
+import { RouterLink, provideRouter } from '@angular/router';
+import { FuiDialog, FuiDialogSurface } from '@neko3cs/ngx-fluentui-angular/dialog';
 import { FluentProvider, webDarkTheme } from '@neko3cs/ngx-fluentui-angular/theme';
 import { press, renderOnServer } from '../../testing/test-utils';
 import { type FuiCheckedValues, FuiMenu, FuiMenuPopover, FuiMenuTrigger } from './menu';
@@ -198,6 +200,8 @@ describe('FuiMenu', () => {
   it('closes with Escape without reaching ancestors, and with outside clicks', async () => {
     const { host, click, key, focused } = await setup();
     await click('trigger');
+    press(byId('new'), 'Escape', { isComposing: true });
+    expect(host.open()).toBe(true);
     const keydown = vi.fn();
     document.body.addEventListener('keydown', keydown);
     await key('Escape');
@@ -382,6 +386,139 @@ describe('FuiMenu', () => {
     await fixture.whenStable();
     expect(surfaces()).toHaveLength(0);
   });
+
+  it('sanitizes and updates links, removing them while the item is disabled', async () => {
+    @Component({
+      imports: [FuiMenuItem, FuiMenuList, RouterLink],
+      template: `
+        <fui-menu-list aria-label="Links">
+          <a id="input" fuiMenuItem [href]="url()" [disabled]="disabled()">Input</a>
+          <a id="attribute" fuiMenuItem [attr.href]="url()" [disabled]="disabled()">Attribute</a>
+          <a id="router" fuiMenuItem [routerLink]="path()" [disabled]="disabled()">Router</a>
+        </fui-menu-list>
+      `,
+    })
+    class LinkHost {
+      readonly url = signal<string | undefined>('#a');
+      readonly path = signal('/a');
+      readonly disabled = signal(false);
+    }
+    TestBed.configureTestingModule({ providers: [provideRouter([])] });
+    const fixture = TestBed.createComponent(LinkHost);
+    const { url, path, disabled } = fixture.componentInstance;
+    document.body.appendChild(fixture.nativeElement);
+    const hrefs = async () => {
+      await fixture.whenStable();
+      return ['input', 'attribute', 'router'].map((id) => byId(id).getAttribute('href'));
+    };
+    expect(await hrefs()).toEqual(['#a', '#a', '/a']);
+    url.set('javascript:alert(1)');
+    const unsafe = 'unsafe:javascript:alert(1)';
+    expect(await hrefs()).toEqual([unsafe, unsafe, '/a']);
+
+    disabled.set(true);
+    expect(await hrefs()).toEqual([null, null, null]);
+    url.set('#b');
+    path.set('/b');
+    expect(await hrefs()).toEqual([null, null, null]);
+    disabled.set(false);
+    expect(await hrefs()).toEqual(['#b', '#b', '/b']);
+
+    url.set(undefined);
+    expect(await hrefs()).toEqual([null, null, '/b']);
+  });
+
+  it('is named by the trigger when it is opened with [open]', async () => {
+    @Component({
+      selector: 'fui-ssr-root',
+      imports: [FuiMenu, FuiMenuTrigger, FuiMenuPopover, FuiMenuList],
+      template: `
+        <fui-menu [open]="first()">
+          <button class="generated" type="button" fuiMenuTrigger>First</button>
+          <ng-template fuiMenuPopover><fui-menu-list /></ng-template>
+        </fui-menu>
+        <fui-menu [openOnContext]="onContext()" [open]="second()">
+          <button type="button" [id]="'bound'" fuiMenuTrigger>Second</button>
+          <ng-template fuiMenuPopover><fui-menu-list /></ng-template>
+        </fui-menu>
+      `,
+    })
+    class OpenHost {
+      readonly first = signal(true);
+      readonly second = signal(false);
+      readonly onContext = signal(false);
+    }
+    const fixture = TestBed.createComponent(OpenHost);
+    const { first, second, onContext } = fixture.componentInstance;
+    document.body.appendChild(fixture.nativeElement);
+    const names = async () => {
+      await fixture.whenStable();
+      return surfaces().map((s) =>
+        s.querySelector('[role="menu"]')!.getAttribute('aria-labelledby'),
+      );
+    };
+    const generated = await names();
+    expect(byId(generated[0]!).className).toBe('generated');
+
+    first.set(false);
+    second.set(true);
+    expect(await names()).toEqual(['bound']);
+    expect(byId('bound').textContent).toBe('Second');
+
+    // The trigger of a context menu is the area that it belongs to, not its name.
+    second.set(false);
+    await names();
+    onContext.set(true);
+    second.set(true);
+    expect(await names()).toEqual([null]);
+
+    expect(await renderOnServer(OpenHost)).toContain('id="fui-menu-trigger-1"');
+  });
+
+  it('returns the focus of an independent dialog to the trigger after closing', async () => {
+    @Component({
+      imports: [
+        FuiDialog,
+        FuiDialogSurface,
+        FuiMenu,
+        FuiMenuItem,
+        FuiMenuList,
+        FuiMenuPopover,
+        FuiMenuTrigger,
+      ],
+      template: `
+        <fui-menu persistOnItemClick [(open)]="menu">
+          <button id="launch" type="button" fuiMenuTrigger>Menu</button>
+          <ng-template fuiMenuPopover>
+            <fui-menu-list>
+              <fui-menu-item id="item" (click)="dialog.set(true)">Edit</fui-menu-item>
+            </fui-menu-list>
+          </ng-template>
+        </fui-menu>
+        <fui-dialog [(open)]="dialog">
+          <ng-template fuiDialogSurface aria-label="Edit">Text</ng-template>
+        </fui-dialog>
+      `,
+    })
+    class DialogHost {
+      readonly menu = signal(true);
+      readonly dialog = signal(false);
+    }
+    const fixture = TestBed.createComponent(DialogHost);
+    const { menu, dialog } = fixture.componentInstance;
+    document.body.appendChild(fixture.nativeElement);
+    await fixture.whenStable();
+    expect(document.activeElement).toBe(byId('item'));
+    byId('item').click();
+    await fixture.whenStable();
+    menu.set(false);
+    await fixture.whenStable();
+    expect(document.activeElement!.className).toContain('fui-dialog-surface');
+    dialog.set(false);
+    await fixture.whenStable();
+    expect(document.activeElement).toBe(byId('launch'));
+  });
+
   it('a list on its own is one tab stop with its own checked values', async () => {
     @Component({
       imports: [FuiMenuItem, FuiMenuItemCheckbox, FuiMenuList],

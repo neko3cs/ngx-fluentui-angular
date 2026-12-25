@@ -205,6 +205,8 @@ export class FuiTooltip {
       positionStrategy: strategy,
       scrollStrategy: createRepositionScrollStrategy(this.injector),
     });
+    // Register the pane for CDK outside-click hit testing in parent overlays.
+    this.overlayRef.outsidePointerEvents().subscribe();
     const injector = Injector.create({
       parent: this.injector,
       providers: [{ provide: FUI_TOOLTIP, useValue: this }],

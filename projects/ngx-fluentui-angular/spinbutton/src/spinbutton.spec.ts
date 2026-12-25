@@ -211,6 +211,15 @@ describe('FuiSpinButton', () => {
     expect(model().qty).toBe(1);
     expect(input.hasAttribute('aria-invalid')).toBe(false);
 
+    input.value = '4';
+    input.dispatchEvent(new Event('input'));
+    f().reset();
+    await fixture.whenStable();
+    expect(input.value).toBe('1');
+    input.dispatchEvent(new Event('blur'));
+    await fixture.whenStable();
+    expect([model().qty, f.qty().dirty()]).toEqual([1, false]);
+
     model.update((m) => ({ ...m, mode: 'readonly' }));
     await fixture.whenStable();
     press(input, 'ArrowUp');
