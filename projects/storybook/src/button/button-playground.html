@@ -1,0 +1,30 @@
+<button
+  fuiButton
+  type="button"
+  [appearance]="appearance()"
+  [size]="size()"
+  [shape]="shape()"
+  [iconPosition]="iconPosition()"
+  [iconOnly]="content() === 'icon only'"
+  [disabled]="disabled()"
+  [disabledFocusable]="disabledFocusable()"
+  [attr.aria-label]="content() === 'icon only' ? label() : null"
+>
+  <ng-container ngProjectAs="[fuiButtonIcon]">
+    @if (content() !== 'text') {
+      <svg
+        fuiButtonIcon
+        viewBox="0 0 20 20"
+        width="1em"
+        height="1em"
+        fill="currentColor"
+        aria-hidden="true"
+      >
+        <path d="M9 3h2v6h6v2h-6v6H9v-6H3V9h6z" />
+      </svg>
+    }
+  </ng-container>
+  @if (content() !== 'icon only') {
+    {{ label() }}
+  }
+</button>

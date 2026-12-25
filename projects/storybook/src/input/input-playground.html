@@ -1,0 +1,21 @@
+<fui-input
+  aria-label="Input"
+  [placeholder]="placeholder()"
+  [appearance]="appearance()"
+  [size]="size()"
+  [type]="type()"
+  [disabled]="disabled()"
+  [readonly]="readonly()"
+  [invalid]="invalid()"
+>
+  <ng-container ngProjectAs="[fuiInputContentBefore]">
+    @if (contentBefore()) {
+      <span fuiInputContentBefore>{{ contentBefore() }}</span>
+    }
+  </ng-container>
+  <ng-container ngProjectAs="[fuiInputContentAfter]">
+    @if (contentAfter()) {
+      <span fuiInputContentAfter>{{ contentAfter() }}</span>
+    }
+  </ng-container>
+</fui-input>

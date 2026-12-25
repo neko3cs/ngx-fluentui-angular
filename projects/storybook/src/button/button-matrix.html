@@ -1,0 +1,43 @@
+<table class="sb-matrix">
+  <thead>
+    <tr>
+      <td></td>
+      @for (size of sizes; track size) {
+        <th scope="col">{{ size }}</th>
+      }
+    </tr>
+  </thead>
+  <tbody>
+    @for (appearance of appearances; track appearance) {
+      @for (state of states; track state.name) {
+        <tr>
+          <th scope="row">{{ appearance }} / {{ state.name }}</th>
+          @for (size of sizes; track size) {
+            <td>
+              <button
+                fuiButton
+                type="button"
+                [appearance]="appearance"
+                [size]="size"
+                [disabled]="state.disabled"
+                [disabledFocusable]="state.disabledFocusable"
+              >
+                <svg
+                  fuiButtonIcon
+                  viewBox="0 0 20 20"
+                  width="1em"
+                  height="1em"
+                  fill="currentColor"
+                  aria-hidden="true"
+                >
+                  <path d="M9 3h2v6h6v2h-6v6H9v-6H3V9h6z" />
+                </svg>
+                Button
+              </button>
+            </td>
+          }
+        </tr>
+      }
+    }
+  </tbody>
+</table>

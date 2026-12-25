@@ -1,0 +1,21 @@
+import { ChangeDetectionStrategy, Component } from '@angular/core';
+import { FuiDropdown, FuiOption } from '@neko3cs/ngx-fluentui-angular/dropdown';
+import {
+  DROPDOWN_APPEARANCES,
+  DROPDOWN_OPTIONS,
+  DROPDOWN_SIZES,
+  DROPDOWN_STATES,
+} from './dropdown-options';
+
+@Component({
+  selector: 'sb-dropdown-matrix',
+  imports: [FuiDropdown, FuiOption],
+  changeDetection: ChangeDetectionStrategy.OnPush,
+  templateUrl: './dropdown-matrix.html',
+})
+export class DropdownMatrix {
+  protected readonly appearances = DROPDOWN_APPEARANCES;
+  protected readonly sizes = DROPDOWN_SIZES;
+  protected readonly states = DROPDOWN_STATES;
+  protected readonly options = DROPDOWN_OPTIONS;
+}

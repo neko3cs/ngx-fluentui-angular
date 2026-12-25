@@ -1,0 +1,14 @@
+<fui-dropdown
+  aria-label="Dropdown"
+  [placeholder]="placeholder()"
+  [appearance]="appearance()"
+  [size]="size()"
+  [multiselect]="multiselect()"
+  [disabled]="disabled()"
+  [invalid]="invalid()"
+  [(value)]="value"
+>
+  @for (option of options; track option.value) {
+    <fui-option [value]="option.value" [disabled]="option.disabled">{{ option.text }}</fui-option>
+  }
+</fui-dropdown>

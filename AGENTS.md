@@ -7,10 +7,11 @@ Run `npm run build:lib` before `npm run typecheck`, `npm run test:demo`, or `npm
 - `npm run build:lib` — Build `@neko3cs/ngx-fluentui-angular` and all secondary entry points.
 - `npm run build:demo` — Build `projects/demo` including SSR / Prerendering.
 - `npm test` — Run Vitest unit tests (`test:lib`, `test:schematics` and `test:demo`, non-watch). `test:schematics` runs against `dist/`, so rerun `npm run build:lib` after editing `schematics/`.
-- `npm run typecheck` — Run `tsc --noEmit` across library and demo configs.
+- `npm run typecheck` — Run `tsc --noEmit` across library and demo configs, and `ngc --noEmit` for Storybook.
 - `npm run format` / `npm run format:check` — Format or check project files, workspace JSON and workflow YAML with Oxfmt. Keep the `angular-html` association for templates such as `button.html`.
 - `npm run lint` — Run Oxlint on TypeScript under `projects/`. Warnings fail CI. CSS and HTML are formatted only.
 - `npm start` — Start the `demo` dev server (`ng serve demo`).
+- `npm run storybook` / `npm run build:storybook` — Compare the React v9 and Angular versions side by side (`projects/storybook`, see `docs/tests.md`). Uses library sources, so `build:lib` is not needed.
 
 ## Key References
 

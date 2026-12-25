@@ -1,0 +1,54 @@
+/* The frame itself is not themed, so that both surfaces are compared on the same background. */
+.sb-comparison {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  min-height: 100vh;
+}
+
+.sb-comparison__pane {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.sb-comparison__pane + .sb-comparison__pane {
+  border-inline-start: 1px solid #888;
+}
+
+.sb-comparison__title {
+  margin: 0;
+  padding: 8px 16px;
+  background: #333;
+  color: #fff;
+  font:
+    600 14px / 20px system-ui,
+    sans-serif;
+}
+
+.sb-comparison__host {
+  display: grid;
+  flex: 1;
+}
+
+.sb-comparison__host > * {
+  min-width: 0;
+}
+
+.sb-comparison__content {
+  padding: 16px;
+  overflow-x: auto;
+}
+
+/* Layout shared by the React and Angular markup of the stories. */
+.sb-matrix {
+  border-collapse: collapse;
+}
+
+.sb-matrix th,
+.sb-matrix td {
+  padding: 6px 8px;
+  font-size: 12px;
+  font-weight: 400;
+  text-align: start;
+  vertical-align: middle;
+}
