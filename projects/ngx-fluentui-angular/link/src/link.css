@@ -1,0 +1,68 @@
+/* Fluent 2 Link styles based on @fluentui/react-components v9 & @fluentui/tokens */
+
+.fui-link {
+  box-sizing: border-box;
+  display: inline;
+  margin: 0;
+  padding: 0;
+  border: none;
+  background-color: transparent;
+  color: var(--colorBrandForegroundLink);
+  font-family: var(--fontFamilyBase);
+  font-size: var(--fontSizeBase300);
+  font-weight: var(--fontWeightRegular);
+  text-align: start;
+  text-decoration-line: none;
+  text-decoration-thickness: var(--strokeWidthThin);
+  user-select: text;
+  cursor: pointer;
+}
+
+a.fui-link {
+  font-size: inherit;
+}
+
+.fui-link--subtle {
+  color: var(--colorNeutralForeground2Link);
+}
+
+.fui-link--inline {
+  text-decoration-line: underline;
+}
+
+.fui-link:hover {
+  color: var(--colorBrandForegroundLinkHover);
+  text-decoration-line: underline;
+}
+
+.fui-link:active {
+  color: var(--colorBrandForegroundLinkPressed);
+}
+
+.fui-link--subtle:hover {
+  color: var(--colorNeutralForeground2LinkHover);
+}
+
+.fui-link--subtle:active {
+  color: var(--colorNeutralForeground2LinkPressed);
+}
+
+.fui-link.fui-link--disabled,
+.fui-link.fui-link--disabled:is(:hover, :active) {
+  color: var(--colorNeutralForegroundDisabled);
+  text-decoration-line: none;
+  cursor: not-allowed;
+}
+
+.fui-link:focus-visible,
+.fui-link.fui-link--disabled:focus-visible {
+  outline: none;
+  text-decoration: underline double var(--colorStrokeFocus2);
+}
+
+@media (forced-colors: active) {
+  .fui-link.fui-link--disabled,
+  .fui-link.fui-link--disabled:is(:hover, :active) {
+    color: GrayText;
+  }
+}
