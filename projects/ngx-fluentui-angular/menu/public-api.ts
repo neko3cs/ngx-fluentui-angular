@@ -3,7 +3,13 @@
  */
 
 export type { FuiPositioning } from '@neko3cs/ngx-fluentui-angular/core';
-export { type FuiCheckedValues, FuiMenu, FuiMenuPopover, FuiMenuTrigger } from './src/menu';
+export {
+  type FuiCheckedValues,
+  FuiMenu,
+  FuiMenuPopover,
+  type FuiMenuSafeZone,
+  FuiMenuTrigger,
+} from './src/menu';
 export {
   FuiMenuDivider,
   FuiMenuGroup,
@@ -14,5 +20,7 @@ export {
   FuiMenuItemIcon,
   FuiMenuItemRadio,
   FuiMenuItemSecondaryContent,
+  FuiMenuItemSwitch,
   FuiMenuList,
+  FuiMenuSplitGroup,
 } from './src/menu-list';

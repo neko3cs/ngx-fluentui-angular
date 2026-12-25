@@ -1,0 +1,54 @@
+<!-- `inline` is only read once, so recreate the menu when it changes. -->
+@for (isInline of [inline()]; track isInline) {
+  <fui-menu
+    [inline]="isInline"
+    [openOnHover]="openOnHover()"
+    [persistOnItemClick]="persistOnItemClick()"
+    [hasIcons]="hasIcons()"
+    [hasCheckmarks]="hasCheckmarks()"
+  >
+    <button fuiButton type="button" fuiMenuTrigger>Open menu</button>
+    <ng-template fuiMenuPopover>
+      <fui-menu-list>
+        <fui-menu-item secondaryContent="Ctrl+N">New</fui-menu-item>
+        <fui-menu-split-group>
+          <fui-menu-item>Open</fui-menu-item>
+          <fui-menu [safeZone]="safeZone()"
+            ><fui-menu-item fuiMenuTrigger aria-label="Open with" /><ng-template fuiMenuPopover>
+              <fui-menu-list>
+                <fui-menu-item>Browser</fui-menu-item>
+                <fui-menu-item>Desktop app</fui-menu-item>
+                <fui-menu-item>Editor</fui-menu-item>
+                <fui-menu-item>Terminal</fui-menu-item>
+              </fui-menu-list>
+            </ng-template>
+          </fui-menu>
+        </fui-menu-split-group>
+        <fui-menu [safeZone]="safeZone()"
+          ><fui-menu-item fuiMenuTrigger>Share</fui-menu-item
+          ><ng-template fuiMenuPopover>
+            <fui-menu-list>
+              <fui-menu-item>Browser</fui-menu-item>
+              <fui-menu-item>Desktop app</fui-menu-item>
+              <fui-menu-item>Editor</fui-menu-item>
+              <fui-menu-item>Terminal</fui-menu-item>
+            </fui-menu-list>
+          </ng-template>
+        </fui-menu>
+        <fui-menu [safeZone]="safeZone()"
+          ><fui-menu-item fuiMenuTrigger>Export</fui-menu-item
+          ><ng-template fuiMenuPopover>
+            <fui-menu-list>
+              <fui-menu-item>Browser</fui-menu-item>
+              <fui-menu-item>Desktop app</fui-menu-item>
+              <fui-menu-item>Editor</fui-menu-item>
+              <fui-menu-item>Terminal</fui-menu-item>
+            </fui-menu-list>
+          </ng-template>
+        </fui-menu>
+        <fui-menu-item disabled>Disabled</fui-menu-item>
+        <fui-menu-item-switch name="network" value="wifi">Wi-Fi</fui-menu-item-switch>
+      </fui-menu-list>
+    </ng-template>
+  </fui-menu>
+}

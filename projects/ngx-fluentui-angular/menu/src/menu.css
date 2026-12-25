@@ -147,6 +147,120 @@ fui-menu {
   align-self: center;
 }
 
+/* Switch */
+
+.fui-menu-item__switch {
+  box-sizing: border-box;
+  flex-shrink: 0;
+  width: 40px;
+  height: 20px;
+  margin-inline-end: var(--spacingHorizontalXS);
+  border: var(--strokeWidthThin) solid var(--colorNeutralStrokeAccessible);
+  border-radius: var(--borderRadiusCircular);
+  color: var(--colorNeutralStrokeAccessible);
+  line-height: 0;
+  transition: var(--durationNormal) var(--curveEasyEase);
+  transition-property: background, border, color;
+}
+
+.fui-menu-item__switch:hover {
+  border-color: var(--colorNeutralStrokeAccessibleHover);
+  color: var(--colorNeutralStrokeAccessibleHover);
+}
+
+.fui-menu-item__switch:hover:active {
+  border-color: var(--colorNeutralStrokeAccessiblePressed);
+  color: var(--colorNeutralStrokeAccessiblePressed);
+}
+
+.fui-menu-item__switch--checked {
+  border-color: var(--colorTransparentStroke);
+  background-color: var(--colorCompoundBrandBackground);
+  color: var(--colorNeutralForegroundInverted);
+}
+
+.fui-menu-item__switch--checked:hover {
+  border-color: var(--colorTransparentStrokeInteractive);
+  background-color: var(--colorCompoundBrandBackgroundHover);
+  color: var(--colorNeutralForegroundInverted);
+}
+
+.fui-menu-item__switch--checked:hover:active {
+  border-color: var(--colorTransparentStrokeInteractive);
+  background-color: var(--colorCompoundBrandBackgroundPressed);
+  color: var(--colorNeutralForegroundInverted);
+}
+
+.fui-menu-item__thumb {
+  width: 18px;
+  height: 18px;
+  transition: transform var(--durationNormal) var(--curveEasyEase);
+}
+
+.fui-menu-item__switch--checked .fui-menu-item__thumb {
+  transform: translateX(20px);
+}
+
+.fui-menu-item__switch--checked .fui-menu-item__thumb:dir(rtl) {
+  transform: translateX(-20px);
+}
+
+.fui-menu-item--multiline .fui-menu-item__switch {
+  align-self: center;
+}
+
+/* Split group. The trigger is the second item, usually inside `<fui-menu>`. */
+
+.fui-menu-split-group {
+  display: flex;
+}
+
+.fui-menu-split-group > .fui-menu-item:first-child {
+  flex: 1;
+}
+
+.fui-menu-split-group > fui-menu > .fui-menu-item,
+.fui-menu-split-group > .fui-menu-item + .fui-menu-item {
+  padding-inline-start: 0;
+  border-start-start-radius: 0;
+  border-end-start-radius: 0;
+}
+
+.fui-menu-split-group > fui-menu > .fui-menu-item::before,
+.fui-menu-split-group > .fui-menu-item + .fui-menu-item::before {
+  content: '';
+  width: var(--strokeWidthThin);
+  height: 20px;
+  background-color: var(--colorNeutralStroke1);
+}
+
+.fui-menu-split-group:has(.fui-menu-item--multiline) > fui-menu > .fui-menu-item,
+.fui-menu-split-group:has(.fui-menu-item--multiline) > .fui-menu-item + .fui-menu-item {
+  align-self: center;
+}
+
+/* Without a text, only the submenu icon is left. */
+.fui-menu-split-group .fui-menu-item__content:has(> .fui-menu-item__text:empty:only-child) {
+  display: none;
+}
+
+/* Safe zone */
+
+.fui-menu-safe-zone {
+  display: contents;
+  pointer-events: none;
+}
+
+.fui-menu-safe-zone svg {
+  position: fixed;
+  pointer-events: none;
+}
+
+.fui-menu-safe-zone__area {
+  fill: transparent;
+  pointer-events: auto;
+}
+
 /* Disabled */
 
 .fui-menu-item.fui-menu-item--disabled.fui-menu-item--disabled,
@@ -160,6 +274,11 @@ fui-menu {
 @media (prefers-reduced-motion: reduce) {
   .fui-menu-popover {
     animation-duration: 0.01ms;
+  }
+
+  .fui-menu-item__switch,
+  .fui-menu-item__thumb {
+    transition-duration: 0.01ms;
   }
 }
 
@@ -178,6 +297,28 @@ fui-menu {
 
   .fui-menu-item:focus-visible {
     outline-color: Highlight;
+  }
+
+  .fui-menu-item .fui-menu-item__switch {
+    border-color: CanvasText;
+    background-color: Canvas;
+    color: CanvasText;
+    forced-color-adjust: none;
+  }
+
+  .fui-menu-item .fui-menu-item__switch--checked {
+    background-color: CanvasText;
+    color: Canvas;
+  }
+
+  .fui-menu-item--disabled .fui-menu-item__switch {
+    border-color: GrayText;
+    color: GrayText;
+  }
+
+  .fui-menu-item--disabled .fui-menu-item__switch--checked {
+    background-color: GrayText;
+    color: Canvas;
   }
 
   .fui-menu-item.fui-menu-item--disabled.fui-menu-item--disabled {

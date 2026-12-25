@@ -1,0 +1,95 @@
+<fui-menu-list class="sb-menu" [checkedValues]="checked">
+  <fui-menu-item secondaryContent="Ctrl+N"
+    ><svg
+      fuiMenuItemIcon
+      viewBox="0 0 20 20"
+      width="1em"
+      height="1em"
+      fill="currentColor"
+      aria-hidden="true"
+    >
+      <path d="M9 3h2v6h6v2h-6v6H9v-6H3V9h6z" /></svg
+    >Icon and shortcut</fui-menu-item
+  >
+  <fui-menu-item subText="Description">Sub text</fui-menu-item>
+  <fui-menu-item disabled>Disabled</fui-menu-item>
+  <fui-menu
+    ><fui-menu-item fuiMenuTrigger>Submenu</fui-menu-item
+    ><ng-template fuiMenuPopover>
+      <fui-menu-list>
+        <fui-menu-item>Browser</fui-menu-item>
+        <fui-menu-item>Desktop app</fui-menu-item>
+        <fui-menu-item>Editor</fui-menu-item>
+        <fui-menu-item>Terminal</fui-menu-item>
+      </fui-menu-list>
+    </ng-template>
+  </fui-menu>
+  <fui-menu-divider />
+  <fui-menu-group>
+    <fui-menu-group-header>Checkbox and radio</fui-menu-group-header>
+    <fui-menu-item-checkbox name="check" value="on">Checked</fui-menu-item-checkbox>
+    <fui-menu-item-radio name="radio" value="on">Selected</fui-menu-item-radio>
+  </fui-menu-group>
+  <fui-menu-group>
+    <fui-menu-group-header>Switch</fui-menu-group-header>
+    <fui-menu-item-switch name="switch" value="off">Off</fui-menu-item-switch>
+    <fui-menu-item-switch name="switch" value="on" secondaryContent="Home"
+      ><svg
+        fuiMenuItemIcon
+        viewBox="0 0 20 20"
+        width="1em"
+        height="1em"
+        fill="currentColor"
+        aria-hidden="true"
+      >
+        <path d="M9 3h2v6h6v2h-6v6H9v-6H3V9h6z" /></svg
+      >On</fui-menu-item-switch
+    >
+    <fui-menu-item-switch name="switch" value="sub" subText="Description"
+      >Sub text</fui-menu-item-switch
+    >
+    <fui-menu-item-switch name="switch" value="disabled" disabled>Disabled</fui-menu-item-switch>
+    <fui-menu-item-switch name="switch" value="disabled-on" disabled
+      >Disabled, on</fui-menu-item-switch
+    >
+  </fui-menu-group>
+  <fui-menu-group>
+    <fui-menu-group-header>Split group</fui-menu-group-header>
+    <fui-menu-split-group
+      ><fui-menu-item>Open</fui-menu-item
+      ><fui-menu
+        ><fui-menu-item fuiMenuTrigger aria-label="Open with" /><ng-template fuiMenuPopover>
+          <fui-menu-list>
+            <fui-menu-item>Browser</fui-menu-item>
+            <fui-menu-item>Desktop app</fui-menu-item>
+            <fui-menu-item>Editor</fui-menu-item>
+            <fui-menu-item>Terminal</fui-menu-item>
+          </fui-menu-list>
+        </ng-template>
+      </fui-menu>
+    </fui-menu-split-group>
+    <fui-menu-split-group
+      ><fui-menu-item subText="Description"
+        ><svg
+          fuiMenuItemIcon
+          viewBox="0 0 20 20"
+          width="1em"
+          height="1em"
+          fill="currentColor"
+          aria-hidden="true"
+        >
+          <path d="M9 3h2v6h6v2h-6v6H9v-6H3V9h6z" /></svg
+        >Sub text</fui-menu-item
+      ><fui-menu
+        ><fui-menu-item fuiMenuTrigger aria-label="Sub text with" /><ng-template fuiMenuPopover>
+          <fui-menu-list>
+            <fui-menu-item>Browser</fui-menu-item>
+            <fui-menu-item>Desktop app</fui-menu-item>
+            <fui-menu-item>Editor</fui-menu-item>
+            <fui-menu-item>Terminal</fui-menu-item>
+          </fui-menu-list>
+        </ng-template>
+      </fui-menu>
+    </fui-menu-split-group>
+  </fui-menu-group>
+</fui-menu-list>

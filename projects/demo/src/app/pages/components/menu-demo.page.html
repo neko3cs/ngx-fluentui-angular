@@ -161,6 +161,44 @@
       ><button fuiMenuButton type="button" iconOnly disabled></button
     ></fui-split-button>
   </div>
+  <h3>Switch items, split group, safeZone, inline</h3>
+  <div class="demo-row">
+    <fui-menu inline [(checkedValues)]="checked">
+      <button fuiMenuButton type="button" fuiMenuTrigger>Settings</button>
+      <ng-template fuiMenuPopover>
+        <fui-menu-list>
+          <fui-menu-item-switch name="network" value="wifi">Wi-Fi</fui-menu-item-switch>
+          <fui-menu-item-switch name="network" value="bluetooth" subText="Not connected"
+            >Bluetooth</fui-menu-item-switch
+          >
+          <fui-menu-item-switch name="network" value="vpn" disabled>VPN</fui-menu-item-switch>
+          <fui-menu-divider />
+          <fui-menu-split-group>
+            <fui-menu-item (click)="last.set('Open')">Open</fui-menu-item>
+            <fui-menu safeZone>
+              <fui-menu-item fuiMenuTrigger aria-label="Open with" />
+              <ng-template fuiMenuPopover>
+                <fui-menu-list>
+                  <fui-menu-item (click)="last.set('Browser')">Browser</fui-menu-item>
+                  <fui-menu-item (click)="last.set('Desktop app')">Desktop app</fui-menu-item>
+                  <fui-menu-item (click)="last.set('Editor')">Editor</fui-menu-item>
+                </fui-menu-list>
+              </ng-template>
+            </fui-menu>
+          </fui-menu-split-group>
+          <fui-menu safeZone>
+            <fui-menu-item fuiMenuTrigger>Share</fui-menu-item>
+            <ng-template fuiMenuPopover>
+              <fui-menu-list>
+                <fui-menu-item (click)="last.set('Mail')">Mail</fui-menu-item>
+                <fui-menu-item (click)="last.set('Chat')">Chat</fui-menu-item>
+              </fui-menu-list>
+            </ng-template>
+          </fui-menu>
+        </fui-menu-list>
+      </ng-template>
+    </fui-menu>
+  </div>
   <h3>Hover, context menu, subtree theme</h3>
   <div class="demo-row">
     <fui-menu openOnHover

@@ -1,3 +1,4 @@
+import { Directionality } from '@angular/cdk/bidi';
 import { isPlatformBrowser } from '@angular/common';
 import {
   type AfterViewChecked,
@@ -322,6 +323,15 @@ export class FuiMenuItemCheckbox extends FuiMenuItemBase {
   }
 }
 
+/** Checkbox item that looks like a switch. */
+@Component({
+  selector: 'fui-menu-item-switch',
+  changeDetection: ChangeDetectionStrategy.OnPush,
+  encapsulation: ViewEncapsulation.None,
+  templateUrl: './menu-item-switch.html',
+})
+export class FuiMenuItemSwitch extends FuiMenuItemCheckbox {}
+
 /** Item that replaces the checked values of `name` with `value`. */
 @Component({
   selector: 'fui-menu-item-radio',
@@ -374,6 +384,39 @@ export class FuiMenuGroup {
   protected readonly header = contentChild<FuiMenuGroupHeader>(
     forwardRef(() => FuiMenuGroupHeader),
   );
+}
+
+/**
+ * Row with a `<fui-menu-item>` for the main action and a submenu whose trigger has no text, but an
+ * `aria-label`. Arrow Right and Left move the focus between them.
+ */
+@Component({
+  selector: 'fui-menu-split-group',
+  changeDetection: ChangeDetectionStrategy.OnPush,
+  encapsulation: ViewEncapsulation.None,
+  templateUrl: './menu-list.html',
+  host: { class: 'fui-menu-split-group', role: 'group', '(keydown)': 'onKeyDown($event)' },
+})
+export class FuiMenuSplitGroup {
+  private readonly hostElement = inject<ElementRef<HTMLElement>>(ElementRef).nativeElement;
+  private readonly directionality = inject(Directionality);
+
+  protected onKeyDown(event: KeyboardEvent): void {
+    const isRtl = this.directionality.valueSignal() === 'rtl';
+    const step = { ArrowRight: isRtl ? -1 : 1, ArrowLeft: isRtl ? 1 : -1 }[event.key];
+    // The trigger has already handled the key that opens its submenu.
+    if (step === undefined || event.defaultPrevented) {
+      return;
+    }
+    const items = Array.from(this.hostElement.querySelectorAll<HTMLElement>(MENU_ITEM_SELECTOR));
+    const index = items.indexOf(event.target as HTMLElement);
+    const next = index === -1 ? undefined : items[index + step];
+    if (next) {
+      // Also keeps Arrow Left from closing the submenu that contains this group.
+      event.preventDefault();
+      next.focus();
+    }
+  }
 }
 
 /** Title of {@link FuiMenuGroup}. */

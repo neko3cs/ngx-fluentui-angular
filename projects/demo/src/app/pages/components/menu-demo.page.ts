@@ -19,8 +19,10 @@ import {
   FuiMenuItemCheckbox,
   FuiMenuItemIcon,
   FuiMenuItemRadio,
+  FuiMenuItemSwitch,
   FuiMenuList,
   FuiMenuPopover,
+  FuiMenuSplitGroup,
   FuiMenuTrigger,
 } from '@neko3cs/ngx-fluentui-angular/menu';
 import { FluentProvider, webDarkTheme } from '@neko3cs/ngx-fluentui-angular/theme';
@@ -46,8 +48,10 @@ import { FluentProvider, webDarkTheme } from '@neko3cs/ngx-fluentui-angular/them
     FuiMenuItemCheckbox,
     FuiMenuItemIcon,
     FuiMenuItemRadio,
+    FuiMenuItemSwitch,
     FuiMenuList,
     FuiMenuPopover,
+    FuiMenuSplitGroup,
     FuiMenuTrigger,
     FuiSplitButton,
   ],
