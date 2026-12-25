@@ -68,6 +68,12 @@ describe('FuiTabList', () => {
     expect(attributes('aria-selected')).toEqual(['false', 'false', 'true', 'false']);
     expect(attributes('tabindex')).toEqual(['-1', '-1', '0', '-1']);
 
+    tabs()[0].focus();
+    await fixture.whenStable();
+    expect(attributes('tabindex')).toEqual(['0', '-1', '-1', '-1']);
+    tabs()[0].blur();
+    await fixture.whenStable();
+    expect(attributes('tabindex')).toEqual(['-1', '-1', '0', '-1']);
     host.extra.set(['d', 'e']);
     host.value.set('e');
     await fixture.whenStable();

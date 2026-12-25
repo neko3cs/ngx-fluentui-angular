@@ -1,6 +1,7 @@
 import { FocusTrapFactory, InteractivityChecker } from '@angular/cdk/a11y';
 import {
   type OverlayRef,
+  OverlayKeyboardDispatcher,
   createBlockScrollStrategy,
   createGlobalPositionStrategy,
   createOverlayRef,
@@ -9,6 +10,7 @@ import { TemplatePortal } from '@angular/cdk/portal';
 import { DOCUMENT } from '@angular/common';
 import {
   DestroyRef,
+  Injectable,
   Directive,
   ElementRef,
   Injector,
@@ -42,6 +44,18 @@ const DETACH_DELAY_MS = 600;
 const TABBABLE_CANDIDATES =
   'a[href], area[href], button, input, select, textarea, summary, iframe, audio[controls], ' +
   'video[controls], [contenteditable], [tabindex]';
+
+@Injectable({ providedIn: 'root' })
+class ModalScrollLock {
+  private readonly strategy = createBlockScrollStrategy(inject(Injector));
+  private count = 0;
+  acquire() {
+    if (++this.count === 1) this.strategy.enable();
+    return () => {
+      if (--this.count === 0) this.strategy.disable();
+    };
+  }
+}
 
 /**
  * Overlay, focus, scroll and dismissal handling shared by `FuiDialog` and `FuiOverlayDrawer`.
@@ -80,7 +94,7 @@ export abstract class FuiModalBase {
 
   constructor() {
     const focusTraps = inject(FocusTrapFactory);
-    const scrollBlock = createBlockScrollStrategy(this.injector);
+    const scrollBlock = inject(ModalScrollLock);
 
     afterRenderEffect(() => {
       if (this.open()) {
@@ -92,8 +106,7 @@ export abstract class FuiModalBase {
 
     afterRenderEffect((onCleanup) => {
       if (this.open() && this.isModal()) {
-        scrollBlock.enable();
-        onCleanup(() => scrollBlock.disable());
+        onCleanup(scrollBlock.acquire());
       }
     });
 
@@ -112,7 +125,9 @@ export abstract class FuiModalBase {
         // Do not take the focus back when the user has moved it out of a non-modal dialog.
         const current = this.document.activeElement;
         if (!current || current === this.document.body || surface.contains(current)) {
-          restoreTarget?.focus({ preventScroll: true });
+          (restoreTarget?.isConnected ? restoreTarget : this.triggerElement)?.focus({
+            preventScroll: true,
+          });
         }
       });
     });
@@ -139,24 +154,32 @@ export abstract class FuiModalBase {
     }
   }
 
-  protected onKeyDown(event: KeyboardEvent): void {
-    if (event.key === 'Escape' && !event.defaultPrevented) {
+  private readonly keyboard = inject(OverlayKeyboardDispatcher);
+  private onKeyDown(event: KeyboardEvent): void {
+    if (event.key === 'Escape' && !event.isComposing && !event.defaultPrevented) {
       // Keep Escape from also closing an enclosing dialog, popover, etc.
       event.preventDefault();
-      event.stopPropagation();
+      event.stopImmediatePropagation();
       this.open.set(false);
     }
   }
 
   private attach(): void {
     clearTimeout(this.detachTimer);
-    this.overlayRef ??= createOverlayRef(this.injector, {
-      panelClass: 'fui-modal-pane',
-      positionStrategy: createGlobalPositionStrategy(this.injector),
-      width: '100%',
-      height: '100%',
-    });
-    if (!this.overlayRef.hasAttached()) {
+    if (!this.overlayRef) {
+      this.overlayRef = createOverlayRef(this.injector, {
+        panelClass: 'fui-modal-pane',
+        positionStrategy: createGlobalPositionStrategy(this.injector),
+        width: '100%',
+        height: '100%',
+      });
+      // Register the pane for CDK outside-click hit testing in parent overlays.
+      this.overlayRef.outsidePointerEvents().subscribe();
+      this.overlayRef.keydownEvents().subscribe((event) => this.onKeyDown(event));
+    }
+    if (this.overlayRef.hasAttached()) {
+      this.keyboard.add(this.overlayRef);
+    } else {
       this.overlayRef.attach(new TemplatePortal(this.modalTemplate(), this.viewContainer));
       bindFluentOverlayTheme(this.overlayRef, this.injector);
     }
@@ -165,6 +188,7 @@ export abstract class FuiModalBase {
   private scheduleDetach(): void {
     clearTimeout(this.detachTimer);
     if (this.overlayRef?.hasAttached()) {
+      this.keyboard.remove(this.overlayRef);
       this.detachTimer = setTimeout(() => this.overlayRef?.detach(), DETACH_DELAY_MS);
     }
   }

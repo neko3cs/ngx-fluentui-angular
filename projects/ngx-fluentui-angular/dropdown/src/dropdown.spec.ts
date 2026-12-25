@@ -50,6 +50,13 @@ describe('FuiDropdown', () => {
       readonly touches = signal(0);
     }
 
+    it('searches by prefix and commits on Tab', async () => {
+      const { btn, fixture } = await setup();
+      press(btn, 'b');
+      await fixture.whenStable();
+      expect(press(btn, 'Tab').defaultPrevented).toBe(false);
+      expect(fixture.componentInstance.selected()).toBe('b');
+    });
     async function setup() {
       const fixture = TestBed.createComponent(HostComponent);
       document.body.appendChild(fixture.nativeElement);

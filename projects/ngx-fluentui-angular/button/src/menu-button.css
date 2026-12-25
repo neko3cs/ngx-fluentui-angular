@@ -114,7 +114,13 @@
 }
 
 @media (forced-colors: active) {
-  .fui-menu-button[aria-expanded='true']:not(:hover, :active, .fui-button--disabled) {
+  .fui-button.fui-button.fui-menu-button[aria-expanded='true']:not(
+      :hover,
+      :active,
+      .fui-button--disabled
+    ) {
     border-color: Highlight;
+    background-color: Highlight;
+    color: HighlightText;
   }
 }

@@ -48,11 +48,11 @@ fui-inline-drawer {
 /* Positions */
 
 .fui-drawer--end,
-[dir='rtl'] .fui-drawer--start {
+.fui-drawer--start:dir(rtl) {
   --fui-drawer-offset: translateX(100%);
 }
 
-[dir='rtl'] .fui-drawer--end {
+.fui-drawer--end:dir(rtl) {
   --fui-drawer-offset: translateX(-100%);
 }
 

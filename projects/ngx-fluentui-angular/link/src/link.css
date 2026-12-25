@@ -26,6 +26,11 @@ a.fui-link {
   color: var(--colorNeutralForeground2Link);
 }
 
+:is(.fui-popover-surface--inverted, .fui-popover-surface--brand, .fui-toast--inverted)
+  .fui-link:not(.fui-link--disabled, [aria-disabled='true']) {
+  color: inherit;
+  text-decoration-line: underline;
+}
 .fui-link--inline {
   text-decoration-line: underline;
 }

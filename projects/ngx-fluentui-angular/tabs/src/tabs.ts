@@ -88,9 +88,14 @@ export class FuiTabList {
   readonly reserveSelectedTabSpace = input(true, { transform: booleanAttribute });
 
   /** Tab in the tab order: the selected one, else the first enabled one. @internal */
+  readonly focused = signal<FuiTab | null>(null);
   readonly tabStop = computed(() => {
     const enabled = this.tabs().filter((tab) => !tab.isDisabled());
-    return enabled.find((tab) => tab.selected()) ?? enabled[0];
+    return (
+      enabled.find((tab) => tab === this.focused()) ??
+      enabled.find((tab) => tab.selected()) ??
+      enabled[0]
+    );
   });
 
   constructor() {
@@ -100,7 +105,7 @@ export class FuiTabList {
         const tab = this.tabs().find((item) => item.selected()) ?? null;
         const previous = this.previousTab;
         this.previousTab = tab;
-        if (tab && previous && tab !== previous) {
+        if (tab && previous?.element.isConnected && tab !== previous) {
           untracked(() => tab.animateIndicatorFrom(previous, this.vertical()));
         }
       },
@@ -140,7 +145,8 @@ export class FuiTabList {
     '[attr.tabindex]': "list.tabStop() === this ? '0' : '-1'",
     '[disabled]': 'isDisabled()',
     '(click)': 'select()',
-    '(focus)': 'onFocus()',
+    '(focus)': 'list.focused.set(this);onFocus()',
+    '(blur)': 'list.focused.set(null)',
   },
 })
 export class FuiTab {

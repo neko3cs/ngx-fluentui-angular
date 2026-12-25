@@ -116,7 +116,7 @@ fui-menu {
   height: 1em;
 }
 
-[dir='rtl'] .fui-menu-item__submenu {
+.fui-menu-item__submenu:dir(rtl) {
   transform: scaleX(-1);
 }
 

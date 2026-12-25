@@ -104,6 +104,10 @@ export abstract class FuiListboxControlBase<T extends FuiListboxValue>
     });
 
     // Keep the highlighted option visible while navigating with the keyboard.
+    effect(() => {
+      if (this.isOpen() && !this.activeOption())
+        this.activeId.set(this.initialActiveOption()?.id ?? null);
+    });
     afterRenderEffect(() => {
       const id = this.activeId();
       if (this.isOpen() && id) {
@@ -172,6 +176,11 @@ export abstract class FuiListboxControlBase<T extends FuiListboxValue>
   }
 
   /** Moves the active option for navigation keys. Returns whether `key` was handled. */
+  protected commitOnTab(): void {
+    const active = this.activeOption();
+    if (active && !this.multiselect()) this.selectOption(active);
+    this.closePopup(false);
+  }
   protected navigate(key: string): boolean {
     const options = this.enabledOptions();
     switch (key) {

@@ -57,6 +57,8 @@ export class FuiDropdown<T extends FuiListboxValue = string>
   extends FuiListboxControlBase<T>
   implements FormValueControl<T>
 {
+  private search = '';
+  private lastKey = 0;
   private readonly trigger = viewChild.required<ElementRef<HTMLButtonElement>>('trigger');
 
   protected readonly showPlaceholder = computed(
@@ -92,6 +94,21 @@ export class FuiDropdown<T extends FuiListboxValue = string>
       return;
     }
 
+    if (event.isComposing) return;
+    if (event.key.length === 1 && event.key !== ' ') {
+      const now = Date.now();
+      const key = event.key.toLowerCase();
+      this.search = now - this.lastKey < 500 ? this.search + key : key;
+      this.lastKey = now;
+      const options = this.enabledOptions();
+      const match = options.find((o) => o.label().toLowerCase().startsWith(this.search));
+      if (match) {
+        event.preventDefault();
+        this.openPopup();
+        this.activateOption(match);
+      }
+      return;
+    }
     if (!this.isOpen()) {
       if (['ArrowDown', 'ArrowUp', 'Enter', ' '].includes(event.key)) {
         event.preventDefault();
@@ -100,6 +117,10 @@ export class FuiDropdown<T extends FuiListboxValue = string>
       return;
     }
 
+    if (event.key === 'Tab') {
+      this.commitOnTab();
+      return;
+    }
     if (event.key === 'Enter' || event.key === ' ') {
       const active = this.activeOption();
       if (active) {

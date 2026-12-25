@@ -14,7 +14,7 @@ import {
   model,
 } from '@angular/core';
 import { FuiModalBase, type FuiModalType } from '@neko3cs/ngx-fluentui-angular/dialog';
-import { FuiDrawerScroll } from './drawer-parts';
+import { DRAWER_TITLE_ID, FuiDrawerScroll } from './drawer-parts';
 
 /** Edge that a drawer is attached to, matching `@fluentui/react-components` v9. */
 export type FuiDrawerPosition = 'start' | 'end' | 'bottom';
@@ -49,7 +49,11 @@ export class FuiDrawerContent {
   encapsulation: ViewEncapsulation.None,
   styleUrls: ['../../dialog/src/modal.css', './drawer.css'],
   templateUrl: './overlay-drawer.html',
-  providers: [FuiDrawerScroll, { provide: FuiModalBase, useExisting: FuiOverlayDrawer }],
+  providers: [
+    FuiDrawerScroll,
+    { provide: DRAWER_TITLE_ID, useFactory: () => inject(FuiModalBase).titleId },
+    { provide: FuiModalBase, useExisting: FuiOverlayDrawer },
+  ],
 })
 export class FuiOverlayDrawer extends FuiModalBase {
   private readonly ownContent = contentChild(FuiDrawerContent);
@@ -67,7 +71,10 @@ export class FuiOverlayDrawer extends FuiModalBase {
   /** Connects content that is declared in {@link FuiDrawer} to this drawer. */
   protected readonly contentInjector = Injector.create({
     parent: inject(Injector),
-    providers: [{ provide: FuiModalBase, useValue: this }],
+    providers: [
+      { provide: DRAWER_TITLE_ID, useValue: this.titleId },
+      { provide: FuiModalBase, useValue: this },
+    ],
   });
 }
 
@@ -82,7 +89,7 @@ export class FuiOverlayDrawer extends FuiModalBase {
   encapsulation: ViewEncapsulation.None,
   styleUrl: './drawer.css',
   templateUrl: './inline-drawer.html',
-  providers: [FuiDrawerScroll],
+  providers: [FuiDrawerScroll, { provide: DRAWER_TITLE_ID, useValue: null }],
 })
 export class FuiInlineDrawer {
   private readonly ownContent = contentChild(FuiDrawerContent);
@@ -115,7 +122,7 @@ export class FuiInlineDrawer {
   changeDetection: ChangeDetectionStrategy.OnPush,
   encapsulation: ViewEncapsulation.None,
   templateUrl: './drawer.html',
-  providers: [FuiDrawerScroll],
+  providers: [FuiDrawerScroll, { provide: DRAWER_TITLE_ID, useValue: null }],
 })
 export class FuiDrawer {
   protected readonly content = contentChild(FuiDrawerContent);

@@ -6,7 +6,7 @@ import {
   createCloseScrollStrategy,
   createRepositionScrollStrategy,
 } from '@angular/cdk/overlay';
-import { DOCUMENT, NgTemplateOutlet } from '@angular/common';
+import { isPlatformBrowser, DOCUMENT, NgTemplateOutlet } from '@angular/common';
 import {
   ChangeDetectionStrategy,
   Component,
@@ -22,6 +22,7 @@ import {
   contentChild,
   forwardRef,
   inject,
+  PLATFORM_ID,
   input,
   model,
   numberAttribute,
@@ -78,6 +79,7 @@ export class FuiPopoverSurface {
   templateUrl: './popover.html',
 })
 export class FuiPopover {
+  protected readonly browser = isPlatformBrowser(inject(PLATFORM_ID));
   private readonly document = inject(DOCUMENT);
   private readonly hostElement = inject<ElementRef<HTMLElement>>(ElementRef).nativeElement;
   private readonly injector = inject(Injector);
@@ -142,6 +144,7 @@ export class FuiPopover {
       this.directionality.valueSignal() === 'rtl',
     ),
   );
+  private readonly connected = viewChild(CdkConnectedOverlay);
   protected readonly scrollStrategy = computed(() =>
     this.closeOnScroll() || this.openOnContext()
       ? createCloseScrollStrategy(this.injector)
@@ -152,6 +155,10 @@ export class FuiPopover {
     const focusTraps = inject(FocusTrapFactory);
     inject(DestroyRef).onDestroy(() => clearTimeout(this.leaveTimer));
 
+    afterRenderEffect(() => {
+      const strategy = this.scrollStrategy();
+      if (this.surface()) this.connected()?.overlayRef.updateScrollStrategy(strategy);
+    });
     afterRenderEffect((onCleanup) => {
       const surface = this.surface()?.nativeElement;
       if (!surface) {

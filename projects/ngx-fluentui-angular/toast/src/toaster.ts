@@ -240,12 +240,13 @@ export class FuiToaster {
   /** Moves toasts from the queue to the screen as far as `limit` allows. */
   private showQueued(): void {
     const priority = (toast: ToastEntry): number => toast.options().priority ?? 0;
+    const previous = this.visible().length;
     while (this.queue.length > 0 && this.visible().length < this.limit()) {
       const next = this.queue.reduce((a, b) => (priority(b) < priority(a) ? b : a));
       this.queue = this.queue.filter((toast) => toast !== next);
       this.visible.update((toasts) => [...toasts, next]);
     }
-    this.updateOverlay();
+    this.updateOverlay(this.visible().length > previous);
   }
 
   private dismissAll(toasts: readonly ToastEntry[]): void {
@@ -303,18 +304,45 @@ export class FuiToaster {
 
   // --- Overlay -------------------------------------------------------------------------------
 
-  private updateOverlay(): void {
+  private updateOverlay(added: boolean): void {
     clearTimeout(this.detachTimer);
     if (this.visible().length === 0) {
       this.detachTimer = setTimeout(() => this.overlayRef?.detach(), DETACH_DELAY_MS);
       return;
     }
-    this.overlayRef ??= createOverlayRef(this.injector, {
-      panelClass: 'fui-toaster',
-      positionStrategy: createGlobalPositionStrategy(this.injector),
-      width: '100%',
-      height: '100%',
-    });
+    if (!this.overlayRef) {
+      this.overlayRef = createOverlayRef(this.injector, {
+        panelClass: 'fui-toaster',
+        positionStrategy: createGlobalPositionStrategy(this.injector),
+        width: '100%',
+        height: '100%',
+      });
+      // Register the pane for CDK outside-click hit testing in parent overlays.
+      this.overlayRef.outsidePointerEvents().subscribe();
+    }
+    if (added && this.overlayRef.hasAttached()) {
+      const host = this.overlayRef.hostElement;
+      const parent = host.parentElement;
+      const focused = host.ownerDocument.activeElement;
+      if (this.overlayRef.getConfig().usePopover) {
+        // The top layer is ordered by showPopover(), independently of DOM order.
+        host.hidePopover();
+        host.showPopover();
+      } else if (parent && host.nextElementSibling) {
+        if (parent.moveBefore) {
+          parent.moveBefore(host, null);
+        } else {
+          parent.appendChild(host);
+        }
+      }
+      if (
+        focused instanceof HTMLElement &&
+        host.contains(focused) &&
+        host.ownerDocument.activeElement !== focused
+      ) {
+        focused.focus({ preventScroll: true });
+      }
+    }
     if (!this.overlayRef.hasAttached()) {
       this.overlayRef.attach(new TemplatePortal(this.template(), this.viewContainer));
       bindFluentOverlayTheme(this.overlayRef, this.injector);

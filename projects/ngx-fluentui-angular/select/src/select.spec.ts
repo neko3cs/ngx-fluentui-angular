@@ -100,6 +100,8 @@ describe('FuiSelect', () => {
   });
 
   it('renders on the server', async () => {
-    expect(await renderOnServer(HostComponent)).toContain('<option value="red">red</option>');
+    const html = await renderOnServer(HostComponent);
+    expect(html).toMatch(/<option value="green" selected[^>]*>/);
+    expect(html).toContain('<option value="red">red</option>');
   });
 });

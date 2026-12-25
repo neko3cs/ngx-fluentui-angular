@@ -17,7 +17,13 @@ import {
   signal,
 } from '@angular/core';
 import { FuiIdGenerator } from '@neko3cs/ngx-fluentui-angular/core';
-import { type FuiCheckedValues, FuiMenu, FuiMenuTrigger, MENU_ITEM_SELECTOR } from './menu';
+import {
+  type FuiCheckedValues,
+  FuiMenu,
+  FuiMenuTrigger,
+  MENU_LIST_OWNER,
+  MENU_ITEM_SELECTOR,
+} from './menu';
 
 const optionalBoolean = (value: unknown): boolean | undefined =>
   value === undefined ? undefined : booleanAttribute(value);
@@ -38,6 +44,7 @@ export class FuiMenuItemSecondaryContent {}
  */
 @Component({
   selector: 'fui-menu-list',
+  providers: [{ provide: MENU_LIST_OWNER, useFactory: () => inject(FuiMenu, { optional: true }) }],
   changeDetection: ChangeDetectionStrategy.OnPush,
   encapsulation: ViewEncapsulation.None,
   styleUrl: './menu.css',
@@ -194,10 +201,10 @@ export abstract class FuiMenuItemBase {
           event.stopImmediatePropagation();
         }
       };
-      this.element.addEventListener('click', blockWhenDisabled, true);
-      destroyRef.onDestroy(() =>
-        this.element.removeEventListener('click', blockWhenDisabled, true),
-      );
+      for (const type of ['click', 'auxclick']) {
+        this.element.addEventListener(type, blockWhenDisabled, true);
+        destroyRef.onDestroy(() => this.element.removeEventListener(type, blockWhenDisabled, true));
+      }
     }
   }
 
@@ -238,9 +245,10 @@ export abstract class FuiMenuItemBase {
   changeDetection: ChangeDetectionStrategy.OnPush,
   encapsulation: ViewEncapsulation.None,
   templateUrl: './menu-item.html',
-  host: { class: 'fui-menu-item', role: 'menuitem' },
+  host: { class: 'fui-menu-item', role: 'menuitem', '[attr.href]': 'disabled() ? null : href()' },
 })
 export class FuiMenuItem extends FuiMenuItemBase {
+  readonly href = input<string | null>(null);
   protected readonly checked = signal(false).asReadonly();
 }
 

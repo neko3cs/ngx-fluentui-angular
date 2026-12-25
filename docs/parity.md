@@ -21,7 +21,7 @@ npm に公開済みなのは `v0.1.1` 時点の `/theme`・`/button`（`FuiButto
 
 | React v9 パッケージ | 主要コンポーネント | エントリーポイント | クラス / セレクタ | ステータス | Signal Forms | 備考 |
 | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
-| `react-button` | `Button`, `CompoundButton`, `ToggleButton`, `MenuButton`, `SplitButton` | `/button` | `FuiButton` `[fuiButton]`<br>`FuiCompoundButton` `[fuiCompoundButton]`<br>`FuiToggleButton` `[fuiToggleButton]`<br>`FuiMenuButton` `button[fuiMenuButton]`<br>`FuiSplitButton` `fui-split-button` | Implemented | — | |
+| `react-button` | `Button`, `CompoundButton`, `ToggleButton`, `MenuButton`, `SplitButton` | `/button` | `FuiButton` `[fuiButton]`<br>`FuiCompoundButton` `[fuiCompoundButton]`<br>`FuiToggleButton` `[fuiToggleButton]`<br>`FuiMenuButton` `button[fuiMenuButton]`<br>`FuiSplitButton` `fui-split-button` | Implemented | — | SplitButton 全体の disabled は未対応。各ボタンに指定する |
 | `react-link` | `Link` | `/link` | `FuiLink` `[fuiLink]` | Implemented | — | |
 
 ## フォーム
@@ -33,12 +33,12 @@ npm に公開済みなのは `v0.1.1` 時点の `/theme`・`/button`（`FuiButto
 | `react-input` | `Input` | `/input` | `FuiInput` `fui-input` | Implemented | `FormValueControl<string>` | |
 | `react-textarea` | `Textarea` | `/textarea` | `FuiTextarea` `fui-textarea` | Implemented | `FormValueControl<string>` | 非推奨の `filled-*-shadow` は対象外 |
 | `react-checkbox` | `Checkbox` | `/checkbox` | `FuiCheckbox` `fui-checkbox` | Implemented | `FormCheckboxControl` | |
-| `react-switch` | `Switch` | `/switch` | `FuiSwitch` `fui-switch` | Implemented | `FormCheckboxControl` | |
+| `react-switch` | `Switch` | `/switch` | `FuiSwitch` `fui-switch` | Implemented | `FormCheckboxControl` | disabledFocusable は未対応 |
 | `react-radio` | `RadioGroup`, `Radio` | `/radio` | `FuiRadioGroup` `fui-radio-group`<br>`FuiRadio` `fui-radio` | Implemented | `FormValueControl<string>` | `Radio` の単独使用は不可 |
 | `react-slider` | `Slider` | `/slider` | `FuiSlider` `fui-slider` | Implemented | `FormValueControl<number>` | |
 | `react-spinbutton` | `SpinButton` | `/spinbutton` | `FuiSpinButton` `fui-spin-button` | Implemented | `FormValueControl<number \| null>` | |
 | `react-select` | `Select` | `/select` | `FuiSelect` `fui-select` | Implemented | `FormValueControl<string>` | |
-| `react-combobox` | `Dropdown`, `Combobox`, `Option`, `OptionGroup`, `Listbox` | `/dropdown`<br>`/combobox` | `FuiDropdown` `fui-dropdown`<br>`FuiCombobox` `fui-combobox`<br>`FuiOption` `fui-option`<br>`FuiOptionGroup` `fui-option-group` | Partial | `FormValueControl<string>`<br>（`multiselect` は `string[]`） | 単独の `Listbox`、`clearable`、`inlinePopup` は未対応 |
+| `react-combobox` | `Dropdown`, `Combobox`, `Option`, `OptionGroup`, `Listbox` | `/dropdown`<br>`/combobox` | `FuiDropdown` `fui-dropdown`<br>`FuiCombobox` `fui-combobox`<br>`FuiOption` `fui-option`<br>`FuiOptionGroup` `fui-option-group` | Partial | `FormValueControl<string>`<br>（`multiselect` は `string[]`） | 単独の `Listbox`、`clearable`、`inlinePopup` は未対応。単一選択では Tab で確定。Dropdown は文字キーで前方一致検索。Combobox の filter=true は前方一致（v9 の useComboboxFilter は部分一致） |
 | `react-search` | `SearchBox` | — | — | Planned (Phase 3) | — | |
 | `react-infolabel` | `InfoLabel` | — | — | Planned (Phase 3) | — | |
 | `react-rating` | `Rating`, `RatingDisplay` | — | — | Planned (Phase 3) | — | |
@@ -70,8 +70,8 @@ npm に公開済みなのは `v0.1.1` 時点の `/theme`・`/button`（`FuiButto
 | :--- | :--- | :--- | :--- | :--- | :--- |
 | `react-message-bar` | `MessageBar`, `MessageBarTitle`, `MessageBarBody`, `MessageBarActions`, `MessageBarGroup` | `/message-bar` | `FuiMessageBar` `fui-message-bar`<br>`FuiMessageBarTitle` `fui-message-bar-title`<br>`FuiMessageBarBody` `fui-message-bar-body`<br>`FuiMessageBarActions` `fui-message-bar-actions`<br>`FuiMessageBarGroup` `fui-message-bar-group` | Implemented | |
 | `react-toast` | `Toaster`, `Toast`, `ToastTitle`, `ToastBody`, `ToastFooter`, `ToastTrigger` | `/toast` | `FuiToastService`<br>`FuiToaster` `fui-toaster`<br>`FuiToast` `fui-toast`<br>`FuiToastTitle` `fui-toast-title`<br>`FuiToastBody` `fui-toast-body`<br>`FuiToastFooter` `fui-toast-footer`<br>`FuiToastTrigger` `[fuiToastTrigger]` | Partial | `useToastController` は `FuiToastService` に対応。`inline` 表示は未対応 |
-| `react-tooltip` | `Tooltip` | `/tooltip` | `FuiTooltip` `[fuiTooltip]` | Implemented | 入力名には `fuiTooltip` を付ける（例: `fuiTooltipRelationship`） |
-| `react-popover` | `Popover`, `PopoverTrigger`, `PopoverSurface` | `/popover` | `FuiPopover` `fui-popover`<br>`FuiPopoverTrigger` `[fuiPopoverTrigger]`<br>`FuiPopoverSurface` `ng-template[fuiPopoverSurface]` | Partial | `inline`、`coverTarget` は未対応 |
+| `react-tooltip` | `Tooltip` | `/tooltip` | `FuiTooltip` `[fuiTooltip]` | Implemented | 入力名には `fuiTooltip` を付ける（例: `fuiTooltipRelationship`）。visible による外部制御は未対応 |
+| `react-popover` | `Popover`, `PopoverTrigger`, `PopoverSurface` | `/popover` | `FuiPopover` `fui-popover`<br>`FuiPopoverTrigger` `[fuiPopoverTrigger]`<br>`FuiPopoverSurface` `ng-template[fuiPopoverSurface]` | Partial | `inline`、`coverTarget` は未対応。ホバーで開くときはフォーカスを移さない |
 | `react-dialog` | `Dialog`, `DialogTrigger`, `DialogSurface`, `DialogBody`, `DialogTitle`, `DialogContent`, `DialogActions` | `/dialog` | `FuiDialog` `fui-dialog`<br>`FuiDialogTrigger` `[fuiDialogTrigger]`<br>`FuiDialogSurface` `ng-template[fuiDialogSurface]`<br>`FuiDialogBody` `fui-dialog-body`<br>`FuiDialogTitle` `fui-dialog-title`<br>`FuiDialogContent` `fui-dialog-content`<br>`FuiDialogActions` `fui-dialog-actions` | Partial | `unmountOnClose={false}`、`onOpenChange` での閉じる操作の取り消しは未対応 |
 | `react-drawer` | `Drawer`, `OverlayDrawer`, `InlineDrawer`, `DrawerHeader`, `DrawerHeaderNavigation`, `DrawerHeaderTitle`, `DrawerBody`, `DrawerFooter` | `/drawer` | `FuiDrawer` `fui-drawer`<br>`FuiOverlayDrawer` `fui-overlay-drawer`<br>`FuiInlineDrawer` `fui-inline-drawer`<br>`FuiDrawerContent` `ng-template[fuiDrawerContent]`<br>`FuiDrawerHeader` `fui-drawer-header`<br>`FuiDrawerHeaderNavigation` `fui-drawer-header-navigation`<br>`FuiDrawerHeaderTitle` `fui-drawer-header-title`<br>`FuiDrawerBody` `fui-drawer-body`<br>`FuiDrawerFooter` `fui-drawer-footer` | Partial | Dialog と同じ差分。`mountNode` は未対応 |
 | `react-teaching-popover` | `TeachingPopover` | — | — | Planned (Phase 3) | |
@@ -82,7 +82,7 @@ npm に公開済みなのは `v0.1.1` 時点の `/theme`・`/button`（`FuiButto
 | :--- | :--- | :--- | :--- | :--- | :--- |
 | `react-breadcrumb` | `Breadcrumb`, `BreadcrumbItem`, `BreadcrumbButton`, `BreadcrumbDivider` | `/breadcrumb` | `FuiBreadcrumb` `fui-breadcrumb`<br>`FuiBreadcrumbItem` `li[fuiBreadcrumbItem]`<br>`FuiBreadcrumbButton` `[fuiBreadcrumbButton]`<br>`FuiBreadcrumbDivider` `li[fuiBreadcrumbDivider]` | Implemented | |
 | `react-tabs` | `TabList`, `Tab` | `/tabs` | `FuiTabList` `fui-tab-list`<br>`FuiTab` `button[fuiTab]` | Partial | `appearance` の `subtle-circular` / `filled-circular` は未対応 |
-| `react-menu` | `Menu`, `MenuTrigger`, `MenuPopover`, `MenuList`, `MenuItem`, `MenuItemCheckbox`, `MenuItemRadio`, `MenuItemLink`, `MenuDivider`, `MenuGroup`, `MenuGroupHeader` | `/menu` | `FuiMenu` `fui-menu`<br>`FuiMenuTrigger` `[fuiMenuTrigger]`<br>`FuiMenuPopover` `ng-template[fuiMenuPopover]`<br>`FuiMenuList` `fui-menu-list`<br>`FuiMenuItem` `fui-menu-item` / `a[fuiMenuItem]`<br>`FuiMenuItemCheckbox` `fui-menu-item-checkbox`<br>`FuiMenuItemRadio` `fui-menu-item-radio`<br>`FuiMenuDivider` `fui-menu-divider`<br>`FuiMenuGroup` `fui-menu-group`<br>`FuiMenuGroupHeader` `fui-menu-group-header` | Partial | `MenuItemSwitch`、`MenuSplitGroup`、`safeZone`、`inline` は未対応 |
+| `react-menu` | `Menu`, `MenuTrigger`, `MenuPopover`, `MenuList`, `MenuItem`, `MenuItemCheckbox`, `MenuItemRadio`, `MenuItemLink`, `MenuDivider`, `MenuGroup`, `MenuGroupHeader` | `/menu` | `FuiMenu` `fui-menu`<br>`FuiMenuTrigger` `[fuiMenuTrigger]`<br>`FuiMenuPopover` `ng-template[fuiMenuPopover]`<br>`FuiMenuList` `fui-menu-list`<br>`FuiMenuItem` `fui-menu-item` / `a[fuiMenuItem]`<br>`FuiMenuItemCheckbox` `fui-menu-item-checkbox`<br>`FuiMenuItemRadio` `fui-menu-item-radio`<br>`FuiMenuDivider` `fui-menu-divider`<br>`FuiMenuGroup` `fui-menu-group`<br>`FuiMenuGroupHeader` `fui-menu-group-header` | Partial | `MenuItemSwitch`、`MenuSplitGroup`、`safeZone`、`inline` は未対応。ホバーで開いたサブメニューにはフォーカスを移さない |
 
 ## アプリシェル・データ
 
@@ -117,3 +117,10 @@ UI パッケージ 48 種には数えません。
 | `react-motion` | Out of Scope（CSS アニメーションで代替） |
 | `react-utilities`, `react-shared-contexts` | Out of Scope（React 固有） |
 | `react-alert`, `react-infobutton`, `react-virtualizer` | Out of Scope（安定版ではない） |
+
+## v0.2.0 公開時の互換性に関する注意
+
+- 単一選択は `string`、複数選択は `readonly string[]` を渡す。`strictTemplates` でも `multiselect` と値の型の組み合わせは検査されない。
+- v0.1.1 と比べ、`viewChild(FuiDropdown)` から取得する `value()` の型は `string | readonly string[]` に広がる。文字列として使う前に `typeof value === 'string'` で絞り込む。
+- リストの CSS クラスは `fui-dropdown__listbox` から `fui-listbox` に変更。独自スタイルやテストのセレクターを更新する。
+- `FuiActionElement`、`FuiModalBase`、`FuiListboxControlBase` などの `@internal` はエントリーポイント間の参照のためエクスポートを維持する。互換性を保証する公開 API には含めない。

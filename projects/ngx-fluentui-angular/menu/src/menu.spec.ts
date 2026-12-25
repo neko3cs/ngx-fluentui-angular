@@ -315,7 +315,11 @@ describe('FuiMenu', () => {
     expect(event.defaultPrevented).toBe(true);
     expect(surfaces().length).toBe(1);
 
-    host.open.set(false);
+    trigger.dispatchEvent(new MouseEvent('auxclick', { button: 2, bubbles: true }));
+    await fixture.whenStable();
+    expect(host.open()).toBe(true);
+    await click('before');
+    expect(host.open()).toBe(false);
     host.openOnContext.set(false);
     host.openOnHover.set(true);
     await fixture.whenStable();
@@ -338,6 +342,46 @@ describe('FuiMenu', () => {
     expect(pane.getAttribute('dir')).toBe('rtl');
   });
 
+  it('keeps a normal menu independent inside a context trigger and blocks disabled links', async () => {
+    @Component({
+      imports: [FuiMenu, FuiMenuTrigger, FuiMenuPopover, FuiMenuList, FuiMenuItem],
+      template: `
+        <fui-menu openOnContext>
+          <div fuiMenuTrigger>
+            <fui-menu>
+              <button id="inner" fuiMenuTrigger>Inner</button>
+              <ng-template fuiMenuPopover>
+                <fui-menu-list>
+                  <a fuiMenuItem id="disabledLink" href="#target" [disabled]="disabled()">Link</a>
+                </fui-menu-list>
+              </ng-template>
+            </fui-menu>
+          </div>
+        </fui-menu>
+      `,
+    })
+    class NestedMenu {
+      readonly disabled = signal(true);
+    }
+    const fixture = TestBed.createComponent(NestedMenu);
+    document.body.appendChild(fixture.nativeElement);
+    await fixture.whenStable();
+    press(byId('inner'), 'ArrowDown');
+    await fixture.whenStable();
+    const link = byId('disabledLink');
+    expect(link.hasAttribute('href')).toBe(false);
+    expect(
+      link.dispatchEvent(
+        new MouseEvent('auxclick', { button: 1, bubbles: true, cancelable: true }),
+      ),
+    ).toBe(false);
+    fixture.componentInstance.disabled.set(false);
+    await fixture.whenStable();
+    expect(link.getAttribute('href')).toBe('#target');
+    link.click();
+    await fixture.whenStable();
+    expect(surfaces()).toHaveLength(0);
+  });
   it('a list on its own is one tab stop with its own checked values', async () => {
     @Component({
       imports: [FuiMenuItem, FuiMenuItemCheckbox, FuiMenuList],

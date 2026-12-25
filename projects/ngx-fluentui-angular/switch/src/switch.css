@@ -200,6 +200,12 @@
     color: GrayText;
   }
 
+  .fui-switch--checked.fui-switch--disabled
+    .fui-switch__root.fui-switch__root
+    .fui-switch__indicator {
+    background-color: GrayText;
+    color: Canvas;
+  }
   .fui-switch--disabled {
     color: GrayText;
   }

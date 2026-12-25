@@ -98,8 +98,15 @@ describe('FuiTooltip', () => {
     expect(texts()).toEqual([]);
   });
 
+  it('ignores programmatic focus', async () => {
+    const { wait, button } = await setup();
+    button('first').focus();
+    wait(500);
+    expect(texts()).toEqual([]);
+  });
   it('shows on focus, and immediately replaces another visible tooltip', async () => {
     const { wait, button, pointer } = await setup();
+    press(button('first'), 'Tab');
     button('first').focus();
     wait(250);
     expect(texts()).toEqual(['First']);
@@ -110,6 +117,7 @@ describe('FuiTooltip', () => {
 
     pointer(button('second'), 'leave');
     wait(250);
+    press(button('second'), 'Tab');
     button('second').focus();
     wait(250);
     button('second').blur();
@@ -119,6 +127,7 @@ describe('FuiTooltip', () => {
   it('hides with Escape without reaching other handlers', async () => {
     const { wait, button } = await setup();
     const keydown = vi.fn();
+    press(button('first'), 'Tab');
     document.body.addEventListener('keydown', keydown);
     button('first').focus();
     wait(250);
@@ -155,6 +164,7 @@ describe('FuiTooltip', () => {
     const { wait, button } = await setup();
     const rich = button('rich');
     expect(rich.getAttribute('aria-describedby')).toBe('help');
+    press(rich, 'Tab');
     rich.focus();
     wait(250);
     expect(surfaces()[0].querySelector('b')!.textContent).toBe('Rich');
@@ -166,12 +176,14 @@ describe('FuiTooltip', () => {
 
   it('hides when the text is removed or the trigger is destroyed', async () => {
     const { fixture, host, wait, button } = await setup();
+    press(button('first'), 'Tab');
     button('first').focus();
     wait(250);
     host.text.set('');
     fixture.detectChanges();
     expect(texts()).toEqual([]);
 
+    press(button('second'), 'Tab');
     button('second').focus();
     wait(250);
     expect(texts()).toEqual(['Second']);
@@ -181,6 +193,7 @@ describe('FuiTooltip', () => {
 
   it('propagates the subtree theme and dir', async () => {
     const { fixture, wait, button } = await setup();
+    press(button('first'), 'Tab');
     button('first').focus();
     wait(250);
     const pane = surfaces()[0].closest('.cdk-overlay-pane')!;

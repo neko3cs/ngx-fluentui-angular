@@ -9,7 +9,7 @@ import {
   inject,
   input,
   output,
-  signal,
+  linkedSignal,
   viewChild,
 } from '@angular/core';
 import type { FormValueControl } from '@angular/forms/signals';
@@ -72,7 +72,14 @@ export class FuiCombobox<T extends FuiListboxValue = string>
   private readonly nativeInput = viewChild.required<ElementRef<HTMLInputElement>>('nativeInput');
 
   /** Text being typed, or `null` when the input shows the selection. */
-  private readonly query = signal<string | null>(null);
+  private readonly query = linkedSignal<string | null>(() => {
+    this.value();
+    return null;
+  });
+  reset(): void {
+    this.query.set(null);
+    this.isNavigating = false;
+  }
   /** Whether the last key navigated the options, in which case Space selects instead of typing. */
   private isNavigating = false;
 
@@ -102,7 +109,7 @@ export class FuiCombobox<T extends FuiListboxValue = string>
     if (this.multiselect()) {
       return '';
     }
-    return this.selectedText() || (this.freeform() ? String(this.value()) : '');
+    return this.selectedText() || (this.freeform() ? String(this.value() ?? '') : '');
   });
 
   protected readonly isEmpty = computed(
@@ -137,9 +144,6 @@ export class FuiCombobox<T extends FuiListboxValue = string>
   protected onInput(event: Event): void {
     const query = (event.target as HTMLInputElement).value;
     this.isNavigating = false;
-    this.query.set(query);
-    this.queryChange.emit(query);
-
     if (!this.multiselect()) {
       if (this.freeform()) {
         this.setValue(this.findByLabel(query)?.value() ?? query);
@@ -147,6 +151,9 @@ export class FuiCombobox<T extends FuiListboxValue = string>
         this.setValue('');
       }
     }
+    // Write the draft after updating the model so only external changes clear it.
+    this.query.set(query);
+    this.queryChange.emit(query);
     if (this.isOpen()) {
       this.activeId.set(this.initialActiveOption()?.id ?? null);
     } else {
@@ -202,6 +209,10 @@ export class FuiCombobox<T extends FuiListboxValue = string>
     }
 
     const isSelectingWithSpace = event.key === ' ' && this.isNavigating && !this.freeform();
+    if (event.key === 'Tab') {
+      this.commitOnTab();
+      return;
+    }
     if (event.key === 'Enter' || isSelectingWithSpace) {
       const active = this.activeOption();
       if (active) {

@@ -23,7 +23,6 @@
       [attr.aria-label]="content()?.ariaLabel() ?? null"
       [attr.aria-labelledby]="labelledBy()"
       [attr.aria-describedby]="content()?.ariaDescribedBy() ?? null"
-      (keydown)="onKeyDown($event)"
     >
       <ng-container [ngTemplateOutlet]="content()?.template ?? null" />
     </div>

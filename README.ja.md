@@ -194,7 +194,7 @@ export class ThemedOverlay {
 
 ## Signal Forms 連携例
 
-`<fui-input>` / `<fui-dropdown>` / `<fui-checkbox>` は `@angular/forms/signals` の `[formField]` で直接バインドでき、`<fui-field>` でラベル・必須表示・検証メッセージを表示できます。
+`<fui-input>` / `<fui-textarea>` / `<fui-select>` / `<fui-dropdown>` / `<fui-combobox>` / `<fui-radio-group>` / `<fui-slider>` / `<fui-spin-button>` / `<fui-switch>` / `<fui-checkbox>` は `@angular/forms/signals` の `[formField]` で直接バインドでき、`<fui-field>` でラベル・必須表示・検証メッセージを表示できます。
 
 ```ts
 import { ChangeDetectionStrategy, Component, signal } from '@angular/core';

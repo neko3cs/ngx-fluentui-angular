@@ -5,12 +5,13 @@ import {
   Directive,
   ElementRef,
   Injectable,
+  InjectionToken,
   ViewEncapsulation,
   afterNextRender,
   inject,
   signal,
 } from '@angular/core';
-import { FuiModalBase } from '@neko3cs/ngx-fluentui-angular/dialog';
+export const DRAWER_TITLE_ID = new InjectionToken<string>('Drawer title ID');
 
 /** Shares the scroll state of the body with the header and footer. @internal */
 @Injectable()
@@ -58,7 +59,7 @@ export class FuiDrawerHeaderAction {}
   host: { class: 'fui-drawer-header-title' },
 })
 export class FuiDrawerHeaderTitle {
-  protected readonly titleId = inject(FuiModalBase, { optional: true })?.titleId ?? null;
+  protected readonly titleId = inject(DRAWER_TITLE_ID, { optional: true });
 }
 
 /** Scrollable content of a drawer. */

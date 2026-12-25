@@ -1,3 +1,15 @@
+import {
+  FuiMenu,
+  FuiMenuTrigger,
+  FuiMenuPopover,
+  FuiMenuList,
+  FuiMenuItem,
+} from '@neko3cs/ngx-fluentui-angular/menu';
+import {
+  FuiPopover,
+  FuiPopoverTrigger,
+  FuiPopoverSurface,
+} from '@neko3cs/ngx-fluentui-angular/popover';
 import { InteractivityChecker } from '@angular/cdk/a11y';
 import { Component, signal } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
@@ -90,6 +102,114 @@ describe('FuiDialog', () => {
     document.querySelectorAll('.cdk-overlay-container').forEach((el) => el.remove());
   });
 
+  it('handles Escape on body but leaves IME cancellation alone', async () => {
+    const { fixture, host, click } = await setup();
+    await click('trigger');
+    document.body.dispatchEvent(
+      new KeyboardEvent('keydown', { key: 'Escape', isComposing: true, bubbles: true }),
+    );
+    expect(host.open()).toBe(true);
+    press(document.body, 'Escape');
+    await fixture.whenStable();
+    expect(host.open()).toBe(false);
+  });
+  @Component({
+    imports: [
+      FuiMenu,
+      FuiMenuTrigger,
+      FuiMenuPopover,
+      FuiMenuList,
+      FuiMenuItem,
+      FuiDialog,
+      FuiDialogSurface,
+      FuiDialogTrigger,
+      FuiPopover,
+      FuiPopoverTrigger,
+      FuiPopoverSurface,
+    ],
+    template: `
+      <fui-dialog [(open)]="before">
+        <ng-template fuiDialogSurface aria-label="before">
+          <button fuiDialogTrigger>Close</button>
+        </ng-template>
+      </fui-dialog>
+      <fui-dialog>
+        <fui-menu>
+          <button fuiMenuTrigger id="launch">Menu</button>
+          <ng-template fuiMenuPopover>
+            <fui-menu-list>
+              <fui-menu-item id="before" (click)="before.set(true)">Before</fui-menu-item>
+              <fui-menu-item id="after" (click)="after.set(true)">After</fui-menu-item>
+              <fui-menu-item id="direct" fuiDialogTrigger>Direct</fui-menu-item>
+              <fui-dialog>
+                <fui-menu-item id="persistent" persistOnClick fuiDialogTrigger
+                  >Persistent</fui-menu-item
+                >
+                <ng-template fuiDialogSurface aria-label="menu">
+                  <input />
+                </ng-template>
+              </fui-dialog>
+            </fui-menu-list>
+          </ng-template>
+        </fui-menu>
+        <ng-template fuiDialogSurface aria-label="direct">
+          <button fuiDialogTrigger>Close</button>
+        </ng-template>
+      </fui-dialog>
+      <fui-dialog [(open)]="after">
+        <ng-template fuiDialogSurface aria-label="after">
+          <button fuiDialogTrigger>Close</button>
+        </ng-template>
+      </fui-dialog>
+      <fui-popover>
+        <button fuiPopoverTrigger id="pop">Popover</button>
+        <ng-template fuiPopoverSurface>
+          <fui-dialog>
+            <button fuiDialogTrigger id="edit">Edit</button>
+            <ng-template fuiDialogSurface aria-label="popover">
+              <input />
+            </ng-template>
+          </fui-dialog>
+        </ng-template>
+      </fui-popover>
+    `,
+  })
+  class OverlayHost {
+    readonly before = signal(false);
+    readonly after = signal(false);
+  }
+  async function overlays() {
+    const fixture = TestBed.createComponent(OverlayHost);
+    document.body.appendChild(fixture.nativeElement);
+    await fixture.whenStable();
+    return async (selector: string) => {
+      const el = document.querySelector<HTMLElement>(selector)!;
+      el.focus();
+      el.click();
+      await fixture.whenStable();
+    };
+  }
+  it.each(['before', 'after', 'direct'])(
+    'returns focus to the menu launcher for %s',
+    async (id) => {
+      const click = await overlays();
+      await click('#launch');
+      await click('#' + id);
+      await click('.fui-dialog-surface button');
+      expect(document.activeElement?.id).toBe('launch');
+    },
+  );
+  it.each([
+    ['#launch', '#persistent'],
+    ['#pop', '#edit'],
+  ])('keeps %s open on clicks inside its dialog', async (trigger, edit) => {
+    const click = await overlays();
+    await click(trigger);
+    await click(edit);
+    await click('.fui-dialog-surface input');
+    expect(document.querySelector(edit)).not.toBeNull();
+    expect(surfaces()).toHaveLength(1);
+  });
   it('opens as a named modal, focuses the first control and restores the focus', async () => {
     const { host, get, click } = await setup();
     expect(surfaces()).toEqual([]);

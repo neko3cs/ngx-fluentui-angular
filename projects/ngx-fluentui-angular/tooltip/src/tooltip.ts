@@ -1,3 +1,4 @@
+import { InputModalityDetector } from '@angular/cdk/a11y';
 import { AriaDescriber } from '@angular/cdk/a11y';
 import { Directionality } from '@angular/cdk/bidi';
 import {
@@ -20,6 +21,7 @@ import {
   booleanAttribute,
   effect,
   inject,
+  untracked,
   input,
   numberAttribute,
   signal,
@@ -174,6 +176,9 @@ export class FuiTooltip {
 
   /** Shows the tooltip immediately. */
   show(): void {
+    untracked(() => this.showOverlay());
+  }
+  private showOverlay(): void {
     clearTimeout(this.timer);
     if (!this.isBrowser || !this.content() || this.isVisible()) {
       return;
@@ -212,6 +217,9 @@ export class FuiTooltip {
 
   /** Hides the tooltip immediately. */
   hide(): void {
+    untracked(() => this.hideOverlay());
+  }
+  private hideOverlay(): void {
     clearTimeout(this.timer);
     if (this.visibleTooltip.current === this) {
       this.visibleTooltip.current = null;
@@ -240,8 +248,9 @@ export class FuiTooltip {
     }
   }
 
+  private readonly modality = inject(InputModalityDetector);
   protected onFocusIn(): void {
-    if (this.ignoreNextFocus) {
+    if (this.ignoreNextFocus || this.modality.mostRecentModality !== 'keyboard') {
       this.ignoreNextFocus = false;
       return;
     }
