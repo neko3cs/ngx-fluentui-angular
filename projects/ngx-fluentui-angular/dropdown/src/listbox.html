@@ -1,0 +1,27 @@
+<div
+  #root
+  class="fui-listbox fui-listbox--standalone"
+  [class.fui-listbox--disabled]="disabled()"
+  [attr.role]="multiselect() ? 'menu' : 'listbox'"
+  [attr.tabindex]="disabled() ? null : 0"
+  [attr.id]="resolvedId()"
+  [attr.aria-label]="ariaLabel()"
+  [attr.aria-labelledby]="resolvedAriaLabelledBy()"
+  [attr.aria-describedby]="resolvedAriaDescribedBy()"
+  [attr.aria-invalid]="resolvedInvalid() ? 'true' : null"
+  [attr.aria-required]="resolvedRequired() ? 'true' : null"
+  [attr.aria-readonly]="readonly() ? 'true' : null"
+  [attr.aria-disabled]="disabled() ? 'true' : null"
+  [attr.aria-activedescendant]="activeDescendant()"
+  (keydown)="onKeyDown($event)"
+  (blur)="touch.emit()"
+>
+  <ng-content />
+</div>
+@if (name()) {
+  @for (selected of selectedValues(); track selected) {
+    <input type="hidden" [attr.name]="name()" [value]="selected" />
+  } @empty {
+    <input type="hidden" [attr.name]="name()" value="" />
+  }
+}

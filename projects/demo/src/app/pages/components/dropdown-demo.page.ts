@@ -2,7 +2,12 @@ import { JsonPipe } from '@angular/common';
 import { ChangeDetectionStrategy, Component, computed, signal } from '@angular/core';
 import { FormField, form, required } from '@angular/forms/signals';
 import { FuiButton } from '@neko3cs/ngx-fluentui-angular/button';
-import { FuiDropdown, FuiOption, FuiOptionGroup } from '@neko3cs/ngx-fluentui-angular/dropdown';
+import {
+  FuiDropdown,
+  FuiListbox,
+  FuiOption,
+  FuiOptionGroup,
+} from '@neko3cs/ngx-fluentui-angular/dropdown';
 import { FuiField } from '@neko3cs/ngx-fluentui-angular/field';
 import { FluentProvider, webDarkTheme } from '@neko3cs/ngx-fluentui-angular/theme';
 
@@ -14,6 +19,7 @@ import { FluentProvider, webDarkTheme } from '@neko3cs/ngx-fluentui-angular/them
     FluentProvider,
     FuiButton,
     FuiDropdown,
+    FuiListbox,
     FuiOption,
     FuiOptionGroup,
     FuiField,
@@ -24,6 +30,9 @@ import { FluentProvider, webDarkTheme } from '@neko3cs/ngx-fluentui-angular/them
 export class DropdownDemoPage {
   protected readonly darkTheme = webDarkTheme;
   protected readonly pets = signal<string[]>(['cat']);
+  protected readonly clearable = signal('cat');
+  protected readonly listed = signal('dog');
+  protected readonly listedMany = signal<string[]>([]);
   protected readonly fruit = signal('banana');
   protected readonly swapped = signal(false);
   protected readonly fruits = computed(() =>

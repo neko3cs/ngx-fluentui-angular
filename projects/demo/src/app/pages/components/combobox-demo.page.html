@@ -30,6 +30,16 @@
     </fui-combobox>
   </div>
   <p class="demo-meta">freeform: "{{ free() }}" · multiselect: {{ many() | json }}</p>
+  <h3>clearable &amp; inlinePopup</h3>
+  <div class="demo-field-grid">
+    <fui-combobox clearable aria-label="Clearable" placeholder="clearable" [(value)]="clearable">
+      @for (fruit of fruits; track fruit) {<fui-option [value]="fruit">{{ fruit }}</fui-option>}
+    </fui-combobox>
+    <fui-combobox inlinePopup aria-label="Inline popup" placeholder="inlinePopup">
+      @for (fruit of fruits; track fruit) {<fui-option [value]="fruit">{{ fruit }}</fui-option>}
+    </fui-combobox>
+  </div>
+  <p class="demo-meta">clearable: {{ clearable() || '(none)' }}</p>
   <h3>Groups</h3>
   <div class="demo-field-grid">
     <fui-combobox filter placeholder="Land or sea" aria-label="Groups"

@@ -18,6 +18,8 @@ export class DropdownPlayground {
   readonly appearance = input<FuiDropdownAppearance>('outline');
   readonly size = input<FuiDropdownSize>('medium');
   readonly multiselect = input(false);
+  readonly clearable = input(false);
+  readonly inlinePopup = input(false);
   readonly disabled = input(false);
   readonly invalid = input(false);
 

@@ -1,14 +1,19 @@
-<fui-dropdown
-  aria-label="Dropdown"
-  [placeholder]="placeholder()"
-  [appearance]="appearance()"
-  [size]="size()"
-  [multiselect]="multiselect()"
-  [disabled]="disabled()"
-  [invalid]="invalid()"
-  [(value)]="value"
->
-  @for (option of options; track option.value) {
-    <fui-option [value]="option.value" [disabled]="option.disabled">{{ option.text }}</fui-option>
-  }
-</fui-dropdown>
+<!-- `inlinePopup` is only read once, so recreate the dropdown when it changes. -->
+@for (inline of [inlinePopup()]; track inline) {
+  <fui-dropdown
+    aria-label="Dropdown"
+    [placeholder]="placeholder()"
+    [appearance]="appearance()"
+    [size]="size()"
+    [multiselect]="multiselect()"
+    [clearable]="clearable()"
+    [inlinePopup]="inline"
+    [disabled]="disabled()"
+    [invalid]="invalid()"
+    [(value)]="value"
+  >
+    @for (option of options; track option.value) {
+      <fui-option [value]="option.value" [disabled]="option.disabled">{{ option.text }}</fui-option>
+    }
+  </fui-dropdown>
+}

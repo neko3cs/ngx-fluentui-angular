@@ -30,11 +30,14 @@
   flex: 1;
 }
 
+/* The content fills the pane, so that its `overflow` does not clip popups rendered inline. */
 .sb-comparison__host > * {
+  display: grid;
   min-width: 0;
 }
 
 .sb-comparison__content {
+  min-width: 0;
   padding: 16px;
   overflow-x: auto;
 }

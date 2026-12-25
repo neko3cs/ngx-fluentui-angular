@@ -87,6 +87,37 @@
   color: var(--colorNeutralStrokeAccessible);
 }
 
+/* Clear button */
+
+:where(.fui-dropdown) .fui-dropdown__clear {
+  flex-shrink: 0;
+  align-self: center;
+  box-sizing: border-box;
+  margin: 0;
+  margin-inline: var(--spacingHorizontalXXS) var(--spacingHorizontalMNudge);
+  padding: 0;
+  border: none;
+  border-radius: var(--borderRadiusMedium);
+  background: transparent;
+  color: var(--colorNeutralStrokeAccessible);
+  font-size: var(--fontSizeBase500);
+  line-height: 0;
+  cursor: pointer;
+}
+
+:where(.fui-dropdown) .fui-dropdown__clear:focus {
+  outline: none;
+}
+
+:where(.fui-dropdown) .fui-dropdown__clear:focus-visible {
+  outline: var(--strokeWidthThick) solid var(--colorStrokeFocus2);
+}
+
+/* The button has its own focus indicator. */
+:where(.fui-dropdown):has(.fui-dropdown__clear:focus)::after {
+  transform: scaleX(0);
+}
+
 /* Appearances */
 
 :where(.fui-dropdown--underline) {
@@ -158,6 +189,17 @@
 }
 
 :where(.fui-dropdown--large) .fui-dropdown__chevron {
+  font-size: var(--fontSizeBase600);
+}
+
+/* Icon sizes of v9: 16px, 20px and 24px. */
+
+:where(.fui-dropdown--small) .fui-dropdown__clear {
+  font-size: var(--fontSizeBase400);
+}
+
+:where(.fui-dropdown--large) .fui-dropdown__clear {
+  margin-inline-start: var(--spacingHorizontalSNudge);
   font-size: var(--fontSizeBase600);
 }
 

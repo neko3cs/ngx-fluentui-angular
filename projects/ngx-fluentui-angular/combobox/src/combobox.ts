@@ -132,14 +132,14 @@ export class FuiCombobox<T extends FuiListboxValue = string>
   }
 
   protected override initialActiveOption(): FuiOption | undefined {
-    const enabled = this.enabledOptions();
+    const options = this.navigableOptions();
     const query = this.query();
     if (query?.trim()) {
-      return enabled.find((option) => startsWith(option.label(), query));
+      return options.find((option) => startsWith(option.label(), query));
     }
-    const selected = enabled.find((option) => this.isSelected(option));
+    const selected = options.find((option) => this.isSelected(option));
     // Do not highlight an option that Enter would replace the free text with.
-    return selected ?? (this.freeform() && this.text() ? undefined : enabled[0]);
+    return selected ?? (this.freeform() && this.text() ? undefined : options[0]);
   }
 
   protected onInput(event: Event): void {
@@ -179,7 +179,12 @@ export class FuiCombobox<T extends FuiListboxValue = string>
     }
   }
 
-  protected onBlur(): void {
+  protected onClear(): void {
+    this.clearSelection();
+    this.showSelection();
+  }
+
+  protected onBlur(event: FocusEvent): void {
     const query = this.query();
     if (query !== null && !this.multiselect() && !this.freeform()) {
       const match = this.findByLabel(query);
@@ -188,8 +193,7 @@ export class FuiCombobox<T extends FuiListboxValue = string>
       }
     }
     this.showSelection();
-    this.closePopup(false);
-    this.touch.emit();
+    this.leave(event);
   }
 
   protected onKeyDown(event: KeyboardEvent): void {

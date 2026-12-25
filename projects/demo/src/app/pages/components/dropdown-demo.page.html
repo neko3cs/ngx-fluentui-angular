@@ -69,6 +69,19 @@
     <p class="demo-meta">Selected: {{ pets() | json }}</p>
   </fui-fluent-provider>
 
+  <h3>clearable &amp; inlinePopup</h3>
+  <div class="demo-row">
+    <fui-dropdown clearable placeholder="clearable" aria-label="Clearable" [(value)]="clearable">
+      <fui-option value="cat">Cat</fui-option>
+      <fui-option value="dog">Dog</fui-option>
+    </fui-dropdown>
+    <fui-dropdown inlinePopup placeholder="inlinePopup" aria-label="Inline popup">
+      <fui-option value="cat">Cat</fui-option>
+      <fui-option value="dog">Dog</fui-option>
+    </fui-dropdown>
+    <span class="demo-meta">clearable: {{ clearable() || '(none)' }}</span>
+  </div>
+
   <h3>Dynamic options (&#64;for)</h3>
   <div class="demo-row">
     <fui-dropdown [(value)]="fruit" placeholder="Pick a fruit" aria-label="Fruit">
@@ -79,6 +92,29 @@
     <button fuiButton type="button" (click)="swapped.set(!swapped())">Swap options</button>
     <span class="demo-meta">value: {{ fruit() || '(none)' }}</span>
   </div>
+</section>
+
+<section class="demo-card" aria-label="Listbox showcase">
+  <h3>Listbox</h3>
+  <p>
+    <code>fui-listbox</code> shows the options without a popup. <kbd class="demo-kbd">↑</kbd>
+    <kbd class="demo-kbd">↓</kbd> move the active option, <kbd class="demo-kbd">Enter</kbd> /
+    <kbd class="demo-kbd">Space</kbd> select it.
+  </p>
+  <div class="demo-field-grid">
+    <fui-listbox aria-label="Pet" [(value)]="listed">
+      <fui-option value="cat">Cat</fui-option>
+      <fui-option value="dog">Dog</fui-option>
+      <fui-option value="fish" disabled>Fish</fui-option>
+      <fui-option value="bird">Bird</fui-option>
+    </fui-listbox>
+    <fui-listbox multiselect aria-label="Pets" [(value)]="listedMany">
+      <fui-option value="cat">Cat</fui-option>
+      <fui-option value="dog">Dog</fui-option>
+      <fui-option value="bird">Bird</fui-option>
+    </fui-listbox>
+  </div>
+  <p class="demo-meta">single: {{ listed() }} · multiselect: {{ listedMany() | json }}</p>
 </section>
 
 <section class="demo-card" aria-label="Dropdown Signal Forms">

@@ -6,11 +6,13 @@ import {
   ViewEncapsulation,
   computed,
   inject,
+  input,
   viewChild,
 } from '@angular/core';
 import type { FormValueControl } from '@angular/forms/signals';
 import { FluentOverlayTheme } from '@neko3cs/ngx-fluentui-angular/theme';
-import { FuiListboxControlBase, type FuiListboxValue } from './listbox-control-base';
+import type { FuiListboxValue } from './listbox-base';
+import { FuiListboxControlBase } from './listbox-control-base';
 import { FUI_DROPDOWN_HOST, type FuiOption } from './option';
 
 export type { FuiDropdownAppearance, FuiDropdownSize } from './listbox-control-base';
@@ -60,6 +62,9 @@ export class FuiDropdown<T extends FuiListboxValue = string>
   implements FormValueControl<T>
 {
   protected readonly origin = inject(CdkOverlayOrigin);
+  /** Accessible name of the button shown with `clearable`. */
+  readonly clearLabel = input<string>('Clear selection');
+
   private search = '';
   private lastKey = 0;
   private readonly trigger = viewChild.required<ElementRef<HTMLButtonElement>>('trigger');
@@ -80,9 +85,11 @@ export class FuiDropdown<T extends FuiListboxValue = string>
     }
   }
 
-  protected onTriggerBlur(): void {
+  protected onClear(): void {
+    this.clearSelection();
     this.closePopup(false);
-    this.touch.emit();
+    // The button is about to be removed.
+    this.focus();
   }
 
   protected onTriggerKeyUp(event: KeyboardEvent): void {
@@ -146,7 +153,7 @@ export class FuiDropdown<T extends FuiListboxValue = string>
    * moves on to the next one, like in React v9.
    */
   private findMatch(): FuiOption | undefined {
-    const options = this.enabledOptions();
+    const options = this.navigableOptions();
     const current = this.activeOption() ?? this.initialActiveOption();
     const active = current ? options.indexOf(current) : 0;
     const next = this.isOpen() ? active + 1 : active;

@@ -12,7 +12,7 @@ import { FuiOption } from './option';
 
 /**
  * Fluent 2 OptionGroup following `@fluentui/react-components` v9: a labelled group of
- * `<fui-option>` elements inside `<fui-dropdown>` or `<fui-combobox>`.
+ * `<fui-option>` elements inside `<fui-dropdown>`, `<fui-combobox>` or `<fui-listbox>`.
  */
 @Component({
   selector: 'fui-option-group',

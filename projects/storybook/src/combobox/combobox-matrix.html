@@ -1,0 +1,38 @@
+<table class="sb-matrix">
+  <thead>
+    <tr>
+      <td></td>
+      @for (size of sizes; track size) {
+        <th scope="col">{{ size }}</th>
+      }
+    </tr>
+  </thead>
+  <tbody>
+    @for (appearance of appearances; track appearance) {
+      @for (state of states; track state.name) {
+        <tr>
+          <th scope="row">{{ appearance }} / {{ state.name }}</th>
+          @for (size of sizes; track size) {
+            <td>
+              <fui-combobox
+                [aria-label]="appearance + ' ' + state.name + ' ' + size"
+                [appearance]="appearance"
+                [size]="size"
+                placeholder="Select an animal"
+                [value]="state.value"
+                [disabled]="state.disabled"
+                [invalid]="state.invalid"
+              >
+                @for (option of options; track option.value) {
+                  <fui-option [value]="option.value" [disabled]="option.disabled">{{
+                    option.text
+                  }}</fui-option>
+                }
+              </fui-combobox>
+            </td>
+          }
+        </tr>
+      }
+    }
+  </tbody>
+</table>

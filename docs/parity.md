@@ -38,7 +38,7 @@
 | `react-slider` | `Slider` | `/slider` | `FuiSlider` `fui-slider` | Implemented | `FormValueControl<number>` | |
 | `react-spinbutton` | `SpinButton` | `/spinbutton` | `FuiSpinButton` `fui-spin-button` | Implemented | `FormValueControl<number \| null>` | |
 | `react-select` | `Select` | `/select` | `FuiSelect` `fui-select` | Implemented | `FormValueControl<string>` | |
-| `react-combobox` | `Dropdown`, `Combobox`, `Option`, `OptionGroup`, `Listbox` | `/dropdown`<br>`/combobox` | `FuiDropdown` `fui-dropdown`<br>`FuiCombobox` `fui-combobox`<br>`FuiOption` `fui-option`<br>`FuiOptionGroup` `fui-option-group` | Partial | `FormValueControl<string>`<br>（`multiselect` は `string[]`） | 単独の `Listbox`、`clearable`、`inlinePopup` は未対応。単一選択では Tab で確定。Dropdown は文字キーで前方一致検索し、同じ文字の連打で次の候補へ移る。Combobox の filter=true は前方一致（v9 の useComboboxFilter は部分一致） |
+| `react-combobox` | `Dropdown`, `Combobox`, `Option`, `OptionGroup`, `Listbox` | `/dropdown`<br>`/combobox` | `FuiDropdown` `fui-dropdown`<br>`FuiCombobox` `fui-combobox`<br>`FuiOption` `fui-option`<br>`FuiOptionGroup` `fui-option-group`<br>`FuiListbox` `fui-listbox` | Implemented | `FormValueControl<string>`<br>（`multiselect` は `string[]`） | `clearable` は `multiselect` でも使える（v9 は非対応）。`inlinePopup` は Popover API のあるブラウザーで有効。`Listbox` は v9 と同じく無効な選択肢にも移動する。Dropdown / Combobox の単一選択では Tab で確定。Dropdown は文字キーで前方一致検索し、同じ文字の連打で次の候補へ移る。Combobox の filter=true は前方一致（v9 の useComboboxFilter は部分一致） |
 | `react-search` | `SearchBox` | — | — | Planned (Phase 3) | — | |
 | `react-infolabel` | `InfoLabel` | — | — | Planned (Phase 3) | — | |
 | `react-rating` | `Rating`, `RatingDisplay` | — | — | Planned (Phase 3) | — | |
