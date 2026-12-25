@@ -1,0 +1,12 @@
+<div class="sb-popover-matrix">
+  @for (appearance of appearances; track appearance) {
+    @for (size of sizes; track size) {
+      <fui-popover [open]="true" withArrow [appearance]="appearance" [size]="size">
+        <button fuiButton type="button" fuiPopoverTrigger>Trigger</button>
+        <ng-template fuiPopoverSurface [aria-label]="appearance + ' ' + size"
+          >{{ appearance }} / {{ size }}</ng-template
+        >
+      </fui-popover>
+    }
+  }
+</div>

@@ -1,4 +1,4 @@
-import { getConnectedPositions, placeArrow } from './positioning';
+import { type FuiPositioning, getConnectedPositions, placeArrow } from './positioning';
 
 describe('getConnectedPositions', () => {
   it('returns the preferred position first and flips to the opposite side', () => {
@@ -21,6 +21,29 @@ describe('getConnectedPositions', () => {
       (['before', 'after'] as const).map((p) => getConnectedPositions(p, 4, isRtl)[0].offsetX);
     expect(offsets(false)).toEqual([-4, 4]);
     expect(offsets(true)).toEqual([4, -4]);
+  });
+});
+
+describe('getConnectedPositions with coverTarget', () => {
+  it('aligns the far edges without an offset', () => {
+    const edges = (positioning: FuiPositioning) =>
+      getConnectedPositions(positioning, 8, false, true).map(
+        (p) =>
+          `${p.originX} ${p.originY} / ${p.overlayX} ${p.overlayY} ${p.offsetX || p.offsetY || 0}`,
+      );
+    expect(edges('above-start')).toEqual([
+      'start bottom / start bottom 0',
+      'start top / start top 0',
+    ]);
+    expect(edges('below')).toEqual([
+      'center top / center top 0',
+      'center bottom / center bottom 0',
+    ]);
+    expect(edges('before').slice(0, 2)).toEqual([
+      'end center / end center 0',
+      'start center / start center 0',
+    ]);
+    expect(edges('after-top')[0]).toBe('start top / start top 0');
   });
 });
 

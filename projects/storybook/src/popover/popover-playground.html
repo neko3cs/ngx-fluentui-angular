@@ -1,0 +1,23 @@
+<div class="sb-popover">
+  <!-- `inline` is only read once, so recreate the popover when it changes. -->
+  @for (isInline of [inline()]; track isInline) {
+    <fui-popover
+      [positioning]="positioning()"
+      [coverTarget]="coverTarget()"
+      [inline]="isInline"
+      [withArrow]="withArrow()"
+      [trapFocus]="trapFocus()"
+      [openOnHover]="openOnHover()"
+      [appearance]="appearance()"
+      [size]="size()"
+    >
+      <button fuiButton type="button" fuiPopoverTrigger>Open popover</button>
+      <ng-template fuiPopoverSurface aria-label="Popover">
+        <button fuiButton type="button">One</button>&ngsp;<button fuiButton type="button">
+          Two
+        </button>
+      </ng-template>
+    </fui-popover>
+  }
+  <button fuiButton type="button">Next</button>
+</div>
