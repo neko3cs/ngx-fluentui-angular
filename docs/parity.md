@@ -1,0 +1,119 @@
+# Component Parity Matrix
+
+`@fluentui/react-components` v9（基準バージョン: **`v9.75.3`**）と `@neko3cs/ngx-fluentui-angular` のコンポーネント対応表です。安定版 UI パッケージ 48 種と、主要な compat パッケージを対象とします。
+
+コンポーネントを追加・拡張する PR では、この表も更新してください。
+
+## ステータスの定義
+
+| ステータス | 意味 |
+| :--- | :--- |
+| Implemented | 主要なコンポーネントと機能を実装済み。細かな差分は備考に記載 |
+| Partial | 一部のサブコンポーネントまたは主要機能が未対応 |
+| Planned (Phase 3) | `v0.3.0` 以降で実装予定 |
+| Out of Scope | 実装しない |
+
+npm に公開済みなのは `v0.1.1` 時点の `/theme`・`/button`（`FuiButton`）・`/field`・`/input`・`/checkbox`・`/dropdown`（単一選択）です。それ以外の Implemented / Partial は `v0.2.0` で公開します。
+
+パッケージ名の `@fluentui/`、エントリーポイントの `@neko3cs/ngx-fluentui-angular` は省略しています。
+
+## ボタン・リンク
+
+| React v9 パッケージ | 主要コンポーネント | エントリーポイント | クラス / セレクタ | ステータス | Signal Forms | 備考 |
+| :--- | :--- | :--- | :--- | :--- | :--- | :--- |
+| `react-button` | `Button`, `CompoundButton`, `ToggleButton`, `MenuButton`, `SplitButton` | `/button` | `FuiButton` `[fuiButton]`<br>`FuiCompoundButton` `[fuiCompoundButton]`<br>`FuiToggleButton` `[fuiToggleButton]`<br>`FuiMenuButton` `button[fuiMenuButton]`<br>`FuiSplitButton` `fui-split-button` | Implemented | — | |
+| `react-link` | `Link` | `/link` | `FuiLink` `[fuiLink]` | Implemented | — | |
+
+## フォーム
+
+| React v9 パッケージ | 主要コンポーネント | エントリーポイント | クラス / セレクタ | ステータス | Signal Forms | 備考 |
+| :--- | :--- | :--- | :--- | :--- | :--- | :--- |
+| `react-field` | `Field` | `/field` | `FuiField` `fui-field` | Implemented | 状態を表示 | |
+| `react-label` | `Label` | `/label` | `FuiLabel` `label[fuiLabel]` | Implemented | — | |
+| `react-input` | `Input` | `/input` | `FuiInput` `fui-input` | Implemented | `FormValueControl<string>` | |
+| `react-textarea` | `Textarea` | `/textarea` | `FuiTextarea` `fui-textarea` | Implemented | `FormValueControl<string>` | 非推奨の `filled-*-shadow` は対象外 |
+| `react-checkbox` | `Checkbox` | `/checkbox` | `FuiCheckbox` `fui-checkbox` | Implemented | `FormCheckboxControl` | |
+| `react-switch` | `Switch` | `/switch` | `FuiSwitch` `fui-switch` | Implemented | `FormCheckboxControl` | |
+| `react-radio` | `RadioGroup`, `Radio` | `/radio` | `FuiRadioGroup` `fui-radio-group`<br>`FuiRadio` `fui-radio` | Implemented | `FormValueControl<string>` | `Radio` の単独使用は不可 |
+| `react-slider` | `Slider` | `/slider` | `FuiSlider` `fui-slider` | Implemented | `FormValueControl<number>` | |
+| `react-spinbutton` | `SpinButton` | `/spinbutton` | `FuiSpinButton` `fui-spin-button` | Implemented | `FormValueControl<number \| null>` | |
+| `react-select` | `Select` | `/select` | `FuiSelect` `fui-select` | Implemented | `FormValueControl<string>` | |
+| `react-combobox` | `Dropdown`, `Combobox`, `Option`, `OptionGroup`, `Listbox` | `/dropdown`<br>`/combobox` | `FuiDropdown` `fui-dropdown`<br>`FuiCombobox` `fui-combobox`<br>`FuiOption` `fui-option`<br>`FuiOptionGroup` `fui-option-group` | Partial | `FormValueControl<string>`<br>（`multiselect` は `string[]`） | 単独の `Listbox`、`clearable`、`inlinePopup` は未対応 |
+| `react-search` | `SearchBox` | — | — | Planned (Phase 3) | — | |
+| `react-infolabel` | `InfoLabel` | — | — | Planned (Phase 3) | — | |
+| `react-rating` | `Rating`, `RatingDisplay` | — | — | Planned (Phase 3) | — | |
+| `react-color-picker` | `ColorPicker`, `ColorArea`, `ColorSlider`, `AlphaSlider` | — | — | Planned (Phase 3) | — | |
+| `react-swatch-picker` | `SwatchPicker`, `ColorSwatch`, `ImageSwatch` | — | — | Planned (Phase 3) | — | |
+| `react-tag-picker` | `TagPicker` | — | — | Planned (Phase 3) | — | |
+
+## 表示・サーフェス・ローディング
+
+| React v9 パッケージ | 主要コンポーネント | エントリーポイント | クラス / セレクタ | ステータス | 備考 |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| `react-text` | `Text`, `Caption1`, `Body1`, `Title1` 等 | `/text` | `FuiText` `[fuiText]` | Implemented | 派生コンポーネントは `preset` 入力で指定 |
+| `react-divider` | `Divider` | `/divider` | `FuiDivider` `fui-divider` | Implemented | |
+| `react-badge` | `Badge`, `CounterBadge`, `PresenceBadge` | `/badge` | `FuiBadge` `fui-badge`<br>`FuiCounterBadge` `fui-counter-badge`<br>`FuiPresenceBadge` `fui-presence-badge` | Implemented | |
+| `react-avatar` | `Avatar`, `AvatarGroup`, `AvatarGroupItem`, `AvatarGroupPopover` | `/avatar` | `FuiAvatar` `fui-avatar`<br>`FuiAvatarGroup` `fui-avatar-group`<br>`FuiAvatarGroupItem` `fui-avatar-group-item` | Partial | `AvatarGroupPopover` は未対応 |
+| `react-persona` | `Persona` | `/persona` | `FuiPersona` `fui-persona` | Implemented | |
+| `react-image` | `Image` | `/image` | `FuiImage` `img[fuiImage]` | Implemented | |
+| `react-card` | `Card`, `CardHeader`, `CardPreview`, `CardFooter` | `/card` | `FuiCard` `fui-card`<br>`FuiCardHeader` `fui-card-header`<br>`FuiCardPreview` `fui-card-preview`<br>`FuiCardFooter` `fui-card-footer` | Partial | `focusMode`、`floatingAction` は未対応 |
+| `react-spinner` | `Spinner` | `/spinner` | `FuiSpinner` `fui-spinner` | Partial | `delay` は未対応 |
+| `react-progress` | `ProgressBar` | `/progress` | `FuiProgressBar` `fui-progress-bar` | Implemented | |
+| `react-skeleton` | `Skeleton`, `SkeletonItem` | `/skeleton` | `FuiSkeleton` `fui-skeleton`<br>`FuiSkeletonItem` `fui-skeleton-item` | Implemented | |
+| `react-tags` | `Tag`, `TagGroup`, `InteractionTag` | — | — | Planned (Phase 3) | |
+| `react-accordion` | `Accordion` | — | — | Planned (Phase 3) | |
+| `react-carousel` | `Carousel` | — | — | Planned (Phase 3) | |
+
+## 通知・オーバーレイ
+
+| React v9 パッケージ | 主要コンポーネント | エントリーポイント | クラス / セレクタ | ステータス | 備考 |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| `react-message-bar` | `MessageBar`, `MessageBarTitle`, `MessageBarBody`, `MessageBarActions`, `MessageBarGroup` | `/message-bar` | `FuiMessageBar` `fui-message-bar`<br>`FuiMessageBarTitle` `fui-message-bar-title`<br>`FuiMessageBarBody` `fui-message-bar-body`<br>`FuiMessageBarActions` `fui-message-bar-actions`<br>`FuiMessageBarGroup` `fui-message-bar-group` | Implemented | |
+| `react-toast` | `Toaster`, `Toast`, `ToastTitle`, `ToastBody`, `ToastFooter`, `ToastTrigger` | `/toast` | `FuiToastService`<br>`FuiToaster` `fui-toaster`<br>`FuiToast` `fui-toast`<br>`FuiToastTitle` `fui-toast-title`<br>`FuiToastBody` `fui-toast-body`<br>`FuiToastFooter` `fui-toast-footer`<br>`FuiToastTrigger` `[fuiToastTrigger]` | Partial | `useToastController` は `FuiToastService` に対応。`inline` 表示は未対応 |
+| `react-tooltip` | `Tooltip` | `/tooltip` | `FuiTooltip` `[fuiTooltip]` | Implemented | 入力名には `fuiTooltip` を付ける（例: `fuiTooltipRelationship`） |
+| `react-popover` | `Popover`, `PopoverTrigger`, `PopoverSurface` | `/popover` | `FuiPopover` `fui-popover`<br>`FuiPopoverTrigger` `[fuiPopoverTrigger]`<br>`FuiPopoverSurface` `ng-template[fuiPopoverSurface]` | Partial | `inline`、`coverTarget` は未対応 |
+| `react-dialog` | `Dialog`, `DialogTrigger`, `DialogSurface`, `DialogBody`, `DialogTitle`, `DialogContent`, `DialogActions` | `/dialog` | `FuiDialog` `fui-dialog`<br>`FuiDialogTrigger` `[fuiDialogTrigger]`<br>`FuiDialogSurface` `ng-template[fuiDialogSurface]`<br>`FuiDialogBody` `fui-dialog-body`<br>`FuiDialogTitle` `fui-dialog-title`<br>`FuiDialogContent` `fui-dialog-content`<br>`FuiDialogActions` `fui-dialog-actions` | Partial | `unmountOnClose={false}`、`onOpenChange` での閉じる操作の取り消しは未対応 |
+| `react-drawer` | `Drawer`, `OverlayDrawer`, `InlineDrawer`, `DrawerHeader`, `DrawerHeaderNavigation`, `DrawerHeaderTitle`, `DrawerBody`, `DrawerFooter` | `/drawer` | `FuiDrawer` `fui-drawer`<br>`FuiOverlayDrawer` `fui-overlay-drawer`<br>`FuiInlineDrawer` `fui-inline-drawer`<br>`FuiDrawerContent` `ng-template[fuiDrawerContent]`<br>`FuiDrawerHeader` `fui-drawer-header`<br>`FuiDrawerHeaderNavigation` `fui-drawer-header-navigation`<br>`FuiDrawerHeaderTitle` `fui-drawer-header-title`<br>`FuiDrawerBody` `fui-drawer-body`<br>`FuiDrawerFooter` `fui-drawer-footer` | Partial | Dialog と同じ差分。`mountNode` は未対応 |
+| `react-teaching-popover` | `TeachingPopover` | — | — | Planned (Phase 3) | |
+
+## ナビゲーション・メニュー
+
+| React v9 パッケージ | 主要コンポーネント | エントリーポイント | クラス / セレクタ | ステータス | 備考 |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| `react-breadcrumb` | `Breadcrumb`, `BreadcrumbItem`, `BreadcrumbButton`, `BreadcrumbDivider` | `/breadcrumb` | `FuiBreadcrumb` `fui-breadcrumb`<br>`FuiBreadcrumbItem` `li[fuiBreadcrumbItem]`<br>`FuiBreadcrumbButton` `[fuiBreadcrumbButton]`<br>`FuiBreadcrumbDivider` `li[fuiBreadcrumbDivider]` | Implemented | |
+| `react-tabs` | `TabList`, `Tab` | `/tabs` | `FuiTabList` `fui-tab-list`<br>`FuiTab` `button[fuiTab]` | Partial | `appearance` の `subtle-circular` / `filled-circular` は未対応 |
+| `react-menu` | `Menu`, `MenuTrigger`, `MenuPopover`, `MenuList`, `MenuItem`, `MenuItemCheckbox`, `MenuItemRadio`, `MenuItemLink`, `MenuDivider`, `MenuGroup`, `MenuGroupHeader` | `/menu` | `FuiMenu` `fui-menu`<br>`FuiMenuTrigger` `[fuiMenuTrigger]`<br>`FuiMenuPopover` `ng-template[fuiMenuPopover]`<br>`FuiMenuList` `fui-menu-list`<br>`FuiMenuItem` `fui-menu-item` / `a[fuiMenuItem]`<br>`FuiMenuItemCheckbox` `fui-menu-item-checkbox`<br>`FuiMenuItemRadio` `fui-menu-item-radio`<br>`FuiMenuDivider` `fui-menu-divider`<br>`FuiMenuGroup` `fui-menu-group`<br>`FuiMenuGroupHeader` `fui-menu-group-header` | Partial | `MenuItemSwitch`、`MenuSplitGroup`、`safeZone`、`inline` は未対応 |
+
+## アプリシェル・データ
+
+| React v9 パッケージ | 主要コンポーネント | エントリーポイント（予定） | ステータス | Issue |
+| :--- | :--- | :--- | :--- | :--- |
+| `react-nav` | `Nav`, `NavDrawer` | — | Planned (Phase 3) | — |
+| `react-toolbar` | `Toolbar` | — | Planned (Phase 3) | — |
+| `react-overflow` | `Overflow` | — | Planned (Phase 3) | — |
+| `react-table` | `Table`, `DataGrid` | — | Planned (Phase 3) | — |
+| `react-tree` | `Tree`, `FlatTree` | — | Planned (Phase 3) | — |
+| `react-list` | `List`, `ListItem` | — | Planned (Phase 3) | — |
+
+## compat パッケージ
+
+`@fluentui/react-components` には含まれず、個別に配布されているパッケージです。
+
+| パッケージ | 主要コンポーネント | ステータス |
+| :--- | :--- | :--- |
+| `react-datepicker-compat` | `DatePicker` | Planned (Phase 3) |
+| `react-calendar-compat` | `Calendar` | Planned (Phase 3) |
+| `react-timepicker-compat` | `TimePicker` | Planned (Phase 3) |
+
+## 基盤パッケージ
+
+UI パッケージ 48 種には数えません。
+
+| React v9 パッケージ | 本ライブラリでの対応 |
+| :--- | :--- |
+| `react-provider`, `react-theme` | `/theme`（`FluentProvider`、`provideFluentTheme()`、`@fluentui/tokens` の re-export） |
+| `react-portal`, `react-positioning` | `@angular/cdk/overlay` と `[fuiOverlayTheme]` |
+| `react-tabster`, `react-aria` | `@angular/cdk/a11y` と内部実装（ADR-003） |
+| `react-motion` | Out of Scope（CSS アニメーションで代替） |
+| `react-utilities`, `react-shared-contexts` | Out of Scope（React 固有） |
+| `react-alert`, `react-infobutton`, `react-virtualizer` | Out of Scope（安定版ではない） |
