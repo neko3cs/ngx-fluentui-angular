@@ -1,0 +1,14 @@
+<section class="sb-comparison__pane" aria-label="React v9">
+  <h2 class="sb-comparison__title">React v9</h2>
+  <div #reactHost class="sb-comparison__host"></div>
+</section>
+<section class="sb-comparison__pane" aria-label="Angular">
+  <h2 class="sb-comparison__title">Angular</h2>
+  <div class="sb-comparison__host">
+    <fui-fluent-provider [theme]="theme()" [dir]="dir()">
+      <div class="sb-comparison__content">
+        <ng-container [ngComponentOutlet]="angular()" [ngComponentOutletInputs]="args()" />
+      </div>
+    </fui-fluent-provider>
+  </div>
+</section>

@@ -30,7 +30,7 @@ flowchart LR
 
 ## 2. リポジトリ・パッケージ構成
 
-1 つの Angular Workspace 内にライブラリ本体と検証・ショーケース用アプリを同居させます。
+1 つの Angular Workspace 内にライブラリ本体、検証・ショーケース用アプリ、React v9 との比較用 Storybook を同居させます。
 
 ```text
 ngx-fluentui-angular/
@@ -51,7 +51,8 @@ ngx-fluentui-angular/
     │   ├── .../                    # その他のコンポーネント（一覧は parity.md）
     │   ├── schematics/             # ng add スケマティック（CommonJS）
     │   └── src/                    # ルートエントリーポイント（共通 re-export）
-    └── demo/                       # 動作確認・ショーケース・GitHub Pages 用アプリ
+    ├── demo/                       # 動作確認・ショーケース・GitHub Pages 用アプリ
+    └── storybook/                  # React v9 版と Angular 版を並べて見比べる Storybook（開発専用。手順は tests.md）
 ```
 
 ### セカンダリエントリーポイント方針
@@ -144,6 +145,7 @@ ngx-fluentui-angular/
 | UI プリミティブ | `@angular/cdk`, `@angular/aria` | Overlay・FocusTrap・Table・標準 WAI-ARIA キーボード制御 |
 | ライブラリビルド | `@angular/build:library` | セカンダリエントリーポイント・APF パッケージ出力 |
 | テストランナー | Vitest | 単体・コンポーネントテストおよび Zoneless 環境でのテスト実行 |
+| 見比べ環境 | Storybook（`@storybook/angular-vite`） | React v9 版との目視・操作による比較（開発専用） |
 
 ---
 

@@ -1,0 +1,13 @@
+/* Do not set "noEmit": the Angular Vite plugin would silently produce empty stories. */
+{
+  "extends": "../../tsconfig.json",
+  "compilerOptions": {
+    "jsx": "react-jsx",
+    "types": ["node"],
+    "paths": {
+      "@neko3cs/ngx-fluentui-angular/*": ["../ngx-fluentui-angular/*/public-api.ts"]
+    }
+  },
+  "files": [],
+  "include": [".storybook/**/*.ts", "src/**/*.ts", "src/**/*.tsx"]
+}
