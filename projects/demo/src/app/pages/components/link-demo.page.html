@@ -15,13 +15,23 @@
     </button>
   </div>
   <h3>Inline</h3>
-  <p>
-    Links in text use
-    <a fuiLink inline href="https://react.fluentui.dev" target="_blank" rel="noopener noreferrer"
-      >inline</a
-    >
-    to stand out.
-  </p>
+  @if (demoLocale.isJa()) {
+    <p>
+      本文中のリンクには
+      <a fuiLink inline href="https://react.fluentui.dev" target="_blank" rel="noopener noreferrer"
+        >inline</a
+      >
+      を指定すると視認性が高まります。
+    </p>
+  } @else {
+    <p>
+      Links in text use
+      <a fuiLink inline href="https://react.fluentui.dev" target="_blank" rel="noopener noreferrer"
+        >inline</a
+      >
+      to stand out.
+    </p>
+  }
   <h3>Disabled</h3>
   <div class="demo-row">
     <a fuiLink href="#x" disabled>disabled</a

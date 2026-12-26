@@ -39,7 +39,13 @@
   </div>
 
   <h3>Layout</h3>
-  <p class="demo-meta">The default <code>auto</code> layout wraps when the text does not fit.</p>
+  @if (demoLocale.isJa()) {
+    <p class="demo-meta">
+      既定の <code>auto</code> レイアウトはテキストが収まらない場合に自動で折り返します。
+    </p>
+  } @else {
+    <p class="demo-meta">The default <code>auto</code> layout wraps when the text does not fit.</p>
+  }
   @for (width of ['100%', '320px']; track width) {
     <fui-message-bar [style.width]="width" style="margin-bottom: 8px">
       <fui-message-bar-body>

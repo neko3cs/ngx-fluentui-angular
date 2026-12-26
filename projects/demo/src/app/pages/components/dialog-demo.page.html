@@ -88,10 +88,17 @@
   </div>
 
   <h3>Keeping content &amp; canceling</h3>
-  <p>
-    The first dialog keeps its text when it closes. The second one stays open until “Discard
-    changes” is checked.
-  </p>
+  @if (demoLocale.isJa()) {
+    <p>
+      1 つ目のダイアログは閉じても入力内容が保持されます。2 つ目は「Discard
+      changes」にチェックを入れるまで閉じません。
+    </p>
+  } @else {
+    <p>
+      The first dialog keeps its text when it closes. The second one stays open until “Discard
+      changes” is checked.
+    </p>
+  }
   <div class="demo-row">
     <fui-dialog [unmountOnClose]="false">
       <button fuiButton type="button" fuiDialogTrigger>Keep content</button>

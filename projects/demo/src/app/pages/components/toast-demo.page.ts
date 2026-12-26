@@ -2,6 +2,7 @@ import { ChangeDetectionStrategy, Component, inject } from '@angular/core';
 import { FuiButton } from '@neko3cs/ngx-fluentui-angular/button';
 import { FuiLink } from '@neko3cs/ngx-fluentui-angular/link';
 import { FluentProvider, webDarkTheme } from '@neko3cs/ngx-fluentui-angular/theme';
+import { DemoLocaleService } from '../../demo-locale.service';
 import {
   FuiToast,
   FuiToastBody,
@@ -35,6 +36,7 @@ import {
   templateUrl: './toast-demo.page.html',
 })
 export class ToastDemoPage {
+  protected readonly demoLocale = inject(DemoLocaleService);
   protected readonly toast = inject(FuiToastService);
   protected readonly darkTheme = webDarkTheme;
   protected readonly intents: readonly FuiToastIntent[] = ['info', 'success', 'warning', 'error'];

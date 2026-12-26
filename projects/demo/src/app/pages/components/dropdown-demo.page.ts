@@ -1,5 +1,5 @@
 import { JsonPipe } from '@angular/common';
-import { ChangeDetectionStrategy, Component, computed, signal } from '@angular/core';
+import { ChangeDetectionStrategy, Component, computed, inject, signal } from '@angular/core';
 import { FormField, form, required } from '@angular/forms/signals';
 import { FuiButton } from '@neko3cs/ngx-fluentui-angular/button';
 import {
@@ -10,6 +10,7 @@ import {
 } from '@neko3cs/ngx-fluentui-angular/dropdown';
 import { FuiField } from '@neko3cs/ngx-fluentui-angular/field';
 import { FluentProvider, webDarkTheme } from '@neko3cs/ngx-fluentui-angular/theme';
+import { DemoLocaleService } from '../../demo-locale.service';
 
 @Component({
   changeDetection: ChangeDetectionStrategy.OnPush,
@@ -28,6 +29,7 @@ import { FluentProvider, webDarkTheme } from '@neko3cs/ngx-fluentui-angular/them
   templateUrl: './dropdown-demo.page.html',
 })
 export class DropdownDemoPage {
+  protected readonly demoLocale = inject(DemoLocaleService);
   protected readonly darkTheme = webDarkTheme;
   protected readonly pets = signal<string[]>(['cat']);
   protected readonly clearable = signal('cat');

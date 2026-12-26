@@ -1,11 +1,20 @@
 <section class="demo-card" aria-label="Dropdown keyboard">
   <h3>Keyboard</h3>
-  <p>
-    <kbd class="demo-kbd">Enter</kbd> / <kbd class="demo-kbd">Space</kbd> /
-    <kbd class="demo-kbd">↓</kbd> open the list, <kbd class="demo-kbd">↑</kbd>
-    <kbd class="demo-kbd">↓</kbd> move the active option, <kbd class="demo-kbd">Enter</kbd> selects,
-    <kbd class="demo-kbd">Esc</kbd> closes.
-  </p>
+  @if (demoLocale.isJa()) {
+    <p>
+      <kbd class="demo-kbd">Enter</kbd> / <kbd class="demo-kbd">Space</kbd> /
+      <kbd class="demo-kbd">↓</kbd> でリストを開き、<kbd class="demo-kbd">↑</kbd>
+      <kbd class="demo-kbd">↓</kbd> で候補移動、<kbd class="demo-kbd">Enter</kbd> で選択、
+      <kbd class="demo-kbd">Esc</kbd> で閉じます。
+    </p>
+  } @else {
+    <p>
+      <kbd class="demo-kbd">Enter</kbd> / <kbd class="demo-kbd">Space</kbd> /
+      <kbd class="demo-kbd">↓</kbd> open the list, <kbd class="demo-kbd">↑</kbd>
+      <kbd class="demo-kbd">↓</kbd> move the active option,
+      <kbd class="demo-kbd">Enter</kbd> selects, <kbd class="demo-kbd">Esc</kbd> closes.
+    </p>
+  }
 </section>
 
 <section class="demo-card" aria-label="Dropdown showcase">
@@ -90,11 +99,19 @@
 
 <section class="demo-card" aria-label="Listbox showcase">
   <h3>Listbox</h3>
-  <p>
-    <code>fui-listbox</code> shows the options without a popup. <kbd class="demo-kbd">↑</kbd>
-    <kbd class="demo-kbd">↓</kbd> move the active option, <kbd class="demo-kbd">Enter</kbd> /
-    <kbd class="demo-kbd">Space</kbd> select it.
-  </p>
+  @if (demoLocale.isJa()) {
+    <p>
+      <code>fui-listbox</code> はポップアップなしで選択肢を表示します。<kbd class="demo-kbd">↑</kbd>
+      <kbd class="demo-kbd">↓</kbd> で移動し、<kbd class="demo-kbd">Enter</kbd> /
+      <kbd class="demo-kbd">Space</kbd> で選択します。
+    </p>
+  } @else {
+    <p>
+      <code>fui-listbox</code> shows the options without a popup. <kbd class="demo-kbd">↑</kbd>
+      <kbd class="demo-kbd">↓</kbd> move the active option, <kbd class="demo-kbd">Enter</kbd> /
+      <kbd class="demo-kbd">Space</kbd> select it.
+    </p>
+  }
   <div class="demo-field-grid">
     <fui-listbox aria-label="Pet" [(value)]="listed">
       <fui-option value="cat">Cat</fui-option>

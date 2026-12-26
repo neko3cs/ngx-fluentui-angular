@@ -1,4 +1,4 @@
-import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
+import { ChangeDetectionStrategy, Component, inject, signal } from '@angular/core';
 import { FuiAvatar } from '@neko3cs/ngx-fluentui-angular/avatar';
 import { FuiButton } from '@neko3cs/ngx-fluentui-angular/button';
 import {
@@ -13,6 +13,7 @@ import {
 } from '@neko3cs/ngx-fluentui-angular/card';
 import { FuiCheckbox } from '@neko3cs/ngx-fluentui-angular/checkbox';
 import { FuiImage } from '@neko3cs/ngx-fluentui-angular/image';
+import { DemoLocaleService } from '../../demo-locale.service';
 
 @Component({
   changeDetection: ChangeDetectionStrategy.OnPush,
@@ -33,6 +34,7 @@ import { FuiImage } from '@neko3cs/ngx-fluentui-angular/image';
   templateUrl: './card-demo.page.html',
 })
 export class CardDemoPage {
+  protected readonly demoLocale = inject(DemoLocaleService);
   protected readonly clicks = signal(0);
   protected readonly selected = signal(false);
   protected readonly floatingSelected = signal(false);

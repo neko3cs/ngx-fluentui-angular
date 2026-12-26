@@ -52,10 +52,20 @@
       Dismiss all
     </button>
   </div>
-  <p class="demo-meta">
-    Hover or focus a toast to pause its timeout. <kbd class="demo-kbd">Delete</kbd> dismisses the
-    focused toast, <kbd class="demo-kbd">Esc</kbd> dismisses all.
-  </p>
+  @if (demoLocale.isJa()) {
+    <p class="demo-meta">
+      トーストにホバーまたはフォーカスすると自動消去タイマーが一時停止します。
+      <kbd class="demo-kbd">Delete</kbd> でフォーカス中のトーストを閉じ、<kbd class="demo-kbd"
+        >Esc</kbd
+      >
+      ですべて閉じます。
+    </p>
+  } @else {
+    <p class="demo-meta">
+      Hover or focus a toast to pause its timeout. <kbd class="demo-kbd">Delete</kbd> dismisses the
+      focused toast, <kbd class="demo-kbd">Esc</kbd> dismisses all.
+    </p>
+  }
 
   <h3>Inline</h3>
   <div class="demo-nested" style="position: relative; height: 200px; overflow: hidden">

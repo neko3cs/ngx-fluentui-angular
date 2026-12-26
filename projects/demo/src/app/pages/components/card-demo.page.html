@@ -113,7 +113,13 @@
     </fui-card>
   </div>
   <h3>focusMode</h3>
-  <p>Press Tab to reach a card, Enter to move into it and Escape to return to it.</p>
+  <p>
+    {{
+      demoLocale.isJa()
+        ? 'Tab でカードへ移動し、Enter で内部へフォーカスを移し、Escape でカードへ戻ります。'
+        : 'Press Tab to reach a card, Enter to move into it and Escape to return to it.'
+    }}
+  </p>
   <div class="demo-grid">
     @for (mode of focusModes; track mode) {
       <fui-card [attr.aria-label]="mode" [focusMode]="mode">

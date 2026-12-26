@@ -46,11 +46,18 @@
   </div>
 
   <h3>disabled vs disabledFocusable</h3>
-  <p class="demo-meta">
-    <code>disabled</code> removes the button from the tab order;
-    <code>disabledFocusable</code> keeps it focusable but suppresses clicks. Neither button
-    increases the counter above.
-  </p>
+  @if (demoLocale.isJa()) {
+    <p class="demo-meta">
+      <code>disabled</code> は Tab 順から除外され、<code>disabledFocusable</code>
+      はフォーカス可能なままクリックのみを抑止します。どちらも上のカウンターは増えません。
+    </p>
+  } @else {
+    <p class="demo-meta">
+      <code>disabled</code> removes the button from the tab order;
+      <code>disabledFocusable</code> keeps it focusable but suppresses clicks. Neither button
+      increases the counter above.
+    </p>
+  }
   <div class="demo-row">
     <button fuiButton type="button" disabled (click)="inc()">Disabled</button>
     <button fuiButton type="button" disabledFocusable (click)="inc()">Disabled Focusable</button>

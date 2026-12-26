@@ -44,7 +44,13 @@
     </li>
   </fui-breadcrumb>
   <h3>focusMode="arrow"</h3>
-  <p class="demo-meta">One tab stop; arrow keys move between the links.</p>
+  <p class="demo-meta">
+    {{
+      demoLocale.isJa()
+        ? 'Tab ストップは 1 つで、矢印キーでリンク間を移動します。'
+        : 'One tab stop; arrow keys move between the links.'
+    }}
+  </p>
   <fui-breadcrumb size="medium" aria-label="medium, arrow" focusMode="arrow">
     <li fuiBreadcrumbItem><a fuiBreadcrumbButton routerLink="/">Home</a></li>
     <li fuiBreadcrumbDivider></li>

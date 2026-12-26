@@ -74,7 +74,11 @@
     "
   >
     <p style="padding: 16px">
-      The drawer and its backdrop cover this panel only. The text in it is kept when it closes.
+      {{
+        demoLocale.isJa()
+          ? 'Drawer と背景オーバーレイはこのパネル内だけを覆います。閉じても入力テキストは保持されます。'
+          : 'The drawer and its backdrop cover this panel only. The text in it is kept when it closes.'
+      }}
     </p>
     <fui-overlay-drawer position="end" [mountNode]="panel" [unmountOnClose]="false">
       <button fuiButton type="button" style="margin-inline-start: 16px" fuiDialogTrigger>

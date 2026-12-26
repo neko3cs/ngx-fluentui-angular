@@ -1,9 +1,17 @@
 <section class="demo-card" aria-label="Global theme">
   <h2>Global theme</h2>
-  <p>
-    Use the Light / Dark / High Contrast switch in the header, or the buttons below. Current:
-    <strong>{{ demoTheme.key() }}</strong>
-  </p>
+  @if (demoLocale.isJa()) {
+    <p>
+      ヘッダーの Light / Dark / High Contrast
+      スイッチ、または下のボタンから全体テーマを切り替えられます。現在:
+      <strong>{{ demoTheme.key() }}</strong>
+    </p>
+  } @else {
+    <p>
+      Use the Light / Dark / High Contrast switch in the header, or the buttons below. Current:
+      <strong>{{ demoTheme.key() }}</strong>
+    </p>
+  }
   <div class="demo-row">
     @for (t of demoTheme.themes; track t.key) {
       <button
@@ -21,10 +29,17 @@
 
 <section class="demo-card" aria-label="Nested FluentProvider">
   <h2>Nested FluentProvider</h2>
-  <p>
-    Overrides the parent theme for its DOM subtree only. Direction can be set via
-    <code>dir</code>.
-  </p>
+  @if (demoLocale.isJa()) {
+    <p>
+      親テーマをこの DOM サブツリー内でのみ上書きします。書字方向は
+      <code>dir</code> で指定できます。
+    </p>
+  } @else {
+    <p>
+      Overrides the parent theme for its DOM subtree only. Direction can be set via
+      <code>dir</code>.
+    </p>
+  }
   <div class="demo-grid">
     <fui-fluent-provider class="demo-nested" [theme]="demoTheme.invertedTheme()">
       <h3>Inverted ({{ demoTheme.invertedLabel() }})</h3>
@@ -45,11 +60,21 @@
 
 <section class="demo-card" aria-label="Overlay theme">
   <h2><code>FLUENT_THEME_SCOPE</code> / <code>fuiOverlayTheme</code></h2>
-  <p>
-    <code>FLUENT_THEME_SCOPE</code> exposes the subtree's theme scope id. Adding
-    <code>[fuiOverlayTheme]</code> to a <code>cdkConnectedOverlay</code> template propagates that
-    scope and <code>dir</code> to overlays rendered under <code>document.body</code>.
-  </p>
+  @if (demoLocale.isJa()) {
+    <p>
+      <code>FLUENT_THEME_SCOPE</code> はサブツリーのテーマスコープ ID を公開します。
+      <code>cdkConnectedOverlay</code> のテンプレートに
+      <code>[fuiOverlayTheme]</code> を付与すると、
+      <code>document.body</code> 直下に描画されるオーバーレイへスコープと
+      <code>dir</code> が伝播されます。
+    </p>
+  } @else {
+    <p>
+      <code>FLUENT_THEME_SCOPE</code> exposes the subtree's theme scope id. Adding
+      <code>[fuiOverlayTheme]</code> to a <code>cdkConnectedOverlay</code> template propagates that
+      scope and <code>dir</code> to overlays rendered under <code>document.body</code>.
+    </p>
+  }
   <fui-fluent-provider class="demo-nested" [theme]="demoTheme.invertedTheme()">
     <div class="demo-row">
       <button
