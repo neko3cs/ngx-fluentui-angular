@@ -92,20 +92,20 @@ describe('App', () => {
       clickByText(localeSwitcher, 'button', '日本語');
       await root.whenStable();
       expect(doc.documentElement.lang).toBe('ja');
-      expect(el.querySelector('h1')?.textContent?.trim()).toBe('クイックスタート');
+      expect(el.querySelector('.demo-lead')?.textContent).toContain('インストールして');
 
       await TestBed.inject(Router).navigateByUrl('/components/button');
       await root.whenStable();
-      expect(
-        el.querySelector('section[aria-label="Usage and API Reference"]')?.textContent,
-      ).toContain('使い方・API リファレンス');
+      expect(el.querySelector('fui-input input')?.getAttribute('placeholder')).toBe(
+        'コンポーネントを検索...',
+      );
 
       clickByText(localeSwitcher, 'button', 'EN');
       await root.whenStable();
       expect(doc.documentElement.lang).toBe('en');
-      expect(
-        el.querySelector('section[aria-label="Usage and API Reference"]')?.textContent,
-      ).toContain('Usage & API Reference');
+      expect(el.querySelector('fui-input input')?.getAttribute('placeholder')).toBe(
+        'Filter components...',
+      );
     });
   });
 

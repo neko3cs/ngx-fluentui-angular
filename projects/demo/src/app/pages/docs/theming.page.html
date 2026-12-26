@@ -1,4 +1,4 @@
-<h1 class="demo-page-title">{{ demoLocale.isJa() ? 'テーマ設定' : 'Theming' }}</h1>
+<h1 class="demo-page-title">Theming</h1>
 @if (demoLocale.isJa()) {
   <p class="demo-lead">
     <code>&#64;neko3cs/ngx-fluentui-angular/theme</code> は公式の
@@ -14,7 +14,7 @@
 }
 
 <section class="demo-card" aria-label="Built-in themes">
-  <h2>{{ demoLocale.isJa() ? '組み込みテーマ' : 'Built-In Themes' }}</h2>
+  <h2>Built-In Themes</h2>
   @if (demoLocale.isJa()) {
     <p>
       組み込みテーマ・生成関数・トークンマップはすべて
@@ -49,9 +49,7 @@
 </section>
 
 <section class="demo-card" aria-label="Runtime theme switching">
-  <h2>
-    {{ demoLocale.isJa() ? 'アプリ全体のテーマ切替' : 'Application-Wide Theme Switching' }}
-  </h2>
+  <h2>Application-Wide Theme Switching</h2>
   @if (demoLocale.isJa()) {
     <p>
       <code>FluentThemeService</code> を注入し、<code>setTheme()</code>
@@ -68,11 +66,7 @@
 </section>
 
 <section class="demo-card" aria-label="Subtree theming and overlays">
-  <h2>
-    {{
-      demoLocale.isJa() ? 'サブツリーテーマと CDK オーバーレイ' : 'Subtree Theming & CDK Overlays'
-    }}
-  </h2>
+  <h2>Subtree Theming &amp; CDK Overlays</h2>
   @if (demoLocale.isJa()) {
     <p>
       テンプレートの一部を <code>&lt;fui-fluent-provider&gt;</code>
@@ -106,13 +100,7 @@
 </section>
 
 <section class="demo-card" aria-label="Design tokens and custom brand">
-  <h2>
-    {{
-      demoLocale.isJa()
-        ? 'デザイントークンとカスタムブランド'
-        : 'Design Tokens & Custom Brand Themes'
-    }}
-  </h2>
+  <h2>Design Tokens &amp; Custom Brand Themes</h2>
   @if (demoLocale.isJa()) {
     <p>Fluent 2 の CSS カスタムプロパティをコンポーネントの CSS からそのまま参照できます。</p>
   } @else {

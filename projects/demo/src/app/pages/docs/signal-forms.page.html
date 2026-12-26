@@ -13,7 +13,7 @@
 }
 
 <section class="demo-card" aria-label="Supported form controls">
-  <h2>{{ demoLocale.isJa() ? '対応フォームコントロール一覧' : 'Supported Form Controls' }}</h2>
+  <h2>Supported Form Controls</h2>
   <div class="demo-table-wrap">
     <table class="demo-table">
       <thead>
@@ -45,7 +45,7 @@
 </section>
 
 <section class="demo-card" aria-label="Interactive Signal Forms example">
-  <h2>{{ demoLocale.isJa() ? '動作サンプル' : 'Interactive Example' }}</h2>
+  <h2>Interactive Example</h2>
   @if (demoLocale.isJa()) {
     <p>
       未入力のまま送信ボタンを押すと、<code>FuiField</code> の検証メッセージと ARIA 属性が Signal
@@ -102,18 +102,12 @@
     </div>
   </form>
 
-  <h3>{{ demoLocale.isJa() ? 'コード例' : 'Code' }}</h3>
+  <h3>Code</h3>
   <app-code-block label="signup.ts" [code]="exampleSnippet" />
 </section>
 
 <section class="demo-card" aria-label="Multiselect notes">
-  <h2>
-    @if (demoLocale.isJa()) {
-      <code>multiselect</code> 利用時の注意
-    } @else {
-      Notes on <code>multiselect</code> Controls
-    }
-  </h2>
+  <h2>Notes on <code>multiselect</code> Controls</h2>
   @if (demoLocale.isJa()) {
     <p>
       <code>FuiDropdown</code>・<code>FuiCombobox</code>・<code>FuiListbox</code> は単一選択では

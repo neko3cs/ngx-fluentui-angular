@@ -1,6 +1,6 @@
 <fui-fluent-provider class="app-shell">
   <header class="app-header">
-    <a class="app-brand" routerLink="/" [attr.aria-label]="demoLocale.isJa() ? 'ホーム' : 'Home'">
+    <a class="app-brand" routerLink="/" aria-label="Home">
       <img class="app-brand-icon" src="favicon.svg" alt="" width="24" height="24" />
       <span class="app-brand-title">{{ title }}</span>
       <span class="app-badge">v{{ version }}</span>
@@ -11,14 +11,12 @@
         routerLinkActive="active"
         [routerLinkActiveOptions]="{ exact: true }"
         ariaCurrentWhenActive="page"
-        >{{ demoLocale.isJa() ? 'ホーム' : 'Home' }}</a
+        >Home</a
       >
-      <a routerLink="/docs" routerLinkActive="active" ariaCurrentWhenActive="page">{{
-        demoLocale.isJa() ? 'ドキュメント' : 'Docs'
-      }}</a>
-      <a routerLink="/components" routerLinkActive="active" ariaCurrentWhenActive="page">{{
-        demoLocale.isJa() ? 'コンポーネント' : 'Components'
-      }}</a>
+      <a routerLink="/docs" routerLinkActive="active" ariaCurrentWhenActive="page">Docs</a>
+      <a routerLink="/components" routerLinkActive="active" ariaCurrentWhenActive="page"
+        >Components</a
+      >
       <a [href]="githubUrl" target="_blank" rel="noopener noreferrer">GitHub</a>
     </nav>
     <div class="app-controls">

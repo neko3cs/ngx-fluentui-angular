@@ -7,25 +7,9 @@
       size="small"
       appearance="subtle"
       (click)="copy()"
-      [attr.aria-label]="
-        copied()
-          ? demoLocale.isJa()
-            ? 'クリップボードにコピーしました'
-            : 'Copied to clipboard'
-          : demoLocale.isJa()
-            ? 'コードをコピー'
-            : 'Copy code'
-      "
+      [attr.aria-label]="copied() ? 'Copied to clipboard' : 'Copy code'"
     >
-      {{
-        copied()
-          ? demoLocale.isJa()
-            ? 'コピー済み'
-            : 'Copied'
-          : demoLocale.isJa()
-            ? 'コピー'
-            : 'Copy'
-      }}
+      {{ copied() ? 'Copied' : 'Copy' }}
     </button>
   </div>
   <pre class="demo-code code-block__pre"><code>{{ code() }}</code></pre>

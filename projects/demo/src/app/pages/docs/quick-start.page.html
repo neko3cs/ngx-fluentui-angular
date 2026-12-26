@@ -1,4 +1,4 @@
-<h1 class="demo-page-title">{{ demoLocale.isJa() ? 'クイックスタート' : 'Quick Start' }}</h1>
+<h1 class="demo-page-title">Quick Start</h1>
 @if (demoLocale.isJa()) {
   <p class="demo-lead">
     <code>&#64;neko3cs/ngx-fluentui-angular</code> をインストールして、Angular 22+ アプリで Fluent 2
@@ -12,7 +12,7 @@
 }
 
 <section class="demo-card" aria-label="Supported environments">
-  <h2>{{ demoLocale.isJa() ? '対応環境' : 'Supported Environments' }}</h2>
+  <h2>Supported Environments</h2>
   <div class="demo-table-wrap">
     <table class="demo-table">
       <thead>
@@ -57,12 +57,8 @@
 </section>
 
 <section class="demo-card" aria-label="Installation">
-  <h2>{{ demoLocale.isJa() ? 'インストール' : 'Installation' }}</h2>
-  <h3>
-    {{
-      demoLocale.isJa() ? '推奨: Angular CLI スケマティック' : 'Recommended: Angular CLI Schematic'
-    }}
-  </h3>
+  <h2>Installation</h2>
+  <h3>Recommended: Angular CLI Schematic</h3>
   <app-code-block label="Terminal" [code]="ngAddSnippet" />
   @if (demoLocale.isJa()) {
     <p>
@@ -125,12 +121,12 @@
     </table>
   </div>
 
-  <h3>{{ demoLocale.isJa() ? '手動インストール' : 'Manual Installation' }}</h3>
+  <h3>Manual Installation</h3>
   <app-code-block label="Terminal" [code]="npmInstallSnippet" />
 </section>
 
 <section class="demo-card" aria-label="Setup steps">
-  <h2>{{ demoLocale.isJa() ? '1. テーマを設定する' : '1. Provide the Theme' }}</h2>
+  <h2>1. Provide the Theme</h2>
   @if (demoLocale.isJa()) {
     <p>
       <code>ng add</code> を使った場合、この設定は完了しています。手動で設定する場合はルートの
@@ -151,7 +147,7 @@
     }}
   </div>
 
-  <h2>{{ demoLocale.isJa() ? '2. コンポーネントを使う' : '2. Use a Component' }}</h2>
+  <h2>2. Use a Component</h2>
   @if (demoLocale.isJa()) {
     <p>
       Tree-shaking
@@ -164,7 +160,7 @@
   }
   <app-code-block label="hello.ts" [code]="componentSnippet" />
 
-  <h2>{{ demoLocale.isJa() ? '次のステップ' : 'Next Steps' }}</h2>
+  <h2>Next Steps</h2>
   @if (demoLocale.isJa()) {
     <p>
       テーマ切替やオーバーレイ対応は <a routerLink="/docs/theming">テーマ設定</a>、フォーム連携は
