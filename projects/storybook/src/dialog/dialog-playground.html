@@ -1,0 +1,22 @@
+<fui-dialog
+  [modalType]="modalType()"
+  [unmountOnClose]="unmountOnClose()"
+  (beforeOpenChange)="onBeforeOpenChange($event)"
+>
+  <button fuiButton type="button" fuiDialogTrigger>Open</button>
+  <ng-template fuiDialogSurface>
+    <fui-dialog-body>
+      <fui-dialog-title>Dialog title</fui-dialog-title>
+      <fui-dialog-content>
+        <fui-input aria-label="Name" />
+        @for (line of lines; track line) {
+          <p>Paragraph {{ line }}</p>
+        }
+      </fui-dialog-content>
+      <fui-dialog-actions>
+        <button fuiButton type="button" fuiDialogTrigger>Close</button>
+        <button fuiButton type="button" appearance="primary">Do something</button>
+      </fui-dialog-actions>
+    </fui-dialog-body>
+  </ng-template>
+</fui-dialog>

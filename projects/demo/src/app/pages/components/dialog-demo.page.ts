@@ -1,10 +1,12 @@
 import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
 import { FuiButton } from '@neko3cs/ngx-fluentui-angular/button';
+import { FuiCheckbox } from '@neko3cs/ngx-fluentui-angular/checkbox';
 import {
   FuiDialog,
   FuiDialogActions,
   FuiDialogBody,
   FuiDialogContent,
+  type FuiDialogOpenChange,
   FuiDialogSurface,
   FuiDialogTitle,
   FuiDialogTrigger,
@@ -20,6 +22,7 @@ import { FluentProvider, webDarkTheme } from '@neko3cs/ngx-fluentui-angular/them
   imports: [
     FluentProvider,
     FuiButton,
+    FuiCheckbox,
     FuiDialog,
     FuiDialogActions,
     FuiDialogBody,
@@ -40,4 +43,11 @@ export class DialogDemoPage {
   protected readonly types: readonly FuiModalType[] = ['modal', 'alert', 'non-modal'];
   protected readonly lines = Array.from({ length: 40 }, (_, i) => i + 1);
   protected readonly formOpen = signal(false);
+  protected readonly canClose = signal(false);
+
+  protected confirmClose(change: FuiDialogOpenChange): void {
+    if (!change.open && !this.canClose()) {
+      change.preventDefault();
+    }
+  }
 }

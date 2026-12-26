@@ -24,7 +24,12 @@ import {
   FuiDialogTitle,
   FuiDialogTitleAction,
 } from './dialog';
-import { FuiDialogTrigger, type FuiModalType } from './modal-base';
+import {
+  type FuiDialogOpenChange,
+  type FuiDialogOpenChangeType,
+  FuiDialogTrigger,
+  type FuiModalType,
+} from './modal-base';
 
 const surfaces = () => [...document.querySelectorAll<HTMLElement>('.fui-dialog-surface')];
 const backdrops = () => [...document.querySelectorAll<HTMLElement>('.fui-modal-backdrop')];
@@ -487,6 +492,260 @@ describe('FuiDialog', () => {
     vi.advanceTimersByTime(600);
     TestBed.tick();
     expect(document.querySelector('.fui-modal-pane')).toBeNull();
+  });
+
+  describe('beforeOpenChange', () => {
+    @Component({
+      imports: [FuiDialog, FuiDialogSurface, FuiDialogTitle, FuiDialogTrigger],
+      template: `
+        <fui-dialog
+          [modalType]="modalType()"
+          [(open)]="open"
+          (beforeOpenChange)="onBeforeOpenChange($event)"
+        >
+          <button id="trigger" type="button" fuiDialogTrigger>Open</button>
+          <ng-template fuiDialogSurface>
+            <fui-dialog-title>Title</fui-dialog-title>
+            <button id="close" type="button" fuiDialogTrigger>Close</button>
+          </ng-template>
+        </fui-dialog>
+      `,
+    })
+    class GuardHost {
+      readonly open = signal(false);
+      readonly modalType = signal<FuiModalType>('modal');
+      readonly changes: [boolean, FuiDialogOpenChangeType, string][] = [];
+      isPrevented = true;
+      onBeforeOpenChange(change: FuiDialogOpenChange) {
+        this.changes.push([change.open, change.type, change.event.type]);
+        if (this.isPrevented) change.preventDefault();
+      }
+    }
+
+    async function setupGuard(modalType: FuiModalType, open: boolean) {
+      const fixture = TestBed.createComponent(GuardHost);
+      const host = fixture.componentInstance;
+      host.modalType.set(modalType);
+      host.open.set(open);
+      document.body.appendChild(fixture.nativeElement);
+      await fixture.whenStable();
+      return { fixture, host };
+    }
+
+    it.each([
+      ['modal', false, '#trigger', [true, 'triggerClick', 'click']],
+      ['modal', true, '#close', [false, 'triggerClick', 'click']],
+      ['modal', true, '.fui-modal-backdrop', [false, 'backdropClick', 'click']],
+      ['modal', true, 'Escape', [false, 'escapeKeyDown', 'keydown']],
+      ['non-modal', true, '.fui-dialog-title__close', [false, 'triggerClick', 'click']],
+    ] as const)('%s, open: %s: can cancel %s', async (modalType, open, target, expected) => {
+      const { fixture, host } = await setupGuard(modalType, open);
+      const act = async () => {
+        if (target === 'Escape') {
+          // Canceled or not, it does not reach an enclosing dialog.
+          expect(press(document.getElementById('close')!, target).defaultPrevented).toBe(true);
+        } else {
+          document.querySelector<HTMLElement>(target)!.click();
+        }
+        await fixture.whenStable();
+      };
+      await act();
+      expect([host.open(), surfaces().length]).toEqual([open, open ? 1 : 0]);
+      host.isPrevented = false;
+      await act();
+      expect([host.open(), surfaces().length]).toEqual([!open, open ? 0 : 1]);
+      expect(host.changes).toEqual([expected, expected]);
+    });
+
+    it('does not emit when open is set or an alert backdrop is clicked', async () => {
+      const { fixture, host } = await setupGuard('alert', true);
+      backdrops()[0].click();
+      host.open.set(false);
+      await fixture.whenStable();
+      expect(host.changes).toEqual([]);
+      expect(surfaces()).toEqual([]);
+    });
+  });
+
+  describe('unmountOnClose: false', () => {
+    @Component({
+      selector: 'fui-ssr-root',
+      imports: [
+        FuiDialog,
+        FuiDialogSurface,
+        FuiDialogTrigger,
+        FuiPopover,
+        FuiPopoverSurface,
+        FuiPopoverTrigger,
+      ],
+      template: `
+        <button id="opener" type="button">Opener</button>
+        <fui-dialog [unmountOnClose]="unmount()" [(open)]="open">
+          <button id="trigger" type="button" fuiDialogTrigger>Open</button>
+          <ng-template fuiDialogSurface aria-label="Kept">
+            <input id="kept" />
+            <fui-dialog>
+              <button id="nested-trigger" type="button" fuiDialogTrigger>Nested</button>
+              <ng-template fuiDialogSurface aria-label="Nested">
+                <button id="nested-close" type="button" fuiDialogTrigger>Close</button>
+              </ng-template>
+            </fui-dialog>
+          </ng-template>
+        </fui-dialog>
+        <fui-dialog [(open)]="other">
+          <ng-template fuiDialogSurface aria-label="Other"><input id="other" /></ng-template>
+        </fui-dialog>
+        <fui-popover>
+          <button id="pop" type="button" fuiPopoverTrigger>Popover</button>
+          <ng-template fuiPopoverSurface>
+            <fui-dialog [unmountOnClose]="false">
+              <button id="pop-dialog" type="button" fuiDialogTrigger>Dialog</button>
+              <ng-template fuiDialogSurface aria-label="In popover"
+                ><input id="in-pop"
+              /></ng-template>
+            </fui-dialog>
+          </ng-template>
+        </fui-popover>
+      `,
+    })
+    class KeptHost {
+      readonly open = signal(false);
+      readonly other = signal(false);
+      readonly unmount = signal(false);
+    }
+
+    async function setupKept() {
+      vi.spyOn(TestBed.inject(InteractivityChecker), 'isVisible').mockReturnValue(true);
+      const fixture = TestBed.createComponent(KeptHost);
+      document.body.appendChild(fixture.nativeElement);
+      await fixture.whenStable();
+      const get = <T extends HTMLElement = HTMLElement>(id: string) =>
+        document.getElementById(id) as T;
+      const set = async (state: { open?: boolean; other?: boolean; unmount?: boolean }) => {
+        for (const [key, value] of Object.entries(state)) {
+          fixture.componentInstance[key as 'open' | 'other' | 'unmount'].set(value);
+        }
+        await fixture.whenStable();
+      };
+      const click = async (id: string) => {
+        get(id).focus();
+        get(id).click();
+        await fixture.whenStable();
+      };
+      return { fixture, host: fixture.componentInstance, get, set, click };
+    }
+
+    it('keeps the content and its state, hidden while it is closed', async () => {
+      const { get, set, click } = await setupKept();
+      const [surface] = surfaces();
+      const [backdrop] = backdrops();
+      const isClosed = () => [
+        surface.hasAttribute('inert'),
+        surface.classList.contains('fui-dialog-surface--closed'),
+        backdrop.classList.contains('fui-modal-backdrop--closed'),
+      ];
+      expect(isClosed()).toEqual([true, true, true]);
+      expect(surface.className).not.toMatch(/--(enter|leave)/);
+      expect(document.activeElement).toBe(document.body);
+      expect(document.querySelector('.cdk-focus-trap-anchor')).toBeNull();
+
+      await click('trigger');
+      expect(isClosed()).toEqual([false, false, false]);
+      expect(surface.className).toContain('--enter');
+      expect(document.activeElement).toBe(get('kept'));
+      expect(document.querySelectorAll('.cdk-focus-trap-anchor').length).toBe(2);
+      get<HTMLInputElement>('kept').value = 'draft';
+
+      press(get('kept'), 'Escape');
+      await set({});
+      expect(isClosed()).toEqual([true, true, true]);
+      expect(surface.className).toContain('--leave');
+      expect(document.activeElement).toBe(get('trigger'));
+      expect(document.querySelector('.cdk-focus-trap-anchor')).toBeNull();
+
+      await click('trigger');
+      expect(surfaces()).toEqual([surface]);
+      expect(get<HTMLInputElement>('kept').value).toBe('draft');
+      expect(document.activeElement).toBe(get('kept'));
+    });
+
+    it('leaves Escape and scrolling alone while it is closed', async () => {
+      vi.spyOn(document.documentElement, 'scrollHeight', 'get').mockReturnValue(10_000);
+      const { set } = await setupKept();
+      const isBlocked = () => document.documentElement.classList.contains('cdk-global-scrollblock');
+      expect(press(document.body, 'Escape').defaultPrevented).toBe(false);
+      expect(isBlocked()).toBe(false);
+      await set({ open: true });
+      expect(isBlocked()).toBe(true);
+      await set({ open: false });
+      expect(isBlocked()).toBe(false);
+      expect(press(document.body, 'Escape').defaultPrevented).toBe(false);
+    });
+
+    it('reopens above a dialog that was opened since', async () => {
+      const { fixture, host, get, set } = await setupKept();
+      get('opener').focus();
+      await set({ other: true });
+      await set({ open: true });
+      expect(surfaces().map((surface) => surface.getAttribute('aria-label'))).toEqual([
+        'Other',
+        'Kept',
+      ]);
+      press(document.body, 'Escape');
+      await fixture.whenStable();
+      expect([host.open(), host.other()]).toEqual([false, true]);
+      expect(document.activeElement).toBe(get('other'));
+    });
+
+    it('returns the focus into the dialog when it is open again', async () => {
+      const { get, set, click } = await setupKept();
+      await set({ open: true });
+      await set({ open: false });
+      await click('trigger');
+      await click('nested-trigger');
+      await click('nested-close');
+      expect(document.activeElement).toBe(get('nested-trigger'));
+    });
+
+    it('switches while it is open without rendering the content again', async () => {
+      const { get, set } = await setupKept();
+      await set({ unmount: true });
+      await set({ open: true });
+      const input = get('kept');
+      await set({ unmount: false });
+      expect(get('kept')).toBe(input);
+      await set({ open: false });
+      expect(get('kept')).toBe(input);
+      await set({ unmount: true });
+      expect(get('kept')).toBeNull();
+    });
+
+    it('does not keep an enclosing popover open while it is closed', async () => {
+      const { fixture, get, click } = await setupKept();
+      await click('pop');
+      expect(get('in-pop')).not.toBeNull();
+      await click('pop-dialog');
+      await click('in-pop');
+      expect(get('pop-dialog')).not.toBeNull();
+      press(get('in-pop'), 'Escape');
+      await fixture.whenStable();
+      expect(get('pop-dialog')).not.toBeNull();
+      await click('opener');
+      expect(get('pop-dialog')).toBeNull();
+      expect(get('in-pop')).toBeNull();
+    });
+
+    it('is removed with its host', async () => {
+      const { fixture } = await setupKept();
+      fixture.destroy();
+      expect(document.querySelector('.fui-modal-pane')).toBeNull();
+    });
+
+    it('is not rendered on the server', async () => {
+      const html = await renderOnServer(KeptHost);
+      expect(html).toContain('id="trigger"');
+      expect(html).not.toContain('role="dialog"');
+    });
   });
 
   it('renders the trigger on the server', async () => {

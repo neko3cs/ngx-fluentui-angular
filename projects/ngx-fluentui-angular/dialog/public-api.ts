@@ -13,6 +13,8 @@ export {
   FuiDialogTitleAction,
 } from './src/dialog';
 export {
+  FuiDialogOpenChange,
+  type FuiDialogOpenChangeType,
   FuiDialogTrigger,
   type FuiDialogTriggerAction,
   FuiModalBase,
