@@ -6,6 +6,18 @@ const fromHere = (path: string) => fileURLToPath(new URL(path, import.meta.url))
 
 export default defineMain({
   stories: ['../src/**/*.mdx', '../src/**/*.stories.ts'],
+  storySorts: [
+    {
+      order: [
+        'Concepts',
+        ['Introduction', 'Quick Start', 'Theming', 'Signal Forms', 'Accessibility'],
+        'Components',
+        ['*'],
+        'Comparison',
+        ['*'],
+      ],
+    },
+  ],
   addons: ['@storybook/addon-docs'],
   staticDirs: ['../public'],
   framework: {

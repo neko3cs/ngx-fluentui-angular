@@ -8,14 +8,40 @@ import { Meta } from '@storybook/addon-docs/blocks';
 
 ## Keyboard Navigation
 
-| Component Family | Key Interactions |
-| --- | --- |
-| Buttons & Links | `Enter` / `Space` activation; `disabledFocusable` keeps buttons in the tab order with `aria-disabled="true"` while blocking activation |
-| Dropdown, Combobox & Listbox | `ArrowUp` / `ArrowDown`, `Home` / `End`, `Enter` / `Space` selection, `Escape` to close, typeahead search in Dropdown |
-| Menu | `ArrowUp` / `ArrowDown` item traversal, `ArrowRight` / `ArrowLeft` submenu open/close, `Enter` / `Space`, `Escape` |
-| Dialog & Drawer | Focus trapping for modal overlays, `Escape` dismissal (when not `alert`), focus restoration to the trigger on close |
-| Tabs & RadioGroup | Roving focus with arrow keys (`ArrowLeft` / `ArrowRight` or `ArrowUp` / `ArrowDown` depending on orientation) |
-| Slider & SpinButton | Arrow keys, `PageUp` / `PageDown`, `Home` / `End` for step and boundary adjustments |
+<table>
+  <thead>
+    <tr>
+      <th>Component Family</th>
+      <th>Key Interactions</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>Buttons &amp; Links</td>
+      <td><code>Enter</code> / <code>Space</code> activation; <code>disabledFocusable</code> keeps buttons in the tab order with <code>aria-disabled="true"</code> while blocking activation</td>
+    </tr>
+    <tr>
+      <td>Dropdown, Combobox &amp; Listbox</td>
+      <td><code>ArrowUp</code> / <code>ArrowDown</code>, <code>Home</code> / <code>End</code>, <code>Enter</code> / <code>Space</code> selection, <code>Escape</code> to close, typeahead search in Dropdown</td>
+    </tr>
+    <tr>
+      <td>Menu</td>
+      <td><code>ArrowUp</code> / <code>ArrowDown</code> item traversal, <code>ArrowRight</code> / <code>ArrowLeft</code> submenu open/close, <code>Enter</code> / <code>Space</code>, <code>Escape</code></td>
+    </tr>
+    <tr>
+      <td>Dialog &amp; Drawer</td>
+      <td>Focus trapping for modal overlays, <code>Escape</code> dismissal (when not <code>alert</code>), focus restoration to the trigger on close</td>
+    </tr>
+    <tr>
+      <td>Tabs &amp; RadioGroup</td>
+      <td>Roving focus with arrow keys (<code>ArrowLeft</code> / <code>ArrowRight</code> or <code>ArrowUp</code> / <code>ArrowDown</code> depending on orientation)</td>
+    </tr>
+    <tr>
+      <td>Slider &amp; SpinButton</td>
+      <td>Arrow keys, <code>PageUp</code> / <code>PageDown</code>, <code>Home</code> / <code>End</code> for step and boundary adjustments</td>
+    </tr>
+  </tbody>
+</table>
 
 ## `disabled` vs `disabledFocusable`
 

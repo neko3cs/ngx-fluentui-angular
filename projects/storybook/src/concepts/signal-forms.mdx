@@ -8,19 +8,72 @@ import { Meta } from '@storybook/addon-docs/blocks';
 
 ## Supported Form Controls
 
-| Component | Entry Point | Signal Forms Interface |
-| --- | --- | --- |
-| `FuiInput` | `/input` | `FormValueControl<string>` |
-| `FuiTextarea` | `/textarea` | `FormValueControl<string>` |
-| `FuiSelect` | `/select` | `FormValueControl<string>` |
-| `FuiDropdown` | `/dropdown` | `FormValueControl<string>` (`readonly string[]` with `multiselect`) |
-| `FuiCombobox` | `/combobox` | `FormValueControl<string>` (`readonly string[]` with `multiselect`) |
-| `FuiListbox` | `/dropdown` | `FormValueControl<string>` (`readonly string[]` with `multiselect`) |
-| `FuiRadioGroup` | `/radio` | `FormValueControl<string>` |
-| `FuiSlider` | `/slider` | `FormValueControl<number>` |
-| `FuiSpinButton` | `/spinbutton` | `FormValueControl<number \| null>` |
-| `FuiSwitch` | `/switch` | `FormCheckboxControl` |
-| `FuiCheckbox` | `/checkbox` | `FormCheckboxControl` |
+<table>
+  <thead>
+    <tr>
+      <th>Component</th>
+      <th>Entry Point</th>
+      <th>Signal Forms Interface</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><code>FuiInput</code></td>
+      <td><code>/input</code></td>
+      <td><code>FormValueControl&lt;string&gt;</code></td>
+    </tr>
+    <tr>
+      <td><code>FuiTextarea</code></td>
+      <td><code>/textarea</code></td>
+      <td><code>FormValueControl&lt;string&gt;</code></td>
+    </tr>
+    <tr>
+      <td><code>FuiSelect</code></td>
+      <td><code>/select</code></td>
+      <td><code>FormValueControl&lt;string&gt;</code></td>
+    </tr>
+    <tr>
+      <td><code>FuiDropdown</code></td>
+      <td><code>/dropdown</code></td>
+      <td><code>FormValueControl&lt;string&gt;</code> (<code>readonly string[]</code> with <code>multiselect</code>)</td>
+    </tr>
+    <tr>
+      <td><code>FuiCombobox</code></td>
+      <td><code>/combobox</code></td>
+      <td><code>FormValueControl&lt;string&gt;</code> (<code>readonly string[]</code> with <code>multiselect</code>)</td>
+    </tr>
+    <tr>
+      <td><code>FuiListbox</code></td>
+      <td><code>/dropdown</code></td>
+      <td><code>FormValueControl&lt;string&gt;</code> (<code>readonly string[]</code> with <code>multiselect</code>)</td>
+    </tr>
+    <tr>
+      <td><code>FuiRadioGroup</code></td>
+      <td><code>/radio</code></td>
+      <td><code>FormValueControl&lt;string&gt;</code></td>
+    </tr>
+    <tr>
+      <td><code>FuiSlider</code></td>
+      <td><code>/slider</code></td>
+      <td><code>FormValueControl&lt;number&gt;</code></td>
+    </tr>
+    <tr>
+      <td><code>FuiSpinButton</code></td>
+      <td><code>/spinbutton</code></td>
+      <td><code>FormValueControl&lt;number | null&gt;</code></td>
+    </tr>
+    <tr>
+      <td><code>FuiSwitch</code></td>
+      <td><code>/switch</code></td>
+      <td><code>FormCheckboxControl</code></td>
+    </tr>
+    <tr>
+      <td><code>FuiCheckbox</code></td>
+      <td><code>/checkbox</code></td>
+      <td><code>FormCheckboxControl</code></td>
+    </tr>
+  </tbody>
+</table>
 
 `FuiField` (`/field`) wraps any of these controls to associate labels, hints, required indicators, and validation messages via `FUI_FIELD_CONTEXT`.
 
