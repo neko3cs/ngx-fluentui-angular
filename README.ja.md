@@ -146,9 +146,9 @@ export class ThemedOverlay {
 
 ## 提供コンポーネントとセカンダリエントリーポイント
 
-`v0.2.0` でセカンダリエントリーポイントを28個追加しました。以下のパスから個別にインポートできます。ルートの `@neko3cs/ngx-fluentui-angular` からもすべてインポートできます。下表は開発中の `main` の状態であり、`v0.2.0` より後に追加された未公開のシンボル・機能を含みます（未公開の追加機能一覧は [`docs/parity.md`](./docs/parity.md#v020-%E3%82%88%E3%82%8A%E5%BE%8C%E3%81%AE%E5%A4%89%E6%9B%B4%E6%AC%A1%E3%81%AE%E3%83%AA%E3%83%AA%E3%83%BC%E3%82%B9) を参照してください）。
+以下のセカンダリエントリーポイントから個別にインポートできます。ルートの `@neko3cs/ngx-fluentui-angular` からもすべてインポートできます。`v0.3.0` では単独の `FuiListbox`・`FuiAvatarGroupPopover`・`FuiMenuItemSwitch`・`FuiMenuSplitGroup`・`focusMode`・`safeZone`・`inline` オーバーレイなどを追加しました（詳細は [`docs/parity.md`](./docs/parity.md#v030-%E3%81%AE%E5%A4%89%E6%9B%B4%E7%82%B9) を参照してください）。
 
-**v0.2.0 からの移行（次のリリース）**
+**v0.2.0 からの移行**
 
 `@fluentui/react-components` v9 に合わせたため、既存の画面では次の見た目が変わります。
 

@@ -10,10 +10,10 @@
 | :--- | :--- |
 | Implemented | 主要なコンポーネントと機能を実装済み。細かな差分は備考に記載 |
 | Partial | 一部のサブコンポーネントまたは主要機能が未対応 |
-| Planned (Phase 3) | `v0.3.0` 以降で実装予定 |
+| Planned (Phase 3) | `v0.4.0` 以降で実装予定 |
 | Out of Scope | 実装しない |
 
-`v0.1.1` の UI は `/theme`・`/button`（`FuiButton`）・`/field`・`/input`・`/checkbox`・`/dropdown`（単一選択）です。`v0.2.0` ではこれらを拡張しました。下表は開発中の `main` の状態で、`v0.2.0` より後に追加した機能も含みます（[次のリリースの変更点](#v020-より後の変更次のリリース)）。
+`v0.1.1` の UI は `/theme`・`/button`（`FuiButton`）・`/field`・`/input`・`/checkbox`・`/dropdown`（単一選択）です。`v0.2.0` と `v0.3.0` でこれらを拡張し、下表の Implemented の範囲に対応しています（[v0.3.0 の変更点](#v030-の変更点)）。
 
 パッケージ名の `@fluentui/`、エントリーポイントの `@neko3cs/ngx-fluentui-angular` は省略しています。
 
@@ -118,9 +118,9 @@ UI パッケージ 48 種には数えません。
 | `react-utilities`, `react-shared-contexts` | Out of Scope（React 固有） |
 | `react-alert`, `react-infobutton`, `react-virtualizer` | Out of Scope（安定版ではない） |
 
-## v0.2.0 より後の変更（次のリリース）
+## v0.3.0 の変更点
 
-`v0.2.0` には含まれない機能です。
+`v0.2.0` からの追加機能です。
 
 | エントリーポイント | 追加した機能 |
 | :--- | :--- |
