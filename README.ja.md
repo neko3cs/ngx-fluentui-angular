@@ -19,7 +19,7 @@
 
 Microsoft の **Fluent 2 Design System（`@fluentui/react-components` v9）** に準拠した、Angular ネイティブ実装の UI コンポーネントライブラリ（`@neko3cs/ngx-fluentui-angular`）です。
 
-[ライブデモ](https://neko3cs.github.io/ngx-fluentui-angular/) | [npm パッケージ](https://www.npmjs.com/package/@neko3cs/ngx-fluentui-angular)
+[ライブデモ](https://ngx-fluentui-angular.neko3cs.net/) | [npm パッケージ](https://www.npmjs.com/package/@neko3cs/ngx-fluentui-angular)
 
 ## 対応環境
 
@@ -294,7 +294,7 @@ export class Signup {
 
 ## ドキュメント・ロードマップ
 
-- ライブデモ: [https://neko3cs.github.io/ngx-fluentui-angular/](https://neko3cs.github.io/ngx-fluentui-angular/)
+- ライブデモ: [https://ngx-fluentui-angular.neko3cs.net/](https://ngx-fluentui-angular.neko3cs.net/)
 - アーキテクチャ・ADR: [docs/architecture.md](./docs/architecture.md)
 - テスト方針: [docs/tests.md](./docs/tests.md)
 - コンポーネント対応表・ロードマップ: [docs/parity.md](./docs/parity.md)

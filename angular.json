@@ -110,7 +110,7 @@
               "sourceMap": true
             },
             "github-pages": {
-              "baseHref": "/ngx-fluentui-angular/",
+              "baseHref": "/",
               "outputMode": "static",
               "outputHashing": "all",
               "budgets": [
