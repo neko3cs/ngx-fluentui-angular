@@ -1,0 +1,118 @@
+<h1 class="demo-page-title">Quick Start</h1>
+<p class="demo-lead">
+  Install <code>&#64;neko3cs/ngx-fluentui-angular</code> and start using Fluent 2 components in your
+  Angular 22+ application.
+</p>
+
+<section class="demo-card" aria-label="Supported environments">
+  <h2>Supported Environments</h2>
+  <div class="demo-table-wrap">
+    <table class="demo-table">
+      <thead>
+        <tr>
+          <th>Requirement</th>
+          <th>Version / Support</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>Angular</td>
+          <td>
+            <code>^22.3.0</code> (<code>&#64;angular/core</code>, <code>&#64;angular/common</code>,
+            <code>&#64;angular/forms</code>, <code>&#64;angular/platform-browser</code>)
+          </td>
+        </tr>
+        <tr>
+          <td>Angular CDK &amp; ARIA</td>
+          <td>
+            <code>&#64;angular/cdk</code> <code>^22.3.0</code>, <code>&#64;angular/aria</code>
+            <code>^22.3.0</code>
+          </td>
+        </tr>
+        <tr>
+          <td>Fluent 2 Tokens</td>
+          <td>
+            <code>&#64;fluentui/tokens</code> <code>^1.0.0-alpha.25</code> (installed automatically)
+          </td>
+        </tr>
+        <tr>
+          <td>Change Detection</td>
+          <td>Zoneless (<code>provideZonelessChangeDetection()</code>)</td>
+        </tr>
+        <tr>
+          <td>Rendering</td>
+          <td>CSR, SSR, Hydration, Prerendering</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section class="demo-card" aria-label="Installation">
+  <h2>Installation</h2>
+  <h3>Recommended: Angular CLI Schematic</h3>
+  <app-code-block label="Terminal" [code]="ngAddSnippet" />
+  <p>
+    <code>ng add</code> installs <code>&#64;angular/cdk</code> and <code>&#64;angular/aria</code>
+    (aligned with your existing CDK version, if any) and registers
+    <code>provideFluentTheme(webLightTheme)</code> in your application config.
+  </p>
+
+  <div class="demo-table-wrap">
+    <table class="demo-table">
+      <thead>
+        <tr>
+          <th>Option</th>
+          <th>Description</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><code>--project</code></td>
+          <td>Application to configure. Defaults to the project in the current directory.</td>
+        </tr>
+        <tr>
+          <td><code>--theme</code></td>
+          <td>
+            Initial theme: <code>webLightTheme</code> (default), <code>webDarkTheme</code>,
+            <code>teamsLightTheme</code>, <code>teamsDarkTheme</code>, or
+            <code>teamsHighContrastTheme</code>.
+          </td>
+        </tr>
+        <tr>
+          <td><code>--skip-theme</code></td>
+          <td>Only add dependencies without registering <code>provideFluentTheme()</code>.</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3>Manual Installation</h3>
+  <app-code-block label="Terminal" [code]="npmInstallSnippet" />
+</section>
+
+<section class="demo-card" aria-label="Setup steps">
+  <h2>1. Provide the Theme</h2>
+  <p>
+    If you used <code>ng add</code>, this step is already done. Otherwise register
+    <code>provideFluentTheme()</code> in your root <code>ApplicationConfig</code>:
+  </p>
+  <app-code-block label="app.config.ts" [code]="appConfigSnippet" />
+  <div class="demo-callout">
+    Pass the same initial theme on both server and client when using Angular SSR to avoid hydration
+    flicker.
+  </div>
+
+  <h2>2. Use a Component</h2>
+  <p>
+    Import standalone components from their per-component secondary entry points for tree-shaking:
+  </p>
+  <app-code-block label="hello.ts" [code]="componentSnippet" />
+
+  <h2>Next Steps</h2>
+  <p>
+    Learn how to switch themes and style overlays in <a routerLink="/docs/theming">Theming</a>,
+    connect forms in <a routerLink="/docs/signal-forms">Signal Forms</a>, or explore the
+    <a routerLink="/components">Components</a> showcase.
+  </p>
+</section>

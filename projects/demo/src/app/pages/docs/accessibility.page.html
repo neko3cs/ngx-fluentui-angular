@@ -1,0 +1,52 @@
+<h1 class="demo-page-title">Accessibility</h1>
+<p class="demo-lead">
+  <code>&#64;neko3cs/ngx-fluentui-angular</code> tracks the ARIA roles, keyboard navigation, focus
+  management, and high-contrast behavior of <code>&#64;fluentui/react-components</code> v9.
+</p>
+
+<section class="demo-card" aria-label="Keyboard navigation">
+  <h2>Keyboard Navigation</h2>
+  <div class="demo-table-wrap">
+    <table class="demo-table">
+      <thead>
+        <tr>
+          <th>Component Family</th>
+          <th>Key Interactions</th>
+        </tr>
+      </thead>
+      <tbody>
+        @for (row of keyboardRows; track row.family) {
+          <tr>
+            <td>{{ row.family }}</td>
+            <td>{{ row.keys }}</td>
+          </tr>
+        }
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section class="demo-card" aria-label="disabled vs disabledFocusable">
+  <h2><code>disabled</code> vs <code>disabledFocusable</code></h2>
+  <p>
+    Buttons and interactive controls support <code>disabledFocusable</code> in addition to
+    <code>disabled</code>. Use <code>disabledFocusable</code> when a disabled action should stay
+    reachable by keyboard users — for example, so screen readers and keyboard users can read an
+    attached <code>FuiTooltip</code> explaining why it is unavailable:
+  </p>
+  <app-code-block label="Template" [code]="disabledFocusableSnippet" />
+</section>
+
+<section class="demo-card" aria-label="High contrast and RTL">
+  <h2>High Contrast &amp; RTL</h2>
+  <p>
+    <strong>High Contrast:</strong> All components are styled with Fluent 2 semantic tokens and work
+    with both <code>teamsHighContrastTheme</code> (selectable in the header) and OS
+    <code>forced-colors</code> mode.
+  </p>
+  <p>
+    <strong>RTL Support:</strong> Set <code>dir="rtl"</code> on
+    <code>document.documentElement</code> or <code>&lt;fui-fluent-provider dir="rtl"&gt;</code>.
+    Logical CSS properties and overlay positioning adapt automatically.
+  </p>
+</section>

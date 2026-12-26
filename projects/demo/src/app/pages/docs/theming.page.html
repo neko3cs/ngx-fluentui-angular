@@ -1,0 +1,62 @@
+<h1 class="demo-page-title">Theming</h1>
+<p class="demo-lead">
+  <code>&#64;neko3cs/ngx-fluentui-angular/theme</code> applies official
+  <code>&#64;fluentui/tokens</code> themes as CSS custom properties across Light DOM, CDK overlays,
+  and SSR.
+</p>
+
+<section class="demo-card" aria-label="Built-in themes">
+  <h2>Built-In Themes</h2>
+  <p>
+    All built-in themes, factories, and token maps are re-exported from
+    <code>&#64;neko3cs/ngx-fluentui-angular/theme</code> — no separate install required:
+  </p>
+  <div class="demo-row">
+    <span class="demo-pill">webLightTheme</span>
+    <span class="demo-pill">webDarkTheme</span>
+    <span class="demo-pill">teamsLightTheme</span>
+    <span class="demo-pill">teamsDarkTheme</span>
+    <span class="demo-pill">teamsHighContrastTheme</span>
+  </div>
+  <p>
+    Try switching between Light, Dark, and High Contrast in the top-right header, or see live
+    subtree examples on the <a routerLink="/components/theme">Theme component page</a>.
+  </p>
+</section>
+
+<section class="demo-card" aria-label="Runtime theme switching">
+  <h2>Application-Wide Theme Switching</h2>
+  <p>
+    Inject <code>FluentThemeService</code> and call <code>setTheme()</code> to replace the active
+    root theme, or <code>patchTheme()</code> to override individual tokens:
+  </p>
+  <app-code-block label="theme-toggle.ts" [code]="switchThemeSnippet" />
+</section>
+
+<section class="demo-card" aria-label="Subtree theming and overlays">
+  <h2>Subtree Theming &amp; CDK Overlays</h2>
+  <p>
+    Wrap any template region in <code>&lt;fui-fluent-provider&gt;</code> to scope a different theme
+    or text direction (<code>dir="rtl"</code>):
+  </p>
+  <app-code-block label="Template" [code]="subtreeSnippet" />
+  <p>
+    Built-in overlay components (<code>FuiDialog</code>, <code>FuiDrawer</code>,
+    <code>FuiPopover</code>, <code>FuiMenu</code>, <code>FuiDropdown</code>,
+    <code>FuiCombobox</code>, <code>FuiTooltip</code>) automatically propagate the nearest theme
+    scope and <code>dir</code>. For custom CDK overlays, add <code>fuiOverlayTheme</code> (or call
+    <code>bindFluentOverlayTheme(overlayRef, injector?)</code>):
+  </p>
+  <app-code-block label="Custom CDK Overlay" [code]="overlaySnippet" />
+</section>
+
+<section class="demo-card" aria-label="Design tokens and custom brand">
+  <h2>Design Tokens &amp; Custom Brand Themes</h2>
+  <p>Reference Fluent 2 CSS custom properties directly in component stylesheets:</p>
+  <app-code-block label="panel.css" [code]="tokensCssSnippet" />
+  <p>
+    Create custom brand themes with <code>createLightTheme</code>, <code>createDarkTheme</code>,
+    <code>createTeamsDarkTheme</code>, or <code>createHighContrastTheme</code>:
+  </p>
+  <app-code-block label="custom-theme.ts" [code]="customBrandSnippet" />
+</section>

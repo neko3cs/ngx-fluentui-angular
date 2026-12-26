@@ -1,0 +1,99 @@
+<h1 class="demo-page-title">Signal Forms</h1>
+<p class="demo-lead">
+  All form controls bind directly with Angular's <code>[formField]</code> from
+  <code>&#64;angular/forms/signals</code> — no <code>ControlValueAccessor</code> wrapper needed.
+</p>
+
+<section class="demo-card" aria-label="Supported form controls">
+  <h2>Supported Form Controls</h2>
+  <div class="demo-table-wrap">
+    <table class="demo-table">
+      <thead>
+        <tr>
+          <th>Component</th>
+          <th>Entry Point</th>
+          <th>Signal Forms Interface</th>
+        </tr>
+      </thead>
+      <tbody>
+        @for (row of controls; track row.component) {
+          <tr>
+            <td>
+              <code>{{ row.component }}</code>
+            </td>
+            <td>
+              <code>{{ row.entry }}</code>
+            </td>
+            <td>
+              <code>{{ row.iface }}</code>
+            </td>
+          </tr>
+        }
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section class="demo-card" aria-label="Interactive Signal Forms example">
+  <h2>Interactive Example</h2>
+  <p>
+    Submit the form below without filling it in to see <code>FuiField</code> validation messages and
+    ARIA associations react to Signal Forms state:
+  </p>
+  <form class="demo-field-grid" (submit)="$event.preventDefault(); submit()">
+    <fui-field
+      label="Email"
+      [required]="signupForm.email().required()"
+      [validationState]="showError(signupForm.email()) ? 'error' : 'none'"
+      [validationMessage]="
+        showError(signupForm.email()) ? signupForm.email().errors()[0]?.message : undefined
+      "
+    >
+      <fui-input [formField]="signupForm.email" type="email" placeholder="name@example.com" />
+    </fui-field>
+
+    <fui-field
+      label="Favorite pet"
+      [required]="signupForm.pet().required()"
+      [validationState]="showError(signupForm.pet()) ? 'error' : 'none'"
+      [validationMessage]="
+        showError(signupForm.pet()) ? signupForm.pet().errors()[0]?.message : undefined
+      "
+    >
+      <fui-dropdown [formField]="signupForm.pet" placeholder="Select a pet">
+        <fui-option value="cat">Cat</fui-option>
+        <fui-option value="dog">Dog</fui-option>
+        <fui-option value="bird">Bird</fui-option>
+      </fui-dropdown>
+    </fui-field>
+
+    <fui-field
+      [required]="signupForm.accepted().required()"
+      [validationState]="showError(signupForm.accepted()) ? 'error' : 'none'"
+      [validationMessage]="
+        showError(signupForm.accepted()) ? signupForm.accepted().errors()[0]?.message : undefined
+      "
+    >
+      <fui-checkbox [formField]="signupForm.accepted" label="I agree to the terms of service" />
+    </fui-field>
+
+    <div class="demo-row">
+      <button fuiButton type="submit" appearance="primary">Submit</button>
+      <span class="demo-meta">Model: {{ model() | json }} · Submitted: {{ submitted() }}</span>
+    </div>
+  </form>
+
+  <h3>Code</h3>
+  <app-code-block label="signup.ts" [code]="exampleSnippet" />
+</section>
+
+<section class="demo-card" aria-label="Multiselect notes">
+  <h2>Notes on <code>multiselect</code> Controls</h2>
+  <p>
+    For <code>FuiDropdown</code>, <code>FuiCombobox</code>, and <code>FuiListbox</code>, single
+    selection uses <code>string</code> and <code>multiselect</code> uses
+    <code>readonly string[]</code>. When reading <code>value()</code> programmatically via
+    <code>viewChild()</code>, narrow with <code>typeof value === 'string'</code> before calling
+    string methods.
+  </p>
+</section>

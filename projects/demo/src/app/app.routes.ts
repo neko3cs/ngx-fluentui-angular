@@ -7,6 +7,35 @@ export const routes: Routes = [
     loadComponent: () => import('./pages/home/home.page').then((m) => m.HomePage),
   },
   {
+    path: 'docs',
+    loadComponent: () => import('./pages/docs/docs-shell').then((m) => m.DocsShell),
+    children: [
+      { path: '', redirectTo: 'quick-start', pathMatch: 'full' },
+      {
+        path: 'quick-start',
+        title: 'Quick Start — ngx-fluentui-angular',
+        loadComponent: () => import('./pages/docs/quick-start.page').then((m) => m.QuickStartPage),
+      },
+      {
+        path: 'theming',
+        title: 'Theming — ngx-fluentui-angular',
+        loadComponent: () => import('./pages/docs/theming.page').then((m) => m.ThemingPage),
+      },
+      {
+        path: 'signal-forms',
+        title: 'Signal Forms — ngx-fluentui-angular',
+        loadComponent: () =>
+          import('./pages/docs/signal-forms.page').then((m) => m.SignalFormsPage),
+      },
+      {
+        path: 'accessibility',
+        title: 'Accessibility — ngx-fluentui-angular',
+        loadComponent: () =>
+          import('./pages/docs/accessibility.page').then((m) => m.AccessibilityPage),
+      },
+    ],
+  },
+  {
     path: 'components',
     loadComponent: () =>
       import('./pages/components/components-shell').then((m) => m.ComponentsShell),

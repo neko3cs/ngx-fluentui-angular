@@ -51,6 +51,7 @@ describe('App', () => {
       ]);
       expect(links).toEqual([
         ['Home', '/'],
+        ['Docs', '/docs'],
         ['Components', '/components'],
         ['GitHub', 'https://github.com/neko3cs/ngx-fluentui-angular'],
       ]);
@@ -122,11 +123,36 @@ describe('App', () => {
     });
   });
 
+  describe('docs', () => {
+    it('redirects /docs to quick-start and renders the docs sidebar', async () => {
+      const { el } = await renderAt('/docs');
+      expect(el.querySelector('nav[aria-label="Documentation"]')?.textContent).toContain(
+        'Quick Start',
+      );
+      expect(el.querySelector('h1')?.textContent).toBe('Quick Start');
+    });
+
+    it.each([
+      ['quick-start', 'Quick Start'],
+      ['theming', 'Theming'],
+      ['signal-forms', 'Signal Forms'],
+      ['accessibility', 'Accessibility'],
+    ])('renders the %s guide page', async (path, title) => {
+      const { el } = await renderAt(`/docs/${path}`);
+      expect(el.querySelector('h1')?.textContent).toBe(title);
+    });
+  });
+
   describe('components', () => {
-    it('redirects /components to the theme page and renders the sidebar', async () => {
+    it('redirects /components to the theme page and renders the categorized sidebar and API reference', async () => {
       const { el } = await renderAt('/components');
-      expect(el.querySelector('nav[aria-label="Components"]')?.textContent).toContain('Dropdown');
+      const sidebar = el.querySelector('nav[aria-label="Components"]') as HTMLElement;
+      expect(sidebar.textContent).toContain('Forms');
+      expect(sidebar.textContent).toContain('Dropdown');
       expect(el.querySelector('app-theme-demo-page')).not.toBeNull();
+      expect(
+        el.querySelector('section[aria-label="Usage and API Reference"]')?.textContent,
+      ).toContain('@neko3cs/ngx-fluentui-angular/theme');
     });
 
     it('renders the theme page', async () => {
