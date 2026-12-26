@@ -132,6 +132,8 @@ describe('FuiMenu', () => {
     await click('trigger');
 
     expect(trigger.getAttribute('aria-expanded')).toBe('true');
+    // The surface slides in from this side.
+    expect(surfaces()[0].dataset['fuiSide']).toMatch(/^(above|below)$/);
     const list = surfaces()[0].querySelector('[role="menu"]')!;
     expect(list.getAttribute('aria-labelledby')).toBe('trigger');
     expect(focused()).toBe('new');

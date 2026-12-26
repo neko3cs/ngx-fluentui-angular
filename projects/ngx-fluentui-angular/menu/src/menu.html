@@ -10,13 +10,14 @@
   [cdkConnectedOverlayPush]="true"
   [cdkConnectedOverlayUsePopover]="location()"
   [cdkConnectedOverlayDisableClose]="true"
+  (positionChange)="onPositionChange($event)"
   (overlayKeydown)="$event.key === 'Escape' && onSurfaceKeyDown($event)"
   (overlayOutsideClick)="onOutsideClick($event)"
   (detach)="open.set(false)"
 >
   <div
     #surface
-    class="fui-menu-popover"
+    class="fui-menu-popover fui-slide"
     role="presentation"
     (focusin)="hadFocus = true"
     (keydown)="onSurfaceKeyDown($event)"

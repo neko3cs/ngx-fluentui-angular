@@ -1,0 +1,39 @@
+/* Enter animation of overlay surfaces: slides away from the target, on the side in data-fui-side. */
+
+.fui-slide {
+  --fui-slide-x: 0px;
+  --fui-slide-y: 0px;
+
+  animation: fui-slide-enter var(--durationSlower) var(--curveDecelerateMid);
+}
+
+.fui-slide[data-fui-side='above'] {
+  --fui-slide-y: 10px;
+}
+
+.fui-slide[data-fui-side='below'] {
+  --fui-slide-y: -10px;
+}
+
+.fui-slide[data-fui-side='before'],
+.fui-slide[data-fui-side='after']:dir(rtl) {
+  --fui-slide-x: 10px;
+}
+
+.fui-slide[data-fui-side='after'],
+.fui-slide[data-fui-side='before']:dir(rtl) {
+  --fui-slide-x: -10px;
+}
+
+@keyframes fui-slide-enter {
+  from {
+    transform: translate(var(--fui-slide-x), var(--fui-slide-y));
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .fui-slide {
+    animation-duration: 0.01ms;
+  }
+}

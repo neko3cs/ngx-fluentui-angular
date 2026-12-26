@@ -137,8 +137,16 @@
   color: var(--colorNeutralForeground1Hover);
 }
 
+.fui-tab.fui-tab--selected:enabled:hover .fui-tab__icon {
+  color: var(--colorCompoundBrandForeground1Hover);
+}
+
 .fui-tab.fui-tab--selected:enabled:active {
   color: var(--colorNeutralForeground1Pressed);
+}
+
+.fui-tab.fui-tab--selected:enabled:active .fui-tab__icon {
+  color: var(--colorCompoundBrandForeground1Pressed);
 }
 
 /* Indicators: ::before on hover, ::after when selected */
@@ -244,7 +252,7 @@
   padding-block: calc(var(--spacingVerticalS) - var(--strokeWidthThin));
 }
 
-.fui-tab-list--circular > .fui-tab.fui-tab.fui-tab .fui-tab__icon {
+.fui-tab-list--circular > .fui-tab.fui-tab.fui-tab.fui-tab .fui-tab__icon {
   background-color: transparent;
   color: inherit;
 }
@@ -353,9 +361,12 @@
 }
 
 @media (forced-colors: active) {
-  .fui-tab:enabled:is(:hover, :active)::before,
-  .fui-tab.fui-tab--selected:enabled::after {
+  .fui-tab:enabled:is(:hover, :active)::before {
     background-color: Highlight;
+  }
+
+  .fui-tab.fui-tab--selected:enabled::after {
+    background-color: ButtonText;
   }
 
   .fui-tab:focus-visible {

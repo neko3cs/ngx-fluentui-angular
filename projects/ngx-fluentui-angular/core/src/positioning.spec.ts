@@ -1,4 +1,9 @@
-import { type FuiPositioning, getConnectedPositions, placeArrow } from './positioning';
+import {
+  type FuiPositioning,
+  getConnectedPositions,
+  getPlacedSide,
+  placeArrow,
+} from './positioning';
 
 describe('getConnectedPositions', () => {
   it('returns the preferred position first and flips to the opposite side', () => {
@@ -44,6 +49,19 @@ describe('getConnectedPositions with coverTarget', () => {
       'start center / start center 0',
     ]);
     expect(edges('after-top')[0]).toBe('start top / start top 0');
+  });
+});
+
+describe('getPlacedSide', () => {
+  it.each([false, true])('returns the preferred or flipped side, coverTarget: %s', (cover) => {
+    const sides = (positioning: FuiPositioning) => {
+      const positions = getConnectedPositions(positioning, 4, false, cover);
+      return positions.map((position) => getPlacedSide(positioning, positions, position));
+    };
+    expect(sides('above-start')).toEqual(['above', 'below']);
+    expect(sides('below')).toEqual(['below', 'above']);
+    expect(sides('before').slice(0, 2)).toEqual(['before', 'after']);
+    expect(sides('after-top').slice(0, 2)).toEqual(['after', 'before']);
   });
 });
 

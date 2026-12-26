@@ -392,6 +392,8 @@ describe('FuiPopover', () => {
     const { fixture, host, click, trigger } = await setup({});
     host.coverTarget.set(true);
     await click(trigger);
+    // The surface slides in from this side.
+    expect(surface()!.dataset['fuiSide']).toMatch(/^(above|below)$/);
     expect(surface()!.querySelector('.fui-arrow')).toBeNull();
     host.coverTarget.set(false);
     await fixture.whenStable();

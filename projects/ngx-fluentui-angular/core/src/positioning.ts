@@ -70,6 +70,27 @@ export function getConnectedPositions(
   return [side, ...FALLBACKS[side]].map((s) => toPosition(s, align, offset, isRtl, coverTarget));
 }
 
+/**
+ * Side of the target that an overlay with `getConnectedPositions(positioning, ...)` was placed on.
+ * With `coverTarget`, it cannot be told from the `position` alone.
+ * @internal
+ */
+export function getPlacedSide(
+  positioning: FuiPositioning,
+  positions: readonly ConnectedPosition[],
+  position: Pick<ConnectedPosition, 'originX' | 'originY' | 'overlayX' | 'overlayY'>,
+): Side {
+  const side = positioning.split('-')[0] as Side;
+  const index = positions.findIndex(
+    (other) =>
+      other.originX === position.originX &&
+      other.originY === position.originY &&
+      other.overlayX === position.overlayX &&
+      other.overlayY === position.overlayY,
+  );
+  return [side, ...FALLBACKS[side]][index] ?? side;
+}
+
 /** Points the `.fui-arrow` in `surface` at the center of `target`. @internal */
 export function placeArrow(
   surface: HTMLElement,
