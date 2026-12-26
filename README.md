@@ -146,9 +146,9 @@ export class ThemedOverlay {
 
 ## Components & Secondary Entry Points
 
-Version `0.2.0` adds 28 secondary entry points. Import components from the paths below or from `@neko3cs/ngx-fluentui-angular`, which re-exports them. The table reflects `main` and includes symbols and features added after `v0.2.0` for the next release (see [`docs/parity.md`](./docs/parity.md#v020-%E3%82%88%E3%82%8A%E5%BE%8C%E3%81%AE%E5%A4%89%E6%9B%B4%E6%AC%A1%E3%81%AE%E3%83%AA%E3%83%AA%E3%83%BC%E3%82%B9) for the list of unreleased additions).
+Import components from the secondary entry points below or from `@neko3cs/ngx-fluentui-angular`, which re-exports them. Version `0.3.0` expands existing components with standalone `FuiListbox`, `FuiAvatarGroupPopover`, `FuiMenuItemSwitch`, `FuiMenuSplitGroup`, `focusMode`, `safeZone`, `inline` overlays, and more (see [`docs/parity.md`](./docs/parity.md#v030-%E3%81%AE%E5%A4%89%E6%9B%B4%E7%82%B9)).
 
-**Upgrading from v0.2.0 (next release)**
+**Upgrading from v0.2.0**
 
 Visual adjustments made to match `@fluentui/react-components` v9:
 

@@ -1,2 +1,2 @@
 /** Library version identifier for `@neko3cs/ngx-fluentui-angular`. */
-export const FUI_VERSION = '0.2.0';
+export const FUI_VERSION = '0.3.0';
