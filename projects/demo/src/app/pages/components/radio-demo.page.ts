@@ -22,6 +22,8 @@ export class RadioDemoPage {
 
   protected readonly model = signal({ size: '' });
   protected readonly f = form(this.model, (path) => {
-    required(path.size, { message: 'This field is required.' });
+    required(path.size, {
+      message: () => this.demoLocale.t('This field is required.', 'この項目は必須です。'),
+    });
   });
 }

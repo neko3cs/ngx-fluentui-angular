@@ -22,6 +22,8 @@ export class ComboboxDemoPage {
 
   protected readonly model = signal({ fruit: '' });
   protected readonly f = form(this.model, (path) => {
-    required(path.fruit, { message: 'This field is required.' });
+    required(path.fruit, {
+      message: () => this.demoLocale.t('This field is required.', 'この項目は必須です。'),
+    });
   });
 }

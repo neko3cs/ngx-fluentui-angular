@@ -37,16 +37,16 @@
   <h2><code>disabled</code> vs <code>disabledFocusable</code></h2>
   @if (demoLocale.isJa()) {
     <p>
-      ボタンや操作部品は <code>disabled</code> に加えて
+      ボタン系コンポーネントとリンクは <code>disabled</code> に加えて
       <code>disabledFocusable</code> をサポートします。無効状態の理由を <code>FuiTooltip</code>
       で案内したい場合など、キーボードフォーカスを維持したまま操作だけ抑止したいときに使います。
     </p>
   } @else {
     <p>
-      Buttons and interactive controls support <code>disabledFocusable</code> in addition to
-      <code>disabled</code>. Use <code>disabledFocusable</code> when a disabled action should stay
-      reachable by keyboard users — for example, so screen readers and keyboard users can read an
-      attached <code>FuiTooltip</code> explaining why it is unavailable:
+      Buttons and links support <code>disabledFocusable</code> in addition to <code>disabled</code>.
+      Use <code>disabledFocusable</code> when a disabled action should stay reachable by keyboard
+      users — for example, so screen readers and keyboard users can read an attached
+      <code>FuiTooltip</code> explaining why it is unavailable:
     </p>
   }
   <app-code-block label="Template" [code]="disabledFocusableSnippet" />

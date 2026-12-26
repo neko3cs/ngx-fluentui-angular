@@ -34,7 +34,10 @@ export class CheckboxDemoPage {
   protected readonly submitted = signal(0);
   protected readonly model = signal({ accepted: false });
   protected readonly f = form(this.model, (path) => {
-    required(path.accepted, { message: 'You must accept the terms.' });
+    required(path.accepted, {
+      message: () =>
+        this.demoLocale.t('You must accept the terms.', '利用規約への同意が必要です。'),
+    });
   });
 
   protected showError(): boolean {

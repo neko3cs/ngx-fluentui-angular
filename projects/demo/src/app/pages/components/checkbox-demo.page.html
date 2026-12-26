@@ -54,7 +54,7 @@
 
 <section class="demo-card" aria-label="Checkbox Signal Forms">
   <h3>Signal Forms + &lt;fui-field&gt; validation</h3>
-  <form class="demo-field-grid" (submit)="$event.preventDefault(); submit()">
+  <form class="demo-field-grid" novalidate (submit)="$event.preventDefault(); submit()">
     <fui-field
       [label]="demoLocale.isJa() ? '利用規約' : 'Terms'"
       [required]="f.accepted().required()"

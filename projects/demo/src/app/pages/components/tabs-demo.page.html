@@ -21,36 +21,36 @@
     ><button fuiTab value="overview">Overview</button
     ><button fuiTab value="activity">Activity</button
     ><button fuiTab value="members" disabled>Members</button
-    ><button fuiTab value="settings">Settings</button></fui-tab-list
+    ><button fuiTab value="settings">{{ demoLocale.t('Settings', '設定') }}</button></fui-tab-list
   ><fui-tab-list aria-label="medium" size="medium" [(selectedValue)]="selected"
     ><button fuiTab value="overview">Overview</button
     ><button fuiTab value="activity">Activity</button
     ><button fuiTab value="members" disabled>Members</button
-    ><button fuiTab value="settings">Settings</button></fui-tab-list
+    ><button fuiTab value="settings">{{ demoLocale.t('Settings', '設定') }}</button></fui-tab-list
   ><fui-tab-list aria-label="large" size="large" [(selectedValue)]="selected"
     ><button fuiTab value="overview">Overview</button
     ><button fuiTab value="activity">Activity</button
     ><button fuiTab value="members" disabled>Members</button
-    ><button fuiTab value="settings">Settings</button></fui-tab-list
+    ><button fuiTab value="settings">{{ demoLocale.t('Settings', '設定') }}</button></fui-tab-list
   >
   <h3>Subtle, icons</h3>
   <fui-tab-list aria-label="subtle" appearance="subtle" [(selectedValue)]="selected"
     ><button fuiTab value="overview">
       <svg fuiTabIcon viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
         <path [attr.d]="iconPath" /></svg
-      >Overview</button
+      >{{ demoLocale.t('Overview', '概要') }}</button
     ><button fuiTab value="activity">
       <svg fuiTabIcon viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
         <path [attr.d]="iconPath" /></svg
-      >Activity</button
+      >{{ demoLocale.t('Activity', 'アクティビティ') }}</button
     ><button fuiTab value="members" disabled>
       <svg fuiTabIcon viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
         <path [attr.d]="iconPath" /></svg
-      >Members</button
+      >{{ demoLocale.t('Members', 'メンバー') }}</button
     ><button fuiTab value="settings">
       <svg fuiTabIcon viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
         <path [attr.d]="iconPath" /></svg
-      >Settings
+      >{{ demoLocale.t('Settings', '設定') }}
     </button></fui-tab-list
   >
   <h3>Circular</h3>
@@ -61,10 +61,10 @@
       [appearance]="appearance"
       [(selectedValue)]="selected"
     >
-      <button fuiTab value="overview">Overview</button>
-      <button fuiTab value="activity">Activity</button>
-      <button fuiTab value="members" disabled>Members</button>
-      <button fuiTab value="settings">Settings</button>
+      <button fuiTab value="overview">{{ demoLocale.t('Overview', '概要') }}</button>
+      <button fuiTab value="activity">{{ demoLocale.t('Activity', 'アクティビティ') }}</button>
+      <button fuiTab value="members" disabled>{{ demoLocale.t('Members', 'メンバー') }}</button>
+      <button fuiTab value="settings">{{ demoLocale.t('Settings', '設定') }}</button>
     </fui-tab-list>
   }
   <h3>Vertical, selectTabOnFocus</h3>
@@ -73,7 +73,7 @@
       ><button fuiTab value="overview">Overview</button
       ><button fuiTab value="activity">Activity</button
       ><button fuiTab value="members" disabled>Members</button
-      ><button fuiTab value="settings">Settings</button></fui-tab-list
+      ><button fuiTab value="settings">{{ demoLocale.t('Settings', '設定') }}</button></fui-tab-list
     ><fui-tab-list
       aria-label="vertical subtle"
       vertical
@@ -83,19 +83,19 @@
       ><button fuiTab value="overview">
         <svg fuiTabIcon viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
           <path [attr.d]="iconPath" /></svg
-        >Overview</button
+        >{{ demoLocale.t('Overview', '概要') }}</button
       ><button fuiTab value="activity">
         <svg fuiTabIcon viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
           <path [attr.d]="iconPath" /></svg
-        >Activity</button
+        >{{ demoLocale.t('Activity', 'アクティビティ') }}</button
       ><button fuiTab value="members" disabled>
         <svg fuiTabIcon viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
           <path [attr.d]="iconPath" /></svg
-        >Members</button
+        >{{ demoLocale.t('Members', 'メンバー') }}</button
       ><button fuiTab value="settings">
         <svg fuiTabIcon viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
           <path [attr.d]="iconPath" /></svg
-        >Settings
+        >{{ demoLocale.t('Settings', '設定') }}
       </button></fui-tab-list
     >
   </div>
@@ -104,6 +104,6 @@
     ><button fuiTab value="overview">Overview</button
     ><button fuiTab value="activity">Activity</button
     ><button fuiTab value="members" disabled>Members</button
-    ><button fuiTab value="settings">Settings</button></fui-tab-list
+    ><button fuiTab value="settings">{{ demoLocale.t('Settings', '設定') }}</button></fui-tab-list
   >
 </section>

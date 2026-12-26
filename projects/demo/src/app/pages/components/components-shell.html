@@ -3,8 +3,8 @@
     <div class="sidebar__search">
       <fui-input
         size="small"
-        [placeholder]="demoLocale.isJa() ? 'コンポーネントを検索...' : 'Filter components...'"
-        [attr.aria-label]="demoLocale.isJa() ? 'コンポーネントを検索' : 'Filter components'"
+        [placeholder]="demoLocale.t('Filter components...', 'コンポーネントを検索...')"
+        [aria-label]="demoLocale.t('Filter components', 'コンポーネントを検索')"
         [(value)]="query"
       />
     </div>

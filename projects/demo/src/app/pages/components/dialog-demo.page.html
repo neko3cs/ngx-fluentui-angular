@@ -31,58 +31,78 @@
   <h3>Form, long content &amp; nesting</h3>
   <div class="demo-row">
     <fui-dialog [(open)]="formOpen">
-      <button fuiButton type="button" fuiDialogTrigger>Form</button>
+      <button fuiButton type="button" fuiDialogTrigger>
+        {{ demoLocale.t('Form', 'フォーム') }}
+      </button>
       <ng-template fuiDialogSurface>
         <form (submit)="$event.preventDefault(); formOpen.set(false)">
           <fui-dialog-body>
-            <fui-dialog-title>Edit profile</fui-dialog-title>
+            <fui-dialog-title>{{
+              demoLocale.t('Edit profile', 'プロフィールを編集')
+            }}</fui-dialog-title>
             <fui-dialog-content>
-              <fui-field label="Name"><fui-input /></fui-field>
-              <fui-field label="Pet">
-                <fui-dropdown placeholder="Select a pet"
-                  ><fui-option value="cat">Cat</fui-option
-                  ><fui-option value="dog">Dog</fui-option></fui-dropdown
+              <fui-field [label]="demoLocale.t('Name', '名前')"><fui-input /></fui-field>
+              <fui-field [label]="demoLocale.t('Pet', 'ペット')">
+                <fui-dropdown [placeholder]="demoLocale.t('Select a pet', 'ペットを選択')"
+                  ><fui-option value="cat">{{ demoLocale.t('Cat', '猫') }}</fui-option
+                  ><fui-option value="dog">{{
+                    demoLocale.t('Dog', '犬')
+                  }}</fui-option></fui-dropdown
                 >
               </fui-field>
             </fui-dialog-content>
             <fui-dialog-actions>
-              <button fuiButton type="button" fuiDialogTrigger>Cancel</button>
-              <button fuiButton type="submit" appearance="primary">Save</button>
+              <button fuiButton type="button" fuiDialogTrigger>
+                {{ demoLocale.t('Cancel', 'キャンセル') }}
+              </button>
+              <button fuiButton type="submit" appearance="primary">
+                {{ demoLocale.t('Save', '保存') }}
+              </button>
             </fui-dialog-actions>
           </fui-dialog-body>
         </form>
       </ng-template>
     </fui-dialog>
     <fui-dialog>
-      <button fuiButton type="button" fuiDialogTrigger>Long content</button>
+      <button fuiButton type="button" fuiDialogTrigger>
+        {{ demoLocale.t('Long content', '長いコンテンツ') }}
+      </button>
       <ng-template fuiDialogSurface>
         <fui-dialog-body>
-          <fui-dialog-title>Long content</fui-dialog-title>
+          <fui-dialog-title>{{ demoLocale.t('Long content', '長いコンテンツ') }}</fui-dialog-title>
           <fui-dialog-content>
             @for (line of lines; track line) {
-              <p>Paragraph {{ line }}</p>
+              <p>{{ demoLocale.t('Paragraph', '段落') }} {{ line }}</p>
             }
           </fui-dialog-content>
           <fui-dialog-actions
-            ><button fuiButton type="button" fuiDialogTrigger>Close</button></fui-dialog-actions
+            ><button fuiButton type="button" fuiDialogTrigger>
+              {{ demoLocale.t('Close', '閉じる') }}
+            </button></fui-dialog-actions
           >
         </fui-dialog-body>
       </ng-template>
     </fui-dialog>
     <fui-dialog>
-      <button fuiButton type="button" fuiDialogTrigger>Nested</button>
+      <button fuiButton type="button" fuiDialogTrigger>
+        {{ demoLocale.t('Nested', 'ネスト') }}
+      </button>
       <ng-template fuiDialogSurface>
         <fui-dialog-body>
-          <fui-dialog-title>Outer</fui-dialog-title>
+          <fui-dialog-title>{{ demoLocale.t('Outer', '外側のダイアログ') }}</fui-dialog-title>
           <fui-dialog-content>
             <fui-dialog modalType="alert">
-              <button fuiButton type="button" fuiDialogTrigger>Open inner</button>
+              <button fuiButton type="button" fuiDialogTrigger>
+                {{ demoLocale.t('Open inner', '内側を開く') }}
+              </button>
               <ng-template fuiDialogSurface>
                 <fui-dialog-body>
-                  <fui-dialog-title>Inner</fui-dialog-title>
+                  <fui-dialog-title>{{
+                    demoLocale.t('Inner', '内側のダイアログ')
+                  }}</fui-dialog-title>
                   <fui-dialog-actions
                     ><button fuiButton type="button" fuiDialogTrigger>
-                      Close inner
+                      {{ demoLocale.t('Close inner', '内側を閉じる') }}
                     </button></fui-dialog-actions
                   >
                 </fui-dialog-body>
@@ -108,29 +128,40 @@
   }
   <div class="demo-row">
     <fui-dialog [unmountOnClose]="false">
-      <button fuiButton type="button" fuiDialogTrigger>Keep content</button>
+      <button fuiButton type="button" fuiDialogTrigger>
+        {{ demoLocale.t('Keep content', '内容を保持') }}
+      </button>
       <ng-template fuiDialogSurface>
         <fui-dialog-body>
-          <fui-dialog-title>Draft</fui-dialog-title>
+          <fui-dialog-title>{{ demoLocale.t('Draft', '下書き') }}</fui-dialog-title>
           <fui-dialog-content>
-            <fui-field label="Message"><fui-input /></fui-field>
+            <fui-field [label]="demoLocale.t('Message', 'メッセージ')"><fui-input /></fui-field>
           </fui-dialog-content>
           <fui-dialog-actions>
-            <button fuiButton type="button" fuiDialogTrigger>Close</button>
+            <button fuiButton type="button" fuiDialogTrigger>
+              {{ demoLocale.t('Close', '閉じる') }}
+            </button>
           </fui-dialog-actions>
         </fui-dialog-body>
       </ng-template>
     </fui-dialog>
     <fui-dialog (beforeOpenChange)="confirmClose($event)">
-      <button fuiButton type="button" fuiDialogTrigger>Cancel closing</button>
+      <button fuiButton type="button" fuiDialogTrigger>
+        {{ demoLocale.t('Cancel closing', '閉じる操作を取り消す') }}
+      </button>
       <ng-template fuiDialogSurface>
         <fui-dialog-body>
-          <fui-dialog-title>Unsaved changes</fui-dialog-title>
+          <fui-dialog-title>{{ demoLocale.t('Unsaved changes', '未保存の変更') }}</fui-dialog-title>
           <fui-dialog-content>
-            <fui-checkbox label="Discard changes" [(checked)]="canClose" />
+            <fui-checkbox
+              [label]="demoLocale.t('Discard changes', '変更を破棄')"
+              [(checked)]="canClose"
+            />
           </fui-dialog-content>
           <fui-dialog-actions>
-            <button fuiButton type="button" fuiDialogTrigger>Close</button>
+            <button fuiButton type="button" fuiDialogTrigger>
+              {{ demoLocale.t('Close', '閉じる') }}
+            </button>
           </fui-dialog-actions>
         </fui-dialog-body>
       </ng-template>
@@ -140,13 +171,19 @@
   <h3>Subtree theme &amp; RTL</h3>
   <fui-fluent-provider class="demo-nested" [theme]="darkTheme" dir="rtl">
     <fui-dialog>
-      <button fuiButton type="button" fuiDialogTrigger>Dark, RTL</button>
+      <button fuiButton type="button" fuiDialogTrigger>
+        {{ demoLocale.t('Dark, RTL', 'ダーク、RTL') }}
+      </button>
       <ng-template fuiDialogSurface>
         <fui-dialog-body>
-          <fui-dialog-title>Dark, RTL</fui-dialog-title>
-          <fui-dialog-content>Dialog content</fui-dialog-content>
+          <fui-dialog-title>{{ demoLocale.t('Dark, RTL', 'ダーク、RTL') }}</fui-dialog-title>
+          <fui-dialog-content>{{
+            demoLocale.t('Dialog content', 'ダイアログの内容')
+          }}</fui-dialog-content>
           <fui-dialog-actions
-            ><button fuiButton type="button" fuiDialogTrigger>Close</button></fui-dialog-actions
+            ><button fuiButton type="button" fuiDialogTrigger>
+              {{ demoLocale.t('Close', '閉じる') }}
+            </button></fui-dialog-actions
           >
         </fui-dialog-body>
       </ng-template>

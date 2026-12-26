@@ -30,6 +30,7 @@ function clickByText(scope: HTMLElement, selector: string, text: string): HTMLEl
 
 describe('App', () => {
   beforeEach(async () => {
+    globalThis.localStorage?.removeItem('ngx-fluentui-demo-locale');
     await TestBed.configureTestingModule({
       imports: [App],
       providers: [provideRouter(routes), provideFluentTheme(webLightTheme)],
@@ -94,19 +95,28 @@ describe('App', () => {
       expect(doc.documentElement.lang).toBe('ja');
       expect(el.querySelector('.demo-lead')?.textContent).toContain('インストールして');
 
+      await TestBed.inject(Router).navigateByUrl('/docs/signal-forms');
+      await root.whenStable();
+      clickByText(el, 'button[type="submit"]', '送信');
+      await root.whenStable();
+      expect(el.textContent).toContain('メールアドレスは必須です。');
+
       await TestBed.inject(Router).navigateByUrl('/components/image');
       await root.whenStable();
-      expect(el.querySelector('fui-input input')?.getAttribute('placeholder')).toBe(
-        'コンポーネントを検索...',
-      );
+      const searchInput = el.querySelector<HTMLInputElement>('nav[aria-label="Components"] input')!;
+      expect(searchInput.getAttribute('placeholder')).toBe('コンポーネントを検索...');
+      expect(searchInput.getAttribute('aria-label')).toBe('コンポーネントを検索');
       expect(el.querySelector('.demo-lead')?.textContent).toContain('ネイティブの img 要素に');
+
+      searchInput.value = 'ダイアログ';
+      searchInput.dispatchEvent(new Event('input'));
+      await root.whenStable();
+      expect(el.querySelector('nav[aria-label="Components"]')?.textContent).toContain('Dialog');
 
       clickByText(localeSwitcher, 'button', 'EN');
       await root.whenStable();
       expect(doc.documentElement.lang).toBe('en');
-      expect(el.querySelector('fui-input input')?.getAttribute('placeholder')).toBe(
-        'Filter components...',
-      );
+      expect(searchInput.getAttribute('placeholder')).toBe('Filter components...');
       expect(el.querySelector('.demo-lead')?.textContent).toContain('Apply fuiImage');
     });
   });

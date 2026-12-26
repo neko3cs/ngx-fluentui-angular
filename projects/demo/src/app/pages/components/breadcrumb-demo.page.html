@@ -1,13 +1,15 @@
 <section class="demo-card" aria-label="Breadcrumb showcase">
   <h3>Size</h3>
   <fui-breadcrumb size="small" aria-label="small">
-    <li fuiBreadcrumbItem><a fuiBreadcrumbButton routerLink="/">Home</a></li>
+    <li fuiBreadcrumbItem>
+      <a fuiBreadcrumbButton routerLink="/">{{ demoLocale.t('Home', 'ホーム') }}</a>
+    </li>
     <li fuiBreadcrumbDivider></li>
     <li fuiBreadcrumbItem>
       <a fuiBreadcrumbButton routerLink="/components"
         ><svg fuiButtonIcon viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
           <path [attr.d]="folderPath" /></svg
-        >Components</a
+        >{{ demoLocale.t('Components', 'コンポーネント') }}</a
       >
     </li>
     <li fuiBreadcrumbDivider></li>
@@ -15,13 +17,15 @@
       <a fuiBreadcrumbButton routerLink="/components/breadcrumb" current>Breadcrumb</a>
     </li> </fui-breadcrumb
   ><fui-breadcrumb size="medium" aria-label="medium">
-    <li fuiBreadcrumbItem><a fuiBreadcrumbButton routerLink="/">Home</a></li>
+    <li fuiBreadcrumbItem>
+      <a fuiBreadcrumbButton routerLink="/">{{ demoLocale.t('Home', 'ホーム') }}</a>
+    </li>
     <li fuiBreadcrumbDivider></li>
     <li fuiBreadcrumbItem>
       <a fuiBreadcrumbButton routerLink="/components"
         ><svg fuiButtonIcon viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
           <path [attr.d]="folderPath" /></svg
-        >Components</a
+        >{{ demoLocale.t('Components', 'コンポーネント') }}</a
       >
     </li>
     <li fuiBreadcrumbDivider></li>
@@ -29,13 +33,15 @@
       <a fuiBreadcrumbButton routerLink="/components/breadcrumb" current>Breadcrumb</a>
     </li> </fui-breadcrumb
   ><fui-breadcrumb size="large" aria-label="large">
-    <li fuiBreadcrumbItem><a fuiBreadcrumbButton routerLink="/">Home</a></li>
+    <li fuiBreadcrumbItem>
+      <a fuiBreadcrumbButton routerLink="/">{{ demoLocale.t('Home', 'ホーム') }}</a>
+    </li>
     <li fuiBreadcrumbDivider></li>
     <li fuiBreadcrumbItem>
       <a fuiBreadcrumbButton routerLink="/components"
         ><svg fuiButtonIcon viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
           <path [attr.d]="folderPath" /></svg
-        >Components</a
+        >{{ demoLocale.t('Components', 'コンポーネント') }}</a
       >
     </li>
     <li fuiBreadcrumbDivider></li>

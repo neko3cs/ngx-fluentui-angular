@@ -16,6 +16,8 @@ export class SelectDemoPage {
   protected readonly demoLocale = inject(DemoLocaleService);
   protected readonly model = signal({ color: '' });
   protected readonly f = form(this.model, (path) => {
-    required(path.color, { message: 'This field is required.' });
+    required(path.color, {
+      message: () => this.demoLocale.t('This field is required.', 'この項目は必須です。'),
+    });
   });
 }

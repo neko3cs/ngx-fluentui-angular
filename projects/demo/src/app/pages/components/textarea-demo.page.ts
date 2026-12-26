@@ -16,6 +16,8 @@ export class TextareaDemoPage {
   protected readonly demoLocale = inject(DemoLocaleService);
   protected readonly model = signal({ notes: '' });
   protected readonly f = form(this.model, (path) => {
-    required(path.notes, { message: 'This field is required.' });
+    required(path.notes, {
+      message: () => this.demoLocale.t('This field is required.', 'この項目は必須です。'),
+    });
   });
 }

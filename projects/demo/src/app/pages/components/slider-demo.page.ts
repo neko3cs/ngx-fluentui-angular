@@ -20,7 +20,12 @@ export class SliderDemoPage {
   protected readonly f = form(this.model, (path) => {
     max(path.level, 10);
     validate(path.level, ({ value }) =>
-      value() < 3 ? { kind: 'tooLow', message: 'Choose 3 or more.' } : undefined,
+      value() < 3
+        ? {
+            kind: 'tooLow',
+            message: this.demoLocale.t('Choose 3 or more.', '3 以上を選択してください。'),
+          }
+        : undefined,
     );
   });
 }

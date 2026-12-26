@@ -44,15 +44,23 @@
     <fui-fluent-provider class="demo-nested" [theme]="demoTheme.invertedTheme()">
       <h3>Inverted ({{ demoTheme.invertedLabel() }})</h3>
       <div class="demo-row">
-        <button fuiButton type="button" appearance="primary">Nested Primary</button>
-        <button fuiButton type="button">Nested Secondary</button>
+        <button fuiButton type="button" appearance="primary">
+          {{ demoLocale.t('Nested Primary', 'ネスト（プライマリ）') }}
+        </button>
+        <button fuiButton type="button">
+          {{ demoLocale.t('Nested Secondary', 'ネスト（セカンダリ）') }}
+        </button>
       </div>
     </fui-fluent-provider>
     <fui-fluent-provider class="demo-nested" dir="rtl">
       <h3>dir="rtl"</h3>
       <div class="demo-row">
-        <button fuiButton type="button" appearance="primary">Primary</button>
-        <button fuiButton type="button">Secondary</button>
+        <button fuiButton type="button" appearance="primary">
+          {{ demoLocale.t('Primary', 'プライマリ') }}
+        </button>
+        <button fuiButton type="button">
+          {{ demoLocale.t('Secondary', 'セカンダリ') }}
+        </button>
       </div>
     </fui-fluent-provider>
   </div>
@@ -85,7 +93,11 @@
         #overlayOrigin="cdkOverlayOrigin"
         (click)="overlayOpen.set(!overlayOpen())"
       >
-        {{ overlayOpen() ? 'Close' : 'Open' }} inverted overlay
+        {{
+          overlayOpen()
+            ? demoLocale.t('Close inverted overlay', '反転オーバーレイを閉じる')
+            : demoLocale.t('Open inverted overlay', '反転オーバーレイを開く')
+        }}
       </button>
     </div>
     <ng-template
@@ -96,11 +108,18 @@
       (overlayOutsideClick)="overlayOpen.set(false)"
     >
       <div class="demo-card">
-        <p class="demo-meta">
-          Rendered in CDK overlay with <code>data-fui-theme-scope</code> ({{
-            demoTheme.invertedLabel()
-          }}).
-        </p>
+        @if (demoLocale.isJa()) {
+          <p class="demo-meta">
+            <code>data-fui-theme-scope</code>（{{ demoTheme.invertedLabel() }}）を付けて CDK
+            オーバーレイ内に描画しています。
+          </p>
+        } @else {
+          <p class="demo-meta">
+            Rendered in CDK overlay with <code>data-fui-theme-scope</code> ({{
+              demoTheme.invertedLabel()
+            }}).
+          </p>
+        }
       </div>
     </ng-template>
   </fui-fluent-provider>

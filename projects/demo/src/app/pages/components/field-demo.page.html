@@ -21,10 +21,18 @@
     </fui-field>
   </div>
   <div class="demo-row">
-    <button fuiButton type="button" size="small" (click)="state.set('error')">Error</button>
-    <button fuiButton type="button" size="small" (click)="state.set('warning')">Warning</button>
-    <button fuiButton type="button" size="small" (click)="state.set('success')">Success</button>
-    <button fuiButton type="button" size="small" (click)="state.set('none')">None</button>
+    <button fuiButton type="button" size="small" (click)="state.set('error')">
+      {{ demoLocale.t('Error', 'エラー') }}
+    </button>
+    <button fuiButton type="button" size="small" (click)="state.set('warning')">
+      {{ demoLocale.t('Warning', '警告') }}
+    </button>
+    <button fuiButton type="button" size="small" (click)="state.set('success')">
+      {{ demoLocale.t('Success', '成功') }}
+    </button>
+    <button fuiButton type="button" size="small" (click)="state.set('none')">
+      {{ demoLocale.t('None', 'なし') }}
+    </button>
     <span class="demo-meta">validationState: {{ state() }}</span>
   </div>
 
@@ -63,16 +71,32 @@
 
   <h3>Size &amp; orientation</h3>
   <div class="demo-field-grid">
-    <fui-field label="Small field" size="small" hint="Compact typography">
+    <fui-field
+      [label]="demoLocale.t('Small field', '小サイズのフィールド')"
+      size="small"
+      [hint]="demoLocale.t('Compact typography', 'コンパクトな文字サイズ')"
+    >
       <input fuiFieldControl class="demo-native-input" type="text" />
     </fui-field>
-    <fui-field label="Large field" size="large" hint="Prominent label typography">
+    <fui-field
+      [label]="demoLocale.t('Large field', '大サイズのフィールド')"
+      size="large"
+      [hint]="demoLocale.t('Prominent label typography', 'ラベルを大きく表示')"
+    >
       <input fuiFieldControl class="demo-native-input" type="text" />
     </fui-field>
-    <fui-field orientation="horizontal" required hint="Aligned side-by-side with the input.">
-      <span fuiFieldLabel>Horizontal <strong>slot</strong></span>
+    <fui-field
+      orientation="horizontal"
+      required
+      [hint]="
+        demoLocale.t('Aligned side-by-side with the input.', 'ラベルと入力欄を横に並べます。')
+      "
+    >
+      <span fuiFieldLabel>{{ demoLocale.t('Horizontal', '横並び') }} <strong>slot</strong></span>
       <input fuiFieldControl class="demo-native-input" type="text" />
-      <span fuiFieldHint>Custom <code>[fuiFieldHint]</code> slot</span>
+      <span fuiFieldHint
+        >{{ demoLocale.t('Custom', 'カスタム') }} <code>[fuiFieldHint]</code> slot</span
+      >
     </fui-field>
   </div>
 </section>

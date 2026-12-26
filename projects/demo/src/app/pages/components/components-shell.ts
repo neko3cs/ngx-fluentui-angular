@@ -31,8 +31,7 @@ export class ComponentsShell {
         (item) =>
           item.label.toLowerCase().includes(q) ||
           item.path.toLowerCase().includes(q) ||
-          category.title.toLowerCase().includes(q) ||
-          category.titleJa.toLowerCase().includes(q),
+          item.keywordsJa.some((kw) => kw.toLowerCase().includes(q)),
       ),
     })).filter((category) => category.items.length > 0);
   });

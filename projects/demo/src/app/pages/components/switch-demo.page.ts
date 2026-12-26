@@ -16,6 +16,8 @@ export class SwitchDemoPage {
   protected readonly demoLocale = inject(DemoLocaleService);
   protected readonly model = signal({ accepted: false });
   protected readonly f = form(this.model, (path) => {
-    required(path.accepted, { message: 'This field is required.' });
+    required(path.accepted, {
+      message: () => this.demoLocale.t('This field is required.', 'この項目は必須です。'),
+    });
   });
 }

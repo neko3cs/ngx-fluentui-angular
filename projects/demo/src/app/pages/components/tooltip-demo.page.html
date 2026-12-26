@@ -39,7 +39,7 @@
     <button
       fuiButton
       type="button"
-      fuiTooltip="Normal with an arrow"
+      [fuiTooltip]="demoLocale.t('Normal with an arrow', '矢印付き（normal）')"
       fuiTooltipRelationship="description"
       fuiTooltipWithArrow
     >
@@ -48,7 +48,7 @@
     <button
       fuiButton
       type="button"
-      fuiTooltip="Inverted with an arrow"
+      [fuiTooltip]="demoLocale.t('Inverted with an arrow', '矢印付き（inverted）')"
       fuiTooltipRelationship="description"
       fuiTooltipWithArrow
       fuiTooltipAppearance="inverted"

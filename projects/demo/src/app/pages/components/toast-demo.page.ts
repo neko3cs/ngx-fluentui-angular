@@ -50,14 +50,24 @@ export class ToastDemoPage {
   ];
 
   protected save(): void {
-    const toastId = this.toast.dispatchToast('Saving…', { timeout: -1 });
+    const toastId = this.toast.dispatchToast(this.demoLocale.t('Saving…', '保存中…'), {
+      timeout: -1,
+    });
     setTimeout(() => {
-      this.toast.updateToast({ toastId, content: 'Saved', intent: 'success', timeout: 2000 });
+      this.toast.updateToast({
+        toastId,
+        content: this.demoLocale.t('Saved', '保存しました'),
+        intent: 'success',
+        timeout: 2000,
+      });
     }, 1500);
   }
 
   protected dispatchInSubtree(): void {
-    for (const text of ['First', 'Second', 'Third (queued)']) {
+    const items = this.demoLocale.isJa()
+      ? ['1 件目', '2 件目', '3 件目（待機中）']
+      : ['First', 'Second', 'Third (queued)'];
+    for (const text of items) {
       this.toast.dispatchToast(text, { toasterId: 'subtree', intent: 'info' });
     }
   }

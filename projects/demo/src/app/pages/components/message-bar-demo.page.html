@@ -41,7 +41,9 @@
     }
   </fui-message-bar-group>
   <div class="demo-row">
-    <button fuiButton type="button" (click)="visible.set(intents)">Show all</button>
+    <button fuiButton type="button" (click)="visible.set(intents)">
+      {{ demoLocale.t('Show all', 'すべて表示') }}
+    </button>
   </div>
 
   <h3>Layout</h3>
@@ -55,21 +57,34 @@
   @for (width of ['100%', '320px']; track width) {
     <fui-message-bar [style.width]="width" style="margin-bottom: 8px">
       <fui-message-bar-body>
-        <fui-message-bar-title>auto</fui-message-bar-title>This message is {{ width }} wide and has
-        an action.
+        <fui-message-bar-title>auto</fui-message-bar-title>
+        {{
+          demoLocale.isJa()
+            ? '幅 ' + width + ' のメッセージです。アクションが付いています。'
+            : 'This message is ' + width + ' wide and has an action.'
+        }}
       </fui-message-bar-body>
       <fui-message-bar-actions
-        ><button fuiButton type="button" size="small">Action</button></fui-message-bar-actions
+        ><button fuiButton type="button" size="small">
+          {{ demoLocale.t('Action', 'アクション') }}
+        </button></fui-message-bar-actions
       >
     </fui-message-bar>
   }
   <fui-message-bar layout="multiline" shape="square">
     <fui-message-bar-body>
-      <fui-message-bar-title>multiline, square</fui-message-bar-title>The action is always on its
-      own line.
+      <fui-message-bar-title>multiline, square</fui-message-bar-title>
+      {{
+        demoLocale.t(
+          'The action is always on its own line.',
+          'アクションは常に独立した行に表示されます。'
+        )
+      }}
     </fui-message-bar-body>
     <fui-message-bar-actions
-      ><button fuiButton type="button" size="small">Action</button></fui-message-bar-actions
+      ><button fuiButton type="button" size="small">
+        {{ demoLocale.t('Action', 'アクション') }}
+      </button></fui-message-bar-actions
     >
   </fui-message-bar>
 </section>

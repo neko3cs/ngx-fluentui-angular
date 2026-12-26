@@ -31,10 +31,23 @@ export class SignalFormsPage {
   protected readonly submitted = signal(false);
 
   protected readonly signupForm = form(this.model, (path) => {
-    required(path.email, { message: 'Email is required.' });
-    email(path.email, { message: 'Enter a valid email address.' });
-    required(path.pet, { message: 'Please select a pet.' });
-    required(path.accepted, { message: 'You must accept the terms.' });
+    required(path.email, {
+      message: () => this.demoLocale.t('Email is required.', 'メールアドレスは必須です。'),
+    });
+    email(path.email, {
+      message: () =>
+        this.demoLocale.t(
+          'Enter a valid email address.',
+          '有効なメールアドレスを入力してください。',
+        ),
+    });
+    required(path.pet, {
+      message: () => this.demoLocale.t('Please select a pet.', 'ペットを選択してください。'),
+    });
+    required(path.accepted, {
+      message: () =>
+        this.demoLocale.t('You must accept the terms.', '利用規約への同意が必要です。'),
+    });
   });
 
   protected readonly controls = [
@@ -66,17 +79,15 @@ export class SignalFormsPage {
   protected readonly exampleSnippet = `import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
 import { FormField, email, form, required } from '@angular/forms/signals';
 import { FuiButton } from '@neko3cs/ngx-fluentui-angular/button';
-import { FuiCheckbox } from '@neko3cs/ngx-fluentui-angular/checkbox';
-import { FuiDropdown, FuiOption } from '@neko3cs/ngx-fluentui-angular/dropdown';
 import { FuiField } from '@neko3cs/ngx-fluentui-angular/field';
 import { FuiInput } from '@neko3cs/ngx-fluentui-angular/input';
 
 @Component({
   selector: 'app-signup',
   changeDetection: ChangeDetectionStrategy.OnPush,
-  imports: [FormField, FuiButton, FuiCheckbox, FuiDropdown, FuiField, FuiInput, FuiOption],
+  imports: [FormField, FuiButton, FuiField, FuiInput],
   template: \`
-    <form (submit)="$event.preventDefault(); submit()">
+    <form novalidate (submit)="$event.preventDefault(); submit()">
       <fui-field
         label="Email"
         [required]="f.email().required()"

@@ -15,6 +15,7 @@ export class AccessibilityPage {
   fuiButton
   [disabledFocusable]="true"
   fuiTooltip="Save requires at least one change"
+  fuiTooltipRelationship="description"
   type="button"
 >
   Save
@@ -45,9 +46,9 @@ export class AccessibilityPage {
     {
       family: 'Dialog & Drawer',
       familyJa: 'Dialog / Drawer',
-      keys: 'Focus trapping for modal overlays, Escape dismissal (when not alert), focus restoration to the trigger on close.',
+      keys: 'Focus trapping for modal overlays, Escape dismissal, focus restoration to the trigger on close.',
       keysJa:
-        'モーダル時のフォーカストラップ、Escape で閉じる（alert 以外）、閉じた後にトリガー要素へフォーカスを復元。',
+        'モーダル時のフォーカストラップ、Escape で閉じる操作、閉じた後にトリガー要素へフォーカスを復元。',
     },
     {
       family: 'Tabs & RadioGroup',

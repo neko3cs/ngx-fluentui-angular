@@ -22,8 +22,8 @@
   font-weight: var(--fontWeightSemibold);
 }
 
-.code-block__pre {
-  margin: 0 !important;
-  border: none !important;
-  border-radius: 0 !important;
+.code-block .code-block__pre {
+  margin: 0;
+  border: none;
+  border-radius: 0;
 }

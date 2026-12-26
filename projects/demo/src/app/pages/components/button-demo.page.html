@@ -1,5 +1,5 @@
 <section class="demo-card" aria-label="Button showcase">
-  <p class="demo-meta">Action count: {{ clicks() }}</p>
+  <p class="demo-meta">{{ demoLocale.t('Action count:', 'クリック回数:') }} {{ clicks() }}</p>
 
   <h3>Appearance</h3>
   <div class="demo-row">
@@ -40,15 +40,21 @@
       <svg fuiButtonIcon viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
         <path [attr.d]="plusPath" />
       </svg>
-      Icon Before
+      {{ demoLocale.t('Icon Before', 'アイコンを前に配置') }}
     </button>
     <button fuiButton type="button" iconPosition="after" (click)="inc()">
       <svg fuiButtonIcon viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
         <path [attr.d]="arrowPath" />
       </svg>
-      Icon After
+      {{ demoLocale.t('Icon After', 'アイコンを後ろに配置') }}
     </button>
-    <button fuiButton type="button" iconOnly aria-label="Add item" (click)="inc()">
+    <button
+      fuiButton
+      type="button"
+      iconOnly
+      [attr.aria-label]="demoLocale.t('Add item', '項目を追加')"
+      (click)="inc()"
+    >
       <svg fuiButtonIcon viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
         <path [attr.d]="plusPath" />
       </svg>
@@ -69,10 +75,14 @@
     </p>
   }
   <div class="demo-row">
-    <button fuiButton type="button" disabled (click)="inc()">Disabled</button>
-    <button fuiButton type="button" disabledFocusable (click)="inc()">Disabled Focusable</button>
+    <button fuiButton type="button" disabled (click)="inc()">
+      {{ demoLocale.t('Disabled', '無効') }}
+    </button>
+    <button fuiButton type="button" disabledFocusable (click)="inc()">
+      {{ demoLocale.t('Disabled Focusable', '無効（フォーカス可能）') }}
+    </button>
     <button fuiButton type="button" appearance="primary" disabledFocusable (click)="inc()">
-      Primary Disabled Focusable
+      {{ demoLocale.t('Primary Disabled Focusable', 'プライマリ・無効（フォーカス可能）') }}
     </button>
   </div>
 
@@ -138,7 +148,11 @@
 
   <h3>Link buttons</h3>
   <div class="demo-row">
-    <a fuiButton href="#button-link" (click)="onAnchor($event)">Anchor Button</a>
-    <a fuiButton href="#button-link-disabled" disabled (click)="inc()">Disabled Anchor</a>
+    <a fuiButton href="#button-link" (click)="onAnchor($event)">{{
+      demoLocale.t('Anchor Button', 'アンカーボタン')
+    }}</a>
+    <a fuiButton href="#button-link-disabled" disabled (click)="inc()">{{
+      demoLocale.t('Disabled Anchor', '無効なアンカー')
+    }}</a>
   </div>
 </section>

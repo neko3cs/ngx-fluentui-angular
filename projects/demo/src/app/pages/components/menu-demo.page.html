@@ -1,5 +1,5 @@
 <section class="demo-card" aria-label="Menu showcase">
-  <p class="demo-meta">Last action: {{ last() }}</p>
+  <p class="demo-meta">{{ demoLocale.t('Last action:', '最後の操作:') }} {{ last() }}</p>
   <h3>MenuButton, icons, submenu</h3>
   <div class="demo-row">
     <fui-menu hasIcons
@@ -180,34 +180,54 @@
   <h3>Switch items, split group, safeZone, inline</h3>
   <div class="demo-row">
     <fui-menu inline [(checkedValues)]="checked">
-      <button fuiMenuButton type="button" fuiMenuTrigger>Settings</button>
+      <button fuiMenuButton type="button" fuiMenuTrigger>
+        {{ demoLocale.t('Settings', '設定') }}
+      </button>
       <ng-template fuiMenuPopover>
         <fui-menu-list>
           <fui-menu-item-switch name="network" value="wifi">Wi-Fi</fui-menu-item-switch>
-          <fui-menu-item-switch name="network" value="bluetooth" subText="Not connected"
+          <fui-menu-item-switch
+            name="network"
+            value="bluetooth"
+            [subText]="demoLocale.t('Not connected', '未接続')"
             >Bluetooth</fui-menu-item-switch
           >
           <fui-menu-item-switch name="network" value="vpn" disabled>VPN</fui-menu-item-switch>
           <fui-menu-divider />
           <fui-menu-split-group>
-            <fui-menu-item (click)="last.set('Open')">Open</fui-menu-item>
+            <fui-menu-item (click)="last.set('Open')">{{
+              demoLocale.t('Open', '開く')
+            }}</fui-menu-item>
             <fui-menu safeZone>
-              <fui-menu-item fuiMenuTrigger aria-label="Open with" />
+              <fui-menu-item
+                fuiMenuTrigger
+                [attr.aria-label]="demoLocale.t('Open with', 'アプリを選択して開く')"
+              />
               <ng-template fuiMenuPopover>
                 <fui-menu-list>
-                  <fui-menu-item (click)="last.set('Browser')">Browser</fui-menu-item>
-                  <fui-menu-item (click)="last.set('Desktop app')">Desktop app</fui-menu-item>
-                  <fui-menu-item (click)="last.set('Editor')">Editor</fui-menu-item>
+                  <fui-menu-item (click)="last.set('Browser')">{{
+                    demoLocale.t('Browser', 'ブラウザー')
+                  }}</fui-menu-item>
+                  <fui-menu-item (click)="last.set('Desktop app')">{{
+                    demoLocale.t('Desktop app', 'デスクトップアプリ')
+                  }}</fui-menu-item>
+                  <fui-menu-item (click)="last.set('Editor')">{{
+                    demoLocale.t('Editor', 'エディター')
+                  }}</fui-menu-item>
                 </fui-menu-list>
               </ng-template>
             </fui-menu>
           </fui-menu-split-group>
           <fui-menu safeZone>
-            <fui-menu-item fuiMenuTrigger>Share</fui-menu-item>
+            <fui-menu-item fuiMenuTrigger>{{ demoLocale.t('Share', '共有') }}</fui-menu-item>
             <ng-template fuiMenuPopover>
               <fui-menu-list>
-                <fui-menu-item (click)="last.set('Mail')">Mail</fui-menu-item>
-                <fui-menu-item (click)="last.set('Chat')">Chat</fui-menu-item>
+                <fui-menu-item (click)="last.set('Mail')">{{
+                  demoLocale.t('Mail', 'メール')
+                }}</fui-menu-item>
+                <fui-menu-item (click)="last.set('Chat')">{{
+                  demoLocale.t('Chat', 'チャット')
+                }}</fui-menu-item>
               </fui-menu-list>
             </ng-template>
           </fui-menu>
@@ -257,9 +277,13 @@
   <fui-dialog [(open)]="dialogOpen"
     ><ng-template fuiDialogSurface
       ><fui-dialog-body
-        ><fui-dialog-title>Opened from a menu</fui-dialog-title
+        ><fui-dialog-title>{{
+          demoLocale.t('Opened from a menu', 'メニューから開きました')
+        }}</fui-dialog-title
         ><fui-dialog-actions
-          ><button fuiButton type="button" fuiDialogTrigger>Close</button></fui-dialog-actions
+          ><button fuiButton type="button" fuiDialogTrigger>
+            {{ demoLocale.t('Close', '閉じる') }}
+          </button></fui-dialog-actions
         ></fui-dialog-body
       ></ng-template
     ></fui-dialog

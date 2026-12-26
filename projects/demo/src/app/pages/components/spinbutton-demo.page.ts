@@ -18,7 +18,9 @@ export class SpinbuttonDemoPage {
 
   protected readonly model = signal<{ quantity: number | null }>({ quantity: null });
   protected readonly f = form(this.model, (path) => {
-    required(path.quantity, { message: 'This field is required.' });
+    required(path.quantity, {
+      message: () => this.demoLocale.t('This field is required.', 'この項目は必須です。'),
+    });
     min(path.quantity, 1);
   });
 }

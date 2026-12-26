@@ -57,7 +57,7 @@
       and ARIA associations react to Signal Forms state:
     </p>
   }
-  <form class="demo-field-grid" (submit)="$event.preventDefault(); submit()">
+  <form class="demo-field-grid" novalidate (submit)="$event.preventDefault(); submit()">
     <fui-field
       [label]="demoLocale.isJa() ? 'メールアドレス' : 'Email'"
       [required]="signupForm.email().required()"

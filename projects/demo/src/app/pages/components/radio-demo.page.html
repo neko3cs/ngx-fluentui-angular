@@ -28,7 +28,7 @@
 </section>
 <section class="demo-card" aria-label="Radio Signal Forms">
   <h3>Signal Forms + &lt;fui-field&gt;</h3>
-  <form class="demo-field-grid" (submit)="$event.preventDefault(); f().markAsTouched()">
+  <form class="demo-field-grid" novalidate (submit)="$event.preventDefault(); f().markAsTouched()">
     <fui-field
       [label]="demoLocale.isJa() ? 'サイズ' : 'Size'"
       [required]="f.size().required()"
