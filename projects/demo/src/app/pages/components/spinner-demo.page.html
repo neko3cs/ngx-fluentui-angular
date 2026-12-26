@@ -20,12 +20,24 @@
   <h3>Delay</h3>
   <div class="demo-row">
     <button fuiButton type="button" (click)="isLoading.set(!isLoading())">
-      {{ isLoading() ? 'Stop' : 'Start' }}
+      {{
+        isLoading() ? (demoLocale.isJa() ? '停止' : 'Stop') : demoLocale.isJa() ? '開始' : 'Start'
+      }}
     </button>
     @if (isLoading()) {
-      <fui-spinner size="tiny" label="Shown after 1 second" delay="1000" />
+      <fui-spinner
+        size="tiny"
+        [label]="demoLocale.isJa() ? '1 秒後に表示' : 'Shown after 1 second'"
+        delay="1000"
+      />
     }
   </div>
   <h3>Inverted</h3>
-  <div class="demo-swatch"><fui-spinner appearance="inverted" size="tiny" label="Loading" /></div>
+  <div class="demo-swatch">
+    <fui-spinner
+      appearance="inverted"
+      size="tiny"
+      [label]="demoLocale.isJa() ? '読み込み中...' : 'Loading'"
+    />
+  </div>
 </section>

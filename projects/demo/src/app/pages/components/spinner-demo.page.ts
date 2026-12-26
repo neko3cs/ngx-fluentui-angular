@@ -1,6 +1,7 @@
-import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
+import { ChangeDetectionStrategy, Component, inject, signal } from '@angular/core';
 import { FuiButton } from '@neko3cs/ngx-fluentui-angular/button';
 import { FuiSpinner } from '@neko3cs/ngx-fluentui-angular/spinner';
+import { DemoLocaleService } from '../../demo-locale.service';
 
 @Component({
   changeDetection: ChangeDetectionStrategy.OnPush,
@@ -9,5 +10,6 @@ import { FuiSpinner } from '@neko3cs/ngx-fluentui-angular/spinner';
   templateUrl: './spinner-demo.page.html',
 })
 export class SpinnerDemoPage {
+  protected readonly demoLocale = inject(DemoLocaleService);
   protected readonly isLoading = signal(false);
 }

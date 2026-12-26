@@ -3,23 +3,33 @@
   <h3>MenuButton, icons, submenu</h3>
   <div class="demo-row">
     <fui-menu hasIcons
-      ><button fuiMenuButton type="button" fuiMenuTrigger>File</button>
+      ><button fuiMenuButton type="button" fuiMenuTrigger>
+        {{ demoLocale.isJa() ? 'ファイル' : 'File' }}
+      </button>
       <ng-template fuiMenuPopover
         ><fui-menu-list>
           <fui-menu-item secondaryContent="Ctrl+N" (click)="last.set('New')"
             ><svg fuiMenuItemIcon viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
               <path [attr.d]="iconPath" /></svg
-            >New</fui-menu-item
+            >{{ demoLocale.isJa() ? '新規作成' : 'New' }}</fui-menu-item
           >
-          <fui-menu-item subText="From this device" (click)="last.set('Open')">Open</fui-menu-item>
-          <fui-menu-item disabled>Disabled</fui-menu-item>
+          <fui-menu-item
+            [subText]="demoLocale.isJa() ? 'このデバイスから' : 'From this device'"
+            (click)="last.set('Open')"
+            >{{ demoLocale.isJa() ? '開く' : 'Open' }}</fui-menu-item
+          >
+          <fui-menu-item disabled>{{ demoLocale.isJa() ? '無効' : 'Disabled' }}</fui-menu-item>
           <fui-menu
-            ><fui-menu-item fuiMenuTrigger>Export</fui-menu-item
+            ><fui-menu-item fuiMenuTrigger>{{
+              demoLocale.isJa() ? 'エクスポート' : 'Export'
+            }}</fui-menu-item
             ><ng-template fuiMenuPopover
               ><fui-menu-list>
                 <fui-menu-item (click)="last.set('PDF')">PDF</fui-menu-item>
                 <fui-menu
-                  ><fui-menu-item fuiMenuTrigger>Image</fui-menu-item
+                  ><fui-menu-item fuiMenuTrigger>{{
+                    demoLocale.isJa() ? '画像' : 'Image'
+                  }}</fui-menu-item
                   ><ng-template fuiMenuPopover
                     ><fui-menu-list
                       ><fui-menu-item (click)="last.set('PNG')">PNG</fui-menu-item
@@ -35,29 +45,41 @@
             href="https://react.fluentui.dev"
             target="_blank"
             rel="noopener noreferrer"
-            >Link</a
+            >{{ demoLocale.isJa() ? 'リンク' : 'Link' }}</a
           >
-          <fui-menu-item (click)="dialogOpen.set(true)">Open a dialog</fui-menu-item>
+          <fui-menu-item (click)="dialogOpen.set(true)">{{
+            demoLocale.isJa() ? 'ダイアログを開く' : 'Open a dialog'
+          }}</fui-menu-item>
         </fui-menu-list></ng-template
       ></fui-menu
     >
     <fui-menu [(checkedValues)]="checked"
-      ><button fuiMenuButton type="button" appearance="subtle" fuiMenuTrigger>View</button>
+      ><button fuiMenuButton type="button" appearance="subtle" fuiMenuTrigger>
+        {{ demoLocale.isJa() ? '表示' : 'View' }}
+      </button>
       <ng-template fuiMenuPopover
         ><fui-menu-list hasCheckmarks>
           <fui-menu-group
-            ><fui-menu-group-header>Show</fui-menu-group-header
-            ><fui-menu-item-checkbox name="show" value="ruler">Ruler</fui-menu-item-checkbox
-            ><fui-menu-item-checkbox name="show" value="grid"
-              >Grid</fui-menu-item-checkbox
-            ></fui-menu-group
+            ><fui-menu-group-header>{{
+              demoLocale.isJa() ? '表示項目' : 'Show'
+            }}</fui-menu-group-header
+            ><fui-menu-item-checkbox name="show" value="ruler">{{
+              demoLocale.isJa() ? '定規' : 'Ruler'
+            }}</fui-menu-item-checkbox
+            ><fui-menu-item-checkbox name="show" value="grid">{{
+              demoLocale.isJa() ? 'グリッド' : 'Grid'
+            }}</fui-menu-item-checkbox></fui-menu-group
           >
           <fui-menu-divider /><fui-menu-group
-            ><fui-menu-group-header>Size</fui-menu-group-header
-            ><fui-menu-item-radio name="size" value="small">Small</fui-menu-item-radio
-            ><fui-menu-item-radio name="size" value="large"
-              >Large</fui-menu-item-radio
-            ></fui-menu-group
+            ><fui-menu-group-header>{{
+              demoLocale.isJa() ? 'サイズ' : 'Size'
+            }}</fui-menu-group-header
+            ><fui-menu-item-radio name="size" value="small">{{
+              demoLocale.isJa() ? '小' : 'Small'
+            }}</fui-menu-item-radio
+            ><fui-menu-item-radio name="size" value="large">{{
+              demoLocale.isJa() ? '大' : 'Large'
+            }}</fui-menu-item-radio></fui-menu-group
           >
         </fui-menu-list></ng-template
       ></fui-menu

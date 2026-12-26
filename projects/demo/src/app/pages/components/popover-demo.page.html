@@ -6,9 +6,9 @@
         <button fuiButton type="button" fuiPopoverTrigger>
           {{ variant.appearance }}, {{ variant.size }}
         </button>
-        <ng-template fuiPopoverSurface [aria-label]="variant.appearance"
-          >Popover content</ng-template
-        >
+        <ng-template fuiPopoverSurface [aria-label]="variant.appearance">{{
+          demoLocale.isJa() ? 'ポップオーバーの内容' : 'Popover content'
+        }}</ng-template>
       </fui-popover>
     }
   </div>
@@ -18,13 +18,17 @@
     <fui-popover trapFocus withArrow positioning="below-start" [(open)]="open">
       <button fuiButton type="button" fuiPopoverTrigger>trapFocus</button>
       <ng-template fuiPopoverSurface aria-labelledby="popover-title">
-        <h3 id="popover-title" style="margin-top: 0">Rename</h3>
-        <fui-field label="Name"><fui-input /></fui-field>
+        <h3 id="popover-title" style="margin-top: 0">
+          {{ demoLocale.isJa() ? '名前を変更' : 'Rename' }}
+        </h3>
+        <fui-field [label]="demoLocale.isJa() ? '名前' : 'Name'"><fui-input /></fui-field>
         <div class="demo-row" style="margin: 12px 0 0">
           <button fuiButton type="button" appearance="primary" (click)="open.set(false)">
-            Save
+            {{ demoLocale.isJa() ? '保存' : 'Save' }}
           </button>
-          <button fuiButton type="button" (click)="open.set(false)">Cancel</button>
+          <button fuiButton type="button" (click)="open.set(false)">
+            {{ demoLocale.isJa() ? 'キャンセル' : 'Cancel' }}
+          </button>
         </div>
       </ng-template>
     </fui-popover>

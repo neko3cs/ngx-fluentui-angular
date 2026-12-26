@@ -1,17 +1,18 @@
 <section class="demo-card" aria-label="Link showcase">
   <h3>Appearance</h3>
   <div class="demo-row">
-    <a fuiLink href="https://react.fluentui.dev" target="_blank" rel="noopener noreferrer"
-      >Default</a
+    <a fuiLink href="https://react.fluentui.dev" target="_blank" rel="noopener noreferrer">{{
+      demoLocale.isJa() ? 'デフォルト' : 'Default'
+    }}</a
     ><a
       fuiLink
       href="https://react.fluentui.dev"
       target="_blank"
       rel="noopener noreferrer"
       appearance="subtle"
-      >Subtle</a
+      >{{ demoLocale.isJa() ? 'サブトル' : 'Subtle' }}</a
     ><button fuiLink type="button" (click)="clicks.set(clicks() + 1)">
-      Button link ({{ clicks() }})
+      {{ demoLocale.isJa() ? 'ボタンリンク' : 'Button link' }} ({{ clicks() }})
     </button>
   </div>
   <h3>Inline</h3>
@@ -34,7 +35,9 @@
   }
   <h3>Disabled</h3>
   <div class="demo-row">
-    <a fuiLink href="#x" disabled>disabled</a
-    ><a fuiLink href="#x" disabledFocusable>disabledFocusable</a>
+    <a fuiLink href="#x" disabled>{{ demoLocale.isJa() ? '無効' : 'disabled' }}</a
+    ><a fuiLink href="#x" disabledFocusable>{{
+      demoLocale.isJa() ? 'フォーカス可能（無効）' : 'disabledFocusable'
+    }}</a>
   </div>
 </section>

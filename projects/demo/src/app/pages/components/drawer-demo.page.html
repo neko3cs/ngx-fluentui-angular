@@ -32,7 +32,7 @@
           </fui-drawer-body>
           <fui-drawer-footer
             ><button fuiButton type="button" appearance="primary" fuiDialogTrigger>
-              Done
+              {{ demoLocale.isJa() ? '完了' : 'Done' }}
             </button></fui-drawer-footer
           >
         </ng-template>
@@ -42,7 +42,9 @@
 
   <h3>Inline</h3>
   <div class="demo-row">
-    <button fuiButton type="button" (click)="inlineOpen.set(!inlineOpen())">Toggle</button>
+    <button fuiButton type="button" (click)="inlineOpen.set(!inlineOpen())">
+      {{ demoLocale.isJa() ? '開閉切替' : 'Toggle' }}
+    </button>
   </div>
   <div
     style="
@@ -55,12 +57,16 @@
     <fui-inline-drawer separator [(open)]="inlineOpen">
       <ng-template fuiDrawerContent>
         <fui-drawer-header
-          ><fui-drawer-header-title>Inline</fui-drawer-header-title></fui-drawer-header
+          ><fui-drawer-header-title>{{
+            demoLocale.isJa() ? 'インライン' : 'Inline'
+          }}</fui-drawer-header-title></fui-drawer-header
         >
-        <fui-drawer-body>Drawer content</fui-drawer-body>
+        <fui-drawer-body>{{
+          demoLocale.isJa() ? 'ドロワーのコンテンツ' : 'Drawer content'
+        }}</fui-drawer-body>
       </ng-template>
     </fui-inline-drawer>
-    <p style="padding: 16px">Page content</p>
+    <p style="padding: 16px">{{ demoLocale.isJa() ? 'ページコンテンツ' : 'Page content' }}</p>
   </div>
 
   <h3>mountNode &amp; keeping content</h3>
@@ -82,17 +88,23 @@
     </p>
     <fui-overlay-drawer position="end" [mountNode]="panel" [unmountOnClose]="false">
       <button fuiButton type="button" style="margin-inline-start: 16px" fuiDialogTrigger>
-        Open in the panel
+        {{ demoLocale.isJa() ? 'パネル内で開く' : 'Open in the panel' }}
       </button>
       <ng-template fuiDrawerContent>
         <fui-drawer-header
-          ><fui-drawer-header-title>In the panel</fui-drawer-header-title></fui-drawer-header
+          ><fui-drawer-header-title>{{
+            demoLocale.isJa() ? 'パネル内ドロワー' : 'In the panel'
+          }}</fui-drawer-header-title></fui-drawer-header
         >
         <fui-drawer-body>
-          <fui-field label="Message"><fui-input /></fui-field>
+          <fui-field [label]="demoLocale.isJa() ? 'メッセージ' : 'Message'"
+            ><fui-input
+          /></fui-field>
         </fui-drawer-body>
         <fui-drawer-footer
-          ><button fuiButton type="button" fuiDialogTrigger>Close</button></fui-drawer-footer
+          ><button fuiButton type="button" fuiDialogTrigger>
+            {{ demoLocale.isJa() ? '閉じる' : 'Close' }}
+          </button></fui-drawer-footer
         >
       </ng-template>
     </fui-overlay-drawer>
@@ -101,10 +113,10 @@
   <h3>Switching type</h3>
   <div class="demo-row">
     <button fuiButton type="button" (click)="switchOpen.set(!switchOpen())">
-      Toggle {{ type() }} drawer
+      {{ demoLocale.isJa() ? type() + ' ドロワーを開閉' : 'Toggle ' + type() + ' drawer' }}
     </button>
     <button fuiButton type="button" (click)="type.set(type() === 'inline' ? 'overlay' : 'inline')">
-      Switch type
+      {{ demoLocale.isJa() ? 'タイプ切替' : 'Switch type' }}
     </button>
   </div>
   <div
@@ -115,7 +127,9 @@
       border: 1px solid var(--colorNeutralStroke2);
     "
   >
-    <p style="flex: 1; padding: 16px">Page content</p>
+    <p style="flex: 1; padding: 16px">
+      {{ demoLocale.isJa() ? 'ページコンテンツ' : 'Page content' }}
+    </p>
     <fui-drawer position="end" separator [type]="type()" [(open)]="switchOpen">
       <ng-template fuiDrawerContent>
         <fui-drawer-header
@@ -123,7 +137,7 @@
         >
         <fui-drawer-body
           ><button fuiButton type="button" (click)="switchOpen.set(false)">
-            Close
+            {{ demoLocale.isJa() ? '閉じる' : 'Close' }}
           </button></fui-drawer-body
         >
       </ng-template>

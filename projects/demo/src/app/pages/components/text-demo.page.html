@@ -20,6 +20,10 @@
   </div>
   <h3>Truncate</h3>
   <p fuiText block truncate [wrap]="false" style="max-width: 200px">
-    This long text does not wrap and ends with an ellipsis.
+    {{
+      demoLocale.isJa()
+        ? 'この長いテキストは折り返さずに省略記号（…）で終わります。'
+        : 'This long text does not wrap and ends with an ellipsis.'
+    }}
   </p>
 </section>

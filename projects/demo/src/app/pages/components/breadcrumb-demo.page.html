@@ -52,13 +52,15 @@
     }}
   </p>
   <fui-breadcrumb size="medium" aria-label="medium, arrow" focusMode="arrow">
-    <li fuiBreadcrumbItem><a fuiBreadcrumbButton routerLink="/">Home</a></li>
+    <li fuiBreadcrumbItem>
+      <a fuiBreadcrumbButton routerLink="/">{{ demoLocale.isJa() ? 'ホーム' : 'Home' }}</a>
+    </li>
     <li fuiBreadcrumbDivider></li>
     <li fuiBreadcrumbItem>
       <a fuiBreadcrumbButton routerLink="/components"
         ><svg fuiButtonIcon viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
           <path [attr.d]="folderPath" /></svg
-        >Components</a
+        >{{ demoLocale.isJa() ? 'コンポーネント' : 'Components' }}</a
       >
     </li>
     <li fuiBreadcrumbDivider></li>

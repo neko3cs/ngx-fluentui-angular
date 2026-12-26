@@ -3,11 +3,16 @@
   <div class="demo-grid">
     <fui-card appearance="filled"
       ><fui-card-header
-        ><fui-avatar fuiCardHeaderImage name="filled" color="colorful" shape="square" />filled<span
-          fuiCardHeaderDescription
-          >Description</span
-        ></fui-card-header
-      ><fui-card-footer><button fuiButton type="button">Open</button></fui-card-footer></fui-card
+        ><fui-avatar fuiCardHeaderImage name="filled" color="colorful" shape="square" />{{
+          demoLocale.isJa() ? '標準カード' : 'filled'
+        }}<span fuiCardHeaderDescription>{{
+          demoLocale.isJa() ? '説明テキスト' : 'Description'
+        }}</span></fui-card-header
+      ><fui-card-footer
+        ><button fuiButton type="button">
+          {{ demoLocale.isJa() ? '開く' : 'Open' }}
+        </button></fui-card-footer
+      ></fui-card
     >
     <fui-card appearance="filled-alternative"
       ><fui-card-header
@@ -16,26 +21,41 @@
           name="filled-alternative"
           color="colorful"
           shape="square"
-        />filled-alternative<span fuiCardHeaderDescription>Description</span></fui-card-header
-      ><fui-card-footer><button fuiButton type="button">Open</button></fui-card-footer></fui-card
+        />{{ demoLocale.isJa() ? '代替背景' : 'filled-alternative'
+        }}<span fuiCardHeaderDescription>{{
+          demoLocale.isJa() ? '説明テキスト' : 'Description'
+        }}</span></fui-card-header
+      ><fui-card-footer
+        ><button fuiButton type="button">
+          {{ demoLocale.isJa() ? '開く' : 'Open' }}
+        </button></fui-card-footer
+      ></fui-card
     >
     <fui-card appearance="outline"
       ><fui-card-header
-        ><fui-avatar
-          fuiCardHeaderImage
-          name="outline"
-          color="colorful"
-          shape="square"
-        />outline<span fuiCardHeaderDescription>Description</span></fui-card-header
-      ><fui-card-footer><button fuiButton type="button">Open</button></fui-card-footer></fui-card
+        ><fui-avatar fuiCardHeaderImage name="outline" color="colorful" shape="square" />{{
+          demoLocale.isJa() ? 'アウトライン' : 'outline'
+        }}<span fuiCardHeaderDescription>{{
+          demoLocale.isJa() ? '説明テキスト' : 'Description'
+        }}</span></fui-card-header
+      ><fui-card-footer
+        ><button fuiButton type="button">
+          {{ demoLocale.isJa() ? '開く' : 'Open' }}
+        </button></fui-card-footer
+      ></fui-card
     >
     <fui-card appearance="subtle"
       ><fui-card-header
-        ><fui-avatar fuiCardHeaderImage name="subtle" color="colorful" shape="square" />subtle<span
-          fuiCardHeaderDescription
-          >Description</span
-        ></fui-card-header
-      ><fui-card-footer><button fuiButton type="button">Open</button></fui-card-footer></fui-card
+        ><fui-avatar fuiCardHeaderImage name="subtle" color="colorful" shape="square" />{{
+          demoLocale.isJa() ? 'サブトル' : 'subtle'
+        }}<span fuiCardHeaderDescription>{{
+          demoLocale.isJa() ? '説明テキスト' : 'Description'
+        }}</span></fui-card-header
+      ><fui-card-footer
+        ><button fuiButton type="button">
+          {{ demoLocale.isJa() ? '開く' : 'Open' }}
+        </button></fui-card-footer
+      ></fui-card
     >
   </div>
   <h3>Preview &amp; orientation</h3>

@@ -28,11 +28,16 @@
   <div class="demo-row">
     <fui-persona
       size="huge"
-      name="Kevin Sturgis"
-      secondaryText="Engineer"
-      tertiaryText="Tokyo"
+      [name]="demoLocale.isJa() ? '山田 太郎' : 'Kevin Sturgis'"
+      [secondaryText]="demoLocale.isJa() ? 'エンジニア' : 'Engineer'"
+      [tertiaryText]="demoLocale.isJa() ? '東京' : 'Tokyo'"
       quaternaryText="9:00"
       textAlignment="center"
-    /><fui-persona presenceOnly name="Kevin Sturgis" secondaryText="Busy" presence="busy" />
+    /><fui-persona
+      presenceOnly
+      [name]="demoLocale.isJa() ? '山田 太郎' : 'Kevin Sturgis'"
+      [secondaryText]="demoLocale.isJa() ? '取り込み中' : 'Busy'"
+      presence="busy"
+    />
   </div>
 </section>

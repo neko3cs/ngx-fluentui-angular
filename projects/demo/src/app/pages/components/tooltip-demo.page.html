@@ -1,7 +1,13 @@
 <section class="demo-card" aria-label="Tooltip showcase">
   <h3>Relationship</h3>
   <div class="demo-row">
-    <button fuiButton type="button" iconOnly fuiTooltip="Add item" fuiTooltipRelationship="label">
+    <button
+      fuiButton
+      type="button"
+      iconOnly
+      [fuiTooltip]="demoLocale.isJa() ? '項目を追加' : 'Add item'"
+      fuiTooltipRelationship="label"
+    >
       <svg fuiButtonIcon viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
         <path [attr.d]="plusPath" />
       </svg>
@@ -9,15 +15,23 @@
     <button
       fuiButton
       type="button"
-      fuiTooltip="Saves a copy on this device"
+      [fuiTooltip]="
+        demoLocale.isJa() ? 'このデバイスにコピーを保存します' : 'Saves a copy on this device'
+      "
       fuiTooltipRelationship="description"
     >
-      description
+      {{ demoLocale.isJa() ? '説明付き' : 'description' }}
     </button>
     <button fuiButton type="button" [fuiTooltip]="rich" fuiTooltipRelationship="description">
-      Template
+      {{ demoLocale.isJa() ? 'テンプレート' : 'Template' }}
     </button>
-    <ng-template #rich>A <strong>rich</strong> description</ng-template>
+    <ng-template #rich>
+      @if (demoLocale.isJa()) {
+        <strong>リッチテキスト</strong>の説明です
+      } @else {
+        A <strong>rich</strong> description
+      }
+    </ng-template>
   </div>
 
   <h3>Appearance &amp; arrow</h3>

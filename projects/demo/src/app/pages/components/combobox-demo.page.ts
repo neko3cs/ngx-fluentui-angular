@@ -1,10 +1,11 @@
 import { JsonPipe } from '@angular/common';
-import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
+import { ChangeDetectionStrategy, Component, inject, signal } from '@angular/core';
 import { FormField, form, required } from '@angular/forms/signals';
 import { FuiButton } from '@neko3cs/ngx-fluentui-angular/button';
 import { FuiCombobox } from '@neko3cs/ngx-fluentui-angular/combobox';
 import { FuiOption, FuiOptionGroup } from '@neko3cs/ngx-fluentui-angular/dropdown';
 import { FuiField } from '@neko3cs/ngx-fluentui-angular/field';
+import { DemoLocaleService } from '../../demo-locale.service';
 
 @Component({
   changeDetection: ChangeDetectionStrategy.OnPush,
@@ -13,6 +14,7 @@ import { FuiField } from '@neko3cs/ngx-fluentui-angular/field';
   templateUrl: './combobox-demo.page.html',
 })
 export class ComboboxDemoPage {
+  protected readonly demoLocale = inject(DemoLocaleService);
   protected readonly fruits = ['Apple', 'Apricot', 'Banana', 'Cherry'];
   protected readonly clearable = signal('Apple');
   protected readonly free = signal('');
