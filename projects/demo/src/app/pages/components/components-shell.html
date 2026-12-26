@@ -35,6 +35,12 @@
     </div>
   </nav>
   <div class="content">
+    @if (activeDoc(); as doc) {
+      <h1 class="demo-page-title">{{ doc.label }}</h1>
+      <p class="demo-lead">
+        <code>{{ doc.entryPoint }}</code> — {{ demoLocale.isJa() ? doc.summaryJa : doc.summaryEn }}
+      </p>
+    }
     <router-outlet />
 
     @if (activeDoc(); as doc) {

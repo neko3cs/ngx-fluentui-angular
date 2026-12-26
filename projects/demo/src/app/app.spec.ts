@@ -94,11 +94,12 @@ describe('App', () => {
       expect(doc.documentElement.lang).toBe('ja');
       expect(el.querySelector('.demo-lead')?.textContent).toContain('インストールして');
 
-      await TestBed.inject(Router).navigateByUrl('/components/button');
+      await TestBed.inject(Router).navigateByUrl('/components/image');
       await root.whenStable();
       expect(el.querySelector('fui-input input')?.getAttribute('placeholder')).toBe(
         'コンポーネントを検索...',
       );
+      expect(el.querySelector('.demo-lead')?.textContent).toContain('ネイティブの img 要素に');
 
       clickByText(localeSwitcher, 'button', 'EN');
       await root.whenStable();
@@ -106,6 +107,7 @@ describe('App', () => {
       expect(el.querySelector('fui-input input')?.getAttribute('placeholder')).toBe(
         'Filter components...',
       );
+      expect(el.querySelector('.demo-lead')?.textContent).toContain('Apply fuiImage');
     });
   });
 

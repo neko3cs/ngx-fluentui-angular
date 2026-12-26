@@ -2,6 +2,8 @@ export interface ComponentDocItem {
   readonly path: string;
   readonly label: string;
   readonly entryPoint: string;
+  readonly summaryEn: string;
+  readonly summaryJa: string;
   readonly selectors: readonly string[];
   readonly signalForms?: string;
   readonly keyInputs: readonly string[];
@@ -24,6 +26,10 @@ export const COMPONENT_CATEGORIES: readonly ComponentCategory[] = [
         path: 'theme',
         label: 'Theme',
         entryPoint: '@neko3cs/ngx-fluentui-angular/theme',
+        summaryEn:
+          'Application-wide theming with provideFluentTheme / FluentThemeService, subtree scoping with FluentProvider, and CDK overlay theme propagation.',
+        summaryJa:
+          'provideFluentTheme / FluentThemeService による全体テーマ管理、FluentProvider によるサブツリー上書き、CDK オーバーレイへのテーマ伝播を提供します。',
         selectors: ['fui-fluent-provider', '[fuiFluentProvider]', '[fuiOverlayTheme]'],
         keyInputs: ['theme', 'dir'],
         importCode: `import { FluentProvider, provideFluentTheme, webDarkTheme } from '@neko3cs/ngx-fluentui-angular/theme';`,
@@ -39,6 +45,10 @@ export const COMPONENT_CATEGORIES: readonly ComponentCategory[] = [
         path: 'button',
         label: 'Button',
         entryPoint: '@neko3cs/ngx-fluentui-angular/button',
+        summaryEn:
+          'Apply fuiButton, fuiCompoundButton, fuiToggleButton, fuiMenuButton, or fui-split-button to trigger actions.',
+        summaryJa:
+          'button や a 要素に fuiButton / fuiCompoundButton / fuiToggleButton / fuiMenuButton を適用してアクションを実行します。',
         selectors: [
           'button[fuiButton]',
           'a[fuiButton]',
@@ -63,6 +73,9 @@ export const COMPONENT_CATEGORIES: readonly ComponentCategory[] = [
         path: 'link',
         label: 'Link',
         entryPoint: '@neko3cs/ngx-fluentui-angular/link',
+        summaryEn: 'Apply fuiLink to an anchor (a) or button element for Fluent 2 link styling.',
+        summaryJa:
+          'a 要素または button 要素に fuiLink を適用して Fluent 2 スタイルのリンクを表示します。',
         selectors: ['a[fuiLink]', 'button[fuiLink]'],
         keyInputs: ['appearance', 'inline', 'disabled', 'disabledFocusable'],
         importCode: `import { FuiLink } from '@neko3cs/ngx-fluentui-angular/link';`,
@@ -78,6 +91,10 @@ export const COMPONENT_CATEGORIES: readonly ComponentCategory[] = [
         path: 'field',
         label: 'Field',
         entryPoint: '@neko3cs/ngx-fluentui-angular/field',
+        summaryEn:
+          'Associates labels, hints, and validation messages with form controls via aria-describedby and aria-invalid.',
+        summaryJa:
+          'ラベル・ヒント・バリデーションメッセージを aria-describedby / aria-invalid でフォームコントロールに自動関連付けします。',
         selectors: ['fui-field', '[fuiFieldControl]', '[fuiFieldLabel]', '[fuiFieldHint]'],
         keyInputs: [
           'label',
@@ -95,6 +112,10 @@ export const COMPONENT_CATEGORIES: readonly ComponentCategory[] = [
         path: 'label',
         label: 'Label',
         entryPoint: '@neko3cs/ngx-fluentui-angular/label',
+        summaryEn:
+          'Apply fuiLabel to a native label element with size, weight, and required styling.',
+        summaryJa:
+          'ネイティブの label 要素に fuiLabel を適用し、サイズ・太字・必須マークのスタイルを付与します。',
         selectors: ['label[fuiLabel]'],
         keyInputs: ['size', 'weight', 'required', 'disabled'],
         importCode: `import { FuiLabel } from '@neko3cs/ngx-fluentui-angular/label';`,
@@ -104,6 +125,10 @@ export const COMPONENT_CATEGORIES: readonly ComponentCategory[] = [
         path: 'input',
         label: 'Input',
         entryPoint: '@neko3cs/ngx-fluentui-angular/input',
+        summaryEn:
+          'Single-line text input implementing Signal Forms FormValueControl<string> with before/after content slots.',
+        summaryJa:
+          'Signal Forms の FormValueControl<string> を実装した 1 行テキスト入力です。前後へのアイコン・テキスト配置にも対応します。',
         selectors: ['fui-input', '[fuiInputContentBefore]', '[fuiInputContentAfter]'],
         signalForms: 'FormValueControl<string>',
         keyInputs: ['value', 'appearance', 'size', 'type', 'placeholder', 'disabled', 'readonly'],
@@ -114,6 +139,10 @@ export const COMPONENT_CATEGORIES: readonly ComponentCategory[] = [
         path: 'textarea',
         label: 'Textarea',
         entryPoint: '@neko3cs/ngx-fluentui-angular/textarea',
+        summaryEn:
+          'Multi-line text input implementing Signal Forms FormValueControl<string> with resize and appearance options.',
+        summaryJa:
+          'Signal Forms の FormValueControl<string> を実装した複数行テキスト入力です。リサイズ方向や外観を切り替えられます。',
         selectors: ['fui-textarea'],
         signalForms: 'FormValueControl<string>',
         keyInputs: ['value', 'appearance', 'size', 'resize', 'placeholder', 'disabled', 'readonly'],
@@ -124,6 +153,10 @@ export const COMPONENT_CATEGORIES: readonly ComponentCategory[] = [
         path: 'checkbox',
         label: 'Checkbox',
         entryPoint: '@neko3cs/ngx-fluentui-angular/checkbox',
+        summaryEn:
+          'Signal Forms FormCheckboxControl supporting checked and indeterminate states, shapes, and label positions.',
+        summaryJa:
+          'Signal Forms の FormCheckboxControl を実装したチェックボックスです。indeterminate（不確定）状態や形状・ラベル位置に対応します。',
         selectors: ['fui-checkbox'],
         signalForms: 'FormCheckboxControl',
         keyInputs: [
@@ -142,6 +175,8 @@ export const COMPONENT_CATEGORIES: readonly ComponentCategory[] = [
         path: 'switch',
         label: 'Switch',
         entryPoint: '@neko3cs/ngx-fluentui-angular/switch',
+        summaryEn: 'Toggle switch implementing Signal Forms FormCheckboxControl.',
+        summaryJa: 'Signal Forms の FormCheckboxControl を実装したトグルスイッチです。',
         selectors: ['fui-switch'],
         signalForms: 'FormCheckboxControl',
         keyInputs: ['checked', 'label', 'labelPosition', 'size', 'disabled', 'readonly'],
@@ -152,6 +187,10 @@ export const COMPONENT_CATEGORIES: readonly ComponentCategory[] = [
         path: 'radio',
         label: 'Radio',
         entryPoint: '@neko3cs/ngx-fluentui-angular/radio',
+        summaryEn:
+          'fui-radio-group with fui-radio items implementing Signal Forms FormValueControl<string>.',
+        summaryJa:
+          'Signal Forms の FormValueControl<string> を実装したラジオボタングループ（fui-radio-group / fui-radio）です。',
         selectors: ['fui-radio-group', 'fui-radio'],
         signalForms: 'FormValueControl<string>',
         keyInputs: ['value', 'layout', 'disabled', 'label', 'labelPosition'],
@@ -162,6 +201,10 @@ export const COMPONENT_CATEGORIES: readonly ComponentCategory[] = [
         path: 'slider',
         label: 'Slider',
         entryPoint: '@neko3cs/ngx-fluentui-angular/slider',
+        summaryEn:
+          'Range slider implementing Signal Forms FormValueControl<number> with horizontal and vertical orientations.',
+        summaryJa:
+          'Signal Forms の FormValueControl<number> を実装したスライダーです。水平・垂直レイアウトやステップ指定に対応します。',
         selectors: ['fui-slider'],
         signalForms: 'FormValueControl<number>',
         keyInputs: ['value', 'min', 'max', 'step', 'size', 'vertical', 'disabled'],
@@ -172,6 +215,10 @@ export const COMPONENT_CATEGORIES: readonly ComponentCategory[] = [
         path: 'spinbutton',
         label: 'SpinButton',
         entryPoint: '@neko3cs/ngx-fluentui-angular/spinbutton',
+        summaryEn:
+          'Numeric stepper implementing Signal Forms FormValueControl<number | null> with bounds, step, and custom display formatting.',
+        summaryJa:
+          'Signal Forms の FormValueControl<number | null> を実装した数値入力です。最小/最大値・ステップ増減・表示フォーマットに対応します。',
         selectors: ['fui-spin-button'],
         signalForms: 'FormValueControl<number | null>',
         keyInputs: [
@@ -192,6 +239,10 @@ export const COMPONENT_CATEGORIES: readonly ComponentCategory[] = [
         path: 'select',
         label: 'Select',
         entryPoint: '@neko3cs/ngx-fluentui-angular/select',
+        summaryEn:
+          'Styled native select element implementing Signal Forms FormValueControl<string>.',
+        summaryJa:
+          'ネイティブの select 要素を Fluent 2 スタイルでラップした Signal Forms FormValueControl<string> コンポーネントです。',
         selectors: ['fui-select'],
         signalForms: 'FormValueControl<string>',
         keyInputs: ['value', 'appearance', 'size', 'disabled'],
@@ -202,6 +253,10 @@ export const COMPONENT_CATEGORIES: readonly ComponentCategory[] = [
         path: 'dropdown',
         label: 'Dropdown',
         entryPoint: '@neko3cs/ngx-fluentui-angular/dropdown',
+        summaryEn:
+          'Custom dropdown and standalone fui-listbox with fui-option children, supporting single/multiselect, clearable, and Signal Forms.',
+        summaryJa:
+          'fui-option を子に持つドロップダウンと単独の fui-listbox です。単一/複数選択・clearable・Signal Forms に対応します。',
         selectors: ['fui-dropdown', 'fui-listbox', 'fui-option', 'fui-option-group'],
         signalForms: 'FormValueControl<string> (readonly string[] with multiselect)',
         keyInputs: [
@@ -221,6 +276,10 @@ export const COMPONENT_CATEGORIES: readonly ComponentCategory[] = [
         path: 'combobox',
         label: 'Combobox',
         entryPoint: '@neko3cs/ngx-fluentui-angular/combobox',
+        summaryEn:
+          'Text input combined with a filterable option list supporting freeform entry, multiselect, and Signal Forms.',
+        summaryJa:
+          '入力による絞り込み（filter）・自由入力（freeform）・複数選択・Signal Forms に対応したコンボボックスです。',
         selectors: ['fui-combobox'],
         signalForms: 'FormValueControl<string> (readonly string[] with multiselect)',
         keyInputs: [
@@ -247,6 +306,10 @@ export const COMPONENT_CATEGORIES: readonly ComponentCategory[] = [
         path: 'text',
         label: 'Text',
         entryPoint: '@neko3cs/ngx-fluentui-angular/text',
+        summaryEn:
+          'Apply fuiText to semantic HTML elements for Fluent 2 typography presets, weights, and truncation.',
+        summaryJa:
+          '適切なセマンティック要素に fuiText を適用し、Fluent 2 のタイポグラフィプリセットや省略表示を適用します。',
         selectors: ['[fuiText]'],
         keyInputs: [
           'preset',
@@ -267,6 +330,8 @@ export const COMPONENT_CATEGORIES: readonly ComponentCategory[] = [
         path: 'divider',
         label: 'Divider',
         entryPoint: '@neko3cs/ngx-fluentui-angular/divider',
+        summaryEn: 'Horizontal or vertical separator with optional aligned label content.',
+        summaryJa: 'ラベルを配置できる水平・垂直の区切り線コンポーネントです。',
         selectors: ['fui-divider'],
         keyInputs: ['appearance', 'alignContent', 'inset', 'vertical'],
         importCode: `import { FuiDivider } from '@neko3cs/ngx-fluentui-angular/divider';`,
@@ -276,6 +341,10 @@ export const COMPONENT_CATEGORIES: readonly ComponentCategory[] = [
         path: 'badge',
         label: 'Badge',
         entryPoint: '@neko3cs/ngx-fluentui-angular/badge',
+        summaryEn:
+          'Status indicators including fui-badge, fui-counter-badge, and fui-presence-badge.',
+        summaryJa:
+          'ステータスや件数・プレゼンス状態を表示する fui-badge / fui-counter-badge / fui-presence-badge を提供します。',
         selectors: ['fui-badge', 'fui-counter-badge', 'fui-presence-badge', '[fuiBadgeIcon]'],
         keyInputs: ['appearance', 'color', 'shape', 'size', 'count', 'status', 'outOfOffice'],
         importCode: `import { FuiBadge, FuiCounterBadge, FuiPresenceBadge } from '@neko3cs/ngx-fluentui-angular/badge';`,
@@ -285,6 +354,10 @@ export const COMPONENT_CATEGORIES: readonly ComponentCategory[] = [
         path: 'avatar',
         label: 'Avatar',
         entryPoint: '@neko3cs/ngx-fluentui-angular/avatar',
+        summaryEn:
+          'User avatars with initials, image fallback, presence badges, and grouped layouts with overflow popovers.',
+        summaryJa:
+          'イニシャル・画像フォールバック・プレゼンス表示に対応したアバターと、オーバーフローポップオーバー付きの AvatarGroup です。',
         selectors: [
           'fui-avatar',
           'fui-avatar-group',
@@ -299,6 +372,9 @@ export const COMPONENT_CATEGORIES: readonly ComponentCategory[] = [
         path: 'persona',
         label: 'Persona',
         entryPoint: '@neko3cs/ngx-fluentui-angular/persona',
+        summaryEn: 'Displays an avatar or presence badge paired with up to four lines of text.',
+        summaryJa:
+          'アバター（またはプレゼンスバッジのみ）と最大 4 行のテキストを組み合わせて表示します。',
         selectors: ['fui-persona'],
         keyInputs: [
           'name',
@@ -316,6 +392,10 @@ export const COMPONENT_CATEGORIES: readonly ComponentCategory[] = [
         path: 'image',
         label: 'Image',
         entryPoint: '@neko3cs/ngx-fluentui-angular/image',
+        summaryEn:
+          'Apply fuiImage to a native img element for Fluent 2 shapes, fit modes, borders, and shadows.',
+        summaryJa:
+          'ネイティブの img 要素に fuiImage を適用し、形状（square / rounded / circular）・フィット方法・枠線・影を設定します。',
         selectors: ['img[fuiImage]'],
         keyInputs: ['shape', 'fit', 'bordered', 'shadow', 'block'],
         importCode: `import { FuiImage } from '@neko3cs/ngx-fluentui-angular/image';`,
@@ -325,6 +405,10 @@ export const COMPONENT_CATEGORIES: readonly ComponentCategory[] = [
         path: 'card',
         label: 'Card',
         entryPoint: '@neko3cs/ngx-fluentui-angular/card',
+        summaryEn:
+          'Surface container with header, preview, footer, selectable/interactive states, and focusMode.',
+        summaryJa:
+          'ヘッダー・プレビュー・フッターを備えたカードコンテナです。選択可能状態や interactive・focusMode に対応します。',
         selectors: [
           'fui-card',
           'fui-card-header',
@@ -349,6 +433,10 @@ export const COMPONENT_CATEGORIES: readonly ComponentCategory[] = [
         path: 'spinner',
         label: 'Spinner',
         entryPoint: '@neko3cs/ngx-fluentui-angular/spinner',
+        summaryEn:
+          'Indeterminate loading indicator with configurable size, label position, and delay.',
+        summaryJa:
+          'サイズ・ラベル配置・表示遅延（delay）を設定できる不確定ローディングインジケーターです。',
         selectors: ['fui-spinner'],
         keyInputs: ['size', 'appearance', 'label', 'labelPosition', 'delay'],
         importCode: `import { FuiSpinner } from '@neko3cs/ngx-fluentui-angular/spinner';`,
@@ -358,6 +446,10 @@ export const COMPONENT_CATEGORIES: readonly ComponentCategory[] = [
         path: 'progress',
         label: 'ProgressBar',
         entryPoint: '@neko3cs/ngx-fluentui-angular/progress',
+        summaryEn:
+          'Determinate or indeterminate progress bar with semantic colors and thickness variants.',
+        summaryJa:
+          '確定・不確定の両方に対応したプログレスバーです。セマンティックカラーや太さを指定できます。',
         selectors: ['fui-progress-bar'],
         keyInputs: ['value', 'max', 'color', 'thickness', 'shape'],
         importCode: `import { FuiProgressBar } from '@neko3cs/ngx-fluentui-angular/progress';`,
@@ -367,6 +459,9 @@ export const COMPONENT_CATEGORIES: readonly ComponentCategory[] = [
         path: 'skeleton',
         label: 'Skeleton',
         entryPoint: '@neko3cs/ngx-fluentui-angular/skeleton',
+        summaryEn: 'Animated placeholder shapes shown while content is loading.',
+        summaryJa:
+          'コンテンツ読み込み中に表示する wave / pulse アニメーション付きプレースホルダーです。',
         selectors: ['fui-skeleton', 'fui-skeleton-item'],
         keyInputs: ['animation', 'appearance', 'shape', 'size'],
         importCode: `import { FuiSkeleton, FuiSkeletonItem } from '@neko3cs/ngx-fluentui-angular/skeleton';`,
@@ -382,6 +477,10 @@ export const COMPONENT_CATEGORIES: readonly ComponentCategory[] = [
         path: 'message-bar',
         label: 'MessageBar',
         entryPoint: '@neko3cs/ngx-fluentui-angular/message-bar',
+        summaryEn:
+          'Inline status banners announced to screen readers with actions and dismissal support.',
+        summaryJa:
+          'インライン通知バナーです。表示時にスクリーンリーダーへ読み上げられ、アクション配置や閉じる操作に対応します。',
         selectors: [
           'fui-message-bar',
           'fui-message-bar-body',
@@ -397,6 +496,10 @@ export const COMPONENT_CATEGORIES: readonly ComponentCategory[] = [
         path: 'toast',
         label: 'Toast',
         entryPoint: '@neko3cs/ngx-fluentui-angular/toast',
+        summaryEn:
+          'Temporary notifications dispatched with FuiToastService and rendered by fui-toaster.',
+        summaryJa:
+          'FuiToastService から通知を発行し、fui-toaster で画面端またはインライン領域に表示します。',
         selectors: [
           'fui-toaster',
           'fui-toast',
@@ -413,6 +516,10 @@ export const COMPONENT_CATEGORIES: readonly ComponentCategory[] = [
         path: 'tooltip',
         label: 'Tooltip',
         entryPoint: '@neko3cs/ngx-fluentui-angular/tooltip',
+        summaryEn:
+          'Apply fuiTooltip to a focusable element; shown on hover/focus and dismissed with Escape.',
+        summaryJa:
+          'フォーカス可能な要素に fuiTooltip を付与します。ホバーやフォーカスで表示され、Escape キーで閉じます。',
         selectors: ['[fuiTooltip]'],
         keyInputs: [
           'fuiTooltip',
@@ -428,6 +535,10 @@ export const COMPONENT_CATEGORIES: readonly ComponentCategory[] = [
         path: 'popover',
         label: 'Popover',
         entryPoint: '@neko3cs/ngx-fluentui-angular/popover',
+        summaryEn:
+          'Anchored overlay combining fuiPopoverTrigger and ng-template[fuiPopoverSurface] inside fui-popover.',
+        summaryJa:
+          'fuiPopoverTrigger と ng-template[fuiPopoverSurface] を組み合わせてトリガー付近にコンテンツを表示するオーバーレイです。',
         selectors: ['fui-popover', '[fuiPopoverTrigger]', 'ng-template[fuiPopoverSurface]'],
         keyInputs: [
           'open',
@@ -447,6 +558,10 @@ export const COMPONENT_CATEGORIES: readonly ComponentCategory[] = [
         path: 'dialog',
         label: 'Dialog',
         entryPoint: '@neko3cs/ngx-fluentui-angular/dialog',
+        summaryEn:
+          'Modal, non-modal, and alert dialogs with focus trapping, nested dialogs, and cancelable beforeOpenChange.',
+        summaryJa:
+          'modal / non-modal / alert に対応したダイアログです。フォーカストラップ・入れ子表示・beforeOpenChange によるクローズ抑止を備えます。',
         selectors: [
           'fui-dialog',
           '[fuiDialogTrigger]',
@@ -464,6 +579,10 @@ export const COMPONENT_CATEGORIES: readonly ComponentCategory[] = [
         path: 'drawer',
         label: 'Drawer',
         entryPoint: '@neko3cs/ngx-fluentui-angular/drawer',
+        summaryEn:
+          'Overlay and inline slide-out panels (fui-overlay-drawer, fui-inline-drawer, and switchable fui-drawer).',
+        summaryJa:
+          'オーバーレイ表示（fui-overlay-drawer）、インライン表示（fui-inline-drawer）、および動的に切り替えられる fui-drawer を提供します。',
         selectors: [
           'fui-overlay-drawer',
           'fui-inline-drawer',
@@ -487,6 +606,10 @@ export const COMPONENT_CATEGORIES: readonly ComponentCategory[] = [
         path: 'breadcrumb',
         label: 'Breadcrumb',
         entryPoint: '@neko3cs/ngx-fluentui-angular/breadcrumb',
+        summaryEn:
+          'Hierarchical navigation trail linking to parent pages with tab or arrow focus modes.',
+        summaryJa:
+          '親ページへの階層リンクを表示するパンくずリストです。Tab / 矢印キーによるフォーカス移動モードに対応します。',
         selectors: [
           'fui-breadcrumb',
           'li[fuiBreadcrumbItem]',
@@ -501,6 +624,9 @@ export const COMPONENT_CATEGORIES: readonly ComponentCategory[] = [
         path: 'tabs',
         label: 'TabList',
         entryPoint: '@neko3cs/ngx-fluentui-angular/tabs',
+        summaryEn: 'Horizontal or vertical tab lists with subtle, circular, and icon variants.',
+        summaryJa:
+          '水平・垂直レイアウトや subtle / circular 外観・アイコン付きタブに対応した TabList コンポーネントです。',
         selectors: ['fui-tab-list', 'button[fuiTab]', '[fuiTabIcon]'],
         keyInputs: [
           'selectedValue',
@@ -517,6 +643,10 @@ export const COMPONENT_CATEGORIES: readonly ComponentCategory[] = [
         path: 'menu',
         label: 'Menu',
         entryPoint: '@neko3cs/ngx-fluentui-angular/menu',
+        summaryEn:
+          'Action menus with submenus, checkboxes, radios, switches, split groups, hover/context triggers, and safeZone.',
+        summaryJa:
+          'サブメニュー・チェックボックス・ラジオ・スイッチ項目・スプリットグループ・safeZone に対応したメニューコンポーネントです。',
         selectors: [
           'fui-menu',
           '[fuiMenuTrigger]',
