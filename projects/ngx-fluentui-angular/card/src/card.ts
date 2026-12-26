@@ -197,9 +197,16 @@ export class FuiCard {
         }
       };
       this.hostElement.addEventListener('click', blockWhenDisabled, true);
-      inject(DestroyRef).onDestroy(() =>
-        this.hostElement.removeEventListener('click', blockWhenDisabled, true),
-      );
+      const unregisterTab = this.tabKey.register(this.hostElement, (event, active) => {
+        const mode = this.activeFocusMode();
+        if (mode && mode !== 'off') {
+          this.onTab(event, active === this.hostElement, mode, active);
+        }
+      });
+      inject(DestroyRef).onDestroy(() => {
+        this.hostElement.removeEventListener('click', blockWhenDisabled, true);
+        unregisterTab();
+      });
     }
   }
 
@@ -237,7 +244,12 @@ export class FuiCard {
     }
   }
 
-  private onTab(event: KeyboardEvent, isOnCard: boolean, mode: FuiCardFocusMode): void {
+  private onTab(
+    event: KeyboardEvent,
+    isOnCard: boolean,
+    mode: FuiCardFocusMode,
+    target: EventTarget | null = event.target,
+  ): void {
     if (isOnCard) {
       if (!event.shiftKey && mode !== 'tab-only') {
         // Tab moves on to the element after the card.
@@ -249,7 +261,7 @@ export class FuiCard {
     const [edge, next] = event.shiftKey
       ? [elements[0], elements.at(-1)]
       : [elements.at(-1), elements[0]];
-    if (event.target !== edge) {
+    if (target !== edge) {
       return;
     }
     if (mode === 'no-tab') {

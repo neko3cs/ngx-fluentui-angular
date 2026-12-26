@@ -1,6 +1,18 @@
 import { InteractivityChecker } from '@angular/cdk/a11y';
 import { Component, signal } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
+import {
+  FuiMenu,
+  FuiMenuItem,
+  FuiMenuList,
+  FuiMenuPopover,
+  FuiMenuTrigger,
+} from '@neko3cs/ngx-fluentui-angular/menu';
+import {
+  FuiPopover,
+  FuiPopoverSurface,
+  FuiPopoverTrigger,
+} from '@neko3cs/ngx-fluentui-angular/popover';
 import { press, renderOnServer } from '../../testing/test-utils';
 import {
   FuiCard,
@@ -242,13 +254,20 @@ describe('FuiCard', () => {
       expect(host.clicks()).toBe(1);
     });
 
-    it('leaves the focus alone that a popup of the card moves on Tab', async () => {
+    it('leaves the focus alone that a popup of the card moves on Tab, while wrapping at the edge of no-tab', async () => {
       const { get } = await setupFocus('no-tab');
       const popup = document.body.appendChild(document.createElement('button'));
-      popup.addEventListener('keydown', () => get('last').focus());
+      let target = get('first');
+      popup.addEventListener('keydown', () => target.focus());
       popup.focus();
-      press(popup, 'Tab');
-      expect(document.activeElement!.id).toBe('last');
+      expect(press(popup, 'Tab').defaultPrevented).toBe(false);
+      expect(document.activeElement!.id).toBe('first');
+
+      target = get('last');
+      await new Promise((resolve) => setTimeout(resolve));
+      popup.focus();
+      expect(press(popup, 'Tab').defaultPrevented).toBe(true);
+      expect(document.activeElement!.id).toBe('first');
       popup.remove();
     });
 
@@ -375,6 +394,73 @@ describe('FuiCard', () => {
       card.click();
       await fixture.whenStable();
       expect([host.selected(), inputs[0].checked, host.changes()]).toEqual([false, false, 1]);
+    });
+
+    it('keeps Tab inside a no-tab card when closing a Menu or Popover on the last element', async () => {
+      vi.spyOn(TestBed.inject(InteractivityChecker), 'isVisible').mockReturnValue(true);
+      @Component({
+        imports: [
+          FuiCard,
+          FuiMenu,
+          FuiMenuItem,
+          FuiMenuList,
+          FuiMenuPopover,
+          FuiMenuTrigger,
+          FuiPopover,
+          FuiPopoverSurface,
+          FuiPopoverTrigger,
+        ],
+        template: `
+          <fui-card focusMode="no-tab">
+            <button id="first" type="button">First</button>
+            <fui-menu>
+              <button id="menu-trigger" type="button" fuiMenuTrigger>Menu</button>
+              <ng-template fuiMenuPopover>
+                <fui-menu-list>
+                  <fui-menu-item id="menu-item">Item</fui-menu-item>
+                </fui-menu-list>
+              </ng-template>
+            </fui-menu>
+          </fui-card>
+          <fui-card focusMode="no-tab">
+            <button id="pop-first" type="button">First</button>
+            <fui-popover>
+              <button id="pop-trigger" type="button" fuiPopoverTrigger>Popover</button>
+              <ng-template fuiPopoverSurface aria-label="Details">
+                <button id="pop-btn" type="button">Inside</button>
+              </ng-template>
+            </fui-popover>
+          </fui-card>
+          <button id="after" type="button">After</button>
+        `,
+      })
+      class PopupCardHost {}
+
+      const fixture = TestBed.createComponent(PopupCardHost);
+      document.body.appendChild(fixture.nativeElement);
+      await fixture.whenStable();
+      try {
+        document.getElementById('menu-trigger')!.click();
+        await fixture.whenStable();
+        const menuItem = document.getElementById('menu-item')!;
+        expect(document.activeElement).toBe(menuItem);
+        const menuTab = press(menuItem, 'Tab');
+        await fixture.whenStable();
+        expect(menuTab.defaultPrevented).toBe(true);
+        expect(document.activeElement).toBe(document.getElementById('first'));
+
+        document.getElementById('pop-trigger')!.click();
+        await fixture.whenStable();
+        const popBtn = document.getElementById('pop-btn')!;
+        expect(document.activeElement).toBe(popBtn);
+        const popTab = press(popBtn, 'Tab');
+        await fixture.whenStable();
+        expect(popTab.defaultPrevented).toBe(true);
+        expect(document.activeElement).toBe(document.getElementById('pop-first'));
+      } finally {
+        fixture.nativeElement.remove();
+        document.querySelectorAll('.cdk-overlay-container').forEach((el) => el.remove());
+      }
     });
 
     it('renders on the server', async () => {

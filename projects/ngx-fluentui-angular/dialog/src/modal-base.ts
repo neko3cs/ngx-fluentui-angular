@@ -191,13 +191,18 @@ export abstract class FuiModalBase {
         (target?.isConnected ? target : this.triggerElement)?.focus({ preventScroll: true });
       },
     );
+    let wasOpen = false;
     afterRenderEffect(() => {
       const surface = this.openSurface()?.nativeElement;
       if (!surface) {
+        wasOpen = false;
         return;
       }
-      const active = this.document.activeElement as HTMLElement | null;
-      this.restoreTarget = active && active !== this.document.body ? active : this.triggerElement;
+      if (!wasOpen) {
+        wasOpen = true;
+        const active = this.document.activeElement as HTMLElement | null;
+        this.restoreTarget = active && active !== this.document.body ? active : this.triggerElement;
+      }
       (getTabbableElements(surface, this.interactivity)[0] ?? surface).focus({
         preventScroll: true,
       });

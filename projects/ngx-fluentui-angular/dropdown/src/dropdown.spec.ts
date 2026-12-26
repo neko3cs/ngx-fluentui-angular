@@ -814,6 +814,41 @@ describe('FuiDropdown', () => {
     expect(btn.hasAttribute('aria-invalid')).toBe(false);
   });
 
+  it('uses a 1px popup min-height and scrolls the active option into view on positionChange', async () => {
+    const scrolled: HTMLElement[] = [];
+    HTMLElement.prototype.scrollIntoView = function (this: HTMLElement) {
+      scrolled.push(this);
+    };
+    try {
+      @Component({
+        imports: [FuiDropdown, FuiOption],
+        template: `
+          <fui-dropdown value="b">
+            <fui-option value="a">Alpha</fui-option>
+            <fui-option value="b">Beta</fui-option>
+          </fui-dropdown>
+        `,
+      })
+      class PopupHost {}
+      const fixture = TestBed.createComponent(PopupHost);
+      document.body.appendChild(fixture.nativeElement);
+      await fixture.whenStable();
+      try {
+        trigger(fixture.nativeElement).click();
+        await fixture.whenStable();
+        const pane = document.querySelector<HTMLElement>('.cdk-overlay-pane')!;
+        expect(pane.style.minHeight).toBe('1px');
+        const active = document.querySelector<HTMLElement>('.fui-option--active')!;
+        // Once in afterRenderEffect and once on CDK overlay positionChange.
+        expect(scrolled.filter((el) => el === active).length).toBeGreaterThanOrEqual(2);
+      } finally {
+        fixture.nativeElement.remove();
+      }
+    } finally {
+      delete (HTMLElement.prototype as Partial<HTMLElement>).scrollIntoView;
+    }
+  });
+
   it('renders on the server without touching browser globals', async () => {
     @Component({
       selector: 'fui-ssr-root',

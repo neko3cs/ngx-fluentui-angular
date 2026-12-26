@@ -136,11 +136,11 @@ UI パッケージ 48 種には数えません。
 
 React v9 に合わせたため、既存の画面では次の見た目が変わります。
 
-- `FuiDropdown` / `FuiCombobox` の最小幅は `160px` から `250px` になる。狭い場所では `min-width` を上書きする。
+- `FuiDropdown` の最小幅は `160px` から `250px` になる。狭い場所では `min-width` を上書きする。
 - ポップアップの選択肢は、`size` によらず文字が `14px` になり、文字色と間隔も変わる。高さの上限は `300px` から `80vh` になり、トリガーの上下の空きに収まらないときはその高さまで縮む。
 - `FuiPopover` と `FuiMenu` は、開くときに対象の側から 10px 動く。`fui-menu-group` の項目の間隔は 2px 狭くなる。
 - 狭い場所に置いた inline の Drawer は縮む。`size` の幅を保つには `.fui-drawer` に `flex-shrink: 0` を指定する。
-- 別のダイアログや Drawer の中で開いた Drawer の背景は暗くなる。Drawer の背景のフェードは `size` に応じて長くなる。
+- 別のダイアログや Drawer の中で開いた Drawer、および Drawer の中で開いたダイアログの背景は暗くなる。Drawer の背景のフェードは `size` に応じて長くなる。
 
 ## v0.2.0 公開時の互換性に関する注意
 

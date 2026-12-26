@@ -179,13 +179,14 @@ export class FuiPopover implements FluentOverlayParent {
 
   constructor() {
     const focusTraps = inject(FocusTrapFactory);
+    const restoreTargets = inject(FuiRestoreTargets);
     inject(DestroyRef).onDestroy(() => clearTimeout(this.leaveTimer));
-    inject(FuiRestoreTargets).track(
+    restoreTargets.track(
       this.surface,
       () => this.trigger()?.element ?? null,
       () => {
         if (this.hadFocus) {
-          this.trigger()?.element.focus({ preventScroll: true });
+          restoreTargets.resolve(this.trigger()?.element ?? null)?.focus({ preventScroll: true });
         }
       },
     );

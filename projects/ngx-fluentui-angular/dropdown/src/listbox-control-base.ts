@@ -26,8 +26,11 @@ const POPUP_POSITIONS: ConnectedPosition[] = [
   { originX: 'start', originY: 'top', overlayX: 'start', overlayY: 'bottom', offsetY: -2 },
 ];
 
-/** Long lists shrink to the space next to the trigger, down to this height in pixels. */
-const POPUP_MIN_HEIGHT = 100;
+/**
+ * Non-zero `minHeight` so CDK's flexible dimensions shrink long lists to the space next to the
+ * trigger (CDK ignores `0`), without stretching short lists.
+ */
+const POPUP_MIN_HEIGHT = 1;
 
 /** Pixels to the edges of the viewport, including the offset of 2 to the trigger. */
 const POPUP_MARGIN = { top: 4, bottom: 4 };
@@ -136,6 +139,10 @@ export abstract class FuiListboxControlBase<T extends FuiListboxValue> extends F
   }
 
   // --- Interaction ---------------------------------------------------------------------------
+
+  protected onPopupPositionChange(): void {
+    this.activeOption()?.scrollIntoView();
+  }
 
   protected onOverlayDetach(): void {
     this.closePopup(false);

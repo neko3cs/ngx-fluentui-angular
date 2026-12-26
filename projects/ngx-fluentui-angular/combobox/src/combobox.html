@@ -65,6 +65,7 @@
   [cdkConnectedOverlayMinHeight]="popupMinHeight"
   [cdkConnectedOverlayViewportMargin]="popupMargin"
   [cdkConnectedOverlayUsePopover]="popupLocation()"
+  (positionChange)="onPopupPositionChange()"
   (overlayOutsideClick)="onOutsideClick($event)"
   (detach)="onOverlayDetach()"
 >

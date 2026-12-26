@@ -146,7 +146,17 @@ export class ThemedOverlay {
 
 ## Components & Secondary Entry Points
 
-Version `0.2.0` adds 28 secondary entry points. Import components from the paths below or from `@neko3cs/ngx-fluentui-angular`, which re-exports them.
+Version `0.2.0` adds 28 secondary entry points. Import components from the paths below or from `@neko3cs/ngx-fluentui-angular`, which re-exports them. The table reflects `main` and includes symbols and features added after `v0.2.0` for the next release (see [`docs/parity.md`](./docs/parity.md#v020-%E3%82%88%E3%82%8A%E5%BE%8C%E3%81%AE%E5%A4%89%E6%9B%B4%E6%AC%A1%E3%81%AE%E3%83%AA%E3%83%AA%E3%83%BC%E3%82%B9) for the list of unreleased additions).
+
+**Upgrading from v0.2.0 (next release)**
+
+Visual adjustments made to match `@fluentui/react-components` v9:
+
+- `FuiDropdown` minimum width changes from `160px` to `250px`. Override `min-width` in narrow layouts.
+- Popup option text is `14px` regardless of `size`, with updated text color and spacing. Maximum height changes from `300px` to `80vh` and shrinks to fit the available space above or below the trigger.
+- `FuiPopover` and `FuiMenu` slide `10px` from the target side when opening. Spacing between items in `fui-menu-group` decreases by `2px`.
+- Inline `FuiDrawer` shrinks in narrow containers. Set `flex-shrink: 0` on `.fui-drawer` to preserve its `size` width.
+- Drawers opened inside another dialog or drawer, and dialogs opened inside a drawer, dim the backdrop. The drawer backdrop fade duration scales with `size`.
 
 **Upgrading from v0.1.1**
 

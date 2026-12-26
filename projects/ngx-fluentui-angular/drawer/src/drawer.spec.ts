@@ -295,6 +295,43 @@ describe('Drawer', () => {
       expect(drawer()).toBeNull();
     });
 
+    it('keeps the focus restore target when mountNode changes while open', async () => {
+      @Component({
+        imports: [FuiOverlayDrawer, ...PARTS],
+        template: `
+          <button id="open-drawer" type="button" (click)="open.set(true)">Open</button>
+          <div #panel id="mount-panel"></div>
+          <fui-overlay-drawer [mountNode]="mounted() ? panel : null" [(open)]="open">
+            ${CONTENT}
+          </fui-overlay-drawer>
+        `,
+      })
+      class MountChangeHost {
+        readonly open = signal(false);
+        readonly mounted = signal(true);
+      }
+
+      const { fixture, host } = await render(MountChangeHost);
+      try {
+        const btn = document.getElementById('open-drawer')!;
+        btn.focus();
+        btn.click();
+        await fixture.whenStable();
+        expect(document.getElementById('mount-panel')!.contains(drawer())).toBe(true);
+
+        host.mounted.set(false);
+        await fixture.whenStable();
+        expect(document.getElementById('mount-panel')!.contains(drawer())).toBe(false);
+
+        press(document.activeElement as HTMLElement, 'Escape');
+        await fixture.whenStable();
+        expect(host.open()).toBe(false);
+        expect(document.activeElement).toBe(btn);
+      } finally {
+        fixture.nativeElement.remove();
+      }
+    });
+
     it('renders kept inline content on the server, but no overlay', async () => {
       @Component({
         selector: 'fui-ssr-root',

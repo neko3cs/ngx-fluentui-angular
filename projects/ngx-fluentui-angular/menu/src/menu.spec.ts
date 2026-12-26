@@ -552,6 +552,64 @@ describe('FuiMenu', () => {
     expect(fixture.componentInstance.checked()).toEqual({ style: ['b'] });
   });
 
+  it('resolves focus past a closed kept dialog when closing a menu opened inside it', async () => {
+    @Component({
+      imports: [
+        FuiDialog,
+        FuiDialogSurface,
+        FuiMenu,
+        FuiMenuItem,
+        FuiMenuList,
+        FuiMenuPopover,
+        FuiMenuTrigger,
+      ],
+      template: `
+        <button id="open-dialog" type="button" (click)="dialog.set(true)">Open</button>
+        <fui-dialog [unmountOnClose]="false" [(open)]="dialog">
+          <ng-template fuiDialogSurface aria-label="Dialog">
+            <fui-menu persistOnItemClick [(open)]="menu">
+              <button id="open-menu" type="button" fuiMenuTrigger>Menu</button>
+              <ng-template fuiMenuPopover>
+                <fui-menu-list>
+                  <fui-menu-item id="close-dialog" (click)="dialog.set(false)">
+                    Close dialog
+                  </fui-menu-item>
+                </fui-menu-list>
+              </ng-template>
+            </fui-menu>
+          </ng-template>
+        </fui-dialog>
+      `,
+    })
+    class KeptDialogMenuHost {
+      readonly dialog = signal(false);
+      readonly menu = signal(false);
+    }
+
+    const fixture = TestBed.createComponent(KeptDialogMenuHost);
+    document.body.appendChild(fixture.nativeElement);
+    await fixture.whenStable();
+    try {
+      const openDialog = byId('open-dialog');
+      openDialog.focus();
+      openDialog.click();
+      await fixture.whenStable();
+
+      byId('open-menu').click();
+      await fixture.whenStable();
+      const closeDialog = byId('close-dialog');
+      expect(document.activeElement).toBe(closeDialog);
+
+      closeDialog.click();
+      await fixture.whenStable();
+      press(closeDialog, 'Escape');
+      await fixture.whenStable();
+      expect(document.activeElement).toBe(openDialog);
+    } finally {
+      fixture.nativeElement.remove();
+    }
+  });
+
   it('renders the trigger on the server', async () => {
     expect(await renderOnServer(HostComponent)).toContain('aria-haspopup="menu"');
   });

@@ -474,6 +474,55 @@ describe('FuiPopover', () => {
     expect(pane.getAttribute('dir')).toBe('rtl');
   });
 
+  it('resolves focus past a closed kept dialog when closing a popover opened inside it', async () => {
+    vi.spyOn(TestBed.inject(InteractivityChecker), 'isVisible').mockReturnValue(true);
+    @Component({
+      imports: [FuiDialog, FuiDialogSurface, FuiPopover, FuiPopoverSurface, FuiPopoverTrigger],
+      template: `
+        <button id="open-dialog" type="button" (click)="dialog.set(true)">Open</button>
+        <fui-dialog [unmountOnClose]="false" [(open)]="dialog">
+          <ng-template fuiDialogSurface aria-label="Dialog">
+            <fui-popover [(open)]="popover">
+              <button id="open-popover" type="button" fuiPopoverTrigger>Popover</button>
+              <ng-template fuiPopoverSurface aria-label="Popover">
+                <button id="close-dialog" type="button" (click)="dialog.set(false)">
+                  Close dialog
+                </button>
+              </ng-template>
+            </fui-popover>
+          </ng-template>
+        </fui-dialog>
+      `,
+    })
+    class KeptDialogPopoverHost {
+      readonly dialog = signal(false);
+      readonly popover = signal(false);
+    }
+
+    const fixture = TestBed.createComponent(KeptDialogPopoverHost);
+    document.body.appendChild(fixture.nativeElement);
+    await fixture.whenStable();
+    try {
+      const openDialog = document.getElementById('open-dialog')!;
+      openDialog.focus();
+      openDialog.click();
+      await fixture.whenStable();
+
+      document.getElementById('open-popover')!.click();
+      await fixture.whenStable();
+      const closeDialog = document.getElementById('close-dialog')!;
+      expect(document.activeElement).toBe(closeDialog);
+
+      closeDialog.click();
+      await fixture.whenStable();
+      press(closeDialog, 'Escape');
+      await fixture.whenStable();
+      expect(document.activeElement).toBe(openDialog);
+    } finally {
+      fixture.nativeElement.remove();
+    }
+  });
+
   it('renders the trigger on the server', async () => {
     expect(await renderOnServer(HostComponent)).toContain('aria-expanded="false"');
   });

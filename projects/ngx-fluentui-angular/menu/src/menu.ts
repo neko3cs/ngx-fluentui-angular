@@ -87,6 +87,7 @@ export const MENU_LIST_OWNER = new InjectionToken<FuiMenu>('FuiMenuList owner');
 export class FuiMenu {
   protected readonly browser = isPlatformBrowser(inject(PLATFORM_ID));
   private readonly document = inject(DOCUMENT);
+  private readonly restoreTargets = inject(FuiRestoreTargets);
   private readonly hostElement = inject<ElementRef<HTMLElement>>(ElementRef).nativeElement;
   private readonly injector = inject(Injector);
   private readonly directionality = inject(Directionality);
@@ -190,12 +191,12 @@ export class FuiMenu {
 
   constructor() {
     inject(DestroyRef).onDestroy(() => clearTimeout(this.timer));
-    inject(FuiRestoreTargets).track(
+    this.restoreTargets.track(
       this.surface,
       () => this.trigger(),
       () => {
         if (this.hadFocus) {
-          this.trigger()?.focus({ preventScroll: true });
+          this.restoreTargets.resolve(this.trigger())?.focus({ preventScroll: true });
         }
       },
     );
@@ -342,7 +343,7 @@ export class FuiMenu {
     const root = this.root();
     // Restore before an item opens a modal in the same render.
     if (this.surface()?.nativeElement.contains(this.document.activeElement))
-      root.trigger()?.focus({ preventScroll: true });
+      this.restoreTargets.resolve(root.trigger())?.focus({ preventScroll: true });
     root.setOpen(false);
   }
 
