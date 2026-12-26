@@ -2,6 +2,7 @@ import {
   ChangeDetectionStrategy,
   Component,
   InjectionToken,
+  type Signal,
   ViewEncapsulation,
   computed,
   inject,
@@ -12,8 +13,12 @@ import { FuiAvatar, type FuiAvatarColor, type FuiAvatarSize } from './avatar';
 /** Layout for {@link FuiAvatarGroup}, matching `@fluentui/react-components` v9. */
 export type FuiAvatarGroupLayout = 'spread' | 'stack' | 'pie';
 
-/** Provided to the items that `FuiAvatarGroupPopover` lists with their names. @internal */
-export const AVATAR_GROUP_OVERFLOW = new InjectionToken<boolean>('AVATAR_GROUP_OVERFLOW');
+/**
+ * Whether the popover is open. Provided to the items that `FuiAvatarGroupPopover` lists with their
+ * names.
+ * @internal
+ */
+export const AVATAR_GROUP_OVERFLOW = new InjectionToken<Signal<boolean>>('AVATAR_GROUP_OVERFLOW');
 
 /**
  * Fluent 2 AvatarGroup following `@fluentui/react-components` v9. Declare its members with
@@ -74,7 +79,10 @@ export class FuiAvatarGroup {
 })
 export class FuiAvatarGroupItem {
   private readonly group = inject(FuiAvatarGroup);
-  protected readonly isOverflow = inject(AVATAR_GROUP_OVERFLOW, { optional: true }) ?? false;
+  private readonly isPopoverOpen = inject(AVATAR_GROUP_OVERFLOW, { optional: true });
+  protected readonly isOverflow = this.isPopoverOpen !== null;
+  /** Items are created before the popover opens, but should not load their images until then. */
+  protected readonly isRendered = computed(() => this.isPopoverOpen?.() ?? true);
   protected readonly size = computed(() => (this.isOverflow ? 24 : this.group.size()));
 
   /** Name of the person or entity. */

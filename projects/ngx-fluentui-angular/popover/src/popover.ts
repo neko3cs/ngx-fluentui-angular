@@ -179,13 +179,14 @@ export class FuiPopover implements FluentOverlayParent {
 
   constructor() {
     const focusTraps = inject(FocusTrapFactory);
+    const restoreTargets = inject(FuiRestoreTargets);
     inject(DestroyRef).onDestroy(() => clearTimeout(this.leaveTimer));
-    inject(FuiRestoreTargets).track(
+    restoreTargets.track(
       this.surface,
       () => this.trigger()?.element ?? null,
       () => {
         if (this.hadFocus) {
-          this.trigger()?.element.focus({ preventScroll: true });
+          restoreTargets.resolve(this.trigger()?.element ?? null)?.focus({ preventScroll: true });
         }
       },
     );
@@ -193,6 +194,10 @@ export class FuiPopover implements FluentOverlayParent {
     afterRenderEffect(() => {
       const strategy = this.scrollStrategy();
       if (this.surface()) this.connected()?.overlayRef.updateScrollStrategy(strategy);
+    });
+    afterRenderEffect(() => {
+      this.positions();
+      if (this.surface()) this.connected()?.overlayRef.updatePosition();
     });
     afterRenderEffect((onCleanup) => {
       const surface = this.surface()?.nativeElement;

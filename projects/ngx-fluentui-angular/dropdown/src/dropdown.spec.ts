@@ -814,6 +814,134 @@ describe('FuiDropdown', () => {
     expect(btn.hasAttribute('aria-invalid')).toBe(false);
   });
 
+  it('adds fui-listbox--keyboard only during keyboard modality', async () => {
+    @Component({
+      imports: [FuiDropdown, FuiOption],
+      template: `
+        <fui-dropdown>
+          <fui-option value="a">Alpha</fui-option>
+          <fui-option value="b">Beta</fui-option>
+        </fui-dropdown>
+      `,
+    })
+    class ModalityHost {}
+    const fixture = TestBed.createComponent(ModalityHost);
+    document.body.appendChild(fixture.nativeElement);
+    await fixture.whenStable();
+    try {
+      const btn = trigger(fixture.nativeElement);
+      btn.dispatchEvent(new MouseEvent('mousedown', { bubbles: true, buttons: 1, detail: 1 }));
+      btn.click();
+      await fixture.whenStable();
+      const list = document.querySelector<HTMLElement>('.fui-listbox')!;
+      expect(list.classList.contains('fui-listbox--keyboard')).toBe(false);
+
+      press(btn, 'ArrowDown');
+      await fixture.whenStable();
+      expect(list.classList.contains('fui-listbox--keyboard')).toBe(true);
+    } finally {
+      fixture.nativeElement.remove();
+    }
+  });
+
+  it('does not overwrite the active option on mouseenter', async () => {
+    @Component({
+      imports: [FuiDropdown, FuiOption],
+      template: `
+        <fui-dropdown>
+          <fui-option value="a">Alpha</fui-option>
+          <fui-option value="b">Beta</fui-option>
+        </fui-dropdown>
+      `,
+    })
+    class HoverHost {}
+    const fixture = TestBed.createComponent(HoverHost);
+    document.body.appendChild(fixture.nativeElement);
+    await fixture.whenStable();
+    try {
+      const btn = trigger(fixture.nativeElement);
+      press(btn, 'ArrowDown');
+      await fixture.whenStable();
+      const opts = options();
+      expect(opts[0].classList.contains('fui-option--active')).toBe(true);
+      opts[1].dispatchEvent(new MouseEvent('mouseenter'));
+      await fixture.whenStable();
+      expect(opts[0].classList.contains('fui-option--active')).toBe(true);
+      expect(opts[1].classList.contains('fui-option--active')).toBe(false);
+    } finally {
+      fixture.nativeElement.remove();
+    }
+  });
+
+  it('renders options added or replaced while the popup is open without NG0950', async () => {
+    @Component({
+      imports: [FuiDropdown, FuiOption],
+      template: `
+        <fui-dropdown [(value)]="selected">
+          @for (item of items(); track item) {
+            <fui-option [value]="item">{{ item }}</fui-option>
+          }
+        </fui-dropdown>
+      `,
+    })
+    class DynamicOptionsHost {
+      readonly items = signal<string[]>([]);
+      readonly selected = signal('');
+    }
+    const fixture = TestBed.createComponent(DynamicOptionsHost);
+    document.body.appendChild(fixture.nativeElement);
+    await fixture.whenStable();
+    try {
+      trigger(fixture.nativeElement).click();
+      await fixture.whenStable();
+      expect(options()).toHaveLength(0);
+
+      fixture.componentInstance.items.set(['Kiwi', 'Lemon']);
+      await fixture.whenStable();
+      expect(options().map((o) => o.textContent!.trim())).toEqual(['Kiwi', 'Lemon']);
+      options()[1].click();
+      await fixture.whenStable();
+      expect(fixture.componentInstance.selected()).toBe('Lemon');
+    } finally {
+      fixture.nativeElement.remove();
+    }
+  });
+
+  it('uses a 1px popup min-height and scrolls the active option into view on positionChange', async () => {
+    const scrolled: HTMLElement[] = [];
+    HTMLElement.prototype.scrollIntoView = function (this: HTMLElement) {
+      scrolled.push(this);
+    };
+    try {
+      @Component({
+        imports: [FuiDropdown, FuiOption],
+        template: `
+          <fui-dropdown value="b">
+            <fui-option value="a">Alpha</fui-option>
+            <fui-option value="b">Beta</fui-option>
+          </fui-dropdown>
+        `,
+      })
+      class PopupHost {}
+      const fixture = TestBed.createComponent(PopupHost);
+      document.body.appendChild(fixture.nativeElement);
+      await fixture.whenStable();
+      try {
+        trigger(fixture.nativeElement).click();
+        await fixture.whenStable();
+        const pane = document.querySelector<HTMLElement>('.cdk-overlay-pane')!;
+        expect(pane.style.minHeight).toBe('1px');
+        const active = document.querySelector<HTMLElement>('.fui-option--active')!;
+        // Once in afterRenderEffect and once on CDK overlay positionChange.
+        expect(scrolled.filter((el) => el === active).length).toBeGreaterThanOrEqual(2);
+      } finally {
+        fixture.nativeElement.remove();
+      }
+    } finally {
+      delete (HTMLElement.prototype as Partial<HTMLElement>).scrollIntoView;
+    }
+  });
+
   it('renders on the server without touching browser globals', async () => {
     @Component({
       selector: 'fui-ssr-root',

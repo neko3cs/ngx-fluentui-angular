@@ -20,7 +20,7 @@ import {
 export interface FuiDropdownHost {
   /** Whether several options can be selected. */
   readonly multiselect: Signal<boolean>;
-  /** `id` of the option currently highlighted via the keyboard / pointer. */
+  /** `id` of the option currently highlighted via the keyboard. */
   readonly activeOptionId: Signal<string | null>;
   /** Generates a unique option `id`. */
   nextOptionId(): string;
@@ -30,9 +30,12 @@ export interface FuiDropdownHost {
   isVisible(option: FuiOption): boolean;
   /** Selects `option` and closes the popup, or toggles it with `multiselect`. */
   selectOption(option: FuiOption): void;
-  /** Highlights `option` (pointer hover). */
+  /** Highlights `option`. */
   activateOption(option: FuiOption): void;
 }
+
+/** Pixels between an option that was scrolled to and the edge of the list. */
+const SCROLL_MARGIN = 2;
 
 /** @internal */
 export const FUI_DROPDOWN_HOST = new InjectionToken<FuiDropdownHost>('FUI_DROPDOWN_HOST');
@@ -60,7 +63,6 @@ export const FUI_DROPDOWN_HOST = new InjectionToken<FuiDropdownHost>('FUI_DROPDO
     '[class.fui-option--disabled]': 'disabled()',
     '[class.fui-option--active]': 'active()',
     '(click)': 'onClick()',
-    '(mouseenter)': 'onMouseEnter()',
   },
 })
 export class FuiOption {
@@ -112,15 +114,20 @@ export class FuiOption {
     this.hostElement.scrollIntoView?.({ block: 'nearest' });
   }
 
-  protected onClick(): void {
-    if (!this.disabled()) {
-      this.dropdown.selectOption(this);
+  /** Scrolls `list` so that the option is visible in it, but not the page. */
+  scrollIntoList(list: HTMLElement): void {
+    const option = this.hostElement.getBoundingClientRect();
+    const visible = list.getBoundingClientRect();
+    if (option.top < visible.top) {
+      list.scrollTop -= visible.top - option.top + SCROLL_MARGIN;
+    } else if (option.bottom > visible.bottom) {
+      list.scrollTop += option.bottom - visible.bottom + SCROLL_MARGIN;
     }
   }
 
-  protected onMouseEnter(): void {
+  protected onClick(): void {
     if (!this.disabled()) {
-      this.dropdown.activateOption(this);
+      this.dropdown.selectOption(this);
     }
   }
 

@@ -1,6 +1,18 @@
 import { InteractivityChecker } from '@angular/cdk/a11y';
 import { Component, signal } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
+import {
+  FuiMenu,
+  FuiMenuItem,
+  FuiMenuList,
+  FuiMenuPopover,
+  FuiMenuTrigger,
+} from '@neko3cs/ngx-fluentui-angular/menu';
+import {
+  FuiPopover,
+  FuiPopoverSurface,
+  FuiPopoverTrigger,
+} from '@neko3cs/ngx-fluentui-angular/popover';
 import { press, renderOnServer } from '../../testing/test-utils';
 import {
   FuiCard,
@@ -227,6 +239,38 @@ describe('FuiCard', () => {
       expect(host.clicks()).toBe(1);
     });
 
+    it('Enter with a modifier does not click', async () => {
+      const { host, pressOn } = await setupFocus(undefined, { interactive: true });
+      for (const init of [
+        { ctrlKey: true },
+        { altKey: true },
+        { shiftKey: true },
+        { metaKey: true },
+      ]) {
+        pressOn('card', 'Enter', init);
+      }
+      expect(host.clicks()).toBe(0);
+      pressOn('card', 'Enter');
+      expect(host.clicks()).toBe(1);
+    });
+
+    it('leaves the focus alone that a popup of the card moves on Tab, while wrapping at the edge of no-tab', async () => {
+      const { get } = await setupFocus('no-tab');
+      const popup = document.body.appendChild(document.createElement('button'));
+      let target = get('first');
+      popup.addEventListener('keydown', () => target.focus());
+      popup.focus();
+      expect(press(popup, 'Tab').defaultPrevented).toBe(false);
+      expect(document.activeElement!.id).toBe('first');
+
+      target = get('last');
+      await new Promise((resolve) => setTimeout(resolve));
+      popup.focus();
+      expect(press(popup, 'Tab').defaultPrevented).toBe(true);
+      expect(document.activeElement!.id).toBe('first');
+      popup.remove();
+    });
+
     it('no-tab keeps Tab in the card, tab-exit does not', async () => {
       const { fixture, host, pressOn } = await setupFocus('no-tab');
       expect(pressOn('last', 'Tab')).toEqual(['first', true]);
@@ -280,6 +324,36 @@ describe('FuiCard', () => {
   });
 
   describe('floatingAction', () => {
+    it('is not taken from a nested card, and can be conditional', async () => {
+      @Component({
+        imports: [FuiCard, FuiCardFloatingAction],
+        template: `
+          <fui-card selectable>
+            @if (hasAction()) {
+              <button fuiCardFloatingAction></button>
+            }
+            <div>
+              <fui-card selectable><button fuiCardFloatingAction></button></fui-card>
+            </div>
+          </fui-card>
+        `,
+      })
+      class NestedHost {
+        readonly hasAction = signal(false);
+      }
+      const fixture = TestBed.createComponent(NestedHost);
+      await fixture.whenStable();
+      const [outer, inner] = (fixture.nativeElement as HTMLElement).querySelectorAll('fui-card');
+      const has = (card: Element, name: string) =>
+        [...card.children].some((child) => child.classList.contains(`fui-card__${name}`));
+      expect([has(outer, 'checkbox'), has(outer, 'floating-action')]).toEqual([true, false]);
+      expect([has(inner, 'checkbox'), has(inner, 'floating-action')]).toEqual([false, true]);
+      fixture.componentInstance.hasAction.set(true);
+      await fixture.whenStable();
+      expect([has(outer, 'checkbox'), has(outer, 'floating-action')]).toEqual([false, true]);
+      expect(outer.querySelector(':scope > .fui-card__floating-action > button')).not.toBeNull();
+    });
+
     @Component({
       selector: 'fui-ssr-root',
       imports: [FuiCard, FuiCardFloatingAction],
@@ -320,6 +394,169 @@ describe('FuiCard', () => {
       card.click();
       await fixture.whenStable();
       expect([host.selected(), inputs[0].checked, host.changes()]).toEqual([false, false, 1]);
+    });
+
+    it('does not borrow a nested card header as the outer checkbox label', async () => {
+      @Component({
+        imports: [FuiCard, FuiCardHeader],
+        template: `
+          <fui-card id="outer" selectable>
+            <fui-card id="inner" selectable>
+              <fui-card-header>Inner title</fui-card-header>
+            </fui-card>
+          </fui-card>
+        `,
+      })
+      class NestedHeaderHost {}
+      const fixture = TestBed.createComponent(NestedHeaderHost);
+      await fixture.whenStable();
+      const outer = (fixture.nativeElement as HTMLElement).querySelector('#outer')!;
+      const inner = (fixture.nativeElement as HTMLElement).querySelector('#inner')!;
+      const outerCheckbox = outer.querySelector<HTMLInputElement>(
+        ':scope > input[type="checkbox"]',
+      )!;
+      const innerCheckbox = inner.querySelector<HTMLInputElement>(
+        ':scope > input[type="checkbox"]',
+      )!;
+      expect(outerCheckbox.hasAttribute('aria-labelledby')).toBe(false);
+      expect(innerCheckbox.getAttribute('aria-labelledby')).toBeTruthy();
+    });
+
+    it('wraps Shift+Tab to a nested no-tab card itself rather than its inner button', async () => {
+      vi.spyOn(TestBed.inject(InteractivityChecker), 'isVisible').mockReturnValue(true);
+      @Component({
+        imports: [FuiCard],
+        template: `
+          <fui-card id="outer" focusMode="no-tab">
+            <button id="outer-btn" type="button">Outer</button>
+            <fui-card id="inner" focusMode="no-tab">
+              <button id="inner-btn" type="button">Inner</button>
+            </fui-card>
+          </fui-card>
+        `,
+      })
+      class NestedNoTabHost {}
+      const fixture = TestBed.createComponent(NestedNoTabHost);
+      document.body.appendChild(fixture.nativeElement);
+      await fixture.whenStable();
+      try {
+        const outerBtn = document.getElementById('outer-btn')!;
+        outerBtn.focus();
+        const event = press(outerBtn, 'Tab', { shiftKey: true });
+        expect(event.defaultPrevented).toBe(true);
+        expect(document.activeElement!.id).toBe('inner');
+      } finally {
+        fixture.nativeElement.remove();
+      }
+    });
+
+    it('handles nested tab-only and tab-exit cards inside a no-tab card', async () => {
+      vi.spyOn(TestBed.inject(InteractivityChecker), 'isVisible').mockReturnValue(true);
+      @Component({
+        imports: [FuiCard],
+        template: `
+          <fui-card id="outer" focusMode="no-tab">
+            <button id="outer-btn" type="button">Outer</button>
+            <fui-card id="inner" [focusMode]="innerMode()">
+              <button id="inner-btn" type="button">Inner</button>
+            </fui-card>
+          </fui-card>
+        `,
+      })
+      class NestedModesHost {
+        readonly innerMode = signal<FuiCardFocusMode>('tab-only');
+      }
+      const fixture = TestBed.createComponent(NestedModesHost);
+      document.body.appendChild(fixture.nativeElement);
+      await fixture.whenStable();
+      try {
+        // tab-only: Tab on the inner card itself lets the browser enter inner-btn.
+        const inner = document.getElementById('inner')!;
+        inner.focus();
+        expect(press(inner, 'Tab').defaultPrevented).toBe(false);
+
+        // tab-only: Tab on inner-btn wraps to outer-btn instead of leaving outer card.
+        const innerBtn = document.getElementById('inner-btn')!;
+        innerBtn.focus();
+        expect(press(innerBtn, 'Tab').defaultPrevented).toBe(true);
+        expect(document.activeElement!.id).toBe('outer-btn');
+
+        // tab-exit: Tab on inner-btn also wraps to outer-btn.
+        fixture.componentInstance.innerMode.set('tab-exit');
+        await fixture.whenStable();
+        innerBtn.focus();
+        expect(press(innerBtn, 'Tab').defaultPrevented).toBe(true);
+        expect(document.activeElement!.id).toBe('outer-btn');
+      } finally {
+        fixture.nativeElement.remove();
+      }
+    });
+
+    it('keeps Tab inside a no-tab card when closing a Menu or Popover on the last element', async () => {
+      vi.spyOn(TestBed.inject(InteractivityChecker), 'isVisible').mockReturnValue(true);
+      @Component({
+        imports: [
+          FuiCard,
+          FuiMenu,
+          FuiMenuItem,
+          FuiMenuList,
+          FuiMenuPopover,
+          FuiMenuTrigger,
+          FuiPopover,
+          FuiPopoverSurface,
+          FuiPopoverTrigger,
+        ],
+        template: `
+          <fui-card focusMode="no-tab">
+            <button id="first" type="button">First</button>
+            <fui-menu>
+              <button id="menu-trigger" type="button" fuiMenuTrigger>Menu</button>
+              <ng-template fuiMenuPopover>
+                <fui-menu-list>
+                  <fui-menu-item id="menu-item">Item</fui-menu-item>
+                </fui-menu-list>
+              </ng-template>
+            </fui-menu>
+          </fui-card>
+          <fui-card focusMode="no-tab">
+            <button id="pop-first" type="button">First</button>
+            <fui-popover>
+              <button id="pop-trigger" type="button" fuiPopoverTrigger>Popover</button>
+              <ng-template fuiPopoverSurface aria-label="Details">
+                <button id="pop-btn" type="button">Inside</button>
+              </ng-template>
+            </fui-popover>
+          </fui-card>
+          <button id="after" type="button">After</button>
+        `,
+      })
+      class PopupCardHost {}
+
+      const fixture = TestBed.createComponent(PopupCardHost);
+      document.body.appendChild(fixture.nativeElement);
+      await fixture.whenStable();
+      try {
+        document.getElementById('menu-trigger')!.click();
+        await fixture.whenStable();
+        const menuItem = document.getElementById('menu-item')!;
+        expect(document.activeElement).toBe(menuItem);
+        const menuTab = press(menuItem, 'Tab');
+        await fixture.whenStable();
+        expect(menuTab.defaultPrevented).toBe(true);
+        expect(document.activeElement).toBe(document.getElementById('first'));
+
+        document.getElementById('pop-trigger')!.click();
+        await fixture.whenStable();
+        const popBtn = document.getElementById('pop-btn')!;
+        expect(document.activeElement).toBe(popBtn);
+        const popTab = press(popBtn, 'Tab');
+        await fixture.whenStable();
+        expect(popTab.defaultPrevented).toBe(true);
+        expect(document.activeElement).toBe(document.getElementById('pop-first'));
+      } finally {
+        fixture.nativeElement.remove();
+        document.querySelectorAll('.cdk-overlay-container').forEach((el) => el.remove());
+      }
     });
 
     it('renders on the server', async () => {

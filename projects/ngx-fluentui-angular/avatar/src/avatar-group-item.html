@@ -1,4 +1,6 @@
-<fui-avatar [name]="name()" [image]="image()" [color]="color()" [size]="size()" />
+@if (isRendered()) {
+  <fui-avatar [name]="name()" [image]="image()" [color]="color()" [size]="size()" />
+}
 @if (isOverflow) {
   <!-- The avatar already has the name as its label. -->
   <span class="fui-avatar-group-item__label" aria-hidden="true">{{ name() }}</span>

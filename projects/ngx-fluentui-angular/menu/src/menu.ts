@@ -87,6 +87,7 @@ export const MENU_LIST_OWNER = new InjectionToken<FuiMenu>('FuiMenuList owner');
 export class FuiMenu {
   protected readonly browser = isPlatformBrowser(inject(PLATFORM_ID));
   private readonly document = inject(DOCUMENT);
+  private readonly restoreTargets = inject(FuiRestoreTargets);
   private readonly hostElement = inject<ElementRef<HTMLElement>>(ElementRef).nativeElement;
   private readonly injector = inject(Injector);
   private readonly directionality = inject(Directionality);
@@ -100,6 +101,8 @@ export class FuiMenu {
   protected readonly trigger = signal<HTMLElement | null>(null);
   /** Position of the pointer while it is on the trigger. Only tracked for the safe zone. */
   protected readonly triggerPointer = signal<Point | null>(null);
+  /** Changes when the surface was positioned. */
+  protected readonly placement = signal(0);
   private readonly contextPoint = signal<Point | null>(null);
   /** ID of the trigger, which names the list. @internal */
   readonly labelledBy = signal<string | null>(null);
@@ -108,6 +111,8 @@ export class FuiMenu {
   protected hadFocus = false;
   private ignoreContextRelease = false;
   private openedByHover = false;
+  /** Whether the pointer has moved inside this menu since it opened. @internal */
+  pointerMoved = false;
   private timer: ReturnType<typeof setTimeout> | undefined;
   private openSubmenu: FuiMenu | null = null;
 
@@ -187,13 +192,13 @@ export class FuiMenu {
   );
 
   constructor() {
-    inject(DestroyRef).onDestroy(() => clearTimeout(this.timer));
-    inject(FuiRestoreTargets).track(
+    inject(DestroyRef).onDestroy(() => this.clearTimer());
+    this.restoreTargets.track(
       this.surface,
       () => this.trigger(),
       () => {
         if (this.hadFocus) {
-          this.trigger()?.focus({ preventScroll: true });
+          this.restoreTargets.resolve(this.trigger())?.focus({ preventScroll: true });
         }
       },
     );
@@ -228,19 +233,28 @@ export class FuiMenu {
       const strategy = this.scrollStrategy();
       if (this.surface()) this.connected()?.overlayRef.updateScrollStrategy(strategy);
     });
+    afterRenderEffect(() => {
+      this.positions();
+      if (this.surface()) this.connected()?.overlayRef.updatePosition();
+    });
     afterRenderEffect((onCleanup) => {
       const surface = this.surface()?.nativeElement;
       if (!surface) {
         return;
       }
       this.hadFocus = false;
+      this.pointerMoved = false;
+      const onPointerMove = () => (this.pointerMoved = true);
+      surface.addEventListener('mousemove', onPointerMove, { once: true });
       this.parent?.setOpenSubmenu(this);
       if (!this.openedByHover) {
         this.focusFirstItem();
       }
       onCleanup(() => {
-        clearTimeout(this.timer);
+        surface.removeEventListener('mousemove', onPointerMove);
+        this.clearTimer();
         this.openedByHover = false;
+        this.pointerMoved = false;
         this.contextPoint.set(null);
         this.ignoreContextRelease = false;
         this.parent?.unsetOpenSubmenu(this);
@@ -300,14 +314,26 @@ export class FuiMenu {
   /** @internal */
   onTriggerMouseEnter(): void {
     if ((this.openOnHover() || this.isSubmenu) && !this.isTriggerDisabled()) {
-      clearTimeout(this.timer);
-      if (!this.open()) {
-        this.timer = setTimeout(() => {
-          this.openedByHover = true;
-          this.setOpen(true);
-        }, this.hoverDelay());
+      this.clearTimer();
+      if (!this.open() && (!this.parent || this.parent.pointerMoved)) {
+        this.scheduleOpenOnHover();
       }
     }
+  }
+
+  /** @internal */
+  onTriggerMouseMove(): void {
+    if (this.isSubmenu && !this.open() && !this.timer && !this.isTriggerDisabled()) {
+      this.scheduleOpenOnHover();
+    }
+  }
+
+  private scheduleOpenOnHover(): void {
+    this.timer = setTimeout(() => {
+      this.timer = undefined;
+      this.openedByHover = true;
+      this.setOpen(true);
+    }, this.hoverDelay());
   }
 
   /** @internal */
@@ -340,11 +366,12 @@ export class FuiMenu {
     const root = this.root();
     // Restore before an item opens a modal in the same render.
     if (this.surface()?.nativeElement.contains(this.document.activeElement))
-      root.trigger()?.focus({ preventScroll: true });
+      this.restoreTargets.resolve(root.trigger())?.focus({ preventScroll: true });
     root.setOpen(false);
   }
 
   protected onPositionChange({ connectionPair }: ConnectedOverlayPositionChange): void {
+    this.placement.update((placement) => placement + 1);
     const surface = this.surface()?.nativeElement;
     if (surface) {
       surface.dataset['fuiSide'] = getPlacedSide(
@@ -357,7 +384,7 @@ export class FuiMenu {
 
   /** Cancels closing while the pointer is in this menu or one of its submenus. */
   protected keepOpen(): void {
-    clearTimeout(this.timer);
+    this.clearTimer();
     this.parent?.keepOpen();
   }
 
@@ -404,13 +431,18 @@ export class FuiMenu {
     }
   }
 
-  private setOpen(open: boolean): void {
+  private clearTimer(): void {
     clearTimeout(this.timer);
+    this.timer = undefined;
+  }
+
+  private setOpen(open: boolean): void {
+    this.clearTimer();
     this.open.set(open);
   }
 
   private scheduleClose(): void {
-    clearTimeout(this.timer);
+    this.clearTimer();
     this.timer = setTimeout(() => this.setOpen(false), this.hoverDelay());
   }
 
@@ -475,6 +507,12 @@ export class FuiMenuTrigger {
   readonly menu = inject(FuiMenu);
 
   constructor() {
-    this.menu.registerTrigger(inject<ElementRef<HTMLElement>>(ElementRef).nativeElement);
+    const element = inject<ElementRef<HTMLElement>>(ElementRef).nativeElement;
+    this.menu.registerTrigger(element);
+    if (isPlatformBrowser(inject(PLATFORM_ID)) && this.menu.isSubmenu) {
+      const onMouseMove = () => this.menu.onTriggerMouseMove();
+      element.addEventListener('mousemove', onMouseMove);
+      inject(DestroyRef).onDestroy(() => element.removeEventListener('mousemove', onMouseMove));
+    }
   }
 }

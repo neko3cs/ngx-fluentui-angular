@@ -13,7 +13,7 @@
 | Planned (Phase 3) | `v0.3.0` 以降で実装予定 |
 | Out of Scope | 実装しない |
 
-`v0.1.1` の UI は `/theme`・`/button`（`FuiButton`）・`/field`・`/input`・`/checkbox`・`/dropdown`（単一選択）です。`v0.2.0` ではこれらを拡張し、下表の Implemented / Partial の範囲に対応します。
+`v0.1.1` の UI は `/theme`・`/button`（`FuiButton`）・`/field`・`/input`・`/checkbox`・`/dropdown`（単一選択）です。`v0.2.0` ではこれらを拡張しました。下表は開発中の `main` の状態で、`v0.2.0` より後に追加した機能も含みます（[次のリリースの変更点](#v020-より後の変更次のリリース)）。
 
 パッケージ名の `@fluentui/`、エントリーポイントの `@neko3cs/ngx-fluentui-angular` は省略しています。
 
@@ -117,6 +117,30 @@ UI パッケージ 48 種には数えません。
 | `react-motion` | Out of Scope（CSS アニメーションで代替） |
 | `react-utilities`, `react-shared-contexts` | Out of Scope（React 固有） |
 | `react-alert`, `react-infobutton`, `react-virtualizer` | Out of Scope（安定版ではない） |
+
+## v0.2.0 より後の変更（次のリリース）
+
+`v0.2.0` には含まれない機能です。
+
+| エントリーポイント | 追加した機能 |
+| :--- | :--- |
+| `/dropdown`, `/combobox` | `clearable`、`inlinePopup`、単独の `FuiListbox` |
+| `/avatar` | `FuiAvatarGroupPopover` |
+| `/card` | `focusMode`、`[fuiCardFloatingAction]` |
+| `/spinner` | `delay` |
+| `/toast` | `FuiToaster` の `inline` |
+| `/popover` | `inline`、`coverTarget` |
+| `/dialog`, `/drawer` | `unmountOnClose`、`beforeOpenChange`、`mountNode`（`/drawer` のみ） |
+| `/tabs` | `subtle-circular` と `filled-circular` の外観 |
+| `/menu` | `inline`、`safeZone`、`FuiMenuItemSwitch`、`FuiMenuSplitGroup` |
+
+React v9 に合わせたため、既存の画面では次の見た目が変わります。
+
+- `FuiDropdown` の最小幅は `160px` から `250px` になる。狭い場所では `min-width` を上書きする。
+- ポップアップの選択肢は、`size` によらず文字が `14px` になり、文字色と間隔も変わる。高さの上限は `300px` から `80vh` になり、トリガーの上下の空きに収まらないときはその高さまで縮む。
+- `FuiPopover` と `FuiMenu` は、開くときに対象の側から 10px 動く。`fui-menu-group` の項目の間隔は 2px 狭くなる。
+- 狭い場所に置いた inline の Drawer は縮む。`size` の幅を保つには `.fui-drawer` に `flex-shrink: 0` を指定する。
+- 別のダイアログや Drawer の中で開いた Drawer、および Drawer の中で開いたダイアログの背景は暗くなる。Drawer の背景のフェードは `size` に応じて長くなる。
 
 ## v0.2.0 公開時の互換性に関する注意
 

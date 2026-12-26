@@ -12,6 +12,7 @@ fui-menu {
   max-height: calc(100vh - 8px);
   padding: 4px;
   overflow: hidden auto;
+  outline: none;
   border: 1px solid var(--colorTransparentStroke);
   border-radius: var(--borderRadiusMedium);
   background-color: var(--colorNeutralBackground1);
@@ -236,7 +237,15 @@ fui-menu {
 }
 
 /* Without a text, only the submenu icon is left. */
-.fui-menu-split-group .fui-menu-item__content:has(> .fui-menu-item__text:empty:only-child) {
+.fui-menu-split-group .fui-menu-item__content:has(> .fui-menu-item__text:empty:only-child),
+.fui-menu-split-group
+  > fui-menu
+  > .fui-menu-item
+  :is(.fui-menu-item__checkmark, .fui-menu-item__icon):empty,
+.fui-menu-split-group
+  > .fui-menu-item
+  + .fui-menu-item
+  :is(.fui-menu-item__checkmark, .fui-menu-item__icon):empty {
   display: none;
 }
 

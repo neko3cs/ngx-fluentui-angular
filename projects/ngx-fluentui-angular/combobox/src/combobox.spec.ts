@@ -286,6 +286,40 @@ describe('FuiCombobox', () => {
     expect(input.disabled).toBe(true);
   });
 
+  it('uses a 1px popup min-height and scrolls the active option into view on positionChange', async () => {
+    const scrolled: HTMLElement[] = [];
+    HTMLElement.prototype.scrollIntoView = function (this: HTMLElement) {
+      scrolled.push(this);
+    };
+    try {
+      @Component({
+        imports: [FuiCombobox, FuiOption],
+        template: `
+          <fui-combobox value="b">
+            <fui-option value="a">Alpha</fui-option>
+            <fui-option value="b">Beta</fui-option>
+          </fui-combobox>
+        `,
+      })
+      class PopupHost {}
+      const fixture = TestBed.createComponent(PopupHost);
+      document.body.appendChild(fixture.nativeElement);
+      await fixture.whenStable();
+      try {
+        (fixture.nativeElement as HTMLElement).querySelector('input')!.click();
+        await fixture.whenStable();
+        const pane = document.querySelector<HTMLElement>('.cdk-overlay-pane')!;
+        expect(pane.style.minHeight).toBe('1px');
+        const active = document.querySelector<HTMLElement>('.fui-option--active')!;
+        expect(scrolled.filter((el) => el === active).length).toBeGreaterThanOrEqual(2);
+      } finally {
+        fixture.nativeElement.remove();
+      }
+    } finally {
+      delete (HTMLElement.prototype as Partial<HTMLElement>).scrollIntoView;
+    }
+  });
+
   it('renders on the server', async () => {
     expect(await renderOnServer(HostComponent)).toContain('role="combobox"');
   });

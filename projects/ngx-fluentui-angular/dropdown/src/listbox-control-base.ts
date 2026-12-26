@@ -1,3 +1,4 @@
+import { InputModalityDetector } from '@angular/cdk/a11y';
 import type { ConnectedPosition } from '@angular/cdk/overlay';
 import {
   Directive,
@@ -11,6 +12,7 @@ import {
   signal,
   untracked,
 } from '@angular/core';
+import { toSignal } from '@angular/core/rxjs-interop';
 import { injectPopupLocation } from '@neko3cs/ngx-fluentui-angular/core';
 import { FuiListboxBase, type FuiListboxValue } from './listbox-base';
 import type { FuiOption } from './option';
@@ -26,6 +28,15 @@ const POPUP_POSITIONS: ConnectedPosition[] = [
   { originX: 'start', originY: 'top', overlayX: 'start', overlayY: 'bottom', offsetY: -2 },
 ];
 
+/**
+ * Non-zero `minHeight` so CDK's flexible dimensions shrink long lists to the space next to the
+ * trigger (CDK ignores `0`), without stretching short lists.
+ */
+const POPUP_MIN_HEIGHT = 1;
+
+/** Pixels to the edges of the viewport, including the offset of 2 to the trigger. */
+const POPUP_MARGIN = { top: 4, bottom: 4 };
+
 /** Number of options skipped by PageUp / PageDown. */
 const PAGE_SIZE = 10;
 
@@ -36,6 +47,11 @@ const PAGE_SIZE = 10;
 @Directive()
 export abstract class FuiListboxControlBase<T extends FuiListboxValue> extends FuiListboxBase<T> {
   private readonly hostElement = inject<ElementRef<HTMLElement>>(ElementRef).nativeElement;
+  private readonly modalityDetector = inject(InputModalityDetector);
+  private readonly modality = toSignal(this.modalityDetector.modalityChanged, {
+    initialValue: this.modalityDetector.mostRecentModality,
+  });
+  protected readonly showActiveRing = computed(() => this.modality() === 'keyboard');
 
   /** Visual appearance. Defaults to `'outline'`. */
   readonly appearance = input<FuiDropdownAppearance>('outline');
@@ -69,6 +85,8 @@ export abstract class FuiListboxControlBase<T extends FuiListboxValue> extends F
   protected readonly isOpen = signal(false);
   protected readonly listboxId = this.ids.next('listbox');
   protected readonly positions = POPUP_POSITIONS;
+  protected readonly popupMinHeight = POPUP_MIN_HEIGHT;
+  protected readonly popupMargin = POPUP_MARGIN;
 
   protected readonly resolvedSize = computed<FuiDropdownSize>(
     () => this.size() ?? this.fieldContext?.size() ?? 'medium',
@@ -96,7 +114,8 @@ export abstract class FuiListboxControlBase<T extends FuiListboxValue> extends F
     });
 
     // Highlight another option when the highlighted one is removed, hidden or disabled.
-    effect(() => {
+    // Runs after render so newly added `@for` options already have their required `value` input.
+    afterRenderEffect(() => {
       if (this.isOpen() && !this.activeOption())
         this.activeId.set(this.initialActiveOption()?.id ?? null);
     });
@@ -128,6 +147,10 @@ export abstract class FuiListboxControlBase<T extends FuiListboxValue> extends F
   }
 
   // --- Interaction ---------------------------------------------------------------------------
+
+  protected onPopupPositionChange(): void {
+    this.activeOption()?.scrollIntoView();
+  }
 
   protected onOverlayDetach(): void {
     this.closePopup(false);

@@ -1,7 +1,12 @@
 import { InteractivityChecker } from '@angular/cdk/a11y';
 import { Component, signal } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
-import { type FuiDialogOpenChange, FuiDialogTrigger } from '@neko3cs/ngx-fluentui-angular/dialog';
+import {
+  FuiDialog,
+  type FuiDialogOpenChange,
+  FuiDialogSurface,
+  FuiDialogTrigger,
+} from '@neko3cs/ngx-fluentui-angular/dialog';
 import { FluentProvider, webDarkTheme } from '@neko3cs/ngx-fluentui-angular/theme';
 import { press, renderOnServer } from '../../testing/test-utils';
 import {
@@ -133,6 +138,32 @@ describe('Drawer', () => {
     expect(host.open()).toBe(false);
   });
 
+  it('dims the page again for dialogs and drawers inside a drawer', async () => {
+    @Component({
+      imports: [FuiOverlayDrawer, FuiDrawerContent, FuiDialog, FuiDialogSurface],
+      template: `
+        <fui-overlay-drawer size="large" [open]="true">
+          <ng-template fuiDrawerContent aria-label="Outer">
+            <fui-overlay-drawer [open]="true">
+              <ng-template fuiDrawerContent aria-label="Drawer">Text</ng-template>
+            </fui-overlay-drawer>
+            <fui-dialog [open]="true">
+              <ng-template fuiDialogSurface aria-label="Dialog">Text</ng-template>
+            </fui-dialog>
+          </ng-template>
+        </fui-overlay-drawer>
+      `,
+    })
+    class NestedHost {}
+    await render(NestedHost);
+    const backdrops = [...document.querySelectorAll<HTMLElement>('.fui-modal-backdrop')];
+    expect(backdrops.length).toBe(3);
+    expect(backdrops.some((el) => el.classList.contains('fui-modal-backdrop--nested'))).toBe(false);
+    expect(backdrops[0].style.getPropertyValue('--fui-modal-backdrop-duration')).toBe(
+      'var(--durationSlower)',
+    );
+  });
+
   it('inline: renders in place without dialog semantics', async () => {
     const { fixture, host } = await render(InlineHost);
     expect((fixture.nativeElement as HTMLElement).contains(drawer())).toBe(true);
@@ -262,6 +293,70 @@ describe('Drawer', () => {
       host.open.set(false);
       await fixture.whenStable();
       expect(drawer()).toBeNull();
+    });
+
+    it('does not throw when switching a drawer with fuiDialogTrigger to inline', async () => {
+      @Component({
+        imports: [FuiDrawer, FuiDrawerContent, FuiDialogTrigger],
+        template: `
+          <fui-drawer [type]="type()" [(open)]="open">
+            <ng-template fuiDrawerContent>
+              <button id="inline-trigger" type="button" fuiDialogTrigger>Close</button>
+            </ng-template>
+          </fui-drawer>
+        `,
+      })
+      class InlineTriggerHost {
+        readonly type = signal<FuiDrawerType>('overlay');
+        readonly open = signal(true);
+      }
+
+      const { fixture, host } = await render(InlineTriggerHost);
+      try {
+        host.type.set('inline');
+        await fixture.whenStable();
+        const btn = document.getElementById('inline-trigger')!;
+        expect(() => btn.click()).not.toThrow();
+      } finally {
+        fixture.nativeElement.remove();
+      }
+    });
+
+    it('keeps the focus restore target when mountNode changes while open', async () => {
+      @Component({
+        imports: [FuiOverlayDrawer, ...PARTS],
+        template: `
+          <button id="open-drawer" type="button" (click)="open.set(true)">Open</button>
+          <div #panel id="mount-panel"></div>
+          <fui-overlay-drawer [mountNode]="mounted() ? panel : null" [(open)]="open">
+            ${CONTENT}
+          </fui-overlay-drawer>
+        `,
+      })
+      class MountChangeHost {
+        readonly open = signal(false);
+        readonly mounted = signal(true);
+      }
+
+      const { fixture, host } = await render(MountChangeHost);
+      try {
+        const btn = document.getElementById('open-drawer')!;
+        btn.focus();
+        btn.click();
+        await fixture.whenStable();
+        expect(document.getElementById('mount-panel')!.contains(drawer())).toBe(true);
+
+        host.mounted.set(false);
+        await fixture.whenStable();
+        expect(document.getElementById('mount-panel')!.contains(drawer())).toBe(false);
+
+        press(document.activeElement as HTMLElement, 'Escape');
+        await fixture.whenStable();
+        expect(host.open()).toBe(false);
+        expect(document.activeElement).toBe(btn);
+      } finally {
+        fixture.nativeElement.remove();
+      }
     });
 
     it('renders kept inline content on the server, but no overlay', async () => {

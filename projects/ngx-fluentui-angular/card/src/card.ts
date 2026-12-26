@@ -11,9 +11,11 @@ import {
   booleanAttribute,
   computed,
   contentChild,
+  forwardRef,
   inject,
   input,
   model,
+  signal,
 } from '@angular/core';
 import { FuiIdGenerator, getTabbableElements } from '@neko3cs/ngx-fluentui-angular/core';
 import { TabKeyTracker } from './tab-key-tracker';
@@ -83,6 +85,17 @@ export class FuiCardFloatingAction {}
 export class FuiCardHeader {
   /** @internal */
   readonly titleId = inject(FuiIdGenerator).next('card-header');
+
+  constructor() {
+    const card = inject(
+      forwardRef(() => FuiCard),
+      { optional: true },
+    );
+    if (card) {
+      card.registerHeader(this.titleId);
+      inject(DestroyRef).onDestroy(() => card.unregisterHeader(this.titleId));
+    }
+  }
 }
 
 /** Full-bleed preview (image, video, etc.) of {@link FuiCard}. */
@@ -137,8 +150,11 @@ export class FuiCard {
   private readonly hostElement = inject<ElementRef<HTMLElement>>(ElementRef).nativeElement;
   private readonly interactivity = inject(InteractivityChecker);
   private readonly tabKey = inject(TabKeyTracker);
-  private readonly header = contentChild(FuiCardHeader);
-  protected readonly floatingAction = contentChild(FuiCardFloatingAction);
+  private readonly headerTitleIds = signal<readonly string[]>([]);
+  protected readonly floatingAction = contentChild(FuiCardFloatingAction, {
+    // Not the one of a nested card. Only direct children are projected.
+    descendants: false,
+  });
 
   /** Visual appearance. Defaults to `'filled'`. */
   readonly appearance = input<FuiCardAppearance>('filled');
@@ -181,8 +197,18 @@ export class FuiCard {
   });
 
   protected readonly labelledBy = computed(() =>
-    this.selectLabel() ? null : (this.header()?.titleId ?? null),
+    this.selectLabel() ? null : (this.headerTitleIds()[0] ?? null),
   );
+
+  /** @internal */
+  registerHeader(titleId: string): void {
+    this.headerTitleIds.update((ids) => (ids.includes(titleId) ? ids : [...ids, titleId]));
+  }
+
+  /** @internal */
+  unregisterHeader(titleId: string): void {
+    this.headerTitleIds.update((ids) => ids.filter((id) => id !== titleId));
+  }
 
   constructor() {
     if (isPlatformBrowser(inject(PLATFORM_ID))) {
@@ -194,9 +220,16 @@ export class FuiCard {
         }
       };
       this.hostElement.addEventListener('click', blockWhenDisabled, true);
-      inject(DestroyRef).onDestroy(() =>
-        this.hostElement.removeEventListener('click', blockWhenDisabled, true),
-      );
+      const unregisterTab = this.tabKey.register(this.hostElement, (event, active) => {
+        const mode = this.activeFocusMode();
+        if (mode && mode !== 'off') {
+          this.onTab(event, active === this.hostElement, mode, active);
+        }
+      });
+      inject(DestroyRef).onDestroy(() => {
+        this.hostElement.removeEventListener('click', blockWhenDisabled, true);
+        unregisterTab();
+      });
     }
   }
 
@@ -212,8 +245,9 @@ export class FuiCard {
       return;
     }
     const isOnCard = event.target === this.hostElement;
+    const hasModifier = event.ctrlKey || event.altKey || event.shiftKey || event.metaKey;
     const mode = this.activeFocusMode();
-    if (event.key === 'Enter' && isOnCard) {
+    if (event.key === 'Enter' && isOnCard && !hasModifier) {
       const first = mode && mode !== 'off' ? this.tabbableElements()[0] : undefined;
       if (first) {
         event.preventDefault();
@@ -223,7 +257,7 @@ export class FuiCard {
       }
     } else if (!mode || mode === 'off') {
       return;
-    } else if (event.key === 'Escape' && !isOnCard) {
+    } else if (event.key === 'Escape' && !isOnCard && !hasModifier) {
       // Keep Escape from also closing an enclosing dialog, popover, etc.
       event.preventDefault();
       event.stopPropagation();
@@ -233,7 +267,12 @@ export class FuiCard {
     }
   }
 
-  private onTab(event: KeyboardEvent, isOnCard: boolean, mode: FuiCardFocusMode): void {
+  private onTab(
+    event: KeyboardEvent,
+    isOnCard: boolean,
+    mode: FuiCardFocusMode,
+    target: EventTarget | null = event.target,
+  ): void {
     if (isOnCard) {
       if (!event.shiftKey && mode !== 'tab-only') {
         // Tab moves on to the element after the card.
@@ -245,12 +284,12 @@ export class FuiCard {
     const [edge, next] = event.shiftKey
       ? [elements[0], elements.at(-1)]
       : [elements.at(-1), elements[0]];
-    if (event.target !== edge) {
+    if (target !== edge) {
       return;
     }
     if (mode === 'no-tab') {
       event.preventDefault();
-      next?.focus();
+      this.tabKey.runAsTabMove(() => next?.focus());
     } else if (event.shiftKey) {
       // Like React v9, Shift+Tab moves on to the element before the card.
       this.setDuringTab([this.hostElement], 'tabindex', '-1');

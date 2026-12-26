@@ -1,3 +1,4 @@
+import { InputModalityDetector } from '@angular/cdk/a11y';
 import {
   ChangeDetectionStrategy,
   Component,
@@ -6,6 +7,7 @@ import {
   afterNextRender,
   booleanAttribute,
   computed,
+  inject,
   input,
   viewChild,
 } from '@angular/core';
@@ -35,6 +37,7 @@ export class FuiListbox<T extends FuiListboxValue = string>
   implements FormValueControl<T>
 {
   protected override readonly labelable = false;
+  private readonly modality = inject(InputModalityDetector);
   private readonly root = viewChild.required<ElementRef<HTMLElement>>('root');
 
   /** Starts without an active option, instead of with the selected or first one. */
@@ -47,7 +50,9 @@ export class FuiListbox<T extends FuiListboxValue = string>
     super();
     afterNextRender(() => {
       if (!this.disableAutoFocus()) {
-        this.activeId.set(this.initialActiveOption()?.id ?? null);
+        const option = this.initialActiveOption();
+        this.activeId.set(option?.id ?? null);
+        this.revealOption(option);
       }
     });
   }
@@ -57,15 +62,24 @@ export class FuiListbox<T extends FuiListboxValue = string>
     this.root().nativeElement.focus(options);
   }
 
-  /** Hovering does not change the active option. */
-  override activateOption(): void {}
-
   protected override navigableOptions(): readonly FuiOption[] {
     return this.optionList();
   }
 
   protected override initialActiveOption(): FuiOption | undefined {
     return this.multiselect() ? this.optionList()[0] : super.initialActiveOption();
+  }
+
+  protected onFocus(): void {
+    // A click must not move the options away from the pointer.
+    if (this.modality.mostRecentModality === 'keyboard') {
+      this.revealOption(this.activeOption());
+    }
+  }
+
+  /** Scrolls only the list, because the page should stay where it is. */
+  private revealOption(option: FuiOption | undefined): void {
+    option?.scrollIntoList(this.root().nativeElement);
   }
 
   protected onKeyDown(event: KeyboardEvent): void {

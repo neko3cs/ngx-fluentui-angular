@@ -1,3 +1,6 @@
+import { CdkConnectedOverlay, type ConnectedOverlayPositionChange } from '@angular/cdk/overlay';
+import { By } from '@angular/platform-browser';
+import { getConnectedPositions } from '@neko3cs/ngx-fluentui-angular/core';
 import { Component, signal } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
 import { FluentProvider } from '@neko3cs/ngx-fluentui-angular/theme';
@@ -271,6 +274,24 @@ describe('FuiMenu', () => {
       const context = await hoverSubmenu(false);
       expect(showArea(context)).toBeNull();
       expect(document.querySelector('fui-menu-safe-zone')).toBeNull();
+    });
+
+    it('covers the way to the submenu once it is positioned, without another movement', async () => {
+      const { fixture, surface } = await hoverSubmenu(true);
+      const path = area()!.getAttribute('d');
+      surface.getBoundingClientRect = () => new DOMRect(10, 0, 100, 100);
+      for (const { injector } of fixture.debugElement.queryAllNodes(
+        By.directive(CdkConnectedOverlay),
+      )) {
+        const [connectionPair] = getConnectedPositions('after-top', 0, false);
+        injector
+          .get(CdkConnectedOverlay)
+          .positionChange.emit({ connectionPair } as ConnectedOverlayPositionChange);
+      }
+      TestBed.tick();
+      const updated = area()!.getAttribute('d');
+      expect(updated).not.toBe(path);
+      expect(updated).toContain('10,100');
     });
 
     it('keeps the submenu open while the pointer moves across it', async () => {

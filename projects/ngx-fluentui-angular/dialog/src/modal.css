@@ -26,7 +26,7 @@
 .fui-modal-backdrop--closed {
   visibility: hidden;
   pointer-events: none;
-  transition: visibility 0s var(--durationGentle);
+  transition: visibility 0s var(--fui-modal-backdrop-duration, var(--durationGentle));
 }
 
 .fui-modal-backdrop--nested {
@@ -34,12 +34,14 @@
 }
 
 .fui-modal-backdrop--enter {
-  animation: fui-modal-fade-in var(--durationGentle) var(--curveLinear);
+  animation: fui-modal-fade-in var(--fui-modal-backdrop-duration, var(--durationGentle))
+    var(--curveLinear);
 }
 
 .fui-modal-backdrop--leave {
   pointer-events: none;
-  animation: fui-modal-fade-out var(--durationGentle) var(--curveLinear) forwards;
+  animation: fui-modal-fade-out var(--fui-modal-backdrop-duration, var(--durationGentle))
+    var(--curveLinear) forwards;
 }
 
 @keyframes fui-modal-fade-in {

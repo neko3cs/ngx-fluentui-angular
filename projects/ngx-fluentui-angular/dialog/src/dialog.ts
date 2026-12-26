@@ -11,7 +11,7 @@ import {
   inject,
   input,
 } from '@angular/core';
-import { FuiModalBase } from './modal-base';
+import { FUI_MODAL_SURFACE_OWNER, FuiModalBase } from './modal-base';
 
 /** Alignment of {@link FuiDialogActions}, matching `@fluentui/react-components` v9. */
 export type FuiDialogActionsPosition = 'start' | 'end';
@@ -21,7 +21,15 @@ export type FuiDialogActionsPosition = 'start' | 'end';
  * `[unmountOnClose]="false"`. Named by `<fui-dialog-title>`, or by `aria-label` /
  * `aria-labelledby`: `<ng-template fuiDialogSurface>...</ng-template>`.
  */
-@Directive({ selector: 'ng-template[fuiDialogSurface]' })
+@Directive({
+  selector: 'ng-template[fuiDialogSurface]',
+  providers: [
+    {
+      provide: FUI_MODAL_SURFACE_OWNER,
+      useFactory: () => inject(FuiModalBase, { optional: true }),
+    },
+  ],
+})
 export class FuiDialogSurface {
   /** @internal */
   readonly template = inject<TemplateRef<unknown>>(TemplateRef);

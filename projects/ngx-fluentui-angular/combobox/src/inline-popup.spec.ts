@@ -49,6 +49,8 @@ describe('inlinePopup', () => {
       const { fixture, control, trigger } = await open(selector, true);
       const listbox = control.querySelector<HTMLElement>('[role="listbox"]')!;
       expect(listbox.id).toBe(trigger.getAttribute('aria-controls'));
+      // Browsers would otherwise move the focus to a scrollable list on Tab.
+      expect(listbox.getAttribute('tabindex')).toBe('-1');
       expect(
         trigger.compareDocumentPosition(listbox) & Node.DOCUMENT_POSITION_FOLLOWING,
       ).toBeTruthy();

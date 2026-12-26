@@ -4,6 +4,7 @@ import { TestBed } from '@angular/core/testing';
 import {
   FuiDialog,
   FuiDialogSurface,
+  FuiDialogTrigger,
   type FuiModalType,
 } from '@neko3cs/ngx-fluentui-angular/dialog';
 import { FuiDropdown, FuiOption } from '@neko3cs/ngx-fluentui-angular/dropdown';
@@ -472,6 +473,136 @@ describe('FuiPopover', () => {
     expect(scope).toBeTruthy();
     expect(pane.getAttribute('data-fui-theme-scope')).toBe(scope);
     expect(pane.getAttribute('dir')).toBe('rtl');
+  });
+
+  it('closes an enclosing dialog from a fuiDialogTrigger placed inside a popover', async () => {
+    vi.spyOn(TestBed.inject(InteractivityChecker), 'isVisible').mockReturnValue(true);
+    @Component({
+      imports: [
+        FuiDialog,
+        FuiDialogSurface,
+        FuiDialogTrigger,
+        FuiPopover,
+        FuiPopoverSurface,
+        FuiPopoverTrigger,
+      ],
+      template: `
+        <fui-dialog [(open)]="dialog">
+          <button id="open-dialog" type="button" fuiDialogTrigger>Open</button>
+          <ng-template fuiDialogSurface aria-label="Dialog">
+            <fui-popover [(open)]="popover">
+              <button id="open-popover" type="button" fuiPopoverTrigger>Popover</button>
+              <ng-template fuiPopoverSurface aria-label="Popover">
+                <button id="close-from-popover" type="button" fuiDialogTrigger>Close</button>
+              </ng-template>
+            </fui-popover>
+          </ng-template>
+        </fui-dialog>
+      `,
+    })
+    class DialogTriggerInPopoverHost {
+      readonly dialog = signal(false);
+      readonly popover = signal(false);
+    }
+
+    const fixture = TestBed.createComponent(DialogTriggerInPopoverHost);
+    document.body.appendChild(fixture.nativeElement);
+    await fixture.whenStable();
+    try {
+      document.getElementById('open-dialog')!.click();
+      await fixture.whenStable();
+      expect(fixture.componentInstance.dialog()).toBe(true);
+
+      document.getElementById('open-popover')!.click();
+      await fixture.whenStable();
+      document.getElementById('close-from-popover')!.click();
+      await fixture.whenStable();
+      expect(fixture.componentInstance.dialog()).toBe(false);
+    } finally {
+      fixture.nativeElement.remove();
+    }
+  });
+
+  it('updates overlay position when positioning or coverTarget changes while open', async () => {
+    vi.spyOn(TestBed.inject(InteractivityChecker), 'isVisible').mockReturnValue(true);
+    @Component({
+      imports: [FuiPopover, FuiPopoverSurface, FuiPopoverTrigger],
+      template: `
+        <fui-popover [positioning]="positioning()" [coverTarget]="coverTarget()" [(open)]="open">
+          <button id="pos-trigger" type="button" fuiPopoverTrigger>Open</button>
+          <ng-template fuiPopoverSurface aria-label="Popover">Body</ng-template>
+        </fui-popover>
+      `,
+    })
+    class PositioningHost {
+      readonly open = signal(true);
+      readonly positioning = signal<'above' | 'below'>('above');
+      readonly coverTarget = signal(false);
+    }
+
+    const fixture = TestBed.createComponent(PositioningHost);
+    document.body.appendChild(fixture.nativeElement);
+    await fixture.whenStable();
+    try {
+      expect(surface()!.dataset['fuiSide']).toBe('above');
+      fixture.componentInstance.positioning.set('below');
+      await fixture.whenStable();
+      expect(surface()!.dataset['fuiSide']).toBe('below');
+      fixture.componentInstance.coverTarget.set(true);
+      await fixture.whenStable();
+      expect(surface()!.dataset['fuiSide']).toBe('below');
+    } finally {
+      fixture.nativeElement.remove();
+    }
+  });
+
+  it('resolves focus past a closed kept dialog when closing a popover opened inside it', async () => {
+    vi.spyOn(TestBed.inject(InteractivityChecker), 'isVisible').mockReturnValue(true);
+    @Component({
+      imports: [FuiDialog, FuiDialogSurface, FuiPopover, FuiPopoverSurface, FuiPopoverTrigger],
+      template: `
+        <button id="open-dialog" type="button" (click)="dialog.set(true)">Open</button>
+        <fui-dialog [unmountOnClose]="false" [(open)]="dialog">
+          <ng-template fuiDialogSurface aria-label="Dialog">
+            <fui-popover [(open)]="popover">
+              <button id="open-popover" type="button" fuiPopoverTrigger>Popover</button>
+              <ng-template fuiPopoverSurface aria-label="Popover">
+                <button id="close-dialog" type="button" (click)="dialog.set(false)">
+                  Close dialog
+                </button>
+              </ng-template>
+            </fui-popover>
+          </ng-template>
+        </fui-dialog>
+      `,
+    })
+    class KeptDialogPopoverHost {
+      readonly dialog = signal(false);
+      readonly popover = signal(false);
+    }
+
+    const fixture = TestBed.createComponent(KeptDialogPopoverHost);
+    document.body.appendChild(fixture.nativeElement);
+    await fixture.whenStable();
+    try {
+      const openDialog = document.getElementById('open-dialog')!;
+      openDialog.focus();
+      openDialog.click();
+      await fixture.whenStable();
+
+      document.getElementById('open-popover')!.click();
+      await fixture.whenStable();
+      const closeDialog = document.getElementById('close-dialog')!;
+      expect(document.activeElement).toBe(closeDialog);
+
+      closeDialog.click();
+      await fixture.whenStable();
+      press(closeDialog, 'Escape');
+      await fixture.whenStable();
+      expect(document.activeElement).toBe(openDialog);
+    } finally {
+      fixture.nativeElement.remove();
+    }
   });
 
   it('renders the trigger on the server', async () => {

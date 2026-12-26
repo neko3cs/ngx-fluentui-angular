@@ -6,7 +6,7 @@
   flex-direction: column;
   row-gap: var(--spacingHorizontalXXS);
   width: 100%;
-  max-height: 300px;
+  max-height: 80vh;
   padding: var(--spacingHorizontalXS);
   overflow-y: auto;
   border: var(--strokeWidthThin) solid var(--colorTransparentStroke);
@@ -17,16 +17,6 @@
   font-family: var(--fontFamilyBase);
   font-size: var(--fontSizeBase300);
   line-height: var(--lineHeightBase300);
-}
-
-:where(.fui-listbox--small) {
-  font-size: var(--fontSizeBase200);
-  line-height: var(--lineHeightBase200);
-}
-
-:where(.fui-listbox--large) {
-  font-size: var(--fontSizeBase400);
-  line-height: var(--lineHeightBase400);
 }
 
 :where(.fui-option) {
@@ -40,12 +30,13 @@
   padding: var(--spacingVerticalSNudge) var(--spacingHorizontalS);
   border-radius: var(--borderRadiusMedium);
   color: var(--colorNeutralForeground1);
+  font-size: var(--fontSizeBase300);
+  line-height: var(--lineHeightBase300);
   cursor: pointer;
   user-select: none;
 }
 
-:where(.fui-option:not(.fui-option--disabled)):hover,
-:where(.fui-option--active:not(.fui-option--disabled)) {
+:where(.fui-option:not(.fui-option--disabled)):hover {
   background-color: var(--colorNeutralBackground1Hover);
   color: var(--colorNeutralForeground1Hover);
 }
@@ -155,18 +146,17 @@
   box-shadow: none;
 }
 
-/* Unlike in a popup, the active option is only indicated during keyboard navigation. */
+/* The active option ring is only indicated during keyboard navigation. */
 
-:where(.fui-listbox--standalone) :where(.fui-option--active:not(:hover, .fui-option--disabled)) {
-  background-color: transparent;
-  color: var(--colorNeutralForeground1);
-}
-
+:where(.fui-listbox:not(.fui-listbox--standalone):not(.fui-listbox--keyboard))
+  :where(.fui-option--active)::after,
 :where(.fui-listbox--standalone:not(:focus-visible)) :where(.fui-option--active)::after {
   content: none;
 }
 
-:where(.fui-listbox--disabled) :where(.fui-option) {
+:where(.fui-listbox--disabled) :where(.fui-option),
+:where(.fui-listbox--disabled .fui-option):hover,
+:where(.fui-listbox--disabled .fui-option):active {
   background-color: transparent;
   color: var(--colorNeutralForegroundDisabled);
   cursor: not-allowed;
@@ -181,7 +171,10 @@
     border-color: Highlight;
   }
 
-  :where(.fui-option--disabled) {
+  :where(.fui-option--disabled),
+  :where(.fui-listbox--disabled) :where(.fui-option),
+  :where(.fui-listbox--disabled .fui-option):hover,
+  :where(.fui-listbox--disabled .fui-option):active {
     color: GrayText;
   }
 

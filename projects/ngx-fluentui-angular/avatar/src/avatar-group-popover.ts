@@ -32,7 +32,9 @@ export type FuiAvatarGroupPopoverIndicator = 'count' | 'icon';
   encapsulation: ViewEncapsulation.None,
   styleUrl: './avatar-group-popover.css',
   templateUrl: './avatar-group-popover.html',
-  providers: [{ provide: AVATAR_GROUP_OVERFLOW, useValue: true }],
+  providers: [
+    { provide: AVATAR_GROUP_OVERFLOW, useFactory: () => inject(FuiAvatarGroupPopover).open },
+  ],
   host: {
     class: 'fui-avatar-group-popover',
     '[style.--fui-avatar-group-popover-border-width]': 'metrics().borderWidth',
