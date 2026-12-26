@@ -1,7 +1,7 @@
 import { InteractivityChecker } from '@angular/cdk/a11y';
 import { Component, signal } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
-import { FuiDialogTrigger } from '@neko3cs/ngx-fluentui-angular/dialog';
+import { type FuiDialogOpenChange, FuiDialogTrigger } from '@neko3cs/ngx-fluentui-angular/dialog';
 import { FluentProvider, webDarkTheme } from '@neko3cs/ngx-fluentui-angular/theme';
 import { press, renderOnServer } from '../../testing/test-utils';
 import {
@@ -163,6 +163,121 @@ describe('Drawer', () => {
     document.getElementById('close')!.click();
     await fixture.whenStable();
     expect([host.open(), drawer()]).toEqual([false, null]);
+  });
+
+  describe('kept content, cancellation and mountNode', () => {
+    @Component({
+      selector: 'fui-ssr-root',
+      imports: [FuiDrawer, FuiDrawerContent],
+      template: `
+        <div id="panel" #panel></div>
+        <fui-drawer
+          [type]="type()"
+          [mountNode]="isMounted() ? panel : null"
+          [unmountOnClose]="unmount()"
+          [(open)]="open"
+          (beforeOpenChange)="onBeforeOpenChange($event)"
+        >
+          <ng-template fuiDrawerContent aria-label="Drawer"><input id="input" /></ng-template>
+        </fui-drawer>
+      `,
+    })
+    class FullHost {
+      readonly open = signal(false);
+      readonly type = signal<FuiDrawerType>('overlay');
+      readonly isMounted = signal(false);
+      readonly unmount = signal(false);
+      readonly changes: string[] = [];
+      onBeforeOpenChange(change: FuiDialogOpenChange) {
+        this.changes.push(change.type);
+        change.preventDefault();
+      }
+    }
+
+    it.each(['overlay', 'inline'] as const)('%s: keeps the content', async (type) => {
+      const { fixture, host } = await render(FullHost);
+      host.type.set(type);
+      await fixture.whenStable();
+      const element = drawer()!;
+      const input = document.getElementById('input') as HTMLInputElement;
+      const state = () => [
+        element.hasAttribute('inert'),
+        element.classList.contains('fui-drawer--closed'),
+        /--(enter|leave)/.exec(element.className)?.[1],
+      ];
+      expect(state()).toEqual([true, true, undefined]);
+      host.open.set(true);
+      await fixture.whenStable();
+      expect(state()).toEqual([false, false, 'enter']);
+      input.value = 'draft';
+      host.open.set(false);
+      await fixture.whenStable();
+      expect(state()).toEqual([true, true, 'leave']);
+      expect(drawer()).toBe(element);
+      expect((document.getElementById('input') as HTMLInputElement).value).toBe('draft');
+    });
+
+    it('passes on requests to close, which can be canceled', async () => {
+      const { fixture, host } = await render(FullHost);
+      host.open.set(true);
+      await fixture.whenStable();
+      press(document.getElementById('input')!, 'Escape');
+      document.querySelector<HTMLElement>('.fui-modal-backdrop')!.click();
+      expect(host.changes).toEqual(['escapeKeyDown', 'backdropClick']);
+      expect(host.open()).toBe(true);
+    });
+
+    it('renders in the mountNode and follows its changes', async () => {
+      const { fixture, host } = await render(FullHost);
+      const panel = document.getElementById('panel')!;
+      const isInPanel = () => [
+        panel.contains(drawer()),
+        panel.contains(document.querySelector('.fui-modal-backdrop')),
+      ];
+      expect(isInPanel()).toEqual([false, false]);
+      host.isMounted.set(true);
+      await fixture.whenStable();
+      expect(isInPanel()).toEqual([true, true]);
+      expect(panel.firstElementChild!.classList).toContain('fui-modal-mount');
+
+      host.open.set(true);
+      await fixture.whenStable();
+      expect(isInPanel()).toEqual([true, true]);
+      expect(document.activeElement).toBe(document.getElementById('input'));
+
+      host.isMounted.set(false);
+      await fixture.whenStable();
+      expect(isInPanel()).toEqual([false, false]);
+      expect(document.querySelectorAll('.fui-drawer').length).toBe(1);
+      expect(document.activeElement).toBe(document.getElementById('input'));
+    });
+
+    it('unmounts from the mountNode when it closes', async () => {
+      const { fixture, host } = await render(FullHost);
+      host.unmount.set(true);
+      host.isMounted.set(true);
+      host.open.set(true);
+      await fixture.whenStable();
+      expect(document.getElementById('panel')!.contains(drawer())).toBe(true);
+      host.open.set(false);
+      await fixture.whenStable();
+      expect(drawer()).toBeNull();
+    });
+
+    it('renders kept inline content on the server, but no overlay', async () => {
+      @Component({
+        selector: 'fui-ssr-root',
+        imports: [FuiInlineDrawer, FuiDrawerContent],
+        template: `
+          <fui-inline-drawer [unmountOnClose]="false">
+            <ng-template fuiDrawerContent>Kept</ng-template>
+          </fui-inline-drawer>
+        `,
+      })
+      class SsrKept {}
+      expect(await renderOnServer(SsrKept)).toMatch(/inert[^>]*>Kept/);
+      expect(await renderOnServer(FullHost)).not.toContain('id="input"');
+    });
   });
 
   it('separates the header and footer while content is scrolled out of view', async () => {

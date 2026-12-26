@@ -1,15 +1,18 @@
 <ng-content />
 <ng-template #modal>
-  @if (open()) {
+  @if (isRendered()) {
     @if (isModal()) {
       <div
         class="fui-modal-backdrop"
         [class.fui-modal-backdrop--nested]="isNested"
         aria-hidden="true"
-        animate.enter="fui-modal-backdrop--enter"
+        [class.fui-modal-backdrop--closed]="!open()"
+        [class.fui-modal-backdrop--enter]="keptMotion() === 'enter'"
+        [class.fui-modal-backdrop--leave]="keptMotion() === 'leave'"
+        [animate.enter]="unmountOnClose() ? 'fui-modal-backdrop--enter' : ''"
         animate.leave="fui-modal-backdrop--leave"
         (mousedown)="$event.preventDefault()"
-        (click)="onBackdropClick()"
+        (click)="onBackdropClick($event)"
       ></div>
     }
     <div
@@ -18,8 +21,12 @@
       [class]="
         'fui-drawer fui-drawer--overlay fui-drawer--' + position() + ' fui-drawer--' + size()
       "
-      animate.enter="fui-drawer--enter"
+      [class.fui-drawer--closed]="!open()"
+      [class.fui-drawer--enter]="keptMotion() === 'enter'"
+      [class.fui-drawer--leave]="keptMotion() === 'leave'"
+      [animate.enter]="unmountOnClose() ? 'fui-drawer--enter' : ''"
       animate.leave="fui-drawer--leave"
+      [attr.inert]="open() ? null : ''"
       [attr.role]="role()"
       [attr.aria-modal]="isModal() ? 'true' : null"
       [attr.aria-label]="content()?.ariaLabel() ?? null"

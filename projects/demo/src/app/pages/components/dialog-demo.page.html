@@ -93,6 +93,42 @@
     </fui-dialog>
   </div>
 
+  <h3>Keeping content &amp; canceling</h3>
+  <p>
+    The first dialog keeps its text when it closes. The second one stays open until “Discard
+    changes” is checked.
+  </p>
+  <div class="demo-row">
+    <fui-dialog [unmountOnClose]="false">
+      <button fuiButton type="button" fuiDialogTrigger>Keep content</button>
+      <ng-template fuiDialogSurface>
+        <fui-dialog-body>
+          <fui-dialog-title>Draft</fui-dialog-title>
+          <fui-dialog-content>
+            <fui-field label="Message"><fui-input /></fui-field>
+          </fui-dialog-content>
+          <fui-dialog-actions>
+            <button fuiButton type="button" fuiDialogTrigger>Close</button>
+          </fui-dialog-actions>
+        </fui-dialog-body>
+      </ng-template>
+    </fui-dialog>
+    <fui-dialog (beforeOpenChange)="confirmClose($event)">
+      <button fuiButton type="button" fuiDialogTrigger>Cancel closing</button>
+      <ng-template fuiDialogSurface>
+        <fui-dialog-body>
+          <fui-dialog-title>Unsaved changes</fui-dialog-title>
+          <fui-dialog-content>
+            <fui-checkbox label="Discard changes" [(checked)]="canClose" />
+          </fui-dialog-content>
+          <fui-dialog-actions>
+            <button fuiButton type="button" fuiDialogTrigger>Close</button>
+          </fui-dialog-actions>
+        </fui-dialog-body>
+      </ng-template>
+    </fui-dialog>
+  </div>
+
   <h3>Subtree theme &amp; RTL</h3>
   <fui-fluent-provider class="demo-nested" [theme]="darkTheme" dir="rtl">
     <fui-dialog>

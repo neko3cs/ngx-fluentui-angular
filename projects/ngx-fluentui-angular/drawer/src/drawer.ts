@@ -12,8 +12,14 @@ import {
   inject,
   input,
   model,
+  output,
 } from '@angular/core';
-import { FuiModalBase, type FuiModalType } from '@neko3cs/ngx-fluentui-angular/dialog';
+import { createKeptMotion } from '@neko3cs/ngx-fluentui-angular/core';
+import {
+  type FuiDialogOpenChange,
+  FuiModalBase,
+  type FuiModalType,
+} from '@neko3cs/ngx-fluentui-angular/dialog';
 import { DRAWER_TITLE_ID, FuiDrawerScroll } from './drawer-parts';
 
 /** Edge that a drawer is attached to, matching `@fluentui/react-components` v9. */
@@ -26,7 +32,7 @@ export type FuiDrawerSize = 'small' | 'medium' | 'large' | 'full';
 export type FuiDrawerType = 'overlay' | 'inline';
 
 /**
- * Content of a drawer, rendered while it is open:
+ * Content of a drawer, rendered while it is open, or always with `[unmountOnClose]="false"`:
  * `<ng-template fuiDrawerContent>...</ng-template>`.
  */
 @Directive({ selector: 'ng-template[fuiDrawerContent]' })
@@ -64,6 +70,12 @@ export class FuiOverlayDrawer extends FuiModalBase {
   /** Size. Defaults to `'small'`. */
   readonly size = input<FuiDrawerSize>('small');
 
+  /**
+   * Element that contains the drawer, instead of `<body>`. The drawer and its backdrop cover the
+   * closest positioned element, so give it e.g. `position: relative` and `overflow: hidden`.
+   */
+  readonly mountNode = input<HTMLElement | null | undefined>(undefined);
+
   /** Content passed on by {@link FuiDrawer}. @internal */
   readonly contentInput = input<FuiDrawerContent | undefined>(undefined, { alias: 'content' });
 
@@ -76,6 +88,10 @@ export class FuiOverlayDrawer extends FuiModalBase {
       { provide: FuiModalBase, useValue: this },
     ],
   });
+
+  protected override getMountNode(): HTMLElement | null {
+    return this.mountNode() ?? null;
+  }
 }
 
 /**
@@ -106,10 +122,17 @@ export class FuiInlineDrawer {
   /** Shows a line between the drawer and the page content. */
   readonly separator = input(false, { transform: booleanAttribute });
 
+  /**
+   * Whether the content is removed from the DOM when it closes. Set it to `false` to keep the state
+   * of the content; it is then rendered before it is opened for the first time. Defaults to `true`.
+   */
+  readonly unmountOnClose = input(true, { transform: booleanAttribute });
+
   /** Content passed on by {@link FuiDrawer}. @internal */
   readonly contentInput = input<FuiDrawerContent | undefined>(undefined, { alias: 'content' });
 
   protected readonly content = computed(() => this.contentInput() ?? this.ownContent());
+  protected readonly keptMotion = createKeptMotion(this.open, this.unmountOnClose);
 }
 
 /**
@@ -144,4 +167,22 @@ export class FuiDrawer {
 
   /** Shows a line between an inline drawer and the page content. */
   readonly separator = input(false, { transform: booleanAttribute });
+
+  /**
+   * Whether the content is removed from the DOM when it closes. Set it to `false` to keep the state
+   * of the content; it is then rendered before it is opened for the first time. Defaults to `true`.
+   */
+  readonly unmountOnClose = input(true, { transform: booleanAttribute });
+
+  /**
+   * Element that contains the overlay drawer, instead of `<body>`. The drawer and its backdrop cover
+   * the closest positioned element, so give it e.g. `position: relative` and `overflow: hidden`.
+   */
+  readonly mountNode = input<HTMLElement | null | undefined>(undefined);
+
+  /**
+   * Emits before a trigger, the backdrop or Escape closes an overlay drawer. Call
+   * `preventDefault()` to cancel that. Setting `open` does not emit.
+   */
+  readonly beforeOpenChange = output<FuiDialogOpenChange>();
 }

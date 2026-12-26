@@ -32,6 +32,8 @@ export class FuiRestoreTargets {
       earlyRead: (onCleanup) => {
         const element = surface()?.nativeElement;
         if (element) {
+          // It may have been closed before and kept in the DOM.
+          this.closed.delete(element);
           onCleanup(() => this.closed.set(element, target()));
         }
         return element;

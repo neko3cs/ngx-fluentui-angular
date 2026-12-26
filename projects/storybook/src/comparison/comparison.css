@@ -98,3 +98,17 @@
   gap: 16px;
   align-items: start;
 }
+
+/* Panel with an inline drawer, or the `mountNode` of an overlay drawer. */
+.sb-drawer {
+  position: relative;
+  display: flex;
+  height: 400px;
+  margin-top: 8px;
+  overflow: hidden;
+  border: 1px dashed #888;
+}
+
+.sb-drawer--bottom {
+  flex-direction: column;
+}

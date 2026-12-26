@@ -17,8 +17,9 @@ import { FuiModalBase } from './modal-base';
 export type FuiDialogActionsPosition = 'start' | 'end';
 
 /**
- * Content of {@link FuiDialog}, rendered while it is open. Named by `<fui-dialog-title>`, or by
- * `aria-label` / `aria-labelledby`: `<ng-template fuiDialogSurface>...</ng-template>`.
+ * Content of {@link FuiDialog}, rendered while it is open, or always with
+ * `[unmountOnClose]="false"`. Named by `<fui-dialog-title>`, or by `aria-label` /
+ * `aria-labelledby`: `<ng-template fuiDialogSurface>...</ng-template>`.
  */
 @Directive({ selector: 'ng-template[fuiDialogSurface]' })
 export class FuiDialogSurface {

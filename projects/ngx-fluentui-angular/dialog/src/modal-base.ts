@@ -2,6 +2,7 @@ import { FocusTrapFactory, InteractivityChecker } from '@angular/cdk/a11y';
 import {
   type OverlayRef,
   OverlayKeyboardDispatcher,
+  OverlayOutsideClickDispatcher,
   createBlockScrollStrategy,
   createGlobalPositionStrategy,
   createOverlayRef,
@@ -17,14 +18,20 @@ import {
   type TemplateRef,
   ViewContainerRef,
   afterRenderEffect,
+  booleanAttribute,
   computed,
   inject,
   input,
   model,
+  output,
   untracked,
   viewChild,
 } from '@angular/core';
-import { FuiIdGenerator, FuiRestoreTargets } from '@neko3cs/ngx-fluentui-angular/core';
+import {
+  FuiIdGenerator,
+  FuiRestoreTargets,
+  createKeptMotion,
+} from '@neko3cs/ngx-fluentui-angular/core';
 import { bindFluentOverlayTheme } from '@neko3cs/ngx-fluentui-angular/theme';
 
 /**
@@ -37,6 +44,33 @@ export type FuiModalType = 'modal' | 'non-modal' | 'alert';
 
 /** What a click on {@link FuiDialogTrigger} does. */
 export type FuiDialogTriggerAction = 'open' | 'close';
+
+/** What the user did to open or close a dialog. */
+export type FuiDialogOpenChangeType = 'triggerClick' | 'backdropClick' | 'escapeKeyDown';
+
+/** Request of the user to open or close a dialog or overlay drawer, which can be canceled. */
+export class FuiDialogOpenChange {
+  private isPrevented = false;
+
+  constructor(
+    /** Whether it is about to open or to close. */
+    readonly open: boolean,
+    /** What the user did. */
+    readonly type: FuiDialogOpenChangeType,
+    /** Event that caused the request. */
+    readonly event: Event,
+  ) {}
+
+  /** Whether the request was canceled. */
+  get defaultPrevented(): boolean {
+    return this.isPrevented;
+  }
+
+  /** Cancels the request, so that `open` does not change. */
+  preventDefault(): void {
+    this.isPrevented = true;
+  }
+}
 
 /** Keeps the empty overlay until the exit animation has finished. */
 const DETACH_DELAY_MS = 600;
@@ -60,7 +94,8 @@ class ModalScrollLock {
 /**
  * Overlay, focus, scroll and dismissal handling shared by `FuiDialog` and `FuiOverlayDrawer`.
  *
- * Templates define `#modal`, which renders the backdrop and `#surface` while `open()` is `true`.
+ * Templates define `#modal`, which renders the backdrop and `#surface` while `isRendered()` is
+ * `true`.
  * @internal
  */
 @Directive()
@@ -71,8 +106,12 @@ export abstract class FuiModalBase {
   private readonly interactivity = inject(InteractivityChecker);
   private readonly modalTemplate = viewChild.required<TemplateRef<unknown>>('modal');
   private readonly surface = viewChild<ElementRef<HTMLElement>>('surface');
+  private readonly openSurface = computed(() => (this.open() ? this.surface() : undefined));
 
   private overlayRef: OverlayRef | null = null;
+  /** Element that contains the overlay instead of `<body>`. */
+  private overlayParent: HTMLElement | null = null;
+  private unbindTheme: (() => void) | undefined;
   private detachTimer: ReturnType<typeof setTimeout> | undefined;
   private triggerElement: HTMLElement | null = null;
   /** Element that had the focus when it was opened. */
@@ -89,6 +128,20 @@ export abstract class FuiModalBase {
   /** How it blocks the page. Defaults to `'modal'`. */
   readonly modalType = input<FuiModalType>('modal');
 
+  /**
+   * Whether the content is removed from the DOM when it closes. Set it to `false` to keep the state
+   * of the content; it is then rendered before it is opened for the first time. Defaults to `true`.
+   */
+  readonly unmountOnClose = input(true, { transform: booleanAttribute });
+
+  /**
+   * Emits before a trigger, the backdrop or Escape opens or closes it. Call `preventDefault()` to
+   * cancel that. Setting `open` does not emit.
+   */
+  readonly beforeOpenChange = output<FuiDialogOpenChange>();
+
+  protected readonly isRendered = computed(() => this.open() || !this.unmountOnClose());
+  protected readonly keptMotion = createKeptMotion(this.open, this.unmountOnClose);
   protected readonly isModal = computed(() => this.modalType() !== 'non-modal');
   protected readonly role = computed(() =>
     this.modalType() === 'alert' ? 'alertdialog' : 'dialog',
@@ -100,10 +153,14 @@ export abstract class FuiModalBase {
     const restoreTargets = inject(FuiRestoreTargets);
 
     afterRenderEffect(() => {
+      const mountNode = this.getMountNode();
+      const parent = mountNode === this.document.body ? null : mountNode;
       if (this.open()) {
-        untracked(() => this.attach());
-      } else {
+        untracked(() => this.show(parent));
+      } else if (this.unmountOnClose()) {
         this.scheduleDetach();
+      } else {
+        untracked(() => this.keepHidden(parent));
       }
     });
 
@@ -114,7 +171,7 @@ export abstract class FuiModalBase {
     });
 
     afterRenderEffect((onCleanup) => {
-      const surface = this.surface()?.nativeElement;
+      const surface = this.openSurface()?.nativeElement;
       if (surface && this.isModal()) {
         const trap = focusTraps.create(surface);
         onCleanup(() => trap.destroy());
@@ -122,7 +179,7 @@ export abstract class FuiModalBase {
     });
 
     restoreTargets.track(
-      this.surface,
+      this.openSurface,
       () => this.restoreTarget,
       () => {
         const target = restoreTargets.resolve(this.restoreTarget);
@@ -130,7 +187,7 @@ export abstract class FuiModalBase {
       },
     );
     afterRenderEffect(() => {
-      const surface = this.surface()?.nativeElement;
+      const surface = this.openSurface()?.nativeElement;
       if (!surface) {
         return;
       }
@@ -145,34 +202,87 @@ export abstract class FuiModalBase {
     });
   }
 
+  /** Element that contains the overlay. Defaults to `<body>`. */
+  protected getMountNode(): HTMLElement | null {
+    return null;
+  }
+
   /** @internal */
-  onTrigger(element: HTMLElement, action: FuiDialogTriggerAction | undefined): void {
+  requestOpenChange(open: boolean, type: FuiDialogOpenChangeType, event: Event): void {
+    const change = new FuiDialogOpenChange(open, type, event);
+    this.beforeOpenChange.emit(change);
+    if (!change.defaultPrevented) {
+      this.open.set(open);
+    }
+  }
+
+  /** @internal */
+  onTrigger(element: HTMLElement, action: FuiDialogTriggerAction | undefined, event: Event): void {
     const isInside = this.surface()?.nativeElement.contains(element) ?? false;
     const shouldOpen = (action ?? (isInside ? 'close' : 'open')) === 'open';
     if (shouldOpen && !isInside) {
       this.triggerElement = element;
     }
-    this.open.set(shouldOpen);
+    this.requestOpenChange(shouldOpen, 'triggerClick', event);
   }
 
-  protected onBackdropClick(): void {
+  protected onBackdropClick(event: Event): void {
     if (this.modalType() === 'modal') {
-      this.open.set(false);
+      this.requestOpenChange(false, 'backdropClick', event);
     }
   }
 
   private readonly keyboard = inject(OverlayKeyboardDispatcher);
+  private readonly outsideClicks = inject(OverlayOutsideClickDispatcher);
   private onKeyDown(event: KeyboardEvent): void {
     if (event.key === 'Escape' && !event.isComposing && !event.defaultPrevented) {
       // Keep Escape from also closing an enclosing dialog, popover, etc.
       event.preventDefault();
       event.stopImmediatePropagation();
-      this.open.set(false);
+      this.requestOpenChange(false, 'escapeKeyDown', event);
     }
   }
 
-  private attach(): void {
+  private show(parent: HTMLElement | null): void {
     clearTimeout(this.detachTimer);
+    if (!this.unmountOnClose() && this.isAttachedTo(parent)) {
+      this.bringToFront(this.overlayRef!);
+    } else {
+      this.attach(parent);
+    }
+    this.unbindTheme?.();
+    this.unbindTheme = bindFluentOverlayTheme(this.overlayRef!, this.injector);
+  }
+
+  /** Renders the closed content, or leaves it rendered. */
+  private keepHidden(parent: HTMLElement | null): void {
+    clearTimeout(this.detachTimer);
+    if (!this.isAttachedTo(parent)) {
+      this.attach(parent);
+    }
+    this.keyboard.remove(this.overlayRef!);
+    // An enclosing popover would otherwise consider it open.
+    this.unbindTheme?.();
+  }
+
+  private isAttachedTo(parent: HTMLElement | null): boolean {
+    return this.overlayParent === parent && (this.overlayRef?.hasAttached() ?? false);
+  }
+
+  /** Moves a kept overlay above those that were opened since it was attached. */
+  private bringToFront(overlayRef: OverlayRef): void {
+    const host = overlayRef.hostElement;
+    if (host.hasAttribute('popover')) {
+      host.hidePopover();
+      host.showPopover();
+    } else if (!this.overlayParent && host.nextElementSibling) {
+      host.parentElement!.append(host);
+    }
+    this.keyboard.add(overlayRef);
+    this.outsideClicks.add(overlayRef);
+  }
+
+  private attach(parent: HTMLElement | null): void {
     // The last overlay may still show its exit animation below others that were opened since.
     this.overlayRef?.dispose();
     this.overlayRef = createOverlayRef(this.injector, {
@@ -180,17 +290,23 @@ export abstract class FuiModalBase {
       positionStrategy: createGlobalPositionStrategy(this.injector),
       width: '100%',
       height: '100%',
+      // The top layer would ignore the position and overflow of the parent.
+      ...(parent && { usePopover: false }),
       // The page stays usable next to a non-modal dialog, so its key presses are left alone.
       eventPredicate: (event) =>
         event.type !== 'keydown' ||
         this.isModal() ||
         (this.surface()?.nativeElement.contains(event.target as Node) ?? false),
     });
+    this.overlayParent = parent;
+    if (parent) {
+      this.overlayRef.hostElement.classList.add('fui-modal-mount');
+      parent.append(this.overlayRef.hostElement);
+    }
     // Register the pane for CDK outside-click hit testing in parent overlays.
     this.overlayRef.outsidePointerEvents().subscribe();
     this.overlayRef.keydownEvents().subscribe((event) => this.onKeyDown(event));
     this.overlayRef.attach(new TemplatePortal(this.modalTemplate(), this.viewContainer));
-    bindFluentOverlayTheme(this.overlayRef, this.injector);
   }
 
   private scheduleDetach(): void {
@@ -213,7 +329,7 @@ export abstract class FuiModalBase {
  * Opens the enclosing dialog or overlay drawer, or closes it when used in its surface. Apply it to
  * a `<button type="button">`, e.g. with `fuiButton`.
  */
-@Directive({ selector: '[fuiDialogTrigger]', host: { '(click)': 'onClick()' } })
+@Directive({ selector: '[fuiDialogTrigger]', host: { '(click)': 'onClick($event)' } })
 export class FuiDialogTrigger {
   private readonly modal = inject(FuiModalBase);
   private readonly hostElement = inject<ElementRef<HTMLElement>>(ElementRef).nativeElement;
@@ -221,7 +337,7 @@ export class FuiDialogTrigger {
   /** What a click does. Defaults to `'close'` inside the surface, else `'open'`. */
   readonly action = input<FuiDialogTriggerAction | undefined>(undefined);
 
-  protected onClick(): void {
-    this.modal.onTrigger(this.hostElement, this.action());
+  protected onClick(event: Event): void {
+    this.modal.onTrigger(this.hostElement, this.action(), event);
   }
 }

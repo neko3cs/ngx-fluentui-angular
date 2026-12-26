@@ -1,23 +1,30 @@
 <ng-content />
 <ng-template #modal>
-  @if (open()) {
+  @if (isRendered()) {
     @if (isModal()) {
       <div
         class="fui-modal-backdrop"
         [class.fui-modal-backdrop--nested]="isNested"
         aria-hidden="true"
-        animate.enter="fui-modal-backdrop--enter"
+        [class.fui-modal-backdrop--closed]="!open()"
+        [class.fui-modal-backdrop--enter]="keptMotion() === 'enter'"
+        [class.fui-modal-backdrop--leave]="keptMotion() === 'leave'"
+        [animate.enter]="unmountOnClose() ? 'fui-modal-backdrop--enter' : ''"
         animate.leave="fui-modal-backdrop--leave"
         (mousedown)="$event.preventDefault()"
-        (click)="onBackdropClick()"
+        (click)="onBackdropClick($event)"
       ></div>
     }
     <div
       #surface
       class="fui-dialog-surface"
       tabindex="-1"
-      animate.enter="fui-dialog-surface--enter"
+      [class.fui-dialog-surface--closed]="!open()"
+      [class.fui-dialog-surface--enter]="keptMotion() === 'enter'"
+      [class.fui-dialog-surface--leave]="keptMotion() === 'leave'"
+      [animate.enter]="unmountOnClose() ? 'fui-dialog-surface--enter' : ''"
       animate.leave="fui-dialog-surface--leave"
+      [attr.inert]="open() ? null : ''"
       [attr.role]="role()"
       [attr.aria-modal]="isModal() ? 'true' : null"
       [attr.aria-label]="content()?.ariaLabel() ?? null"

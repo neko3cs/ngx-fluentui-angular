@@ -1,0 +1,28 @@
+<button fuiButton type="button" (click)="open.set(!open())">Toggle</button>
+<div #panel class="sb-drawer" [class.sb-drawer--bottom]="position() === 'bottom'">
+  <fui-drawer
+    [type]="type()"
+    [position]="position()"
+    [size]="size()"
+    [separator]="separator()"
+    [unmountOnClose]="unmountOnClose()"
+    [mountNode]="mountNode() ? panel : null"
+    [(open)]="open"
+  >
+    <ng-template fuiDrawerContent>
+      <fui-drawer-header>
+        <fui-drawer-header-title>Drawer title</fui-drawer-header-title>
+      </fui-drawer-header>
+      <fui-drawer-body>
+        <fui-input aria-label="Name" />
+        @for (line of lines; track line) {
+          <p>Paragraph {{ line }}</p>
+        }
+      </fui-drawer-body>
+      <fui-drawer-footer>
+        <button fuiButton type="button" (click)="open.set(false)">Close</button>
+      </fui-drawer-footer>
+    </ng-template>
+  </fui-drawer>
+  <p>Page content</p>
+</div>

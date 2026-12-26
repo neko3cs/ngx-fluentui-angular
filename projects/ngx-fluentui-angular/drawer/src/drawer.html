@@ -4,6 +4,9 @@
     [position]="position()"
     [size]="size()"
     [modalType]="modalType()"
+    [mountNode]="mountNode()"
+    [unmountOnClose]="unmountOnClose()"
+    (beforeOpenChange)="beforeOpenChange.emit($event)"
     [(open)]="open"
   />
 } @else {
@@ -12,6 +15,7 @@
     [position]="position()"
     [size]="size()"
     [separator]="separator()"
+    [unmountOnClose]="unmountOnClose()"
     [(open)]="open"
   />
 }

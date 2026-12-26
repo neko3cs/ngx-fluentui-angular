@@ -69,6 +69,37 @@
     <p style="padding: 16px">Page content</p>
   </div>
 
+  <h3>mountNode &amp; keeping content</h3>
+  <div
+    #panel
+    style="
+      position: relative;
+      height: 240px;
+      overflow: hidden;
+      border: 1px solid var(--colorNeutralStroke2);
+    "
+  >
+    <p style="padding: 16px">
+      The drawer and its backdrop cover this panel only. The text in it is kept when it closes.
+    </p>
+    <fui-overlay-drawer position="end" [mountNode]="panel" [unmountOnClose]="false">
+      <button fuiButton type="button" style="margin-inline-start: 16px" fuiDialogTrigger>
+        Open in the panel
+      </button>
+      <ng-template fuiDrawerContent>
+        <fui-drawer-header
+          ><fui-drawer-header-title>In the panel</fui-drawer-header-title></fui-drawer-header
+        >
+        <fui-drawer-body>
+          <fui-field label="Message"><fui-input /></fui-field>
+        </fui-drawer-body>
+        <fui-drawer-footer
+          ><button fuiButton type="button" fuiDialogTrigger>Close</button></fui-drawer-footer
+        >
+      </ng-template>
+    </fui-overlay-drawer>
+  </div>
+
   <h3>Switching type</h3>
   <div class="demo-row">
     <button fuiButton type="button" (click)="switchOpen.set(!switchOpen())">

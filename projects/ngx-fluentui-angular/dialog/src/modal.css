@@ -12,6 +12,23 @@
   pointer-events: auto;
 }
 
+/* Overlay in the `mountNode` of a drawer: positioned like a child of that element. */
+.fui-modal-mount.fui-modal-mount,
+.fui-modal-mount > .cdk-overlay-pane.fui-modal-pane {
+  display: contents;
+}
+
+.fui-modal-mount > .fui-modal-pane > .fui-modal-backdrop {
+  position: absolute;
+}
+
+/* Kept in the DOM after the exit animation. */
+.fui-modal-backdrop--closed {
+  visibility: hidden;
+  pointer-events: none;
+  transition: visibility 0s var(--durationGentle);
+}
+
 .fui-modal-backdrop--nested {
   background-color: var(--colorTransparentBackground);
 }
@@ -41,5 +58,9 @@
   .fui-modal-backdrop--enter,
   .fui-modal-backdrop--leave {
     animation-duration: 0.01ms;
+  }
+
+  .fui-modal-backdrop--closed {
+    transition: none;
   }
 }
