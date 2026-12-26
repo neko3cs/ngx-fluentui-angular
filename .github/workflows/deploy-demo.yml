@@ -44,10 +44,11 @@ jobs:
       - name: Build demo for GitHub Pages
         run: npm run build:demo:pages
 
-      - name: Prepare SPA fallback
+      - name: Prepare GitHub Pages artifacts
         run: |
           cp dist/demo/browser/index.csr.html dist/demo/browser/404.html
           touch dist/demo/browser/.nojekyll
+          printf 'ngx-fluentui-angular.neko3cs.net\n' > dist/demo/browser/CNAME
 
       - name: Upload Pages artifact
         uses: actions/upload-pages-artifact@v3
