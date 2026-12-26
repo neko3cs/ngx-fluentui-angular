@@ -814,6 +814,35 @@ describe('FuiDropdown', () => {
     expect(btn.hasAttribute('aria-invalid')).toBe(false);
   });
 
+  it('does not overwrite the active option on mouseenter', async () => {
+    @Component({
+      imports: [FuiDropdown, FuiOption],
+      template: `
+        <fui-dropdown>
+          <fui-option value="a">Alpha</fui-option>
+          <fui-option value="b">Beta</fui-option>
+        </fui-dropdown>
+      `,
+    })
+    class HoverHost {}
+    const fixture = TestBed.createComponent(HoverHost);
+    document.body.appendChild(fixture.nativeElement);
+    await fixture.whenStable();
+    try {
+      const btn = trigger(fixture.nativeElement);
+      press(btn, 'ArrowDown');
+      await fixture.whenStable();
+      const opts = options();
+      expect(opts[0].classList.contains('fui-option--active')).toBe(true);
+      opts[1].dispatchEvent(new MouseEvent('mouseenter'));
+      await fixture.whenStable();
+      expect(opts[0].classList.contains('fui-option--active')).toBe(true);
+      expect(opts[1].classList.contains('fui-option--active')).toBe(false);
+    } finally {
+      fixture.nativeElement.remove();
+    }
+  });
+
   it('renders options added or replaced while the popup is open without NG0950', async () => {
     @Component({
       imports: [FuiDropdown, FuiOption],

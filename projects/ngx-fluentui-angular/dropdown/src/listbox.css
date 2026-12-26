@@ -176,7 +176,9 @@
   }
 
   :where(.fui-option--disabled),
-  :where(.fui-listbox--disabled) :where(.fui-option) {
+  :where(.fui-listbox--disabled) :where(.fui-option),
+  :where(.fui-listbox--disabled .fui-option):hover,
+  :where(.fui-listbox--disabled .fui-option):active {
     color: GrayText;
   }
 

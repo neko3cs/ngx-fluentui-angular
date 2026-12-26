@@ -63,7 +63,6 @@ export const FUI_DROPDOWN_HOST = new InjectionToken<FuiDropdownHost>('FUI_DROPDO
     '[class.fui-option--disabled]': 'disabled()',
     '[class.fui-option--active]': 'active()',
     '(click)': 'onClick()',
-    '(mouseenter)': 'onMouseEnter()',
   },
 })
 export class FuiOption {
@@ -129,12 +128,6 @@ export class FuiOption {
   protected onClick(): void {
     if (!this.disabled()) {
       this.dropdown.selectOption(this);
-    }
-  }
-
-  protected onMouseEnter(): void {
-    if (!this.disabled()) {
-      this.dropdown.activateOption(this);
     }
   }
 

@@ -242,8 +242,9 @@ export abstract class FuiModalBase {
     element: HTMLElement,
     action: FuiDialogTriggerAction | undefined,
     event: Event,
-    isInside = this.surface()?.nativeElement.contains(element) ?? false,
+    isInsideByDi = false,
   ): void {
+    const isInside = isInsideByDi || (this.surface()?.nativeElement.contains(element) ?? false);
     const shouldOpen = (action ?? (isInside ? 'close' : 'open')) === 'open';
     if (shouldOpen && !isInside) {
       this.triggerElement = element;
@@ -354,7 +355,7 @@ export abstract class FuiModalBase {
  */
 @Directive({ selector: '[fuiDialogTrigger]', host: { '(click)': 'onClick($event)' } })
 export class FuiDialogTrigger {
-  private readonly modal = inject(FuiModalBase);
+  private readonly modal = inject(FuiModalBase, { optional: true });
   private readonly surfaceOwner = inject(FUI_MODAL_SURFACE_OWNER, { optional: true });
   private readonly hostElement = inject<ElementRef<HTMLElement>>(ElementRef).nativeElement;
 
@@ -362,6 +363,6 @@ export class FuiDialogTrigger {
   readonly action = input<FuiDialogTriggerAction | undefined>(undefined);
 
   protected onClick(event: Event): void {
-    this.modal.onTrigger(this.hostElement, this.action(), event, this.surfaceOwner === this.modal);
+    this.modal?.onTrigger(this.hostElement, this.action(), event, this.surfaceOwner === this.modal);
   }
 }

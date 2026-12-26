@@ -295,6 +295,33 @@ describe('Drawer', () => {
       expect(drawer()).toBeNull();
     });
 
+    it('does not throw when switching a drawer with fuiDialogTrigger to inline', async () => {
+      @Component({
+        imports: [FuiDrawer, FuiDrawerContent, FuiDialogTrigger],
+        template: `
+          <fui-drawer [type]="type()" [(open)]="open">
+            <ng-template fuiDrawerContent>
+              <button id="inline-trigger" type="button" fuiDialogTrigger>Close</button>
+            </ng-template>
+          </fui-drawer>
+        `,
+      })
+      class InlineTriggerHost {
+        readonly type = signal<FuiDrawerType>('overlay');
+        readonly open = signal(true);
+      }
+
+      const { fixture, host } = await render(InlineTriggerHost);
+      try {
+        host.type.set('inline');
+        await fixture.whenStable();
+        const btn = document.getElementById('inline-trigger')!;
+        expect(() => btn.click()).not.toThrow();
+      } finally {
+        fixture.nativeElement.remove();
+      }
+    });
+
     it('keeps the focus restore target when mountNode changes while open', async () => {
       @Component({
         imports: [FuiOverlayDrawer, ...PARTS],

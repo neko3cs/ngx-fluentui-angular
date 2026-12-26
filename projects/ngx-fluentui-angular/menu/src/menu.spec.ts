@@ -287,6 +287,9 @@ describe('FuiMenu', () => {
     vi.useFakeTimers({ toFake: ['setTimeout', 'clearTimeout'] });
     const mouse = (el: HTMLElement, type: 'enter' | 'leave', wait = 0) => {
       el.dispatchEvent(new MouseEvent(`mouse${type}`));
+      if (type === 'enter') {
+        el.dispatchEvent(new MouseEvent('mousemove'));
+      }
       vi.advanceTimersByTime(wait);
       TestBed.tick();
     };
@@ -550,6 +553,51 @@ describe('FuiMenu', () => {
     await fixture.whenStable();
     expect(tabIndexes()).toEqual([-1, 0]);
     expect(fixture.componentInstance.checked()).toEqual({ style: ['b'] });
+  });
+
+  it('moves focus to a menu item on mousemove, not on stationary mouseenter', async () => {
+    const { fixture, click } = await setup();
+    await click('trigger');
+    const items = [...surfaces()[0].querySelectorAll<HTMLElement>('[role="menuitem"]')];
+    expect(document.activeElement).toBe(items[0]);
+    items[1].dispatchEvent(new MouseEvent('mouseenter'));
+    await fixture.whenStable();
+    expect(document.activeElement).toBe(items[0]);
+    items[1].dispatchEvent(new MouseEvent('mousemove'));
+    await fixture.whenStable();
+    expect(document.activeElement).toBe(items[1]);
+  });
+
+  it('updates overlay position when positioning changes while open', async () => {
+    @Component({
+      imports: [FuiMenu, FuiMenuItem, FuiMenuList, FuiMenuPopover, FuiMenuTrigger],
+      template: `
+        <fui-menu [positioning]="positioning()" [(open)]="open">
+          <button id="pos-menu-trigger" type="button" fuiMenuTrigger>Menu</button>
+          <ng-template fuiMenuPopover>
+            <fui-menu-list>
+              <fui-menu-item>One</fui-menu-item>
+            </fui-menu-list>
+          </ng-template>
+        </fui-menu>
+      `,
+    })
+    class MenuPositioningHost {
+      readonly open = signal(true);
+      readonly positioning = signal<'above' | 'below'>('above');
+    }
+
+    const fixture = TestBed.createComponent(MenuPositioningHost);
+    document.body.appendChild(fixture.nativeElement);
+    await fixture.whenStable();
+    try {
+      expect(surfaces()[0].dataset['fuiSide']).toBe('above');
+      fixture.componentInstance.positioning.set('below');
+      await fixture.whenStable();
+      expect(surfaces()[0].dataset['fuiSide']).toBe('below');
+    } finally {
+      fixture.nativeElement.remove();
+    }
   });
 
   it('resolves focus past a closed kept dialog when closing a menu opened inside it', async () => {

@@ -168,6 +168,7 @@ export class FuiMenuList {
     '(keydown.enter)': 'onActivationKey($event)',
     '(keydown.space)': 'onActivationKey($event)',
     '(mouseenter)': 'onMouseEnter()',
+    '(mousemove)': 'onMouseMove()',
   },
 })
 export abstract class FuiMenuItemBase {
@@ -235,8 +236,13 @@ export abstract class FuiMenuItemBase {
   }
 
   protected onMouseEnter(): void {
-    this.element.focus({ preventScroll: true });
     this.list.menu?.onItemMouseEnter(this.element);
+  }
+
+  protected onMouseMove(): void {
+    if (this.element.ownerDocument.activeElement !== this.element) {
+      this.element.focus({ preventScroll: true });
+    }
   }
 }
 

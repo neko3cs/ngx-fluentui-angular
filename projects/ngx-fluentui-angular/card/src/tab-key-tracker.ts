@@ -7,10 +7,7 @@ export class TabKeyTracker {
   private isPressed = false;
   private readonly tabHandlers = new Map<
     HTMLElement,
-    {
-      readonly handler: (event: KeyboardEvent, active: HTMLElement) => void;
-      readonly isFocusModeActive: () => boolean;
-    }
+    (event: KeyboardEvent, active: HTMLElement) => void
   >();
 
   /** Whether the browser is currently moving the focus because Tab was pressed. */
@@ -18,9 +15,15 @@ export class TabKeyTracker {
     return this.isPressed;
   }
 
-  /** Whether `element` is a card with an active `focusMode` other than `'off'`. */
-  isFocusModeCard(element: HTMLElement): boolean {
-    return this.tabHandlers.get(element)?.isFocusModeActive() ?? false;
+  /** Marks `fn` as a Tab-driven focus move (e.g. wrapping inside a `no-tab` card). */
+  runAsTabMove(fn: () => void): void {
+    const previous = this.isPressed;
+    this.isPressed = true;
+    try {
+      fn();
+    } finally {
+      this.isPressed = previous;
+    }
   }
 
   /**
@@ -30,9 +33,8 @@ export class TabKeyTracker {
   register(
     element: HTMLElement,
     handler: (event: KeyboardEvent, active: HTMLElement) => void,
-    isFocusModeActive: () => boolean,
   ): () => void {
-    this.tabHandlers.set(element, { handler, isFocusModeActive });
+    this.tabHandlers.set(element, handler);
     return () => this.tabHandlers.delete(element);
   }
 
@@ -48,7 +50,7 @@ export class TabKeyTracker {
         const active = document.activeElement;
         if (active instanceof HTMLElement && active !== event.target) {
           for (let el: HTMLElement | null = active; el; el = el.parentElement) {
-            this.tabHandlers.get(el)?.handler(event, active);
+            this.tabHandlers.get(el)?.(event, active);
             if (event.defaultPrevented) {
               return;
             }

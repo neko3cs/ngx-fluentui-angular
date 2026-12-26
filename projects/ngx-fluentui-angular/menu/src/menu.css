@@ -237,7 +237,15 @@ fui-menu {
 }
 
 /* Without a text, only the submenu icon is left. */
-.fui-menu-split-group .fui-menu-item__content:has(> .fui-menu-item__text:empty:only-child) {
+.fui-menu-split-group .fui-menu-item__content:has(> .fui-menu-item__text:empty:only-child),
+.fui-menu-split-group
+  > fui-menu
+  > .fui-menu-item
+  :is(.fui-menu-item__checkmark, .fui-menu-item__icon):empty,
+.fui-menu-split-group
+  > .fui-menu-item
+  + .fui-menu-item
+  :is(.fui-menu-item__checkmark, .fui-menu-item__icon):empty {
   display: none;
 }
 

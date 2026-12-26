@@ -11,6 +11,7 @@ import {
   FuiPopoverSurface,
 } from '@neko3cs/ngx-fluentui-angular/popover';
 import { InteractivityChecker } from '@angular/cdk/a11y';
+import { NgTemplateOutlet } from '@angular/common';
 import { Component, signal } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
 import { FluentProvider, webDarkTheme } from '@neko3cs/ngx-fluentui-angular/theme';
@@ -778,6 +779,37 @@ describe('FuiDialog', () => {
       expect(html).toContain('id="trigger"');
       expect(html).not.toContain('role="dialog"');
     });
+  });
+
+  it('closes when a fuiDialogTrigger from an external ng-template is rendered inside the surface', async () => {
+    vi.spyOn(TestBed.inject(InteractivityChecker), 'isVisible').mockReturnValue(true);
+    @Component({
+      imports: [FuiDialog, FuiDialogSurface, FuiDialogTrigger, NgTemplateOutlet],
+      template: `
+        <fui-dialog [(open)]="open">
+          <ng-template #done>
+            <button id="ext-close" type="button" fuiDialogTrigger>Close</button>
+          </ng-template>
+          <ng-template fuiDialogSurface aria-label="External template">
+            <ng-container [ngTemplateOutlet]="done" />
+          </ng-template>
+        </fui-dialog>
+      `,
+    })
+    class ExternalTriggerHost {
+      readonly open = signal(true);
+    }
+
+    const fixture = TestBed.createComponent(ExternalTriggerHost);
+    document.body.appendChild(fixture.nativeElement);
+    await fixture.whenStable();
+    try {
+      document.getElementById('ext-close')!.click();
+      await fixture.whenStable();
+      expect(fixture.componentInstance.open()).toBe(false);
+    } finally {
+      fixture.nativeElement.remove();
+    }
   });
 
   it('renders the trigger on the server', async () => {

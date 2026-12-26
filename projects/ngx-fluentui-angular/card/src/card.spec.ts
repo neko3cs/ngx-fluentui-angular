@@ -450,6 +450,48 @@ describe('FuiCard', () => {
       }
     });
 
+    it('handles nested tab-only and tab-exit cards inside a no-tab card', async () => {
+      vi.spyOn(TestBed.inject(InteractivityChecker), 'isVisible').mockReturnValue(true);
+      @Component({
+        imports: [FuiCard],
+        template: `
+          <fui-card id="outer" focusMode="no-tab">
+            <button id="outer-btn" type="button">Outer</button>
+            <fui-card id="inner" [focusMode]="innerMode()">
+              <button id="inner-btn" type="button">Inner</button>
+            </fui-card>
+          </fui-card>
+        `,
+      })
+      class NestedModesHost {
+        readonly innerMode = signal<FuiCardFocusMode>('tab-only');
+      }
+      const fixture = TestBed.createComponent(NestedModesHost);
+      document.body.appendChild(fixture.nativeElement);
+      await fixture.whenStable();
+      try {
+        // tab-only: Tab on the inner card itself lets the browser enter inner-btn.
+        const inner = document.getElementById('inner')!;
+        inner.focus();
+        expect(press(inner, 'Tab').defaultPrevented).toBe(false);
+
+        // tab-only: Tab on inner-btn wraps to outer-btn instead of leaving outer card.
+        const innerBtn = document.getElementById('inner-btn')!;
+        innerBtn.focus();
+        expect(press(innerBtn, 'Tab').defaultPrevented).toBe(true);
+        expect(document.activeElement!.id).toBe('outer-btn');
+
+        // tab-exit: Tab on inner-btn also wraps to outer-btn.
+        fixture.componentInstance.innerMode.set('tab-exit');
+        await fixture.whenStable();
+        innerBtn.focus();
+        expect(press(innerBtn, 'Tab').defaultPrevented).toBe(true);
+        expect(document.activeElement!.id).toBe('outer-btn');
+      } finally {
+        fixture.nativeElement.remove();
+      }
+    });
+
     it('keeps Tab inside a no-tab card when closing a Menu or Popover on the last element', async () => {
       vi.spyOn(TestBed.inject(InteractivityChecker), 'isVisible').mockReturnValue(true);
       @Component({

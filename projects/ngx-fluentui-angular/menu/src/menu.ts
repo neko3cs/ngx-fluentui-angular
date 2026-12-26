@@ -231,6 +231,10 @@ export class FuiMenu {
       const strategy = this.scrollStrategy();
       if (this.surface()) this.connected()?.overlayRef.updateScrollStrategy(strategy);
     });
+    afterRenderEffect(() => {
+      this.positions();
+      if (this.surface()) this.connected()?.overlayRef.updatePosition();
+    });
     afterRenderEffect((onCleanup) => {
       const surface = this.surface()?.nativeElement;
       if (!surface) {

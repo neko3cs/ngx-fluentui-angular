@@ -220,19 +220,12 @@ export class FuiCard {
         }
       };
       this.hostElement.addEventListener('click', blockWhenDisabled, true);
-      const unregisterTab = this.tabKey.register(
-        this.hostElement,
-        (event, active) => {
-          const mode = this.activeFocusMode();
-          if (mode && mode !== 'off') {
-            this.onTab(event, active === this.hostElement, mode, active);
-          }
-        },
-        () => {
-          const mode = this.activeFocusMode();
-          return mode !== null && mode !== 'off';
-        },
-      );
+      const unregisterTab = this.tabKey.register(this.hostElement, (event, active) => {
+        const mode = this.activeFocusMode();
+        if (mode && mode !== 'off') {
+          this.onTab(event, active === this.hostElement, mode, active);
+        }
+      });
       inject(DestroyRef).onDestroy(() => {
         this.hostElement.removeEventListener('click', blockWhenDisabled, true);
         unregisterTab();
@@ -296,7 +289,7 @@ export class FuiCard {
     }
     if (mode === 'no-tab') {
       event.preventDefault();
-      next?.focus();
+      this.tabKey.runAsTabMove(() => next?.focus());
     } else if (event.shiftKey) {
       // Like React v9, Shift+Tab moves on to the element before the card.
       this.setDuringTab([this.hostElement], 'tabindex', '-1');
@@ -334,22 +327,7 @@ export class FuiCard {
   }
 
   private tabbableElements(): HTMLElement[] {
-    return getTabbableElements(this.hostElement, this.interactivity).filter(
-      (element) => !this.isInsideNestedFocusCard(element),
-    );
-  }
-
-  private isInsideNestedFocusCard(element: HTMLElement): boolean {
-    for (
-      let parent = element.parentElement;
-      parent && parent !== this.hostElement;
-      parent = parent.parentElement
-    ) {
-      if (this.tabKey.isFocusModeCard(parent)) {
-        return true;
-      }
-    }
-    return false;
+    return getTabbableElements(this.hostElement, this.interactivity);
   }
 
   protected onCheckboxChange(event: Event): void {
