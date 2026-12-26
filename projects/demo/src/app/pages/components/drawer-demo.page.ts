@@ -13,6 +13,8 @@ import {
   FuiInlineDrawer,
   FuiOverlayDrawer,
 } from '@neko3cs/ngx-fluentui-angular/drawer';
+import { FuiField } from '@neko3cs/ngx-fluentui-angular/field';
+import { FuiInput } from '@neko3cs/ngx-fluentui-angular/input';
 
 @Component({
   changeDetection: ChangeDetectionStrategy.OnPush,
@@ -27,7 +29,9 @@ import {
     FuiDrawerHeader,
     FuiDrawerHeaderAction,
     FuiDrawerHeaderTitle,
+    FuiField,
     FuiInlineDrawer,
+    FuiInput,
     FuiOverlayDrawer,
   ],
   selector: 'app-drawer-demo-page',

@@ -1,8 +1,12 @@
-@if (open()) {
+@if (open() || !unmountOnClose()) {
   <div
     [class]="'fui-drawer fui-drawer--inline fui-drawer--' + position() + ' fui-drawer--' + size()"
     [class.fui-drawer--separator]="separator()"
-    animate.enter="fui-drawer--enter"
+    [class.fui-drawer--closed]="!open()"
+    [class.fui-drawer--enter]="keptMotion() === 'enter'"
+    [class.fui-drawer--leave]="keptMotion() === 'leave'"
+    [attr.inert]="open() ? null : ''"
+    [animate.enter]="unmountOnClose() ? 'fui-drawer--enter' : ''"
     animate.leave="fui-drawer--leave"
   >
     <ng-container [ngTemplateOutlet]="content()?.template ?? null" />
