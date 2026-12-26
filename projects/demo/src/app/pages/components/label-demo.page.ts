@@ -1,5 +1,6 @@
-import { ChangeDetectionStrategy, Component } from '@angular/core';
+import { ChangeDetectionStrategy, Component, inject } from '@angular/core';
 import { FuiLabel } from '@neko3cs/ngx-fluentui-angular/label';
+import { DemoLocaleService } from '../../demo-locale.service';
 
 @Component({
   changeDetection: ChangeDetectionStrategy.OnPush,
@@ -7,4 +8,6 @@ import { FuiLabel } from '@neko3cs/ngx-fluentui-angular/label';
   selector: 'app-label-demo-page',
   templateUrl: './label-demo.page.html',
 })
-export class LabelDemoPage {}
+export class LabelDemoPage {
+  protected readonly demoLocale = inject(DemoLocaleService);
+}

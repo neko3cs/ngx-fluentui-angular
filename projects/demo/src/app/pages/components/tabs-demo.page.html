@@ -1,14 +1,11 @@
 <section class="demo-card" aria-label="TabList showcase">
   <h3>With panels</h3>
   <fui-tab-list aria-label="Panels" [(selectedValue)]="selected">
-    @for (tab of panels; track tab) {<button
-        fuiTab
-        [value]="tab"
-        [id]="'tab-' + tab"
-        aria-controls="panel"
-      >
-        {{ tab }}
-      </button>}
+    @for (tab of panels; track tab.value) {
+      <button fuiTab [value]="tab.value" [id]="'tab-' + tab.value" aria-controls="panel">
+        {{ demoLocale.isJa() ? tab.labelJa : tab.label }}
+      </button>
+    }
   </fui-tab-list>
   <div
     id="panel"

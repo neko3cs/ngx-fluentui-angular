@@ -20,11 +20,16 @@
 <section class="demo-card" aria-label="Dropdown showcase">
   <h3>Appearance &amp; placeholder</h3>
   <div class="demo-row">
-    <fui-dropdown placeholder="outline (default)" aria-label="Outline">
-      <fui-option value="cat">Cat</fui-option>
-      <fui-option value="dog">Dog</fui-option>
-      <fui-option value="fish" disabled>Fish (disabled option)</fui-option>
-      <fui-option value="bird">Bird</fui-option>
+    <fui-dropdown
+      [placeholder]="demoLocale.isJa() ? '動物を選択（outline）' : 'outline (default)'"
+      aria-label="Outline"
+    >
+      <fui-option value="cat">{{ demoLocale.isJa() ? '猫' : 'Cat' }}</fui-option>
+      <fui-option value="dog">{{ demoLocale.isJa() ? '犬' : 'Dog' }}</fui-option>
+      <fui-option value="fish" disabled>{{
+        demoLocale.isJa() ? '魚（無効）' : 'Fish (disabled option)'
+      }}</fui-option>
+      <fui-option value="bird">{{ demoLocale.isJa() ? '鳥' : 'Bird' }}</fui-option>
     </fui-dropdown>
     <fui-dropdown appearance="underline" placeholder="underline" aria-label="Underline">
       <fui-option value="cat">Cat</fui-option>
@@ -114,15 +119,15 @@
   }
   <div class="demo-field-grid">
     <fui-listbox aria-label="Pet" [(value)]="listed">
-      <fui-option value="cat">Cat</fui-option>
-      <fui-option value="dog">Dog</fui-option>
-      <fui-option value="fish" disabled>Fish</fui-option>
-      <fui-option value="bird">Bird</fui-option>
+      <fui-option value="cat">{{ demoLocale.isJa() ? '猫' : 'Cat' }}</fui-option>
+      <fui-option value="dog">{{ demoLocale.isJa() ? '犬' : 'Dog' }}</fui-option>
+      <fui-option value="fish" disabled>{{ demoLocale.isJa() ? '魚' : 'Fish' }}</fui-option>
+      <fui-option value="bird">{{ demoLocale.isJa() ? '鳥' : 'Bird' }}</fui-option>
     </fui-listbox>
     <fui-listbox multiselect aria-label="Pets" [(value)]="listedMany">
-      <fui-option value="cat">Cat</fui-option>
-      <fui-option value="dog">Dog</fui-option>
-      <fui-option value="bird">Bird</fui-option>
+      <fui-option value="cat">{{ demoLocale.isJa() ? '猫' : 'Cat' }}</fui-option>
+      <fui-option value="dog">{{ demoLocale.isJa() ? '犬' : 'Dog' }}</fui-option>
+      <fui-option value="bird">{{ demoLocale.isJa() ? '鳥' : 'Bird' }}</fui-option>
     </fui-listbox>
   </div>
   <p class="demo-meta">single: {{ listed() }} · multiselect: {{ listedMany() | json }}</p>
@@ -132,19 +137,24 @@
   <h3>Signal Forms + &lt;fui-field&gt; validation</h3>
   <form class="demo-field-grid" (submit)="$event.preventDefault(); submit()">
     <fui-field
-      label="Favorite pet"
+      [label]="demoLocale.isJa() ? '好きなペット' : 'Favorite pet'"
       [required]="f.pet().required()"
       [validationState]="showError() ? 'error' : 'none'"
       [validationMessage]="showError() ? f.pet().errors()[0]?.message : undefined"
     >
-      <fui-dropdown [formField]="f.pet" placeholder="Select a pet">
-        <fui-option value="cat">Cat</fui-option>
-        <fui-option value="dog">Dog</fui-option>
-        <fui-option value="bird">Bird</fui-option>
+      <fui-dropdown
+        [formField]="f.pet"
+        [placeholder]="demoLocale.isJa() ? 'ペットを選択' : 'Select a pet'"
+      >
+        <fui-option value="cat">{{ demoLocale.isJa() ? '猫' : 'Cat' }}</fui-option>
+        <fui-option value="dog">{{ demoLocale.isJa() ? '犬' : 'Dog' }}</fui-option>
+        <fui-option value="bird">{{ demoLocale.isJa() ? '鳥' : 'Bird' }}</fui-option>
       </fui-dropdown>
     </fui-field>
     <div class="demo-row">
-      <button fuiButton type="submit" appearance="primary">Submit</button>
+      <button fuiButton type="submit" appearance="primary">
+        {{ demoLocale.isJa() ? '送信' : 'Submit' }}
+      </button>
       <span class="demo-meta">Model: {{ model() | json }} · Submitted: {{ submitted() }}</span>
     </div>
   </form>

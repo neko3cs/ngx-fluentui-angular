@@ -59,7 +59,7 @@
   }
   <form class="demo-field-grid" (submit)="$event.preventDefault(); submit()">
     <fui-field
-      label="Email"
+      [label]="demoLocale.isJa() ? 'メールアドレス' : 'Email'"
       [required]="signupForm.email().required()"
       [validationState]="showError(signupForm.email()) ? 'error' : 'none'"
       [validationMessage]="
@@ -70,17 +70,20 @@
     </fui-field>
 
     <fui-field
-      label="Favorite pet"
+      [label]="demoLocale.isJa() ? '好きなペット' : 'Favorite pet'"
       [required]="signupForm.pet().required()"
       [validationState]="showError(signupForm.pet()) ? 'error' : 'none'"
       [validationMessage]="
         showError(signupForm.pet()) ? signupForm.pet().errors()[0]?.message : undefined
       "
     >
-      <fui-dropdown [formField]="signupForm.pet" placeholder="Select a pet">
-        <fui-option value="cat">Cat</fui-option>
-        <fui-option value="dog">Dog</fui-option>
-        <fui-option value="bird">Bird</fui-option>
+      <fui-dropdown
+        [formField]="signupForm.pet"
+        [placeholder]="demoLocale.isJa() ? 'ペットを選択' : 'Select a pet'"
+      >
+        <fui-option value="cat">{{ demoLocale.isJa() ? '猫' : 'Cat' }}</fui-option>
+        <fui-option value="dog">{{ demoLocale.isJa() ? '犬' : 'Dog' }}</fui-option>
+        <fui-option value="bird">{{ demoLocale.isJa() ? '鳥' : 'Bird' }}</fui-option>
       </fui-dropdown>
     </fui-field>
 
@@ -91,7 +94,10 @@
         showError(signupForm.accepted()) ? signupForm.accepted().errors()[0]?.message : undefined
       "
     >
-      <fui-checkbox [formField]="signupForm.accepted" label="I agree to the terms of service" />
+      <fui-checkbox
+        [formField]="signupForm.accepted"
+        [label]="demoLocale.isJa() ? '利用規約に同意する' : 'I agree to the terms of service'"
+      />
     </fui-field>
 
     <div class="demo-row">

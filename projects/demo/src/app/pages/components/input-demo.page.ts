@@ -1,5 +1,5 @@
 import { JsonPipe } from '@angular/common';
-import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
+import { ChangeDetectionStrategy, Component, inject, signal } from '@angular/core';
 import { FormField, email, form, minLength, required } from '@angular/forms/signals';
 import { FuiButton } from '@neko3cs/ngx-fluentui-angular/button';
 import { FuiField } from '@neko3cs/ngx-fluentui-angular/field';
@@ -8,6 +8,7 @@ import {
   FuiInputContentAfter,
   FuiInputContentBefore,
 } from '@neko3cs/ngx-fluentui-angular/input';
+import { DemoLocaleService } from '../../demo-locale.service';
 
 @Component({
   changeDetection: ChangeDetectionStrategy.OnPush,
@@ -24,6 +25,7 @@ import {
   templateUrl: './input-demo.page.html',
 })
 export class InputDemoPage {
+  protected readonly demoLocale = inject(DemoLocaleService);
   protected readonly submitted = signal(0);
   protected readonly model = signal({ name: '', email: '' });
   protected readonly f = form(this.model, (path) => {

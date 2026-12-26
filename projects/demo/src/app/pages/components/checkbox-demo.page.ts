@@ -1,9 +1,10 @@
 import { JsonPipe } from '@angular/common';
-import { ChangeDetectionStrategy, Component, computed, signal } from '@angular/core';
+import { ChangeDetectionStrategy, Component, computed, inject, signal } from '@angular/core';
 import { FormField, form, required } from '@angular/forms/signals';
 import { FuiButton } from '@neko3cs/ngx-fluentui-angular/button';
 import { FuiCheckbox } from '@neko3cs/ngx-fluentui-angular/checkbox';
 import { FuiField } from '@neko3cs/ngx-fluentui-angular/field';
+import { DemoLocaleService } from '../../demo-locale.service';
 
 @Component({
   changeDetection: ChangeDetectionStrategy.OnPush,
@@ -12,11 +13,12 @@ import { FuiField } from '@neko3cs/ngx-fluentui-angular/field';
   templateUrl: './checkbox-demo.page.html',
 })
 export class CheckboxDemoPage {
+  protected readonly demoLocale = inject(DemoLocaleService);
   protected readonly demoChecked = signal(true);
   protected readonly items = signal([
-    { id: 'a', label: 'Option A', checked: true },
-    { id: 'b', label: 'Option B', checked: false },
-    { id: 'c', label: 'Option C', checked: false },
+    { id: 'a', label: 'Option A', labelJa: '項目 A', checked: true },
+    { id: 'b', label: 'Option B', labelJa: '項目 B', checked: false },
+    { id: 'c', label: 'Option C', labelJa: '項目 C', checked: false },
   ]);
   protected readonly allChecked = computed(() => this.items().every((i) => i.checked));
   protected readonly someChecked = computed(() => this.items().some((i) => i.checked));

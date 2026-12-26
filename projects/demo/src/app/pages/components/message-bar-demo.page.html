@@ -4,18 +4,24 @@
     @for (intent of visible(); track intent) {
       <fui-message-bar [intent]="intent">
         <fui-message-bar-body>
-          <fui-message-bar-title>{{ intent }}</fui-message-bar-title>Descriptive text of the
-          message.
+          <fui-message-bar-title>{{ intent }}</fui-message-bar-title>
+          {{
+            demoLocale.isJa()
+              ? 'メッセージの詳細テキストです。'
+              : 'Descriptive text of the message.'
+          }}
           <a
             fuiLink
             href="https://fluent2.microsoft.design"
             target="_blank"
             rel="noopener noreferrer"
-            >Link</a
+            >{{ demoLocale.isJa() ? '詳細' : 'Link' }}</a
           >
         </fui-message-bar-body>
         <fui-message-bar-actions>
-          <button fuiButton type="button" size="small">Action</button>
+          <button fuiButton type="button" size="small">
+            {{ demoLocale.isJa() ? 'アクション' : 'Action' }}
+          </button>
           <button
             fuiMessageBarContainerAction
             fuiButton

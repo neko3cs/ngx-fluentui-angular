@@ -8,12 +8,19 @@
           <fui-dialog-body>
             <fui-dialog-title>Dialog: {{ type }}</fui-dialog-title>
             <fui-dialog-content>
-              A modal dialog closes when the backdrop is clicked, an alert dialog does not, and a
-              non-modal dialog leaves the page usable. Escape closes all of them.
+              {{
+                demoLocale.isJa()
+                  ? 'modal は背景クリックで閉じ、alert は背景クリックで閉じません。non-modal は背景のページも操作できます。いずれも Escape キーで閉じます。'
+                  : 'A modal dialog closes when the backdrop is clicked, an alert dialog does not, and a non-modal dialog leaves the page usable. Escape closes all of them.'
+              }}
             </fui-dialog-content>
             <fui-dialog-actions>
-              <button fuiButton type="button" appearance="secondary" fuiDialogTrigger>Close</button>
-              <button fuiButton type="button" appearance="primary">Do something</button>
+              <button fuiButton type="button" appearance="secondary" fuiDialogTrigger>
+                {{ demoLocale.isJa() ? '閉じる' : 'Close' }}
+              </button>
+              <button fuiButton type="button" appearance="primary">
+                {{ demoLocale.isJa() ? '実行する' : 'Do something' }}
+              </button>
             </fui-dialog-actions>
           </fui-dialog-body>
         </ng-template>

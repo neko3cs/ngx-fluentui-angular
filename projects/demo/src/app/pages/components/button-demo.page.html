@@ -3,11 +3,21 @@
 
   <h3>Appearance</h3>
   <div class="demo-row">
-    <button fuiButton type="button" (click)="inc()">Secondary</button>
-    <button fuiButton type="button" appearance="primary" (click)="inc()">Primary</button>
-    <button fuiButton type="button" appearance="outline" (click)="inc()">Outline</button>
-    <button fuiButton type="button" appearance="subtle" (click)="inc()">Subtle</button>
-    <button fuiButton type="button" appearance="transparent" (click)="inc()">Transparent</button>
+    <button fuiButton type="button" (click)="inc()">
+      {{ demoLocale.isJa() ? 'セカンダリ' : 'Secondary' }}
+    </button>
+    <button fuiButton type="button" appearance="primary" (click)="inc()">
+      {{ demoLocale.isJa() ? 'プライマリ' : 'Primary' }}
+    </button>
+    <button fuiButton type="button" appearance="outline" (click)="inc()">
+      {{ demoLocale.isJa() ? 'アウトライン' : 'Outline' }}
+    </button>
+    <button fuiButton type="button" appearance="subtle" (click)="inc()">
+      {{ demoLocale.isJa() ? 'サブトル' : 'Subtle' }}
+    </button>
+    <button fuiButton type="button" appearance="transparent" (click)="inc()">
+      {{ demoLocale.isJa() ? '透過' : 'Transparent' }}
+    </button>
   </div>
 
   <h3>Size</h3>
@@ -68,19 +78,24 @@
 
   <h3>CompoundButton</h3>
   <div class="demo-row">
-    <button fuiCompoundButton type="button" secondaryContent="Secondary content" (click)="inc()">
-      Compound
+    <button
+      fuiCompoundButton
+      type="button"
+      [secondaryContent]="demoLocale.isJa() ? '補足テキスト' : 'Secondary content'"
+      (click)="inc()"
+    >
+      {{ demoLocale.isJa() ? '複合ボタン' : 'Compound' }}
     </button>
     <button
       fuiCompoundButton
       type="button"
       appearance="primary"
-      secondaryContent="With an icon"
+      [secondaryContent]="demoLocale.isJa() ? 'アイコン付き' : 'With an icon'"
       (click)="inc()"
     >
       <svg fuiButtonIcon viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
         <path [attr.d]="plusPath" /></svg
-      >Primary
+      >{{ demoLocale.isJa() ? 'プライマリ' : 'Primary' }}
     </button>
     <button
       fuiCompoundButton
@@ -99,7 +114,15 @@
   <h3>ToggleButton</h3>
   <div class="demo-row">
     <button fuiToggleButton type="button" [(checked)]="toggled">
-      {{ toggled() ? 'Checked' : 'Unchecked' }}
+      {{
+        toggled()
+          ? demoLocale.isJa()
+            ? 'チェック済み'
+            : 'Checked'
+          : demoLocale.isJa()
+            ? '未チェック'
+            : 'Unchecked'
+      }}
     </button>
     <button fuiToggleButton type="button" appearance="primary" [checked]="true">primary</button>
     <button fuiToggleButton type="button" appearance="outline" [checked]="true">outline</button>

@@ -2,9 +2,13 @@
   <h3>Validation state (dynamic)</h3>
   <div class="demo-field-grid">
     <fui-field
-      label="Email"
+      [label]="demoLocale.isJa() ? 'メールアドレス' : 'Email'"
       required
-      hint="Use your work email address."
+      [hint]="
+        demoLocale.isJa()
+          ? '勤務先のメールアドレスを入力してください。'
+          : 'Use your work email address.'
+      "
       [validationState]="state()"
       [validationMessage]="message()"
     >
@@ -27,20 +31,32 @@
   <h3>Static states</h3>
   <div class="demo-field-grid">
     <fui-field
-      label="Password strength"
+      [label]="demoLocale.isJa() ? 'パスワード強度' : 'Password strength'"
       validationState="warning"
-      validationMessage="Consider adding a symbol for stronger security."
+      [validationMessage]="
+        demoLocale.isJa()
+          ? '記号を含めるとより安全になります。'
+          : 'Consider adding a symbol for stronger security.'
+      "
     >
       <input fuiFieldControl class="demo-native-input" type="password" value="password123" />
     </fui-field>
     <fui-field
-      label="Display name"
+      [label]="demoLocale.isJa() ? '表示名' : 'Display name'"
       validationState="success"
-      validationMessage="This display name is available."
+      [validationMessage]="
+        demoLocale.isJa() ? 'この表示名は利用可能です。' : 'This display name is available.'
+      "
     >
       <input fuiFieldControl class="demo-native-input" type="text" value="fluent-dev" />
     </fui-field>
-    <fui-field label="Notes" validationState="none" hint="Optional additional details.">
+    <fui-field
+      [label]="demoLocale.isJa() ? 'メモ' : 'Notes'"
+      validationState="none"
+      [hint]="
+        demoLocale.isJa() ? '補足情報があれば入力してください。' : 'Optional additional details.'
+      "
+    >
       <input fuiFieldControl class="demo-native-input" type="text" />
     </fui-field>
   </div>

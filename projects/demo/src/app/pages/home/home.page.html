@@ -105,27 +105,40 @@
     <h3>Global theme: {{ demoTheme.key() }}</h3>
     <div class="demo-row">
       <button fuiButton type="button" appearance="primary" (click)="count.set(count() + 1)">
-        Clicked {{ count() }}
+        {{ demoLocale.isJa() ? 'クリック ' + count() : 'Clicked ' + count() }}
       </button>
-      <button fuiButton type="button">Secondary</button>
-      <fui-input placeholder="Type here" aria-label="Preview input" />
-      <fui-checkbox label="Check me" />
+      <button fuiButton type="button">{{ demoLocale.isJa() ? 'セカンダリ' : 'Secondary' }}</button>
+      <fui-input
+        [placeholder]="demoLocale.isJa() ? 'ここに入力...' : 'Type here'"
+        aria-label="Preview input"
+      />
+      <fui-checkbox [label]="demoLocale.isJa() ? 'チェックする' : 'Check me'" />
     </div>
   </div>
   <div class="demo-grid">
     <fui-fluent-provider class="demo-nested" [theme]="demoTheme.invertedTheme()">
       <h3>Nested FluentProvider ({{ demoTheme.invertedLabel() }})</h3>
       <div class="demo-row">
-        <button fuiButton type="button" appearance="primary">Primary</button>
-        <fui-input placeholder="Nested input" aria-label="Nested input" />
+        <button fuiButton type="button" appearance="primary">
+          {{ demoLocale.isJa() ? 'プライマリ' : 'Primary' }}
+        </button>
+        <fui-input
+          [placeholder]="demoLocale.isJa() ? 'ネストされた入力' : 'Nested input'"
+          aria-label="Nested input"
+        />
       </div>
     </fui-fluent-provider>
     <fui-fluent-provider class="demo-nested" dir="rtl">
       <h3>dir="rtl" subtree</h3>
       <div class="demo-row">
-        <button fuiButton type="button" appearance="primary">Primary</button>
-        <fui-input placeholder="Nested input" aria-label="RTL input" />
-        <fui-checkbox label="RTL checkbox" />
+        <button fuiButton type="button" appearance="primary">
+          {{ demoLocale.isJa() ? 'プライマリ' : 'Primary' }}
+        </button>
+        <fui-input
+          [placeholder]="demoLocale.isJa() ? 'RTL 入力' : 'Nested input'"
+          aria-label="RTL input"
+        />
+        <fui-checkbox [label]="demoLocale.isJa() ? 'RTL チェックボックス' : 'RTL checkbox'" />
       </div>
     </fui-fluent-provider>
   </div>

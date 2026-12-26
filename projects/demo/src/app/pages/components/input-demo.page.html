@@ -20,7 +20,11 @@
 
   <h3>contentBefore / contentAfter</h3>
   <div class="demo-field-grid">
-    <fui-input placeholder="Search" aria-label="Search" type="search">
+    <fui-input
+      [placeholder]="demoLocale.isJa() ? '検索キーワード' : 'Search'"
+      aria-label="Search"
+      type="search"
+    >
       <span fuiInputContentBefore aria-hidden="true">🔍</span>
       <span fuiInputContentAfter>.com</span>
     </fui-input>
@@ -28,8 +32,16 @@
 
   <h3>disabled / readonly</h3>
   <div class="demo-field-grid">
-    <fui-input placeholder="Disabled" aria-label="Disabled" disabled />
-    <fui-input aria-label="Readonly" readonly value="Read only" />
+    <fui-input
+      [placeholder]="demoLocale.isJa() ? '無効' : 'Disabled'"
+      aria-label="Disabled"
+      disabled
+    />
+    <fui-input
+      aria-label="Readonly"
+      readonly
+      [value]="demoLocale.isJa() ? '読み取り専用' : 'Read only'"
+    />
   </div>
 </section>
 
@@ -37,24 +49,29 @@
   <h3>Signal Forms + &lt;fui-field&gt; validation</h3>
   <form class="demo-field-grid" (submit)="$event.preventDefault(); submit()">
     <fui-field
-      label="Name"
+      [label]="demoLocale.isJa() ? '名前' : 'Name'"
       [required]="f.name().required()"
       [validationState]="showError(f.name()) ? 'error' : 'none'"
       [validationMessage]="showError(f.name()) ? f.name().errors()[0]?.message : undefined"
     >
-      <fui-input [formField]="f.name" placeholder="Your name" />
+      <fui-input
+        [formField]="f.name"
+        [placeholder]="demoLocale.isJa() ? '山田 太郎' : 'Your name'"
+      />
     </fui-field>
     <fui-field
-      label="Email"
+      [label]="demoLocale.isJa() ? 'メールアドレス' : 'Email'"
       [required]="f.email().required()"
-      hint="Used for notifications."
+      [hint]="demoLocale.isJa() ? '通知の送信に使用します。' : 'Used for notifications.'"
       [validationState]="showError(f.email()) ? 'error' : 'none'"
       [validationMessage]="showError(f.email()) ? f.email().errors()[0]?.message : undefined"
     >
       <fui-input [formField]="f.email" type="email" appearance="filled-lighter" />
     </fui-field>
     <div class="demo-row">
-      <button fuiButton type="submit" appearance="primary">Submit</button>
+      <button fuiButton type="submit" appearance="primary">
+        {{ demoLocale.isJa() ? '送信' : 'Submit' }}
+      </button>
       <span class="demo-meta">Model: {{ model() | json }} · Submitted: {{ submitted() }}</span>
     </div>
   </form>
