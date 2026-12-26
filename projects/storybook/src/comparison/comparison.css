@@ -112,3 +112,14 @@
 .sb-drawer--bottom {
   flex-direction: column;
 }
+
+.sb-card {
+  width: 300px;
+  margin: 8px 0;
+}
+
+.sb-card__preview {
+  min-width: 80px;
+  height: 80px;
+  background: #888;
+}

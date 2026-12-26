@@ -4,6 +4,7 @@
 
 export {
   FuiCard,
+  FuiCardFloatingAction,
   FuiCardFooter,
   FuiCardFooterAction,
   FuiCardHeader,
@@ -13,6 +14,7 @@ export {
   FuiCardPreview,
   FuiCardPreviewLogo,
   type FuiCardAppearance,
+  type FuiCardFocusMode,
   type FuiCardOrientation,
   type FuiCardSize,
 } from './src/card';

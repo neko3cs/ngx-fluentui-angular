@@ -31,6 +31,7 @@ import {
   FuiIdGenerator,
   FuiRestoreTargets,
   createKeptMotion,
+  getTabbableElements,
 } from '@neko3cs/ngx-fluentui-angular/core';
 import { bindFluentOverlayTheme } from '@neko3cs/ngx-fluentui-angular/theme';
 
@@ -74,10 +75,6 @@ export class FuiDialogOpenChange {
 
 /** Keeps the empty overlay until the exit animation has finished. */
 const DETACH_DELAY_MS = 600;
-
-const TABBABLE_CANDIDATES =
-  'a[href], area[href], button, input, select, textarea, summary, iframe, audio[controls], ' +
-  'video[controls], [contenteditable], [tabindex]';
 
 @Injectable({ providedIn: 'root' })
 class ModalScrollLock {
@@ -193,7 +190,9 @@ export abstract class FuiModalBase {
       }
       const active = this.document.activeElement as HTMLElement | null;
       this.restoreTarget = active && active !== this.document.body ? active : this.triggerElement;
-      (this.firstTabbable(surface) ?? surface).focus({ preventScroll: true });
+      (getTabbableElements(surface, this.interactivity)[0] ?? surface).focus({
+        preventScroll: true,
+      });
     });
 
     inject(DestroyRef).onDestroy(() => {
@@ -315,13 +314,6 @@ export abstract class FuiModalBase {
       this.keyboard.remove(this.overlayRef);
       this.detachTimer = setTimeout(() => this.overlayRef?.detach(), DETACH_DELAY_MS);
     }
-  }
-
-  private firstTabbable(surface: HTMLElement): HTMLElement | undefined {
-    return Array.from(surface.querySelectorAll<HTMLElement>(TABBABLE_CANDIDATES)).find(
-      (element) =>
-        this.interactivity.isFocusable(element) && this.interactivity.isTabbable(element),
-    );
   }
 }
 

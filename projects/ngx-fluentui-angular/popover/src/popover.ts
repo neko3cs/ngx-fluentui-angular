@@ -33,6 +33,7 @@ import {
   type FuiPositioning,
   FuiRestoreTargets,
   getConnectedPositions,
+  getTabbableElements,
   injectPopupLocation,
   placeArrow,
 } from '@neko3cs/ngx-fluentui-angular/core';
@@ -47,10 +48,6 @@ export type FuiPopoverAppearance = 'normal' | 'inverted' | 'brand';
 
 /** Size variant (padding and arrow size) for {@link FuiPopover}. */
 export type FuiPopoverSize = 'small' | 'medium' | 'large';
-
-const TABBABLE_CANDIDATES =
-  'a[href], area[href], button, input, select, textarea, summary, iframe, audio[controls], ' +
-  'video[controls], [contenteditable], [tabindex]';
 
 /**
  * Content of {@link FuiPopover}, rendered while it is open:
@@ -346,12 +343,8 @@ export class FuiPopover implements FluentOverlayParent {
   }
 
   private tabbableElements(): HTMLElement[] {
-    const candidates =
-      this.surface()?.nativeElement.querySelectorAll<HTMLElement>(TABBABLE_CANDIDATES) ?? [];
-    return Array.from(candidates).filter(
-      (element) =>
-        this.interactivity.isFocusable(element) && this.interactivity.isTabbable(element),
-    );
+    const surface = this.surface()?.nativeElement;
+    return surface ? getTabbableElements(surface, this.interactivity) : [];
   }
 }
 

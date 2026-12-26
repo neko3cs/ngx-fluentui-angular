@@ -106,4 +106,29 @@
       ></fui-card
     >
   </div>
+  <h3>floatingAction</h3>
+  <div class="demo-grid">
+    <fui-card selectable [(selected)]="floatingSelected">
+      <fui-checkbox
+        fuiCardFloatingAction
+        aria-label="Select the card"
+        [(checked)]="floatingSelected"
+      />
+      <fui-card-header>Selectable</fui-card-header>
+      Selected: {{ floatingSelected() }}
+    </fui-card>
+  </div>
+  <h3>focusMode</h3>
+  <p>Press Tab to reach a card, Enter to move into it and Escape to return to it.</p>
+  <div class="demo-grid">
+    @for (mode of focusModes; track mode) {
+      <fui-card [attr.aria-label]="mode" [focusMode]="mode">
+        <fui-card-header>{{ mode }}</fui-card-header>
+        <fui-card-footer>
+          <button fuiButton type="button">Open</button>
+          <button fuiButton type="button">Share</button>
+        </fui-card-footer>
+      </fui-card>
+    }
+  </div>
 </section>
