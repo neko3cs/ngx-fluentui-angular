@@ -111,6 +111,8 @@ export class FuiMenu {
   protected hadFocus = false;
   private ignoreContextRelease = false;
   private openedByHover = false;
+  /** Whether the pointer has moved inside this menu since it opened. @internal */
+  pointerMoved = false;
   private timer: ReturnType<typeof setTimeout> | undefined;
   private openSubmenu: FuiMenu | null = null;
 
@@ -190,7 +192,7 @@ export class FuiMenu {
   );
 
   constructor() {
-    inject(DestroyRef).onDestroy(() => clearTimeout(this.timer));
+    inject(DestroyRef).onDestroy(() => this.clearTimer());
     this.restoreTargets.track(
       this.surface,
       () => this.trigger(),
@@ -241,13 +243,18 @@ export class FuiMenu {
         return;
       }
       this.hadFocus = false;
+      this.pointerMoved = false;
+      const onPointerMove = () => (this.pointerMoved = true);
+      surface.addEventListener('mousemove', onPointerMove, { once: true });
       this.parent?.setOpenSubmenu(this);
       if (!this.openedByHover) {
         this.focusFirstItem();
       }
       onCleanup(() => {
-        clearTimeout(this.timer);
+        surface.removeEventListener('mousemove', onPointerMove);
+        this.clearTimer();
         this.openedByHover = false;
+        this.pointerMoved = false;
         this.contextPoint.set(null);
         this.ignoreContextRelease = false;
         this.parent?.unsetOpenSubmenu(this);
@@ -307,14 +314,26 @@ export class FuiMenu {
   /** @internal */
   onTriggerMouseEnter(): void {
     if ((this.openOnHover() || this.isSubmenu) && !this.isTriggerDisabled()) {
-      clearTimeout(this.timer);
-      if (!this.open()) {
-        this.timer = setTimeout(() => {
-          this.openedByHover = true;
-          this.setOpen(true);
-        }, this.hoverDelay());
+      this.clearTimer();
+      if (!this.open() && (!this.parent || this.parent.pointerMoved)) {
+        this.scheduleOpenOnHover();
       }
     }
+  }
+
+  /** @internal */
+  onTriggerMouseMove(): void {
+    if (this.isSubmenu && !this.open() && !this.timer && !this.isTriggerDisabled()) {
+      this.scheduleOpenOnHover();
+    }
+  }
+
+  private scheduleOpenOnHover(): void {
+    this.timer = setTimeout(() => {
+      this.timer = undefined;
+      this.openedByHover = true;
+      this.setOpen(true);
+    }, this.hoverDelay());
   }
 
   /** @internal */
@@ -365,7 +384,7 @@ export class FuiMenu {
 
   /** Cancels closing while the pointer is in this menu or one of its submenus. */
   protected keepOpen(): void {
-    clearTimeout(this.timer);
+    this.clearTimer();
     this.parent?.keepOpen();
   }
 
@@ -412,13 +431,18 @@ export class FuiMenu {
     }
   }
 
-  private setOpen(open: boolean): void {
+  private clearTimer(): void {
     clearTimeout(this.timer);
+    this.timer = undefined;
+  }
+
+  private setOpen(open: boolean): void {
+    this.clearTimer();
     this.open.set(open);
   }
 
   private scheduleClose(): void {
-    clearTimeout(this.timer);
+    this.clearTimer();
     this.timer = setTimeout(() => this.setOpen(false), this.hoverDelay());
   }
 
@@ -483,6 +507,12 @@ export class FuiMenuTrigger {
   readonly menu = inject(FuiMenu);
 
   constructor() {
-    this.menu.registerTrigger(inject<ElementRef<HTMLElement>>(ElementRef).nativeElement);
+    const element = inject<ElementRef<HTMLElement>>(ElementRef).nativeElement;
+    this.menu.registerTrigger(element);
+    if (isPlatformBrowser(inject(PLATFORM_ID)) && this.menu.isSubmenu) {
+      const onMouseMove = () => this.menu.onTriggerMouseMove();
+      element.addEventListener('mousemove', onMouseMove);
+      inject(DestroyRef).onDestroy(() => element.removeEventListener('mousemove', onMouseMove));
+    }
   }
 }

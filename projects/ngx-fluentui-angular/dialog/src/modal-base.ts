@@ -16,6 +16,7 @@ import {
   Directive,
   ElementRef,
   Injector,
+  type StaticProvider,
   type TemplateRef,
   ViewContainerRef,
   afterRenderEffect,
@@ -77,8 +78,10 @@ export class FuiDialogOpenChange {
 /** `moveBefore()` keeps the state of the moved element, e.g. its scroll position. */
 type ContainerElement = HTMLElement & { moveBefore?(node: Node, child: Node | null): void };
 
-/** Identifies the modal whose surface an injected trigger is rendered inside. */
-const FUI_MODAL_SURFACE_OWNER = new InjectionToken<FuiModalBase>('FuiModalBase surface owner');
+/** Identifies the modal whose surface an injected trigger is rendered inside. @internal */
+export const FUI_MODAL_SURFACE_OWNER = new InjectionToken<FuiModalBase | null>(
+  'FuiModalBase surface owner',
+);
 
 /** Keeps the empty overlay until the exit animation has finished. */
 const DETACH_DELAY_MS = 600;
@@ -106,11 +109,11 @@ class ModalScrollLock {
 export abstract class FuiModalBase {
   private readonly document = inject(DOCUMENT);
   private readonly injector = inject(Injector);
-  /** Provides {@link FUI_MODAL_SURFACE_OWNER} to content rendered inside the surface. */
-  protected readonly surfaceInjector = Injector.create({
-    parent: this.injector,
-    providers: [{ provide: FUI_MODAL_SURFACE_OWNER, useValue: this }],
-  });
+  /** Provides {@link FUI_MODAL_SURFACE_OWNER} for overlays that forward their own injector. */
+  protected readonly surfaceOwnerProvider: StaticProvider = {
+    provide: FUI_MODAL_SURFACE_OWNER,
+    useValue: this,
+  };
   private readonly viewContainer = inject(ViewContainerRef);
   private readonly interactivity = inject(InteractivityChecker);
   private readonly modalTemplate = viewChild.required<TemplateRef<unknown>>('modal');

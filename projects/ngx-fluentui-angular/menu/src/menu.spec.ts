@@ -555,6 +555,22 @@ describe('FuiMenu', () => {
     expect(fixture.componentInstance.checked()).toEqual({ style: ['b'] });
   });
 
+  it('does not open a submenu under a stationary pointer until the pointer moves', async () => {
+    const { fixture, click } = await setup();
+    await click('trigger');
+    vi.useFakeTimers({ toFake: ['setTimeout', 'clearTimeout'] });
+    byId('more').dispatchEvent(new MouseEvent('mouseenter'));
+    vi.advanceTimersByTime(600);
+    TestBed.tick();
+    expect(surfaces().length).toBe(1);
+
+    byId('more').dispatchEvent(new MouseEvent('mousemove', { bubbles: true }));
+    vi.advanceTimersByTime(500);
+    TestBed.tick();
+    expect(surfaces().length).toBe(2);
+    fixture.destroy();
+  });
+
   it('moves focus to a menu item on mousemove, not on stationary mouseenter', async () => {
     const { fixture, click } = await setup();
     await click('trigger');

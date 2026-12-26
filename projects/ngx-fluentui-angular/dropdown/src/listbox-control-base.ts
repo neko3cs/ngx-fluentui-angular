@@ -1,3 +1,4 @@
+import { InputModalityDetector } from '@angular/cdk/a11y';
 import type { ConnectedPosition } from '@angular/cdk/overlay';
 import {
   Directive,
@@ -11,6 +12,7 @@ import {
   signal,
   untracked,
 } from '@angular/core';
+import { toSignal } from '@angular/core/rxjs-interop';
 import { injectPopupLocation } from '@neko3cs/ngx-fluentui-angular/core';
 import { FuiListboxBase, type FuiListboxValue } from './listbox-base';
 import type { FuiOption } from './option';
@@ -45,6 +47,11 @@ const PAGE_SIZE = 10;
 @Directive()
 export abstract class FuiListboxControlBase<T extends FuiListboxValue> extends FuiListboxBase<T> {
   private readonly hostElement = inject<ElementRef<HTMLElement>>(ElementRef).nativeElement;
+  private readonly modalityDetector = inject(InputModalityDetector);
+  private readonly modality = toSignal(this.modalityDetector.modalityChanged, {
+    initialValue: this.modalityDetector.mostRecentModality,
+  });
+  protected readonly showActiveRing = computed(() => this.modality() === 'keyboard');
 
   /** Visual appearance. Defaults to `'outline'`. */
   readonly appearance = input<FuiDropdownAppearance>('outline');

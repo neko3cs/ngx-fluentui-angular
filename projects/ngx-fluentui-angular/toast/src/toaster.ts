@@ -172,6 +172,7 @@ export class FuiToaster {
       effect(() => {
         this.inline();
         untracked(() => {
+          this.hasFocus.set(false);
           if (this.visible().length > 0) {
             this.updateOverlay(false);
           }

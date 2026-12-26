@@ -440,6 +440,24 @@ describe('FuiToaster', () => {
       }
     });
 
+    it('resumes auto-dismiss when inline toggles while a toast has focus', async () => {
+      vi.useFakeTimers({ toFake: ['setTimeout', 'clearTimeout', 'Date'] });
+      try {
+        const { fixture, host, dispatch } = await setupInline();
+        dispatch('Auto', { timeout: 500 });
+        toasts()[0].dispatchEvent(new FocusEvent('focusin', { bubbles: true }));
+        fixture.detectChanges();
+
+        host.inline.set(false);
+        fixture.detectChanges();
+        vi.advanceTimersByTime(600);
+        fixture.detectChanges();
+        expect(titles()).toEqual([]);
+      } finally {
+        vi.useRealTimers();
+      }
+    });
+
     it('renders on the server', async () => {
       expect(await renderOnServer(InlineHost)).toContain('fui-toaster--inline');
     });

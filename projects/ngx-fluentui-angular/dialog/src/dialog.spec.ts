@@ -11,9 +11,11 @@ import {
   FuiPopoverSurface,
 } from '@neko3cs/ngx-fluentui-angular/popover';
 import { InteractivityChecker } from '@angular/cdk/a11y';
+import { Directionality } from '@angular/cdk/bidi';
 import { NgTemplateOutlet } from '@angular/common';
-import { Component, signal } from '@angular/core';
+import { Component, inject, signal } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
+import { FormsModule } from '@angular/forms';
 import { FluentProvider, webDarkTheme } from '@neko3cs/ngx-fluentui-angular/theme';
 import { press, renderOnServer } from '../../testing/test-utils';
 import {
@@ -779,6 +781,52 @@ describe('FuiDialog', () => {
       expect(html).toContain('id="trigger"');
       expect(html).not.toContain('role="dialog"');
     });
+  });
+
+  it('does not leak parent form or skip nested FluentProvider dir into dialog content', async () => {
+    vi.spyOn(TestBed.inject(InteractivityChecker), 'isVisible').mockReturnValue(true);
+    @Component({
+      selector: 'fui-dir-probe',
+      template: `<span id="dir-value">{{ dir.value }}</span>`,
+    })
+    class DirProbe {
+      readonly dir = inject(Directionality);
+    }
+
+    @Component({
+      selector: 'fui-inner-dialog',
+      imports: [DirProbe, FormsModule, FluentProvider, FuiDialog, FuiDialogSurface],
+      template: `
+        <fui-dialog [open]="true">
+          <fui-fluent-provider dir="rtl">
+            <ng-template fuiDialogSurface aria-label="Form">
+              <input id="dialog-input" [(ngModel)]="query" />
+              <fui-dir-probe />
+            </ng-template>
+          </fui-fluent-provider>
+        </fui-dialog>
+      `,
+    })
+    class InnerDialog {
+      query = 'hello';
+    }
+
+    @Component({
+      imports: [FormsModule, InnerDialog],
+      template: `<form><fui-inner-dialog /></form>`,
+    })
+    class OuterFormHost {}
+
+    const fixture = TestBed.createComponent(OuterFormHost);
+    document.body.appendChild(fixture.nativeElement);
+    await fixture.whenStable();
+    try {
+      const input = document.getElementById('dialog-input') as HTMLInputElement;
+      expect(input.value).toBe('hello');
+      expect(document.getElementById('dir-value')!.textContent).toBe('rtl');
+    } finally {
+      fixture.nativeElement.remove();
+    }
   });
 
   it('closes when a fuiDialogTrigger from an external ng-template is rendered inside the surface', async () => {

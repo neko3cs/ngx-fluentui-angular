@@ -71,6 +71,7 @@
 >
   <div
     class="fui-listbox"
+    [class.fui-listbox--keyboard]="showActiveRing()"
     [attr.role]="multiselect() ? 'menu' : 'listbox'"
     tabindex="-1"
     [attr.id]="listboxId"

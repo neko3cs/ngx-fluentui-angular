@@ -36,8 +36,7 @@
   user-select: none;
 }
 
-:where(.fui-option:not(.fui-option--disabled)):hover,
-:where(.fui-option--active:not(.fui-option--disabled)) {
+:where(.fui-option:not(.fui-option--disabled)):hover {
   background-color: var(--colorNeutralBackground1Hover);
   color: var(--colorNeutralForeground1Hover);
 }
@@ -147,13 +146,10 @@
   box-shadow: none;
 }
 
-/* Unlike in a popup, the active option is only indicated during keyboard navigation. */
+/* The active option ring is only indicated during keyboard navigation. */
 
-:where(.fui-listbox--standalone) :where(.fui-option--active:not(:hover, .fui-option--disabled)) {
-  background-color: transparent;
-  color: var(--colorNeutralForeground1);
-}
-
+:where(.fui-listbox:not(.fui-listbox--standalone):not(.fui-listbox--keyboard))
+  :where(.fui-option--active)::after,
 :where(.fui-listbox--standalone:not(:focus-visible)) :where(.fui-option--active)::after {
   content: none;
 }

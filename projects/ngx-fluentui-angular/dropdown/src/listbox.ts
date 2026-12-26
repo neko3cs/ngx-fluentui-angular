@@ -62,9 +62,6 @@ export class FuiListbox<T extends FuiListboxValue = string>
     this.root().nativeElement.focus(options);
   }
 
-  /** Hovering does not change the active option. */
-  override activateOption(): void {}
-
   protected override navigableOptions(): readonly FuiOption[] {
     return this.optionList();
   }

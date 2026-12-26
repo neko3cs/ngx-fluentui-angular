@@ -814,6 +814,36 @@ describe('FuiDropdown', () => {
     expect(btn.hasAttribute('aria-invalid')).toBe(false);
   });
 
+  it('adds fui-listbox--keyboard only during keyboard modality', async () => {
+    @Component({
+      imports: [FuiDropdown, FuiOption],
+      template: `
+        <fui-dropdown>
+          <fui-option value="a">Alpha</fui-option>
+          <fui-option value="b">Beta</fui-option>
+        </fui-dropdown>
+      `,
+    })
+    class ModalityHost {}
+    const fixture = TestBed.createComponent(ModalityHost);
+    document.body.appendChild(fixture.nativeElement);
+    await fixture.whenStable();
+    try {
+      const btn = trigger(fixture.nativeElement);
+      btn.dispatchEvent(new MouseEvent('mousedown', { bubbles: true, buttons: 1, detail: 1 }));
+      btn.click();
+      await fixture.whenStable();
+      const list = document.querySelector<HTMLElement>('.fui-listbox')!;
+      expect(list.classList.contains('fui-listbox--keyboard')).toBe(false);
+
+      press(btn, 'ArrowDown');
+      await fixture.whenStable();
+      expect(list.classList.contains('fui-listbox--keyboard')).toBe(true);
+    } finally {
+      fixture.nativeElement.remove();
+    }
+  });
+
   it('does not overwrite the active option on mouseenter', async () => {
     @Component({
       imports: [FuiDropdown, FuiOption],

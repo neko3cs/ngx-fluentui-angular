@@ -20,7 +20,7 @@ import {
 export interface FuiDropdownHost {
   /** Whether several options can be selected. */
   readonly multiselect: Signal<boolean>;
-  /** `id` of the option currently highlighted via the keyboard / pointer. */
+  /** `id` of the option currently highlighted via the keyboard. */
   readonly activeOptionId: Signal<string | null>;
   /** Generates a unique option `id`. */
   nextOptionId(): string;
@@ -30,7 +30,7 @@ export interface FuiDropdownHost {
   isVisible(option: FuiOption): boolean;
   /** Selects `option` and closes the popup, or toggles it with `multiselect`. */
   selectOption(option: FuiOption): void;
-  /** Highlights `option` (pointer hover). */
+  /** Highlights `option`. */
   activateOption(option: FuiOption): void;
 }
 

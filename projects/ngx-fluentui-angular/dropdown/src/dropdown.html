@@ -88,6 +88,7 @@
   <div
     [attr.role]="multiselect() ? 'menu' : 'listbox'"
     class="fui-listbox"
+    [class.fui-listbox--keyboard]="showActiveRing()"
     tabindex="-1"
     [attr.id]="listboxId"
     [attr.aria-label]="ariaLabel()"
