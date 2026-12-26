@@ -1,4 +1,4 @@
-@if (selectable()) {
+@if (selectable() && !floatingAction()) {
   <input
     class="fui-card__checkbox"
     type="checkbox"
@@ -10,5 +10,8 @@
     (keydown.enter)="$event.preventDefault(); selection.click()"
     (change)="onCheckboxChange($event)"
   />
+}
+@if (floatingAction()) {
+  <div class="fui-card__floating-action"><ng-content select="[fuiCardFloatingAction]" /></div>
 }
 <ng-content />

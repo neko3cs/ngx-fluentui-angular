@@ -12,3 +12,7 @@ export {
   type FuiAvatarSize,
 } from './src/avatar';
 export { FuiAvatarGroup, FuiAvatarGroupItem, type FuiAvatarGroupLayout } from './src/avatar-group';
+export {
+  FuiAvatarGroupPopover,
+  type FuiAvatarGroupPopoverIndicator,
+} from './src/avatar-group-popover';

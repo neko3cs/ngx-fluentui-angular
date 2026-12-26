@@ -53,10 +53,10 @@
 | `react-text` | `Text`, `Caption1`, `Body1`, `Title1` 等 | `/text` | `FuiText` `[fuiText]` | Implemented | 派生コンポーネントは `preset` 入力で指定 |
 | `react-divider` | `Divider` | `/divider` | `FuiDivider` `fui-divider` | Implemented | |
 | `react-badge` | `Badge`, `CounterBadge`, `PresenceBadge` | `/badge` | `FuiBadge` `fui-badge`<br>`FuiCounterBadge` `fui-counter-badge`<br>`FuiPresenceBadge` `fui-presence-badge` | Implemented | |
-| `react-avatar` | `Avatar`, `AvatarGroup`, `AvatarGroupItem`, `AvatarGroupPopover` | `/avatar` | `FuiAvatar` `fui-avatar`<br>`FuiAvatarGroup` `fui-avatar-group`<br>`FuiAvatarGroupItem` `fui-avatar-group-item` | Partial | `AvatarGroupPopover` は未対応 |
+| `react-avatar` | `Avatar`, `AvatarGroup`, `AvatarGroupItem`, `AvatarGroupPopover` | `/avatar` | `FuiAvatar` `fui-avatar`<br>`FuiAvatarGroup` `fui-avatar-group`<br>`FuiAvatarGroupItem` `fui-avatar-group-item`<br>`FuiAvatarGroupPopover` `fui-avatar-group-popover` | Implemented | — |
 | `react-persona` | `Persona` | `/persona` | `FuiPersona` `fui-persona` | Implemented | |
 | `react-image` | `Image` | `/image` | `FuiImage` `img[fuiImage]` | Implemented | |
-| `react-card` | `Card`, `CardHeader`, `CardPreview`, `CardFooter` | `/card` | `FuiCard` `fui-card`<br>`FuiCardHeader` `fui-card-header`<br>`FuiCardPreview` `fui-card-preview`<br>`FuiCardFooter` `fui-card-footer` | Partial | `focusMode`、`floatingAction` は未対応 |
+| `react-card` | `Card`, `CardHeader`, `CardPreview`, `CardFooter` | `/card` | `FuiCard` `fui-card`<br>`FuiCardHeader` `fui-card-header`<br>`FuiCardPreview` `fui-card-preview`<br>`FuiCardFooter` `fui-card-footer` | Implemented | `floatingAction` は `[fuiCardFloatingAction]`。`interactive` のカードでも `focusMode` の既定は `no-tab` ではなく、Enter でカードをクリックする |
 | `react-spinner` | `Spinner` | `/spinner` | `FuiSpinner` `fui-spinner` | Implemented | |
 | `react-progress` | `ProgressBar` | `/progress` | `FuiProgressBar` `fui-progress-bar` | Implemented | |
 | `react-skeleton` | `Skeleton`, `SkeletonItem` | `/skeleton` | `FuiSkeleton` `fui-skeleton`<br>`FuiSkeletonItem` `fui-skeleton-item` | Implemented | |

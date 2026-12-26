@@ -1,0 +1,89 @@
+/* Fluent 2 AvatarGroupPopover styles based on @fluentui/react-components v9 & @fluentui/tokens */
+
+.fui-avatar-group-popover {
+  position: relative;
+  display: inline-flex;
+  flex-shrink: 0;
+  width: var(--fui-avatar-group-size);
+  height: var(--fui-avatar-group-size);
+}
+
+.fui-avatar-group-popover__trigger {
+  box-sizing: border-box;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 100%;
+  padding: 0;
+  border: var(--fui-avatar-group-popover-border-width) solid var(--colorNeutralStroke1);
+  border-radius: var(--borderRadiusCircular);
+  background-color: var(--colorNeutralBackground1);
+  color: var(--colorNeutralForeground1);
+  font-family: var(--fontFamilyBase);
+  font-size: var(--fui-avatar-group-popover-font-size);
+  font-weight: var(--fontWeightSemibold);
+  line-height: var(--fui-avatar-group-popover-line-height);
+}
+
+.fui-avatar-group-popover__trigger > svg {
+  width: var(--fui-avatar-group-popover-icon-size);
+  height: var(--fui-avatar-group-popover-icon-size);
+}
+
+.fui-avatar-group-popover__trigger--open {
+  border-color: var(--colorNeutralStroke1Selected);
+  background-color: var(--colorNeutralBackground1Selected);
+  color: var(--colorNeutralForeground1Selected);
+}
+
+.fui-avatar-group-popover__trigger:hover {
+  border-color: var(--colorNeutralStroke1Hover);
+  background-color: var(--colorNeutralBackground1Hover);
+  color: var(--colorNeutralForeground1Hover);
+}
+
+.fui-avatar-group-popover__trigger:active {
+  border-color: var(--colorNeutralStroke1Pressed);
+  background-color: var(--colorNeutralBackground1Pressed);
+  color: var(--colorNeutralForeground1Pressed);
+}
+
+/* Covers the slices of a pie. */
+.fui-avatar-group--pie .fui-avatar-group-popover__trigger {
+  border-color: var(--colorTransparentStroke);
+  background-color: var(--colorTransparentBackground);
+  color: transparent;
+}
+
+.fui-avatar-group .fui-avatar-group-popover__trigger:focus-visible {
+  border: var(--strokeWidthThick) solid var(--colorStrokeFocus2);
+  outline: none;
+}
+
+/* The list scrolls instead of the surface. */
+.fui-popover-surface:has(> .fui-avatar-group-popover__list) {
+  padding: 0;
+}
+
+.fui-avatar-group-popover__list {
+  box-sizing: content-box;
+  display: flex;
+  flex-direction: column;
+  width: 220px;
+  min-height: 80px;
+  max-height: 220px;
+  padding: var(--spacingVerticalS) var(--spacingHorizontalS);
+  border-radius: inherit;
+  overflow: hidden scroll;
+}
+
+.fui-avatar-group-popover__list:focus-visible {
+  outline: var(--strokeWidthThick) solid var(--colorStrokeFocus2);
+}
+
+@media (forced-colors: active) {
+  .fui-avatar-group-popover__trigger {
+    border-color: CanvasText;
+  }
+}

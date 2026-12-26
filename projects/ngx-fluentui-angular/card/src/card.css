@@ -49,6 +49,13 @@
   clip-path: inset(50%);
 }
 
+.fui-card__floating-action {
+  position: absolute;
+  inset-inline-end: 4px;
+  top: 4px;
+  z-index: 1;
+}
+
 /* Sizes */
 
 .fui-card--small {
@@ -67,7 +74,8 @@
   margin-inline: calc(var(--fui-card-size) * -1);
 }
 
-.fui-card--vertical > .fui-card-preview:is(:first-child, .fui-card__checkbox + *) {
+.fui-card--vertical
+  > .fui-card-preview:is(:first-child, .fui-card__checkbox + *, .fui-card__floating-action + *) {
   margin-top: calc(var(--fui-card-size) * -1);
 }
 

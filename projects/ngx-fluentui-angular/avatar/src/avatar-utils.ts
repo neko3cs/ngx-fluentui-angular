@@ -69,3 +69,30 @@ export function getInitials(name: string, isRtl: boolean, firstOnly: boolean): s
   const last = Array.from(words.at(-1)!)[0].toUpperCase();
   return isRtl ? last + first : first + last;
 }
+
+/** Returns the entry of the first `[limit, value]` whose limit is at least `size`. */
+export const step = <V>(size: number, steps: readonly (readonly [number, V])[]): V =>
+  steps.find(([limit]) => size <= limit)![1];
+
+/** Step of `fontSizeBase*` and `lineHeightBase*` for the text in an avatar of `size` pixels. */
+export const getFontStep = (size: number): number =>
+  step(size, [
+    [24, 100],
+    [28, 200],
+    [40, 300],
+    [56, 400],
+    [96, 500],
+    [128, 600],
+  ]);
+
+/** Size in pixels of the icon in an avatar of `size` pixels. */
+export const getIconSize = (size: number): number =>
+  step(size, [
+    [16, 12],
+    [24, 16],
+    [40, 20],
+    [48, 24],
+    [56, 28],
+    [72, 32],
+    [128, 48],
+  ]);

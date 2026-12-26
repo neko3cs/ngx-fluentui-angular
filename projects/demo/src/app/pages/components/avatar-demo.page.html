@@ -61,4 +61,30 @@
         name="Cecil Folk" /><fui-avatar-group-item name="Allan Munger"
     /></fui-avatar-group>
   </div>
+  <h3>AvatarGroupPopover</h3>
+  <div class="demo-row">
+    <fui-avatar-group aria-label="Overflow count" [size]="32"
+      ><fui-avatar-group-item name="Mona Kane" /><fui-avatar-group-item
+        name="Cecil Folk" /><fui-avatar-group-popover>
+        @for (name of overflow; track name) {
+          <fui-avatar-group-item [name]="name" />
+        }</fui-avatar-group-popover
+    ></fui-avatar-group>
+    <fui-avatar-group layout="stack" aria-label="Overflow icon" [size]="20"
+      ><fui-avatar-group-item name="Mona Kane" /><fui-avatar-group-item
+        name="Cecil Folk" /><fui-avatar-group-popover>
+        @for (name of overflow; track name) {
+          <fui-avatar-group-item [name]="name" />
+        }</fui-avatar-group-popover
+    ></fui-avatar-group>
+    <fui-avatar-group layout="pie" aria-label="Overflow pie" [size]="48">
+      @for (name of overflow.slice(0, 3); track name) {
+        <fui-avatar-group-item [name]="name" />
+      }
+      <fui-avatar-group-popover>
+        @for (name of overflow; track name) {
+          <fui-avatar-group-item [name]="name" />
+        }</fui-avatar-group-popover
+    ></fui-avatar-group>
+  </div>
 </section>

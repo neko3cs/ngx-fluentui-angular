@@ -1,8 +1,11 @@
+import { InteractivityChecker } from '@angular/cdk/a11y';
 import { Component, signal } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
 import { press, renderOnServer } from '../../testing/test-utils';
 import {
   FuiCard,
+  FuiCardFloatingAction,
+  type FuiCardFocusMode,
   FuiCardFooter,
   FuiCardFooterAction,
   FuiCardHeader,
@@ -120,6 +123,208 @@ describe('FuiCard', () => {
     expect([host.clicks(), host.selected()]).toEqual([0, false]);
     expect(card.getAttribute('aria-disabled')).toBe('true');
     expect(card.querySelector('input')!.disabled).toBe(true);
+  });
+
+  describe('focusMode', () => {
+    @Component({
+      selector: 'fui-ssr-root',
+      imports: [FuiCard],
+      template: `
+        <button id="before" type="button">Before</button>
+        <fui-card
+          id="card"
+          [focusMode]="mode()"
+          [interactive]="interactive()"
+          [selectable]="selectable()"
+          [disabled]="disabled()"
+          (click)="clicks.set(clicks() + 1)"
+        >
+          @if (hasButtons()) {
+            <button id="first" type="button">First</button>
+            <button id="last" type="button">Last</button>
+          } @else {
+            Text
+          }
+        </fui-card>
+        <button id="after" type="button">After</button>
+      `,
+    })
+    class FocusHost {
+      readonly mode = signal<FuiCardFocusMode | undefined>(undefined);
+      readonly interactive = signal(false);
+      readonly selectable = signal(false);
+      readonly disabled = signal(false);
+      readonly hasButtons = signal(true);
+      readonly clicks = signal(0);
+    }
+
+    async function setupFocus(
+      mode: FuiCardFocusMode | undefined,
+      state: Partial<
+        Record<'interactive' | 'selectable' | 'disabled' | 'hasButtons', boolean>
+      > = {},
+    ) {
+      vi.spyOn(TestBed.inject(InteractivityChecker), 'isVisible').mockReturnValue(true);
+      const fixture = TestBed.createComponent(FocusHost);
+      const host = fixture.componentInstance;
+      host.mode.set(mode);
+      for (const [key, value] of Object.entries(state)) {
+        host[key as keyof typeof state].set(value);
+      }
+      document.body.appendChild(fixture.nativeElement);
+      await fixture.whenStable();
+      const get = (id: string) => document.getElementById(id)!;
+      const pressOn = (id: string, key: string, init?: KeyboardEventInit) => {
+        get(id).focus();
+        const event = press(get(id), key, init);
+        return [document.activeElement!.id, event.defaultPrevented];
+      };
+      return { fixture, host, get, pressOn };
+    }
+
+    afterEach(() => {
+      vi.useRealTimers();
+      TestBed.resetTestingModule();
+    });
+
+    it.each([
+      [undefined, {}, null],
+      [undefined, { interactive: true }, '0'],
+      ['off', { interactive: true }, null],
+      ['no-tab', {}, '0'],
+      ['tab-exit', {}, '0'],
+      ['tab-only', {}, '0'],
+      ['tab-only', { selectable: true }, null],
+      ['tab-only', { disabled: true }, null],
+    ] as const)('%s with %o has tabindex %s', async (mode, state, expected) => {
+      const { get } = await setupFocus(mode, state);
+      expect(get('card').getAttribute('tabindex')).toBe(expected);
+    });
+
+    it.each(['no-tab', 'tab-exit', 'tab-only'] as const)(
+      '%s: Enter moves into the card and Escape back',
+      async (mode) => {
+        const { host, pressOn } = await setupFocus(mode, { interactive: true });
+        const keydown = vi.fn();
+        document.body.addEventListener('keydown', keydown);
+        expect(pressOn('card', 'Enter')).toEqual(['first', true]);
+        expect(host.clicks()).toBe(0);
+        keydown.mockClear();
+        expect(pressOn('last', 'Escape')).toEqual(['card', true]);
+        expect(keydown).not.toHaveBeenCalled();
+        // Escape on the card belongs to e.g. an enclosing dialog.
+        expect(pressOn('card', 'Escape')).toEqual(['card', false]);
+        document.body.removeEventListener('keydown', keydown);
+      },
+    );
+
+    it('Enter clicks an interactive card without elements to move to', async () => {
+      const { host, pressOn } = await setupFocus('no-tab', {
+        interactive: true,
+        hasButtons: false,
+      });
+      expect(pressOn('card', 'Enter')).toEqual(['card', false]);
+      expect(host.clicks()).toBe(1);
+    });
+
+    it('no-tab keeps Tab in the card, tab-exit does not', async () => {
+      const { fixture, host, pressOn } = await setupFocus('no-tab');
+      expect(pressOn('last', 'Tab')).toEqual(['first', true]);
+      expect(pressOn('first', 'Tab', { shiftKey: true })).toEqual(['last', true]);
+      expect(pressOn('first', 'Tab')).toEqual(['first', false]);
+      host.mode.set('tab-exit');
+      await fixture.whenStable();
+      expect(pressOn('last', 'Tab')).toEqual(['last', false]);
+    });
+
+    it.each(['tab-exit', 'tab-only'] as const)(
+      '%s: Shift+Tab from the first element skips the card',
+      async (mode) => {
+        const { get, pressOn } = await setupFocus(mode);
+        vi.useFakeTimers({ toFake: ['setTimeout', 'clearTimeout'] });
+        expect(pressOn('first', 'Tab', { shiftKey: true })).toEqual(['first', false]);
+        expect(get('card').tabIndex).toBe(-1);
+        vi.runAllTimers();
+        expect(get('card').tabIndex).toBe(0);
+        pressOn('last', 'Tab', { shiftKey: true });
+        expect(get('card').tabIndex).toBe(0);
+        vi.runAllTimers();
+      },
+    );
+
+    it.each([
+      ['no-tab', true, 'card'],
+      ['tab-exit', true, 'card'],
+      ['tab-only', false, 'card'],
+      [undefined, false, 'last'],
+    ] as const)('%s: Tab skips the content: %s', async (mode, skips, reached) => {
+      const { get, pressOn } = await setupFocus(mode, { interactive: true });
+      vi.useFakeTimers({ toFake: ['setTimeout', 'clearTimeout'] });
+      // The browser would move the focus to the first element that is not inert.
+      pressOn('card', 'Tab');
+      expect(get('first').hasAttribute('inert')).toBe(skips);
+      vi.runAllTimers();
+      expect(get('first').hasAttribute('inert')).toBe(false);
+
+      // Shift+Tab from the element after the card.
+      pressOn('after', 'Tab', { shiftKey: true });
+      get('last').focus();
+      expect(document.activeElement!.id).toBe(reached);
+      vi.runAllTimers();
+
+      // Focused by a click or script.
+      get('after').focus();
+      get('last').focus();
+      expect(document.activeElement!.id).toBe('last');
+    });
+  });
+
+  describe('floatingAction', () => {
+    @Component({
+      selector: 'fui-ssr-root',
+      imports: [FuiCard, FuiCardFloatingAction],
+      template: `
+        <fui-card selectable [(selected)]="selected">
+          <span fuiCardFloatingAction>
+            <i></i>
+            <input
+              type="checkbox"
+              [checked]="selected()"
+              (change)="selected.set(!selected()); changes.set(changes() + 1)"
+            />
+          </span>
+          Text
+        </fui-card>
+      `,
+    })
+    class FloatingHost {
+      readonly selected = signal(false);
+      readonly changes = signal(0);
+    }
+
+    it('replaces the hidden checkbox and does not toggle the card twice', async () => {
+      const fixture = TestBed.createComponent(FloatingHost);
+      await fixture.whenStable();
+      const host = fixture.componentInstance;
+      const card = (fixture.nativeElement as HTMLElement).querySelector<HTMLElement>('fui-card')!;
+      const inputs = card.querySelectorAll('input');
+      expect(inputs.length).toBe(1);
+      expect(inputs[0].closest('.fui-card__floating-action')).not.toBeNull();
+
+      inputs[0].click();
+      await fixture.whenStable();
+      expect([host.selected(), host.changes()]).toEqual([true, 1]);
+      card.querySelector('i')!.click();
+      expect(host.selected()).toBe(true);
+
+      card.click();
+      await fixture.whenStable();
+      expect([host.selected(), inputs[0].checked, host.changes()]).toEqual([false, false, 1]);
+    });
+
+    it('renders on the server', async () => {
+      expect(await renderOnServer(FloatingHost)).toContain('fui-card__floating-action');
+    });
   });
 
   it('renders on the server', async () => {

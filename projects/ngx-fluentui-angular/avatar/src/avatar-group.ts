@@ -1,6 +1,7 @@
 import {
   ChangeDetectionStrategy,
   Component,
+  InjectionToken,
   ViewEncapsulation,
   computed,
   inject,
@@ -11,9 +12,13 @@ import { FuiAvatar, type FuiAvatarColor, type FuiAvatarSize } from './avatar';
 /** Layout for {@link FuiAvatarGroup}, matching `@fluentui/react-components` v9. */
 export type FuiAvatarGroupLayout = 'spread' | 'stack' | 'pie';
 
+/** Provided to the items that `FuiAvatarGroupPopover` lists with their names. @internal */
+export const AVATAR_GROUP_OVERFLOW = new InjectionToken<boolean>('AVATAR_GROUP_OVERFLOW');
+
 /**
  * Fluent 2 AvatarGroup following `@fluentui/react-components` v9. Declare its members with
  * `<fui-avatar-group-item>`. The `pie` layout shows the first three. Give the group an `aria-label`.
+ * Members that do not fit go into a `<fui-avatar-group-popover>` at the end.
  */
 @Component({
   selector: 'fui-avatar-group',
@@ -51,17 +56,26 @@ export class FuiAvatarGroup {
   });
 }
 
-/** Member of {@link FuiAvatarGroup}, rendered as a `FuiAvatar` with the size of the group. */
+/**
+ * Member of {@link FuiAvatarGroup}, rendered as a `FuiAvatar` with the size of the group. In a
+ * `FuiAvatarGroupPopover`, it is a list item with the name next to the avatar.
+ */
 @Component({
   selector: 'fui-avatar-group-item',
   imports: [FuiAvatar],
   changeDetection: ChangeDetectionStrategy.OnPush,
   encapsulation: ViewEncapsulation.None,
   templateUrl: './avatar-group-item.html',
-  host: { class: 'fui-avatar-group-item' },
+  host: {
+    class: 'fui-avatar-group-item',
+    '[class.fui-avatar-group-item--overflow]': 'isOverflow',
+    '[attr.role]': "isOverflow ? 'listitem' : null",
+  },
 })
 export class FuiAvatarGroupItem {
-  protected readonly group = inject(FuiAvatarGroup);
+  private readonly group = inject(FuiAvatarGroup);
+  protected readonly isOverflow = inject(AVATAR_GROUP_OVERFLOW, { optional: true }) ?? false;
+  protected readonly size = computed(() => (this.isOverflow ? 24 : this.group.size()));
 
   /** Name of the person or entity. */
   readonly name = input<string>('');

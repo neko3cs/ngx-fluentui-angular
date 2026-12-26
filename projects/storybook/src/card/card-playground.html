@@ -1,0 +1,24 @@
+<button fuiButton type="button">Before</button>
+<fui-card
+  class="sb-card"
+  [appearance]="appearance()"
+  [size]="size()"
+  [orientation]="orientation()"
+  [focusMode]="focusMode()"
+  [selectable]="selectable()"
+  [disabled]="disabled()"
+  [(selected)]="selected"
+>
+  @if (floatingAction()) {
+    <fui-checkbox fuiCardFloatingAction aria-label="Select" [(checked)]="selected" />
+  }
+  @if (preview()) {
+    <fui-card-preview><div class="sb-card__preview"></div></fui-card-preview>
+  }
+  <fui-card-header>Card title</fui-card-header>
+  <fui-card-footer>
+    <button fuiButton type="button">First</button>
+    <button fuiButton type="button">Last</button>
+  </fui-card-footer>
+</fui-card>
+<button fuiButton type="button">After</button>
