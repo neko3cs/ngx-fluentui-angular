@@ -73,6 +73,9 @@ export class FuiDialogOpenChange {
   }
 }
 
+/** `moveBefore()` keeps the state of the moved element, e.g. its scroll position. */
+type ContainerElement = HTMLElement & { moveBefore?(node: Node, child: Node | null): void };
+
 /** Keeps the empty overlay until the exit animation has finished. */
 const DETACH_DELAY_MS = 600;
 
@@ -116,8 +119,13 @@ export abstract class FuiModalBase {
 
   /** ID of the title, which names the surface. */
   readonly titleId = inject(FuiIdGenerator).next('dialog-title');
-  /** Whether it is inside another dialog or drawer, whose backdrop is already visible. */
-  protected readonly isNested = inject(FuiModalBase, { optional: true, skipSelf: true }) !== null;
+  private readonly parent = inject(FuiModalBase, { optional: true, skipSelf: true });
+  /** Whether the backdrop is visible although it is inside another dialog or drawer. */
+  protected readonly alwaysDims: boolean = this.parent?.alwaysDims ?? false;
+  /** Whether the backdrop is transparent, because the one of the parent is already visible. */
+  protected readonly isBackdropTransparent = computed(
+    () => this.parent !== null && !this.alwaysDims,
+  );
 
   /** Whether it is open (two-way bindable). */
   readonly open = model(false);
@@ -275,7 +283,12 @@ export abstract class FuiModalBase {
       host.hidePopover();
       host.showPopover();
     } else if (!this.overlayParent && host.nextElementSibling) {
-      host.parentElement!.append(host);
+      const container: ContainerElement = host.parentElement!;
+      if (container.moveBefore) {
+        container.moveBefore(host, null);
+      } else {
+        container.append(host);
+      }
     }
     this.keyboard.add(overlayRef);
     this.outsideClicks.add(overlayRef);

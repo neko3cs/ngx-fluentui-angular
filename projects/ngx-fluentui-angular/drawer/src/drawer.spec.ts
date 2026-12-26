@@ -1,7 +1,12 @@
 import { InteractivityChecker } from '@angular/cdk/a11y';
 import { Component, signal } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
-import { type FuiDialogOpenChange, FuiDialogTrigger } from '@neko3cs/ngx-fluentui-angular/dialog';
+import {
+  FuiDialog,
+  type FuiDialogOpenChange,
+  FuiDialogSurface,
+  FuiDialogTrigger,
+} from '@neko3cs/ngx-fluentui-angular/dialog';
 import { FluentProvider, webDarkTheme } from '@neko3cs/ngx-fluentui-angular/theme';
 import { press, renderOnServer } from '../../testing/test-utils';
 import {
@@ -131,6 +136,32 @@ describe('Drawer', () => {
     await fixture.whenStable();
     document.querySelector<HTMLElement>('.fui-modal-backdrop')!.click();
     expect(host.open()).toBe(false);
+  });
+
+  it('dims the page again for dialogs and drawers inside a drawer', async () => {
+    @Component({
+      imports: [FuiOverlayDrawer, FuiDrawerContent, FuiDialog, FuiDialogSurface],
+      template: `
+        <fui-overlay-drawer size="large" [open]="true">
+          <ng-template fuiDrawerContent aria-label="Outer">
+            <fui-overlay-drawer [open]="true">
+              <ng-template fuiDrawerContent aria-label="Drawer">Text</ng-template>
+            </fui-overlay-drawer>
+            <fui-dialog [open]="true">
+              <ng-template fuiDialogSurface aria-label="Dialog">Text</ng-template>
+            </fui-dialog>
+          </ng-template>
+        </fui-overlay-drawer>
+      `,
+    })
+    class NestedHost {}
+    await render(NestedHost);
+    const backdrops = [...document.querySelectorAll<HTMLElement>('.fui-modal-backdrop')];
+    expect(backdrops.length).toBe(3);
+    expect(backdrops.some((el) => el.classList.contains('fui-modal-backdrop--nested'))).toBe(false);
+    expect(backdrops[0].style.getPropertyValue('--fui-modal-backdrop-duration')).toBe(
+      'var(--durationSlower)',
+    );
   });
 
   it('inline: renders in place without dialog semantics', async () => {

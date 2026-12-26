@@ -100,6 +100,8 @@ export class FuiMenu {
   protected readonly trigger = signal<HTMLElement | null>(null);
   /** Position of the pointer while it is on the trigger. Only tracked for the safe zone. */
   protected readonly triggerPointer = signal<Point | null>(null);
+  /** Changes when the surface was positioned. */
+  protected readonly placement = signal(0);
   private readonly contextPoint = signal<Point | null>(null);
   /** ID of the trigger, which names the list. @internal */
   readonly labelledBy = signal<string | null>(null);
@@ -345,6 +347,7 @@ export class FuiMenu {
   }
 
   protected onPositionChange({ connectionPair }: ConnectedOverlayPositionChange): void {
+    this.placement.update((placement) => placement + 1);
     const surface = this.surface()?.nativeElement;
     if (surface) {
       surface.dataset['fuiSide'] = getPlacedSide(

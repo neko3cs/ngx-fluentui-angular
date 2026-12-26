@@ -735,6 +735,38 @@ describe('FuiDialog', () => {
       expect(get('in-pop')).toBeNull();
     });
 
+    it('is only exposed as a modal while it is open', async () => {
+      const { set } = await setupKept();
+      const isModal = () => surfaces()[0].getAttribute('aria-modal');
+      expect(isModal()).toBeNull();
+      await set({ open: true });
+      expect(isModal()).toBe('true');
+      await set({ open: false });
+      expect(isModal()).toBeNull();
+    });
+
+    it('returns the focus to the opener after dialogs were opened from each other', async () => {
+      const { get, set } = await setupKept();
+      get('opener').focus();
+      await set({ open: true });
+      await set({ other: true });
+      await set({ open: false });
+      expect(document.activeElement).toBe(get('other'));
+      await set({ open: true });
+      expect(document.activeElement).toBe(get('kept'));
+      await set({ other: false });
+      await set({ open: false });
+      expect(document.activeElement).toBe(get('opener'));
+    });
+
+    it('can be opened again when nothing had the focus', async () => {
+      const { set } = await setupKept();
+      for (const open of [true, false, true, false]) {
+        await set({ open });
+      }
+      expect(surfaces()[0].hasAttribute('inert')).toBe(true);
+    });
+
     it('is removed with its host', async () => {
       const { fixture } = await setupKept();
       fixture.destroy();

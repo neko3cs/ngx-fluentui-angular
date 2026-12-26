@@ -51,6 +51,22 @@ describe('FuiAnnouncer', () => {
       modal.remove();
     }
   });
+  it('prefers the modal with the focus over the last one in the DOM', () => {
+    document.body.insertAdjacentHTML(
+      'beforeend',
+      '<div id="a" aria-modal="true"><button></button></div><div id="b" aria-modal="true"></div>',
+    );
+    const [a, b] = ['a', 'b'].map((id) => document.getElementById(id)!);
+    try {
+      a.querySelector('button')!.focus();
+      TestBed.inject(FuiAnnouncer).announce('saved', 'polite');
+      vi.advanceTimersByTime(100);
+      expect([a.hasAttribute('aria-owns'), b.hasAttribute('aria-owns')]).toEqual([true, false]);
+    } finally {
+      a.remove();
+      b.remove();
+    }
+  });
   it('does nothing on the server', () => {
     TestBed.configureTestingModule({ providers: [{ provide: PLATFORM_ID, useValue: 'server' }] });
     TestBed.inject(FuiAnnouncer).announce('one', 'polite');

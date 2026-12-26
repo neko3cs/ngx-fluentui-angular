@@ -227,6 +227,31 @@ describe('FuiCard', () => {
       expect(host.clicks()).toBe(1);
     });
 
+    it('Enter with a modifier does not click', async () => {
+      const { host, pressOn } = await setupFocus(undefined, { interactive: true });
+      for (const init of [
+        { ctrlKey: true },
+        { altKey: true },
+        { shiftKey: true },
+        { metaKey: true },
+      ]) {
+        pressOn('card', 'Enter', init);
+      }
+      expect(host.clicks()).toBe(0);
+      pressOn('card', 'Enter');
+      expect(host.clicks()).toBe(1);
+    });
+
+    it('leaves the focus alone that a popup of the card moves on Tab', async () => {
+      const { get } = await setupFocus('no-tab');
+      const popup = document.body.appendChild(document.createElement('button'));
+      popup.addEventListener('keydown', () => get('last').focus());
+      popup.focus();
+      press(popup, 'Tab');
+      expect(document.activeElement!.id).toBe('last');
+      popup.remove();
+    });
+
     it('no-tab keeps Tab in the card, tab-exit does not', async () => {
       const { fixture, host, pressOn } = await setupFocus('no-tab');
       expect(pressOn('last', 'Tab')).toEqual(['first', true]);
@@ -280,6 +305,36 @@ describe('FuiCard', () => {
   });
 
   describe('floatingAction', () => {
+    it('is not taken from a nested card, and can be conditional', async () => {
+      @Component({
+        imports: [FuiCard, FuiCardFloatingAction],
+        template: `
+          <fui-card selectable>
+            @if (hasAction()) {
+              <button fuiCardFloatingAction></button>
+            }
+            <div>
+              <fui-card selectable><button fuiCardFloatingAction></button></fui-card>
+            </div>
+          </fui-card>
+        `,
+      })
+      class NestedHost {
+        readonly hasAction = signal(false);
+      }
+      const fixture = TestBed.createComponent(NestedHost);
+      await fixture.whenStable();
+      const [outer, inner] = (fixture.nativeElement as HTMLElement).querySelectorAll('fui-card');
+      const has = (card: Element, name: string) =>
+        [...card.children].some((child) => child.classList.contains(`fui-card__${name}`));
+      expect([has(outer, 'checkbox'), has(outer, 'floating-action')]).toEqual([true, false]);
+      expect([has(inner, 'checkbox'), has(inner, 'floating-action')]).toEqual([false, true]);
+      fixture.componentInstance.hasAction.set(true);
+      await fixture.whenStable();
+      expect([has(outer, 'checkbox'), has(outer, 'floating-action')]).toEqual([false, true]);
+      expect(outer.querySelector(':scope > .fui-card__floating-action > button')).not.toBeNull();
+    });
+
     @Component({
       selector: 'fui-ssr-root',
       imports: [FuiCard, FuiCardFloatingAction],

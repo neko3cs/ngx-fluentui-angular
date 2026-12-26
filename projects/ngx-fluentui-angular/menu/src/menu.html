@@ -19,6 +19,7 @@
     #surface
     class="fui-menu-popover fui-slide"
     role="presentation"
+    tabindex="-1"
     (focusin)="hadFocus = true"
     (keydown)="onSurfaceKeyDown($event)"
     (mouseenter)="keepOpen()"
@@ -31,6 +32,7 @@
         [trigger]="trigger"
         [surface]="surface"
         [triggerPointer]="triggerPointer()"
+        [placement]="placement()"
         [timeout]="safeZoneTimeout() ?? 0"
         (entered)="keepOpen()"
         (timedOut)="onSafeZoneTimeout($event)"

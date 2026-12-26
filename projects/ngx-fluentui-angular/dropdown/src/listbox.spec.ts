@@ -78,6 +78,39 @@ describe('FuiListbox', () => {
     expect(active()).toBe('Cat');
   });
 
+  it('scrolls the list, but not the page, to the active option', async () => {
+    const scrollIntoView = vi.fn();
+    HTMLElement.prototype.scrollIntoView = scrollIntoView;
+    const rect = vi
+      .spyOn(HTMLElement.prototype, 'getBoundingClientRect')
+      .mockImplementation(function (this: HTMLElement) {
+        return this.matches('fui-option')
+          ? new DOMRect(0, 500, 10, 30)
+          : new DOMRect(0, 0, 10, 100);
+      });
+    try {
+      const { fixture, el, root } = await setup((host) => host.value.set('fish'));
+      expect(root.scrollTop).toBe(432);
+
+      document.body.appendChild(el);
+      root.scrollTop = 0;
+      document.body.dispatchEvent(
+        new MouseEvent('mousedown', { bubbles: true, buttons: 1, detail: 1 }),
+      );
+      root.focus();
+      expect(root.scrollTop).toBe(0);
+      root.blur();
+      press(document.body, 'Tab');
+      root.focus();
+      await fixture.whenStable();
+      expect(root.scrollTop).toBe(432);
+      expect(scrollIntoView).not.toHaveBeenCalled();
+    } finally {
+      rect.mockRestore();
+      delete (HTMLElement.prototype as Partial<HTMLElement>).scrollIntoView;
+    }
+  });
+
   it('moves the active option with the keyboard, including disabled options', async () => {
     const { active, key } = await setup();
     expect((await key('ArrowDown')).defaultPrevented).toBe(true);

@@ -14,6 +14,7 @@
   [attr.aria-disabled]="disabled() ? 'true' : null"
   [attr.aria-activedescendant]="activeDescendant()"
   (keydown)="onKeyDown($event)"
+  (focus)="onFocus()"
   (blur)="touch.emit()"
 >
   <ng-content />

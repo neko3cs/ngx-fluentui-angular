@@ -105,6 +105,19 @@ describe('FuiAvatarGroupPopover', () => {
     expect(document.activeElement).toBe(trigger);
   });
 
+  it('creates the avatars, which load images, only while it is open', async () => {
+    const { fixture, host } = await setup();
+    const count = () => document.querySelectorAll('fui-avatar').length;
+    const itemsInList = fixture.nativeElement as HTMLElement;
+    expect(itemsInList.querySelectorAll('fui-avatar').length).toBe(1);
+    host.open.set(true);
+    await fixture.whenStable();
+    expect(count()).toBe(3);
+    host.open.set(false);
+    await fixture.whenStable();
+    expect(count()).toBe(1);
+  });
+
   it('leaves the items next to it alone', async () => {
     const { fixture } = await setup();
     const item = (fixture.nativeElement as HTMLElement).querySelector('fui-avatar-group-item')!;

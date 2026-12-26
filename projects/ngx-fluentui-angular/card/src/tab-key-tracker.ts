@@ -15,15 +15,17 @@ export class TabKeyTracker {
     if (!isPlatformBrowser(inject(PLATFORM_ID))) {
       return;
     }
-    const document = inject(DOCUMENT);
+    const window = inject(DOCUMENT).defaultView!;
     const onKeyDown = (event: KeyboardEvent): void => {
-      if (event.key === 'Tab') {
+      // Popups move the focus themselves while they handle the event.
+      if (event.key === 'Tab' && !event.defaultPrevented) {
         this.isPressed = true;
         // The browser moves the focus right after the event.
         setTimeout(() => (this.isPressed = false));
       }
     };
-    document.addEventListener('keydown', onKeyDown, true);
-    inject(DestroyRef).onDestroy(() => document.removeEventListener('keydown', onKeyDown, true));
+    // The last listeners to be called.
+    window.addEventListener('keydown', onKeyDown);
+    inject(DestroyRef).onDestroy(() => window.removeEventListener('keydown', onKeyDown));
   }
 }

@@ -62,15 +62,16 @@
   [cdkConnectedOverlayMatchWidth]="true"
   [cdkConnectedOverlayPush]="true"
   [cdkConnectedOverlayFlexibleDimensions]="true"
+  [cdkConnectedOverlayMinHeight]="popupMinHeight"
+  [cdkConnectedOverlayViewportMargin]="popupMargin"
   [cdkConnectedOverlayUsePopover]="popupLocation()"
   (overlayOutsideClick)="onOutsideClick($event)"
   (detach)="onOverlayDetach()"
 >
   <div
     class="fui-listbox"
-    [class.fui-listbox--small]="resolvedSize() === 'small'"
-    [class.fui-listbox--large]="resolvedSize() === 'large'"
     [attr.role]="multiselect() ? 'menu' : 'listbox'"
+    tabindex="-1"
     [attr.id]="listboxId"
     [attr.aria-label]="ariaLabel()"
     [attr.aria-labelledby]="resolvedAriaLabelledBy()"

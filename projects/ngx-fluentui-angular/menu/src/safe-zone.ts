@@ -41,6 +41,9 @@ export class FuiMenuSafeZoneArea {
   /** Last position of the pointer on the trigger, or `null` when it is elsewhere. */
   readonly triggerPointer = input.required<Point | null>();
 
+  /** Changes when the surface was positioned, for which the pointer does not have to move. */
+  readonly placement = input.required<number>();
+
   /** Milliseconds without a movement in the area after which `timedOut` emits. */
   readonly timeout = input.required<number>();
 
@@ -58,6 +61,7 @@ export class FuiMenuSafeZoneArea {
     });
     effect(() => {
       const pointer = this.triggerPointer();
+      this.placement();
       // The area stays where it is when the pointer leaves the trigger, possibly to cross it.
       if (pointer) {
         const [surface, trigger] = untracked(() => [this.surface(), this.trigger()]);

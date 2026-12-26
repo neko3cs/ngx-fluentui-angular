@@ -26,6 +26,12 @@ const POPUP_POSITIONS: ConnectedPosition[] = [
   { originX: 'start', originY: 'top', overlayX: 'start', overlayY: 'bottom', offsetY: -2 },
 ];
 
+/** Long lists shrink to the space next to the trigger, down to this height in pixels. */
+const POPUP_MIN_HEIGHT = 100;
+
+/** Pixels to the edges of the viewport, including the offset of 2 to the trigger. */
+const POPUP_MARGIN = { top: 4, bottom: 4 };
+
 /** Number of options skipped by PageUp / PageDown. */
 const PAGE_SIZE = 10;
 
@@ -69,6 +75,8 @@ export abstract class FuiListboxControlBase<T extends FuiListboxValue> extends F
   protected readonly isOpen = signal(false);
   protected readonly listboxId = this.ids.next('listbox');
   protected readonly positions = POPUP_POSITIONS;
+  protected readonly popupMinHeight = POPUP_MIN_HEIGHT;
+  protected readonly popupMargin = POPUP_MARGIN;
 
   protected readonly resolvedSize = computed<FuiDropdownSize>(
     () => this.size() ?? this.fieldContext?.size() ?? 'medium',

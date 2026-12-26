@@ -138,7 +138,10 @@ export class FuiCard {
   private readonly interactivity = inject(InteractivityChecker);
   private readonly tabKey = inject(TabKeyTracker);
   private readonly header = contentChild(FuiCardHeader);
-  protected readonly floatingAction = contentChild(FuiCardFloatingAction);
+  protected readonly floatingAction = contentChild(FuiCardFloatingAction, {
+    // Not the one of a nested card. Only direct children are projected.
+    descendants: false,
+  });
 
   /** Visual appearance. Defaults to `'filled'`. */
   readonly appearance = input<FuiCardAppearance>('filled');
@@ -212,8 +215,9 @@ export class FuiCard {
       return;
     }
     const isOnCard = event.target === this.hostElement;
+    const hasModifier = event.ctrlKey || event.altKey || event.shiftKey || event.metaKey;
     const mode = this.activeFocusMode();
-    if (event.key === 'Enter' && isOnCard) {
+    if (event.key === 'Enter' && isOnCard && !hasModifier) {
       const first = mode && mode !== 'off' ? this.tabbableElements()[0] : undefined;
       if (first) {
         event.preventDefault();
@@ -223,7 +227,7 @@ export class FuiCard {
       }
     } else if (!mode || mode === 'off') {
       return;
-    } else if (event.key === 'Escape' && !isOnCard) {
+    } else if (event.key === 'Escape' && !isOnCard && !hasModifier) {
       // Keep Escape from also closing an enclosing dialog, popover, etc.
       event.preventDefault();
       event.stopPropagation();

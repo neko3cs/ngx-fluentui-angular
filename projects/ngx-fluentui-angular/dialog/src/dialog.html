@@ -4,7 +4,7 @@
     @if (isModal()) {
       <div
         class="fui-modal-backdrop"
-        [class.fui-modal-backdrop--nested]="isNested"
+        [class.fui-modal-backdrop--nested]="isBackdropTransparent()"
         aria-hidden="true"
         [class.fui-modal-backdrop--closed]="!open()"
         [class.fui-modal-backdrop--enter]="keptMotion() === 'enter'"
@@ -26,7 +26,7 @@
       animate.leave="fui-dialog-surface--leave"
       [attr.inert]="open() ? null : ''"
       [attr.role]="role()"
-      [attr.aria-modal]="isModal() ? 'true' : null"
+      [attr.aria-modal]="open() && isModal() ? 'true' : null"
       [attr.aria-label]="content()?.ariaLabel() ?? null"
       [attr.aria-labelledby]="labelledBy()"
       [attr.aria-describedby]="content()?.ariaDescribedBy() ?? null"

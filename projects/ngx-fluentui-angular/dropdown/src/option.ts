@@ -34,6 +34,9 @@ export interface FuiDropdownHost {
   activateOption(option: FuiOption): void;
 }
 
+/** Pixels between an option that was scrolled to and the edge of the list. */
+const SCROLL_MARGIN = 2;
+
 /** @internal */
 export const FUI_DROPDOWN_HOST = new InjectionToken<FuiDropdownHost>('FUI_DROPDOWN_HOST');
 
@@ -110,6 +113,17 @@ export class FuiOption {
   /** Scrolls the option into view inside the listbox. */
   scrollIntoView(): void {
     this.hostElement.scrollIntoView?.({ block: 'nearest' });
+  }
+
+  /** Scrolls `list` so that the option is visible in it, but not the page. */
+  scrollIntoList(list: HTMLElement): void {
+    const option = this.hostElement.getBoundingClientRect();
+    const visible = list.getBoundingClientRect();
+    if (option.top < visible.top) {
+      list.scrollTop -= visible.top - option.top + SCROLL_MARGIN;
+    } else if (option.bottom > visible.bottom) {
+      list.scrollTop += option.bottom - visible.bottom + SCROLL_MARGIN;
+    }
   }
 
   protected onClick(): void {

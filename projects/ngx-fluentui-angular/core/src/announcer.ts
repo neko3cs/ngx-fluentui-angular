@@ -66,8 +66,10 @@ export class FuiAnnouncer implements OnDestroy {
     }
     const region = this.regions.get(next.politeness)!;
     // Expose the live region to assistive technology scoped to a modal.
-    const modal = this.document.querySelectorAll('[aria-modal="true"]');
-    const active = modal[modal.length - 1];
+    const modals = Array.from(this.document.querySelectorAll('[aria-modal="true"]'));
+    // The order in the DOM is not the one on the screen when a kept dialog is opened again.
+    const active =
+      modals.filter((modal) => modal.contains(this.document.activeElement)).at(-1) ?? modals.at(-1);
     if (active) {
       this.owner = active;
       const owns = new Set(active.getAttribute('aria-owns')?.split(/\s+/).filter(Boolean));

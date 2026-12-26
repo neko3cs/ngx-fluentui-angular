@@ -12,6 +12,7 @@ fui-menu {
   max-height: calc(100vh - 8px);
   padding: 4px;
   overflow: hidden auto;
+  outline: none;
   border: 1px solid var(--colorTransparentStroke);
   border-radius: var(--borderRadiusMedium);
   background-color: var(--colorNeutralBackground1);

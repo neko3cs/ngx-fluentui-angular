@@ -28,6 +28,13 @@ export type FuiDrawerPosition = 'start' | 'end' | 'bottom';
 /** Width of a drawer (height for the `bottom` position). */
 export type FuiDrawerSize = 'small' | 'medium' | 'large' | 'full';
 
+const BACKDROP_DURATIONS: Record<FuiDrawerSize, string> = {
+  small: 'var(--durationGentle)',
+  medium: 'var(--durationSlow)',
+  large: 'var(--durationSlower)',
+  full: 'var(--durationUltraSlow)',
+};
+
 /** How {@link FuiDrawer} is displayed. */
 export type FuiDrawerType = 'overlay' | 'inline';
 
@@ -79,6 +86,9 @@ export class FuiOverlayDrawer extends FuiModalBase {
   /** Content passed on by {@link FuiDrawer}. @internal */
   readonly contentInput = input<FuiDrawerContent | undefined>(undefined, { alias: 'content' });
 
+  /** Like in React v9, also for dialogs inside the drawer. */
+  protected override readonly alwaysDims = true;
+  protected readonly backdropDuration = computed(() => BACKDROP_DURATIONS[this.size()]);
   protected readonly content = computed(() => this.contentInput() ?? this.ownContent());
   /** Connects content that is declared in {@link FuiDrawer} to this drawer. */
   protected readonly contentInjector = Injector.create({

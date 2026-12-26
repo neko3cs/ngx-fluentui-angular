@@ -132,6 +132,8 @@ describe('FuiMenu', () => {
     await click('trigger');
 
     expect(trigger.getAttribute('aria-expanded')).toBe('true');
+    // Browsers would otherwise move the focus to a scrollable menu on Tab.
+    expect(surfaces()[0].getAttribute('tabindex')).toBe('-1');
     // The surface slides in from this side.
     expect(surfaces()[0].dataset['fuiSide']).toMatch(/^(above|below)$/);
     const list = surfaces()[0].querySelector('[role="menu"]')!;
