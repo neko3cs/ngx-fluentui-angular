@@ -17,7 +17,14 @@ import {
   type FuiPresenceStatus,
   getPresenceLabel,
 } from '@neko3cs/ngx-fluentui-angular/badge';
-import { AVATAR_COLORS, getColorFor, getInitials } from './avatar-utils';
+import {
+  AVATAR_COLORS,
+  getColorFor,
+  getFontStep,
+  getIconSize,
+  getInitials,
+  step,
+} from './avatar-utils';
 
 /** Size in pixels for {@link FuiAvatar}, matching `@fluentui/react-components` v9. */
 export type FuiAvatarSize = 16 | 20 | 24 | 28 | 32 | 36 | 40 | 48 | 56 | 64 | 72 | 96 | 120 | 128;
@@ -37,10 +44,6 @@ export type FuiAvatarActiveAppearance = 'ring' | 'shadow' | 'ring-shadow';
 /** Marks an icon shown by {@link FuiAvatar} when there is no image and no initials. */
 @Directive({ selector: '[fuiAvatarIcon]' })
 export class FuiAvatarIcon {}
-
-/** Returns the entry of the first `[limit, value]` whose limit is at least `size`. */
-const step = <V>(size: number, steps: readonly (readonly [number, V])[]): V =>
-  steps.find(([limit]) => size <= limit)![1];
 
 const pascalCase = (color: string): string =>
   color.replace(/(^|-)(\w)/g, (_, _dash, letter: string) => letter.toUpperCase());
@@ -142,23 +145,8 @@ export class FuiAvatar {
 
   protected readonly metrics = computed(() => {
     const size = this.size();
-    const fontStep = step(size, [
-      [24, 100],
-      [28, 200],
-      [40, 300],
-      [56, 400],
-      [96, 500],
-      [128, 600],
-    ]);
-    const iconSize = step(size, [
-      [16, 12],
-      [24, 16],
-      [40, 20],
-      [48, 24],
-      [56, 28],
-      [72, 32],
-      [128, 48],
-    ]);
+    const fontStep = getFontStep(size);
+    const iconSize = getIconSize(size);
     const radius = step(size, [
       [24, 'Small'],
       [48, 'Medium'],

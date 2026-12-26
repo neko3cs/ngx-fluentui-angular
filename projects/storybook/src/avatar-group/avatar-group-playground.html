@@ -1,0 +1,9 @@
+<fui-avatar-group aria-label="Members" [layout]="layout()" [size]="size()">
+  @for (name of inlineItems(); track name) {
+    <fui-avatar-group-item [name]="name" />
+  }
+  <fui-avatar-group-popover [indicator]="indicator()">
+    @for (name of overflowItems(); track name) {
+      <fui-avatar-group-item [name]="name" />
+    }</fui-avatar-group-popover
+></fui-avatar-group>

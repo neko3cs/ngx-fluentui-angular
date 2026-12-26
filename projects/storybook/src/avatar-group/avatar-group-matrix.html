@@ -1,0 +1,13 @@
+<table class="sb-matrix">
+  <tbody>
+    @for (size of sizes; track size) {
+      <tr>
+        <th scope="row">{{ size }}</th>
+        @for (layout of layouts; track layout) {
+          <td><sb-avatar-group-playground [layout]="layout" [size]="size" /></td>
+        }
+        <td><sb-avatar-group-playground indicator="icon" [size]="size" /></td>
+      </tr>
+    }
+  </tbody>
+</table>

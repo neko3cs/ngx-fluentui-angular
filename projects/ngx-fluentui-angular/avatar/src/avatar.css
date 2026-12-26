@@ -119,12 +119,25 @@
   align-items: center;
 }
 
+.fui-avatar-group-item--overflow {
+  padding: var(--spacingVerticalXS) var(--spacingHorizontalXS);
+}
+
+.fui-avatar-group-item__label {
+  margin-inline-start: var(--spacingHorizontalS);
+  color: var(--colorNeutralForeground1);
+  font-family: var(--fontFamilyBase);
+  font-size: var(--fontSizeBase300);
+  font-weight: var(--fontWeightRegular);
+  line-height: var(--lineHeightBase300);
+}
+
 .fui-avatar-group:is(.fui-avatar-group--spread, .fui-avatar-group--stack)
-  .fui-avatar-group-item:not(:first-child) {
+  :is(.fui-avatar-group-item, .fui-avatar-group-popover):not(:first-child) {
   margin-inline-start: var(--fui-avatar-group-gap);
 }
 
-.fui-avatar-group--stack .fui-avatar-group-item {
+.fui-avatar-group--stack :is(.fui-avatar-group-item, .fui-avatar-group-popover) {
   border-radius: var(--borderRadiusCircular);
   box-shadow: 0 0 0 var(--fui-avatar-group-divider) var(--colorNeutralBackground2);
 }
@@ -146,25 +159,28 @@
   border-radius: 0;
 }
 
-/* Each half shows the middle of its avatar, so that the initials stay centered. */
-.fui-avatar-group--pie .fui-avatar-group-item:first-child:not(:last-child) {
+/*
+ * Each half shows the middle of its avatar, so that the initials stay centered. The slices are
+ * counted by element type, to leave out a popover after them.
+ */
+.fui-avatar-group--pie .fui-avatar-group-item:first-of-type:not(:last-of-type) {
   left: -25%;
   clip-path: inset(0 calc(25% + var(--fui-avatar-group-divider) / 2) 0 25%);
 }
 
-.fui-avatar-group--pie .fui-avatar-group-item:nth-child(2):last-child {
+.fui-avatar-group--pie .fui-avatar-group-item:nth-of-type(2):last-of-type {
   left: 25%;
   clip-path: inset(0 25% 0 calc(25% + var(--fui-avatar-group-divider) / 2));
 }
 
-.fui-avatar-group--pie .fui-avatar-group-item:nth-child(2):not(:last-child) {
+.fui-avatar-group--pie .fui-avatar-group-item:nth-of-type(2):not(:last-of-type) {
   left: 50%;
   clip-path: inset(0 0 var(--fui-avatar-group-divider) var(--fui-avatar-group-divider));
   transform: scale(0.5);
   transform-origin: 0 0;
 }
 
-.fui-avatar-group--pie .fui-avatar-group-item:nth-child(3) {
+.fui-avatar-group--pie .fui-avatar-group-item:nth-of-type(3) {
   top: 50%;
   left: 50%;
   clip-path: inset(var(--fui-avatar-group-divider) 0 0 var(--fui-avatar-group-divider));
@@ -172,7 +188,7 @@
   transform-origin: 0 0;
 }
 
-.fui-avatar-group--pie .fui-avatar-group-item:nth-child(n + 4) {
+.fui-avatar-group--pie .fui-avatar-group-item:nth-of-type(n + 4) {
   display: none;
 }
 

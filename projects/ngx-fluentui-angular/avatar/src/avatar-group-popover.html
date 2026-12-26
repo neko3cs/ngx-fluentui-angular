@@ -1,0 +1,27 @@
+<fui-popover size="small" trapFocus [(open)]="open">
+  <button
+    class="fui-avatar-group-popover__trigger"
+    type="button"
+    fuiPopoverTrigger
+    fuiTooltipRelationship="label"
+    [class.fui-avatar-group-popover__trigger--open]="open()"
+    [fuiTooltip]="triggerLabel()"
+  >
+    @switch (resolvedIndicator()) {
+      @case ('count') {
+        {{ countText() }}
+      }
+      @case ('icon') {
+        <svg viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+          <path
+            d="M6.25 10a1.25 1.25 0 1 1-2.5 0 1.25 1.25 0 0 1 2.5 0m5 0a1.25 1.25 0 1 1-2.5 0 1.25 1.25 0 0 1 2.5 0M15 11.25a1.25 1.25 0 1 0 0-2.5 1.25 1.25 0 0 0 0 2.5"
+          />
+        </svg>
+      }
+    }
+  </button>
+  <ng-template fuiPopoverSurface [aria-label]="surfaceLabel()">
+    <!-- Focusable, so that the list can be scrolled with the keyboard. -->
+    <div class="fui-avatar-group-popover__list" role="list" tabindex="0"><ng-content /></div>
+  </ng-template>
+</fui-popover>
