@@ -22,6 +22,15 @@
     <fui-spinner labelPosition="above" label="above" />
     <fui-spinner labelPosition="below" label="below" />
   </div>
+  <h3>Delay</h3>
+  <div class="demo-row">
+    <button fuiButton type="button" (click)="isLoading.set(!isLoading())">
+      {{ isLoading() ? 'Stop' : 'Start' }}
+    </button>
+    @if (isLoading()) {
+      <fui-spinner size="tiny" label="Shown after 1 second" delay="1000" />
+    }
+  </div>
   <h3>Inverted</h3>
   <div class="demo-swatch"><fui-spinner appearance="inverted" size="tiny" label="Loading" /></div>
 </section>

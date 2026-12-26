@@ -1,0 +1,8 @@
+<div class="sb-toast">
+  @for (intent of intents; track intent) {
+    <button fuiButton type="button" (click)="toast.dispatchToast(intent, { intent })">
+      {{ intent }}
+    </button>
+  }
+  <fui-toaster [inline]="inline()" [position]="position()" [timeout]="timeout()" />
+</div>

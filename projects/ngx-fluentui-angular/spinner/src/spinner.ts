@@ -2,9 +2,12 @@ import {
   ChangeDetectionStrategy,
   Component,
   ViewEncapsulation,
+  afterRenderEffect,
   computed,
   inject,
   input,
+  numberAttribute,
+  signal,
 } from '@angular/core';
 import { FuiIdGenerator } from '@neko3cs/ngx-fluentui-angular/core';
 
@@ -57,5 +60,26 @@ export class FuiSpinner {
   /** Label placement. Defaults to `'after'`. */
   readonly labelPosition = input<FuiSpinnerLabelPosition>('after');
 
-  protected readonly labelledBy = computed(() => (this.label() ? this.labelId : null));
+  /**
+   * Milliseconds before the spinner and label are shown, e.g. to skip them for short operations.
+   * Defaults to `0`.
+   */
+  readonly delay = input(0, { transform: numberAttribute });
+
+  private readonly isDelayOver = signal(false);
+  protected readonly isShown = computed(() => !(this.delay() > 0) || this.isDelayOver());
+  protected readonly labelledBy = computed(() =>
+    this.label() && this.isShown() ? this.labelId : null,
+  );
+
+  constructor() {
+    // Not run on the server, where the timer would delay the response.
+    afterRenderEffect((onCleanup) => {
+      const delay = this.delay();
+      if (delay > 0) {
+        const timer = setTimeout(() => this.isDelayOver.set(true), delay);
+        onCleanup(() => clearTimeout(timer));
+      }
+    });
+  }
 }

@@ -1,6 +1,8 @@
-<span class="fui-spinner__spinner" aria-hidden="true">
-  <span class="fui-spinner__tail"></span>
-</span>
-@if (label()) {
-  <span class="fui-spinner__label" [attr.id]="labelId">{{ label() }}</span>
+@if (isShown()) {
+  <span class="fui-spinner__spinner" aria-hidden="true">
+    <span class="fui-spinner__tail"></span>
+  </span>
+  @if (label()) {
+    <span class="fui-spinner__label" [attr.id]="labelId">{{ label() }}</span>
+  }
 }

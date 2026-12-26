@@ -62,6 +62,20 @@
       >Settings
     </button></fui-tab-list
   >
+  <h3>Circular</h3>
+  @for (appearance of circular; track appearance) {
+    <fui-tab-list
+      style="margin-bottom: 12px"
+      [attr.aria-label]="appearance"
+      [appearance]="appearance"
+      [(selectedValue)]="selected"
+    >
+      <button fuiTab value="overview">Overview</button>
+      <button fuiTab value="activity">Activity</button>
+      <button fuiTab value="members" disabled>Members</button>
+      <button fuiTab value="settings">Settings</button>
+    </fui-tab-list>
+  }
   <h3>Vertical, selectTabOnFocus</h3>
   <div class="demo-row">
     <fui-tab-list aria-label="vertical" vertical selectTabOnFocus [(selectedValue)]="selected"

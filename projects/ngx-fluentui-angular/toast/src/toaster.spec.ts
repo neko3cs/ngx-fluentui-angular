@@ -362,6 +362,89 @@ describe('FuiToaster', () => {
     expect(document.querySelector('.fui-toaster')).toBeNull();
   });
 
+  describe('inline', () => {
+    @Component({
+      selector: 'fui-ssr-root',
+      imports: [FuiToaster],
+      template: `
+        <button id="origin" type="button">Origin</button>
+        <div id="container">
+          <fui-toaster [inline]="inline()" position="top-start" [focusShortcut]="shortcut" />
+        </div>
+      `,
+    })
+    class InlineHost {
+      readonly inline = signal(true);
+      readonly shortcut = (event: KeyboardEvent) => event.key === 'm';
+    }
+
+    async function setupInline() {
+      vi.useFakeTimers({ toFake: ['setTimeout', 'clearTimeout', 'Date'] });
+      const announce = vi.spyOn(TestBed.inject(FuiAnnouncer), 'announce');
+      const fixture = TestBed.createComponent(InlineHost);
+      document.body.appendChild(fixture.nativeElement);
+      fixture.detectChanges();
+      const service = TestBed.inject(FuiToastService);
+      const wait = (ms: number) => {
+        vi.advanceTimersByTime(ms);
+        fixture.detectChanges();
+      };
+      const dispatch = (text: string, options = {}) => {
+        service.dispatchToast(text, options);
+        fixture.detectChanges();
+      };
+      const container = document.getElementById('container')!;
+      return { fixture, host: fixture.componentInstance, announce, dispatch, wait, container };
+    }
+
+    it('renders the toasts in place, announcing and dismissing them as usual', async () => {
+      const { announce, dispatch, wait, container } = await setupInline();
+      dispatch('Default');
+      dispatch('Bottom', { position: 'bottom', intent: 'error', timeout: -1 });
+      expect(document.querySelector('.cdk-overlay-container')).toBeNull();
+      expect(toasts().every((toast) => container.contains(toast))).toBe(true);
+      expect(
+        toasts().map((toast) => toast.parentElement!.className.replace('fui-toaster__list ', '')),
+      ).toEqual(['fui-toaster__list--top-start', 'fui-toaster__list--bottom']);
+      expect(announce).toHaveBeenCalledWith('Default', 'polite');
+      expect(announce).toHaveBeenLastCalledWith('Bottom', 'assertive');
+      wait(3000);
+      expect(titles()).toEqual(['Bottom']);
+    });
+
+    it('handles the focus shortcut, Delete and Escape, and restores the focus', async () => {
+      const { fixture, dispatch } = await setupInline();
+      const origin = document.getElementById('origin')!;
+      dispatch('first', { timeout: -1 });
+      dispatch('second', { timeout: -1 });
+      origin.focus();
+      press(origin, 'm');
+      expect(document.activeElement!.textContent!.trim()).toBe('second');
+      press(document.activeElement!, 'Delete');
+      fixture.detectChanges();
+      expect(document.activeElement!.textContent!.trim()).toBe('first');
+      expect(press(document.activeElement!, 'Escape').defaultPrevented).toBe(true);
+      fixture.detectChanges();
+      expect(toasts()).toEqual([]);
+      expect(document.activeElement).toBe(origin);
+    });
+
+    it('moves visible toasts when it changes', async () => {
+      const { fixture, host, dispatch, container } = await setupInline();
+      dispatch('Hello', { timeout: -1 });
+      for (const inline of [false, true]) {
+        host.inline.set(inline);
+        fixture.detectChanges();
+        expect(titles()).toEqual(['Hello']);
+        expect(container.contains(toasts()[0])).toBe(inline);
+      }
+    });
+
+    it('renders on the server', async () => {
+      expect(await renderOnServer(InlineHost)).toContain('fui-toaster--inline');
+    });
+  });
+
   it('does nothing on the server', async () => {
     @Component({
       selector: 'fui-ssr-root',

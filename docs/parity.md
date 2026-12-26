@@ -57,7 +57,7 @@
 | `react-persona` | `Persona` | `/persona` | `FuiPersona` `fui-persona` | Implemented | |
 | `react-image` | `Image` | `/image` | `FuiImage` `img[fuiImage]` | Implemented | |
 | `react-card` | `Card`, `CardHeader`, `CardPreview`, `CardFooter` | `/card` | `FuiCard` `fui-card`<br>`FuiCardHeader` `fui-card-header`<br>`FuiCardPreview` `fui-card-preview`<br>`FuiCardFooter` `fui-card-footer` | Partial | `focusMode`、`floatingAction` は未対応 |
-| `react-spinner` | `Spinner` | `/spinner` | `FuiSpinner` `fui-spinner` | Partial | `delay` は未対応 |
+| `react-spinner` | `Spinner` | `/spinner` | `FuiSpinner` `fui-spinner` | Implemented | |
 | `react-progress` | `ProgressBar` | `/progress` | `FuiProgressBar` `fui-progress-bar` | Implemented | |
 | `react-skeleton` | `Skeleton`, `SkeletonItem` | `/skeleton` | `FuiSkeleton` `fui-skeleton`<br>`FuiSkeletonItem` `fui-skeleton-item` | Implemented | |
 | `react-tags` | `Tag`, `TagGroup`, `InteractionTag` | — | — | Planned (Phase 3) | |
@@ -69,7 +69,7 @@
 | React v9 パッケージ | 主要コンポーネント | エントリーポイント | クラス / セレクタ | ステータス | 備考 |
 | :--- | :--- | :--- | :--- | :--- | :--- |
 | `react-message-bar` | `MessageBar`, `MessageBarTitle`, `MessageBarBody`, `MessageBarActions`, `MessageBarGroup` | `/message-bar` | `FuiMessageBar` `fui-message-bar`<br>`FuiMessageBarTitle` `fui-message-bar-title`<br>`FuiMessageBarBody` `fui-message-bar-body`<br>`FuiMessageBarActions` `fui-message-bar-actions`<br>`FuiMessageBarGroup` `fui-message-bar-group` | Implemented | |
-| `react-toast` | `Toaster`, `Toast`, `ToastTitle`, `ToastBody`, `ToastFooter`, `ToastTrigger` | `/toast` | `FuiToastService`<br>`FuiToaster` `fui-toaster`<br>`FuiToast` `fui-toast`<br>`FuiToastTitle` `fui-toast-title`<br>`FuiToastBody` `fui-toast-body`<br>`FuiToastFooter` `fui-toast-footer`<br>`FuiToastTrigger` `[fuiToastTrigger]` | Partial | `useToastController` は `FuiToastService` に対応。`inline` 表示は未対応 |
+| `react-toast` | `Toaster`, `Toast`, `ToastTitle`, `ToastBody`, `ToastFooter`, `ToastTrigger` | `/toast` | `FuiToastService`<br>`FuiToaster` `fui-toaster`<br>`FuiToast` `fui-toast`<br>`FuiToastTitle` `fui-toast-title`<br>`FuiToastBody` `fui-toast-body`<br>`FuiToastFooter` `fui-toast-footer`<br>`FuiToastTrigger` `[fuiToastTrigger]` | Implemented | `useToastController` は `FuiToastService` に対応。`inline` は最も近い `position` 指定の祖先を基準に配置する |
 | `react-tooltip` | `Tooltip` | `/tooltip` | `FuiTooltip` `[fuiTooltip]` | Implemented | 入力名には `fuiTooltip` を付ける（例: `fuiTooltipRelationship`）。visible による外部制御は未対応 |
 | `react-popover` | `Popover`, `PopoverTrigger`, `PopoverSurface` | `/popover` | `FuiPopover` `fui-popover`<br>`FuiPopoverTrigger` `[fuiPopoverTrigger]`<br>`FuiPopoverSurface` `ng-template[fuiPopoverSurface]` | Implemented | `coverTarget` は `positioning` とは別の入力。`inline` は Popover API のあるブラウザーで有効。trapFocus なしでは、最後の要素から Tab で抜けると閉じる。ホバーで開くときはフォーカスを移さず、中から開いた overlay がある間は閉じない |
 | `react-dialog` | `Dialog`, `DialogTrigger`, `DialogSurface`, `DialogBody`, `DialogTitle`, `DialogContent`, `DialogActions` | `/dialog` | `FuiDialog` `fui-dialog`<br>`FuiDialogTrigger` `[fuiDialogTrigger]`<br>`FuiDialogSurface` `ng-template[fuiDialogSurface]`<br>`FuiDialogBody` `fui-dialog-body`<br>`FuiDialogTitle` `fui-dialog-title`<br>`FuiDialogContent` `fui-dialog-content`<br>`FuiDialogActions` `fui-dialog-actions` | Partial | `unmountOnClose={false}`、`onOpenChange` での閉じる操作の取り消しは未対応 |
@@ -81,7 +81,7 @@
 | React v9 パッケージ | 主要コンポーネント | エントリーポイント | クラス / セレクタ | ステータス | 備考 |
 | :--- | :--- | :--- | :--- | :--- | :--- |
 | `react-breadcrumb` | `Breadcrumb`, `BreadcrumbItem`, `BreadcrumbButton`, `BreadcrumbDivider` | `/breadcrumb` | `FuiBreadcrumb` `fui-breadcrumb`<br>`FuiBreadcrumbItem` `li[fuiBreadcrumbItem]`<br>`FuiBreadcrumbButton` `[fuiBreadcrumbButton]`<br>`FuiBreadcrumbDivider` `li[fuiBreadcrumbDivider]` | Implemented | |
-| `react-tabs` | `TabList`, `Tab` | `/tabs` | `FuiTabList` `fui-tab-list`<br>`FuiTab` `button[fuiTab]` | Partial | `appearance` の `subtle-circular` / `filled-circular` は未対応 |
+| `react-tabs` | `TabList`, `Tab` | `/tabs` | `FuiTabList` `fui-tab-list`<br>`FuiTab` `button[fuiTab]` | Implemented | |
 | `react-menu` | `Menu`, `MenuTrigger`, `MenuPopover`, `MenuList`, `MenuItem`, `MenuItemCheckbox`, `MenuItemRadio`, `MenuItemSwitch`, `MenuItemLink`, `MenuDivider`, `MenuGroup`, `MenuGroupHeader`, `MenuSplitGroup` | `/menu` | `FuiMenu` `fui-menu`<br>`FuiMenuTrigger` `[fuiMenuTrigger]`<br>`FuiMenuPopover` `ng-template[fuiMenuPopover]`<br>`FuiMenuList` `fui-menu-list`<br>`FuiMenuItem` `fui-menu-item` / `a[fuiMenuItem]`<br>`FuiMenuItemCheckbox` `fui-menu-item-checkbox`<br>`FuiMenuItemRadio` `fui-menu-item-radio`<br>`FuiMenuItemSwitch` `fui-menu-item-switch`<br>`FuiMenuDivider` `fui-menu-divider`<br>`FuiMenuGroup` `fui-menu-group`<br>`FuiMenuGroupHeader` `fui-menu-group-header`<br>`FuiMenuSplitGroup` `fui-menu-split-group` | Implemented | `safeZone` はサブメニューごとに指定する。`inline` は Popover API のあるブラウザーで有効。ホバーで開いたサブメニューにはフォーカスを移さない |
 
 ## アプリシェル・データ

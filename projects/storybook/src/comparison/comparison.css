@@ -74,3 +74,27 @@
 .sb-menu {
   width: 260px;
 }
+
+/* Container of inline toasts. */
+.sb-toast {
+  position: relative;
+  display: flex;
+  gap: 4px;
+  align-items: start;
+  height: 400px;
+  border: 1px dashed #888;
+}
+
+.sb-tabs {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  align-items: start;
+  margin-bottom: 24px;
+}
+
+.sb-tabs > div:last-child:not([role]) {
+  display: flex;
+  gap: 16px;
+  align-items: start;
+}

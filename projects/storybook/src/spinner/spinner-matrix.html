@@ -1,0 +1,14 @@
+<table class="sb-matrix">
+  <tbody>
+    @for (size of sizes; track size) {
+      <tr>
+        <th scope="row">{{ size }}</th>
+        @for (labelPosition of labelPositions; track labelPosition) {
+          <td>
+            <fui-spinner [size]="size" [labelPosition]="labelPosition" [label]="labelPosition" />
+          </td>
+        }
+      </tr>
+    }
+  </tbody>
+</table>

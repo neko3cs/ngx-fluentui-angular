@@ -218,6 +218,140 @@
   background-color: var(--colorNeutralForegroundDisabled);
 }
 
+/* Circular appearances */
+
+.fui-tab-list--circular {
+  gap: var(--spacingHorizontalS);
+}
+
+.fui-tab-list--circular.fui-tab-list--small {
+  gap: var(--spacingHorizontalSNudge);
+}
+
+.fui-tab-list--circular > .fui-tab.fui-tab.fui-tab {
+  padding-block: calc(var(--spacingVerticalSNudge) - var(--strokeWidthThin));
+  border: var(--strokeWidthThin) solid var(--fui-tab-border);
+  border-radius: var(--borderRadiusCircular);
+  background-color: var(--fui-tab-background);
+  color: var(--fui-tab-color);
+}
+
+.fui-tab-list--circular.fui-tab-list--small > .fui-tab.fui-tab.fui-tab {
+  padding-block: calc(var(--spacingVerticalXXS) - var(--strokeWidthThin));
+}
+
+.fui-tab-list--circular.fui-tab-list--large > .fui-tab.fui-tab.fui-tab {
+  padding-block: calc(var(--spacingVerticalS) - var(--strokeWidthThin));
+}
+
+.fui-tab-list--circular > .fui-tab.fui-tab.fui-tab .fui-tab__icon {
+  background-color: transparent;
+  color: inherit;
+}
+
+.fui-tab-list--circular > .fui-tab.fui-tab.fui-tab::before,
+.fui-tab-list--circular > .fui-tab.fui-tab.fui-tab::after {
+  content: none;
+}
+
+.fui-tab-list--circular > .fui-tab.fui-tab.fui-tab:focus-visible {
+  border-color: transparent;
+  box-shadow:
+    var(--shadow4),
+    0 0 0 var(--strokeWidthThick) var(--colorStrokeFocus2),
+    0 0 0 var(--strokeWidthThin) var(--colorNeutralStrokeOnBrand) inset;
+}
+
+.fui-tab-list--subtle-circular > .fui-tab {
+  --fui-tab-background: var(--colorSubtleBackground);
+  --fui-tab-border: var(--colorTransparentStroke);
+  --fui-tab-color: var(--colorNeutralForeground2);
+}
+
+.fui-tab-list--subtle-circular > .fui-tab:enabled:hover {
+  --fui-tab-background: var(--colorSubtleBackgroundHover);
+  --fui-tab-border: var(--colorNeutralStroke1Hover);
+  --fui-tab-color: var(--colorNeutralForeground2Hover);
+}
+
+.fui-tab-list--subtle-circular > .fui-tab:enabled:active {
+  --fui-tab-background: var(--colorSubtleBackgroundPressed);
+  --fui-tab-border: var(--colorNeutralStroke1Pressed);
+  --fui-tab-color: var(--colorNeutralForeground2Pressed);
+}
+
+.fui-tab-list--subtle-circular > .fui-tab--selected {
+  --fui-tab-background: var(--colorBrandBackground2);
+  --fui-tab-border: var(--colorCompoundBrandStroke);
+  --fui-tab-color: var(--colorBrandForeground2);
+}
+
+.fui-tab-list--subtle-circular > .fui-tab--selected:enabled:hover {
+  --fui-tab-background: var(--colorBrandBackground2Hover);
+  --fui-tab-border: var(--colorCompoundBrandStrokeHover);
+  --fui-tab-color: var(--colorBrandForeground2Hover);
+}
+
+.fui-tab-list--subtle-circular > .fui-tab--selected:enabled:active {
+  --fui-tab-background: var(--colorBrandBackground2Pressed);
+  --fui-tab-border: var(--colorCompoundBrandStrokePressed);
+  --fui-tab-color: var(--colorBrandForeground2Pressed);
+}
+
+.fui-tab-list--subtle-circular > .fui-tab:disabled {
+  --fui-tab-background: var(--colorSubtleBackground);
+  --fui-tab-border: var(--colorTransparentStroke);
+  --fui-tab-color: var(--colorNeutralForegroundDisabled);
+}
+
+.fui-tab-list--filled-circular > .fui-tab {
+  --fui-tab-background: var(--colorNeutralBackground3);
+  --fui-tab-border: var(--colorTransparentStroke);
+  --fui-tab-color: var(--colorNeutralForeground2);
+}
+
+.fui-tab-list--filled-circular > .fui-tab:enabled:hover {
+  --fui-tab-background: var(--colorNeutralBackground3Hover);
+  --fui-tab-border: var(--colorTransparentStroke);
+  --fui-tab-color: var(--colorNeutralForeground2Hover);
+}
+
+.fui-tab-list--filled-circular > .fui-tab:enabled:active {
+  --fui-tab-background: var(--colorNeutralBackground3Pressed);
+  --fui-tab-border: var(--colorTransparentStroke);
+  --fui-tab-color: var(--colorNeutralForeground2Pressed);
+}
+
+.fui-tab-list--filled-circular > .fui-tab--selected {
+  --fui-tab-background: var(--colorBrandBackground);
+  --fui-tab-border: var(--colorTransparentStroke);
+  --fui-tab-color: var(--colorNeutralForegroundOnBrand);
+}
+
+.fui-tab-list--filled-circular > .fui-tab--selected:enabled:hover {
+  --fui-tab-background: var(--colorBrandBackgroundHover);
+  --fui-tab-border: var(--colorTransparentStroke);
+  --fui-tab-color: var(--colorNeutralForegroundOnBrand);
+}
+
+.fui-tab-list--filled-circular > .fui-tab--selected:enabled:active {
+  --fui-tab-background: var(--colorBrandBackgroundPressed);
+  --fui-tab-border: var(--colorTransparentStroke);
+  --fui-tab-color: var(--colorNeutralForegroundOnBrand);
+}
+
+.fui-tab-list--filled-circular > .fui-tab:disabled {
+  --fui-tab-background: var(--colorNeutralBackgroundDisabled);
+  --fui-tab-border: var(--colorTransparentStroke);
+  --fui-tab-color: var(--colorNeutralForegroundDisabled);
+}
+
+.fui-tab-list--circular > .fui-tab--selected:disabled {
+  --fui-tab-background: var(--colorNeutralBackgroundDisabled);
+  --fui-tab-border: var(--colorNeutralStrokeDisabled);
+  --fui-tab-color: var(--colorNeutralForegroundDisabled);
+}
+
 @media (forced-colors: active) {
   .fui-tab:enabled:is(:hover, :active)::before,
   .fui-tab.fui-tab--selected:enabled::after {
@@ -235,5 +369,38 @@
 
   .fui-tab:disabled::after {
     background-color: GrayText;
+  }
+
+  .fui-tab-list--subtle-circular > .fui-tab,
+  .fui-tab-list--subtle-circular > .fui-tab:disabled {
+    --fui-tab-border: Canvas;
+  }
+
+  .fui-tab-list--subtle-circular > .fui-tab--selected,
+  .fui-tab-list--subtle-circular > .fui-tab--selected:disabled {
+    --fui-tab-border: Highlight;
+  }
+
+  /* The outline is enough, and `forced-color-adjust` would keep the shadow. */
+  .fui-tab-list--circular > .fui-tab.fui-tab.fui-tab:focus-visible {
+    box-shadow: none;
+  }
+
+  .fui-tab-list--filled-circular > .fui-tab--selected:enabled {
+    --fui-tab-background: ButtonText;
+    --fui-tab-color: ButtonFace;
+
+    forced-color-adjust: none;
+  }
+
+  .fui-tab-list--filled-circular > .fui-tab:enabled:hover {
+    --fui-tab-background: Highlight;
+    --fui-tab-color: HighlightText;
+
+    forced-color-adjust: none;
+  }
+
+  .fui-tab-list--circular > .fui-tab:disabled {
+    --fui-tab-color: GrayText;
   }
 }

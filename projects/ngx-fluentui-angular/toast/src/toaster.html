@@ -1,3 +1,6 @@
+@if (inline()) {
+  <ng-container [ngTemplateOutlet]="toasts" />
+}
 <ng-template #toasts>
   @for (list of lists(); track list.position) {
     <div

@@ -1,0 +1,10 @@
+<!-- Starts the delay again when it changes. -->
+@for (value of [delay()]; track value) {
+  <fui-spinner
+    [appearance]="appearance()"
+    [size]="size()"
+    [label]="label()"
+    [labelPosition]="labelPosition()"
+    [delay]="value"
+  />
+}
