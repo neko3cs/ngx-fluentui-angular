@@ -1,6 +1,7 @@
 import { Directionality } from '@angular/cdk/bidi';
 import {
   CdkConnectedOverlay,
+  type ConnectedOverlayPositionChange,
   createCloseScrollStrategy,
   createRepositionScrollStrategy,
 } from '@angular/cdk/overlay';
@@ -33,6 +34,7 @@ import {
   type FuiPositioning,
   FuiRestoreTargets,
   getConnectedPositions,
+  getPlacedSide,
   injectPopupLocation,
 } from '@neko3cs/ngx-fluentui-angular/core';
 import { FluentOverlayTheme } from '@neko3cs/ngx-fluentui-angular/theme';
@@ -79,7 +81,7 @@ export const MENU_LIST_OWNER = new InjectionToken<FuiMenu>('FuiMenuList owner');
   imports: [CdkConnectedOverlay, FluentOverlayTheme, FuiMenuSafeZoneArea, NgTemplateOutlet],
   changeDetection: ChangeDetectionStrategy.OnPush,
   encapsulation: ViewEncapsulation.None,
-  styleUrl: './menu.css',
+  styleUrls: ['../../core/src/slide.css', './menu.css'],
   templateUrl: './menu.html',
 })
 export class FuiMenu {
@@ -158,12 +160,11 @@ export class FuiMenu {
   protected readonly origin = computed(
     () => this.contextPoint() ?? this.trigger() ?? this.hostElement,
   );
+  private readonly resolvedPositioning = computed(
+    () => this.positioning() ?? (this.isSubmenu ? 'after-top' : 'below-start'),
+  );
   protected readonly positions = computed(() =>
-    getConnectedPositions(
-      this.positioning() ?? (this.isSubmenu ? 'after-top' : 'below-start'),
-      0,
-      this.isRtl(),
-    ),
+    getConnectedPositions(this.resolvedPositioning(), 0, this.isRtl()),
   );
   protected readonly location = injectPopupLocation(
     computed(() => this.inline() && !this.isSubmenu),
@@ -341,6 +342,17 @@ export class FuiMenu {
     if (this.surface()?.nativeElement.contains(this.document.activeElement))
       root.trigger()?.focus({ preventScroll: true });
     root.setOpen(false);
+  }
+
+  protected onPositionChange({ connectionPair }: ConnectedOverlayPositionChange): void {
+    const surface = this.surface()?.nativeElement;
+    if (surface) {
+      surface.dataset['fuiSide'] = getPlacedSide(
+        this.resolvedPositioning(),
+        this.positions(),
+        connectionPair,
+      );
+    }
   }
 
   /** Cancels closing while the pointer is in this menu or one of its submenus. */

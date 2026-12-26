@@ -4,6 +4,7 @@
   box-sizing: border-box;
   display: flex;
   flex-direction: column;
+  row-gap: var(--spacingHorizontalXXS);
   width: 100%;
   max-height: 300px;
   padding: var(--spacingHorizontalXS);
@@ -38,7 +39,7 @@
   min-height: 32px;
   padding: var(--spacingVerticalSNudge) var(--spacingHorizontalS);
   border-radius: var(--borderRadiusMedium);
-  color: var(--colorNeutralForeground2);
+  color: var(--colorNeutralForeground1);
   cursor: pointer;
   user-select: none;
 }
@@ -46,12 +47,12 @@
 :where(.fui-option:not(.fui-option--disabled)):hover,
 :where(.fui-option--active:not(.fui-option--disabled)) {
   background-color: var(--colorNeutralBackground1Hover);
-  color: var(--colorNeutralForeground2Hover);
+  color: var(--colorNeutralForeground1Hover);
 }
 
 :where(.fui-option:not(.fui-option--disabled)):active {
   background-color: var(--colorNeutralBackground1Pressed);
-  color: var(--colorNeutralForeground2Pressed);
+  color: var(--colorNeutralForeground1Pressed);
 }
 
 :where(.fui-option--active)::after {
@@ -146,7 +147,6 @@
 }
 
 :where(.fui-listbox--standalone) {
-  row-gap: var(--spacingHorizontalXXS);
   min-width: 160px;
   max-height: none;
   border: none;
@@ -159,7 +159,7 @@
 
 :where(.fui-listbox--standalone) :where(.fui-option--active:not(:hover, .fui-option--disabled)) {
   background-color: transparent;
-  color: var(--colorNeutralForeground2);
+  color: var(--colorNeutralForeground1);
 }
 
 :where(.fui-listbox--standalone:not(:focus-visible)) :where(.fui-option--active)::after {

@@ -172,9 +172,12 @@
 
 /* Selected */
 
-.fui-card.fui-card--selected:not(:active) {
+/* Hovering and pressing only change the border of the outline appearance. */
+.fui-card.fui-card--selected {
   --fui-card-border: var(--colorNeutralStroke1Selected);
+}
 
+.fui-card.fui-card--selected:not(:active) {
   background-color: var(--colorNeutralBackground1Selected);
 }
 
@@ -197,12 +200,14 @@
 
   background-color: var(--colorNeutralBackgroundDisabled);
   color: var(--colorNeutralForegroundDisabled);
+  box-shadow: var(--shadow2);
   cursor: not-allowed;
   user-select: none;
 }
 
 .fui-card.fui-card--outline.fui-card--disabled.fui-card--disabled.fui-card--disabled {
   background-color: var(--colorTransparentBackground);
+  box-shadow: none;
 }
 
 /* Header */

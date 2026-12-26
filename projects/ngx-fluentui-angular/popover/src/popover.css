@@ -21,7 +21,6 @@ fui-popover {
   line-height: var(--lineHeightBase300);
   filter: drop-shadow(0 0 2px var(--colorNeutralShadowAmbient))
     drop-shadow(0 8px 16px var(--colorNeutralShadowKey));
-  animation: fui-popover-enter var(--durationSlower) var(--curveDecelerateMid);
 }
 
 .fui-popover-surface:focus-visible {
@@ -46,18 +45,6 @@ fui-popover {
 .fui-popover-surface--brand {
   background-color: var(--colorBrandBackground);
   color: var(--colorNeutralForegroundOnBrand);
-}
-
-@keyframes fui-popover-enter {
-  from {
-    opacity: 0;
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .fui-popover-surface {
-    animation-duration: 0.01ms;
-  }
 }
 
 @media (forced-colors: active) {

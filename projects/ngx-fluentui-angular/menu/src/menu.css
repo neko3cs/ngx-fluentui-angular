@@ -17,24 +17,20 @@ fui-menu {
   background-color: var(--colorNeutralBackground1);
   color: var(--colorNeutralForeground1);
   box-shadow: var(--shadow16);
-  animation: fui-menu-enter var(--durationSlower) var(--curveDecelerateMid);
-}
-
-@keyframes fui-menu-enter {
-  from {
-    opacity: 0;
-  }
 }
 
 .fui-menu-list,
 .fui-menu-group {
   display: flex;
   flex-direction: column;
-  gap: 2px;
   font-family: var(--fontFamilyBase);
   font-size: var(--fontSizeBase300);
   font-weight: var(--fontWeightRegular);
   line-height: var(--lineHeightBase300);
+}
+
+.fui-menu-list {
+  gap: 2px;
 }
 
 .fui-menu-divider {
@@ -272,10 +268,6 @@ fui-menu {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .fui-menu-popover {
-    animation-duration: 0.01ms;
-  }
-
   .fui-menu-item__switch,
   .fui-menu-item__thumb {
     transition-duration: 0.01ms;

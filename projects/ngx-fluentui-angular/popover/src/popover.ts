@@ -33,6 +33,7 @@ import {
   type FuiPositioning,
   FuiRestoreTargets,
   getConnectedPositions,
+  getPlacedSide,
   getTabbableElements,
   injectPopupLocation,
   placeArrow,
@@ -85,7 +86,7 @@ export class FuiPopoverSurface {
   imports: [CdkConnectedOverlay, FluentOverlayTheme, NgTemplateOutlet],
   changeDetection: ChangeDetectionStrategy.OnPush,
   encapsulation: ViewEncapsulation.None,
-  styleUrls: ['../../core/src/arrow.css', './popover.css'],
+  styleUrls: ['../../core/src/arrow.css', '../../core/src/slide.css', './popover.css'],
   templateUrl: './popover.html',
 })
 export class FuiPopover implements FluentOverlayParent {
@@ -327,6 +328,11 @@ export class FuiPopover implements FluentOverlayParent {
           ? origin.getBoundingClientRect()
           : { left: origin.x, top: origin.y, width: 0, height: 0 };
       placeArrow(surface, rect, connectionPair);
+      surface.dataset['fuiSide'] = getPlacedSide(
+        this.positioning(),
+        this.positions(),
+        connectionPair,
+      );
     }
   }
 
