@@ -1,5 +1,6 @@
-import { ChangeDetectionStrategy, Component } from '@angular/core';
+import { ChangeDetectionStrategy, Component, inject } from '@angular/core';
 import { RouterLink } from '@angular/router';
+import { DemoLocaleService } from '../../demo-locale.service';
 import { CodeBlock } from '../../shared/code-block';
 
 @Component({
@@ -9,6 +10,7 @@ import { CodeBlock } from '../../shared/code-block';
   templateUrl: './quick-start.page.html',
 })
 export class QuickStartPage {
+  protected readonly demoLocale = inject(DemoLocaleService);
   protected readonly ngAddSnippet = 'ng add @neko3cs/ngx-fluentui-angular';
   protected readonly npmInstallSnippet =
     'npm install @neko3cs/ngx-fluentui-angular @angular/cdk @angular/aria';

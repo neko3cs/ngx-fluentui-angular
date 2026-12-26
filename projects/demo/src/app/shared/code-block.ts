@@ -7,6 +7,7 @@ import {
   signal,
 } from '@angular/core';
 import { FuiButton } from '@neko3cs/ngx-fluentui-angular/button';
+import { DemoLocaleService } from '../demo-locale.service';
 
 @Component({
   selector: 'app-code-block',
@@ -19,6 +20,7 @@ export class CodeBlock {
   readonly code = input.required<string>();
   readonly label = input<string>();
 
+  protected readonly demoLocale = inject(DemoLocaleService);
   protected readonly copied = signal(false);
   private timer: ReturnType<typeof setTimeout> | undefined;
 

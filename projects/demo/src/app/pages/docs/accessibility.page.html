@@ -1,24 +1,33 @@
-<h1 class="demo-page-title">Accessibility</h1>
-<p class="demo-lead">
-  <code>&#64;neko3cs/ngx-fluentui-angular</code> tracks the ARIA roles, keyboard navigation, focus
-  management, and high-contrast behavior of <code>&#64;fluentui/react-components</code> v9.
-</p>
+<h1 class="demo-page-title">
+  {{ demoLocale.isJa() ? 'アクセシビリティ' : 'Accessibility' }}
+</h1>
+@if (demoLocale.isJa()) {
+  <p class="demo-lead">
+    <code>&#64;neko3cs/ngx-fluentui-angular</code> は <code>&#64;fluentui/react-components</code>
+    v9 の ARIA ロール・キーボード操作・フォーカス制御・ハイコントラスト挙動を追従しています。
+  </p>
+} @else {
+  <p class="demo-lead">
+    <code>&#64;neko3cs/ngx-fluentui-angular</code> tracks the ARIA roles, keyboard navigation, focus
+    management, and high-contrast behavior of <code>&#64;fluentui/react-components</code> v9.
+  </p>
+}
 
 <section class="demo-card" aria-label="Keyboard navigation">
-  <h2>Keyboard Navigation</h2>
+  <h2>{{ demoLocale.isJa() ? 'キーボード操作' : 'Keyboard Navigation' }}</h2>
   <div class="demo-table-wrap">
     <table class="demo-table">
       <thead>
         <tr>
-          <th>Component Family</th>
-          <th>Key Interactions</th>
+          <th>{{ demoLocale.isJa() ? 'コンポーネント群' : 'Component Family' }}</th>
+          <th>{{ demoLocale.isJa() ? '主なキー操作' : 'Key Interactions' }}</th>
         </tr>
       </thead>
       <tbody>
         @for (row of keyboardRows; track row.family) {
           <tr>
-            <td>{{ row.family }}</td>
-            <td>{{ row.keys }}</td>
+            <td>{{ demoLocale.isJa() ? row.familyJa : row.family }}</td>
+            <td>{{ demoLocale.isJa() ? row.keysJa : row.keys }}</td>
           </tr>
         }
       </tbody>
@@ -28,25 +37,46 @@
 
 <section class="demo-card" aria-label="disabled vs disabledFocusable">
   <h2><code>disabled</code> vs <code>disabledFocusable</code></h2>
-  <p>
-    Buttons and interactive controls support <code>disabledFocusable</code> in addition to
-    <code>disabled</code>. Use <code>disabledFocusable</code> when a disabled action should stay
-    reachable by keyboard users — for example, so screen readers and keyboard users can read an
-    attached <code>FuiTooltip</code> explaining why it is unavailable:
-  </p>
+  @if (demoLocale.isJa()) {
+    <p>
+      ボタンや操作部品は <code>disabled</code> に加えて
+      <code>disabledFocusable</code> をサポートします。無効状態の理由を <code>FuiTooltip</code>
+      で案内したい場合など、キーボードフォーカスを維持したまま操作だけ抑止したいときに使います。
+    </p>
+  } @else {
+    <p>
+      Buttons and interactive controls support <code>disabledFocusable</code> in addition to
+      <code>disabled</code>. Use <code>disabledFocusable</code> when a disabled action should stay
+      reachable by keyboard users — for example, so screen readers and keyboard users can read an
+      attached <code>FuiTooltip</code> explaining why it is unavailable:
+    </p>
+  }
   <app-code-block label="Template" [code]="disabledFocusableSnippet" />
 </section>
 
 <section class="demo-card" aria-label="High contrast and RTL">
-  <h2>High Contrast &amp; RTL</h2>
-  <p>
-    <strong>High Contrast:</strong> All components are styled with Fluent 2 semantic tokens and work
-    with both <code>teamsHighContrastTheme</code> (selectable in the header) and OS
-    <code>forced-colors</code> mode.
-  </p>
-  <p>
-    <strong>RTL Support:</strong> Set <code>dir="rtl"</code> on
-    <code>document.documentElement</code> or <code>&lt;fui-fluent-provider dir="rtl"&gt;</code>.
-    Logical CSS properties and overlay positioning adapt automatically.
-  </p>
+  <h2>{{ demoLocale.isJa() ? 'ハイコントラストと RTL 対応' : 'High Contrast & RTL' }}</h2>
+  @if (demoLocale.isJa()) {
+    <p>
+      <strong>ハイコントラスト:</strong> すべてのコンポーネントは Fluent 2
+      のセマンティックトークンでスタイル定義されており、<code>teamsHighContrastTheme</code>（ヘッダーから切替可能）と
+      OS の <code>forced-colors</code> モードの両方に対応します。
+    </p>
+    <p>
+      <strong>RTL 対応:</strong> <code>document.documentElement</code> または
+      <code>&lt;fui-fluent-provider dir="rtl"&gt;</code> に <code>dir="rtl"</code>
+      を指定すると、論理 CSS プロパティとオーバーレイ配置が自動で追従します。
+    </p>
+  } @else {
+    <p>
+      <strong>High Contrast:</strong> All components are styled with Fluent 2 semantic tokens and
+      work with both <code>teamsHighContrastTheme</code> (selectable in the header) and OS
+      <code>forced-colors</code> mode.
+    </p>
+    <p>
+      <strong>RTL Support:</strong> Set <code>dir="rtl"</code> on
+      <code>document.documentElement</code> or <code>&lt;fui-fluent-provider dir="rtl"&gt;</code>.
+      Logical CSS properties and overlay positioning adapt automatically.
+    </p>
+  }
 </section>

@@ -1,5 +1,6 @@
-import { ChangeDetectionStrategy, Component } from '@angular/core';
+import { ChangeDetectionStrategy, Component, inject } from '@angular/core';
 import { RouterLink } from '@angular/router';
+import { DemoLocaleService } from '../../demo-locale.service';
 import { CodeBlock } from '../../shared/code-block';
 
 @Component({
@@ -9,6 +10,7 @@ import { CodeBlock } from '../../shared/code-block';
   templateUrl: './theming.page.html',
 })
 export class ThemingPage {
+  protected readonly demoLocale = inject(DemoLocaleService);
   protected readonly switchThemeSnippet = `import { ChangeDetectionStrategy, Component, inject } from '@angular/core';
 import { FuiButton } from '@neko3cs/ngx-fluentui-angular/button';
 import {

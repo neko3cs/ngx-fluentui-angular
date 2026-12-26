@@ -64,6 +64,14 @@
   text-decoration: underline;
 }
 
+.app-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--spacingHorizontalM);
+}
+
+.app-locale-switch,
 .app-theme-switch {
   display: flex;
   flex-wrap: wrap;

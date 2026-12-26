@@ -83,6 +83,30 @@ describe('App', () => {
       await root.whenStable();
       expect(themeService.theme()).toBe(webLightTheme);
     });
+
+    it('switches language between EN and 日本語 across Home, Docs, and Components', async () => {
+      const doc = TestBed.inject(DOCUMENT);
+      const { root, el } = await renderAt('/docs/quick-start');
+      const localeSwitcher = el.querySelector('.app-locale-switch') as HTMLElement;
+
+      clickByText(localeSwitcher, 'button', '日本語');
+      await root.whenStable();
+      expect(doc.documentElement.lang).toBe('ja');
+      expect(el.querySelector('h1')?.textContent?.trim()).toBe('クイックスタート');
+
+      await TestBed.inject(Router).navigateByUrl('/components/button');
+      await root.whenStable();
+      expect(
+        el.querySelector('section[aria-label="Usage and API Reference"]')?.textContent,
+      ).toContain('使い方・API リファレンス');
+
+      clickByText(localeSwitcher, 'button', 'EN');
+      await root.whenStable();
+      expect(doc.documentElement.lang).toBe('en');
+      expect(
+        el.querySelector('section[aria-label="Usage and API Reference"]')?.textContent,
+      ).toContain('Usage & API Reference');
+    });
   });
 
   describe('home (LP)', () => {
@@ -139,7 +163,7 @@ describe('App', () => {
       ['accessibility', 'Accessibility'],
     ])('renders the %s guide page', async (path, title) => {
       const { el } = await renderAt(`/docs/${path}`);
-      expect(el.querySelector('h1')?.textContent).toBe(title);
+      expect(el.querySelector('h1')?.textContent?.trim()).toBe(title);
     });
   });
 

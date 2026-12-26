@@ -1,18 +1,28 @@
 <h1 class="demo-page-title">Signal Forms</h1>
-<p class="demo-lead">
-  All form controls bind directly with Angular's <code>[formField]</code> from
-  <code>&#64;angular/forms/signals</code> — no <code>ControlValueAccessor</code> wrapper needed.
-</p>
+@if (demoLocale.isJa()) {
+  <p class="demo-lead">
+    すべてのフォーム部品は Angular の <code>&#64;angular/forms/signals</code> の
+    <code>[formField]</code> に直接バインドできます。<code>ControlValueAccessor</code>
+    ラッパーは不要です。
+  </p>
+} @else {
+  <p class="demo-lead">
+    All form controls bind directly with Angular's <code>[formField]</code> from
+    <code>&#64;angular/forms/signals</code> — no <code>ControlValueAccessor</code> wrapper needed.
+  </p>
+}
 
 <section class="demo-card" aria-label="Supported form controls">
-  <h2>Supported Form Controls</h2>
+  <h2>{{ demoLocale.isJa() ? '対応フォームコントロール一覧' : 'Supported Form Controls' }}</h2>
   <div class="demo-table-wrap">
     <table class="demo-table">
       <thead>
         <tr>
-          <th>Component</th>
-          <th>Entry Point</th>
-          <th>Signal Forms Interface</th>
+          <th>{{ demoLocale.isJa() ? 'コンポーネント' : 'Component' }}</th>
+          <th>{{ demoLocale.isJa() ? 'エントリーポイント' : 'Entry Point' }}</th>
+          <th>
+            {{ demoLocale.isJa() ? 'Signal Forms インターフェース' : 'Signal Forms Interface' }}
+          </th>
         </tr>
       </thead>
       <tbody>
@@ -35,11 +45,18 @@
 </section>
 
 <section class="demo-card" aria-label="Interactive Signal Forms example">
-  <h2>Interactive Example</h2>
-  <p>
-    Submit the form below without filling it in to see <code>FuiField</code> validation messages and
-    ARIA associations react to Signal Forms state:
-  </p>
+  <h2>{{ demoLocale.isJa() ? '動作サンプル' : 'Interactive Example' }}</h2>
+  @if (demoLocale.isJa()) {
+    <p>
+      未入力のまま送信ボタンを押すと、<code>FuiField</code> の検証メッセージと ARIA 属性が Signal
+      Forms の状態に連動して表示されます。
+    </p>
+  } @else {
+    <p>
+      Submit the form below without filling it in to see <code>FuiField</code> validation messages
+      and ARIA associations react to Signal Forms state:
+    </p>
+  }
   <form class="demo-field-grid" (submit)="$event.preventDefault(); submit()">
     <fui-field
       label="Email"
@@ -78,22 +95,40 @@
     </fui-field>
 
     <div class="demo-row">
-      <button fuiButton type="submit" appearance="primary">Submit</button>
+      <button fuiButton type="submit" appearance="primary">
+        {{ demoLocale.isJa() ? '送信' : 'Submit' }}
+      </button>
       <span class="demo-meta">Model: {{ model() | json }} · Submitted: {{ submitted() }}</span>
     </div>
   </form>
 
-  <h3>Code</h3>
+  <h3>{{ demoLocale.isJa() ? 'コード例' : 'Code' }}</h3>
   <app-code-block label="signup.ts" [code]="exampleSnippet" />
 </section>
 
 <section class="demo-card" aria-label="Multiselect notes">
-  <h2>Notes on <code>multiselect</code> Controls</h2>
-  <p>
-    For <code>FuiDropdown</code>, <code>FuiCombobox</code>, and <code>FuiListbox</code>, single
-    selection uses <code>string</code> and <code>multiselect</code> uses
-    <code>readonly string[]</code>. When reading <code>value()</code> programmatically via
-    <code>viewChild()</code>, narrow with <code>typeof value === 'string'</code> before calling
-    string methods.
-  </p>
+  <h2>
+    @if (demoLocale.isJa()) {
+      <code>multiselect</code> 利用時の注意
+    } @else {
+      Notes on <code>multiselect</code> Controls
+    }
+  </h2>
+  @if (demoLocale.isJa()) {
+    <p>
+      <code>FuiDropdown</code>・<code>FuiCombobox</code>・<code>FuiListbox</code> は単一選択では
+      <code>string</code>、<code>multiselect</code> では
+      <code>readonly string[]</code> を扱います。<code>viewChild()</code> から
+      <code>value()</code> を参照する場合は、文字列メソッドを呼ぶ前に
+      <code>typeof value === 'string'</code> で型を絞り込んでください。
+    </p>
+  } @else {
+    <p>
+      For <code>FuiDropdown</code>, <code>FuiCombobox</code>, and <code>FuiListbox</code>, single
+      selection uses <code>string</code> and <code>multiselect</code> uses
+      <code>readonly string[]</code>. When reading <code>value()</code> programmatically via
+      <code>viewChild()</code>, narrow with <code>typeof value === 'string'</code> before calling
+      string methods.
+    </p>
+  }
 </section>

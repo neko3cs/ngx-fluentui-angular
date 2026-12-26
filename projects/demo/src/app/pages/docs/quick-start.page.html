@@ -1,17 +1,24 @@
-<h1 class="demo-page-title">Quick Start</h1>
-<p class="demo-lead">
-  Install <code>&#64;neko3cs/ngx-fluentui-angular</code> and start using Fluent 2 components in your
-  Angular 22+ application.
-</p>
+<h1 class="demo-page-title">{{ demoLocale.isJa() ? 'クイックスタート' : 'Quick Start' }}</h1>
+@if (demoLocale.isJa()) {
+  <p class="demo-lead">
+    <code>&#64;neko3cs/ngx-fluentui-angular</code> をインストールして、Angular 22+ アプリで Fluent 2
+    コンポーネントを使い始める手順です。
+  </p>
+} @else {
+  <p class="demo-lead">
+    Install <code>&#64;neko3cs/ngx-fluentui-angular</code> and start using Fluent 2 components in
+    your Angular 22+ application.
+  </p>
+}
 
 <section class="demo-card" aria-label="Supported environments">
-  <h2>Supported Environments</h2>
+  <h2>{{ demoLocale.isJa() ? '対応環境' : 'Supported Environments' }}</h2>
   <div class="demo-table-wrap">
     <table class="demo-table">
       <thead>
         <tr>
-          <th>Requirement</th>
-          <th>Version / Support</th>
+          <th>{{ demoLocale.isJa() ? '項目' : 'Requirement' }}</th>
+          <th>{{ demoLocale.isJa() ? 'バージョン / 対応状況' : 'Version / Support' }}</th>
         </tr>
       </thead>
       <tbody>
@@ -32,15 +39,16 @@
         <tr>
           <td>Fluent 2 Tokens</td>
           <td>
-            <code>&#64;fluentui/tokens</code> <code>^1.0.0-alpha.25</code> (installed automatically)
+            <code>&#64;fluentui/tokens</code> <code>^1.0.0-alpha.25</code>
+            {{ demoLocale.isJa() ? '（自動でインストールされます）' : '(installed automatically)' }}
           </td>
         </tr>
         <tr>
-          <td>Change Detection</td>
+          <td>{{ demoLocale.isJa() ? '変更検知' : 'Change Detection' }}</td>
           <td>Zoneless (<code>provideZonelessChangeDetection()</code>)</td>
         </tr>
         <tr>
-          <td>Rendering</td>
+          <td>{{ demoLocale.isJa() ? 'レンダリング' : 'Rendering' }}</td>
           <td>CSR, SSR, Hydration, Prerendering</td>
         </tr>
       </tbody>
@@ -49,70 +57,125 @@
 </section>
 
 <section class="demo-card" aria-label="Installation">
-  <h2>Installation</h2>
-  <h3>Recommended: Angular CLI Schematic</h3>
+  <h2>{{ demoLocale.isJa() ? 'インストール' : 'Installation' }}</h2>
+  <h3>
+    {{
+      demoLocale.isJa() ? '推奨: Angular CLI スケマティック' : 'Recommended: Angular CLI Schematic'
+    }}
+  </h3>
   <app-code-block label="Terminal" [code]="ngAddSnippet" />
-  <p>
-    <code>ng add</code> installs <code>&#64;angular/cdk</code> and <code>&#64;angular/aria</code>
-    (aligned with your existing CDK version, if any) and registers
-    <code>provideFluentTheme(webLightTheme)</code> in your application config.
-  </p>
+  @if (demoLocale.isJa()) {
+    <p>
+      <code>ng add</code> を実行すると <code>&#64;angular/cdk</code> と
+      <code>&#64;angular/aria</code> を追加し、アプリケーション設定に
+      <code>provideFluentTheme(webLightTheme)</code> を自動登録します。
+    </p>
+  } @else {
+    <p>
+      <code>ng add</code> installs <code>&#64;angular/cdk</code> and <code>&#64;angular/aria</code>
+      (aligned with your existing CDK version, if any) and registers
+      <code>provideFluentTheme(webLightTheme)</code> in your application config.
+    </p>
+  }
 
   <div class="demo-table-wrap">
     <table class="demo-table">
       <thead>
         <tr>
-          <th>Option</th>
-          <th>Description</th>
+          <th>{{ demoLocale.isJa() ? 'オプション' : 'Option' }}</th>
+          <th>{{ demoLocale.isJa() ? '説明' : 'Description' }}</th>
         </tr>
       </thead>
       <tbody>
         <tr>
           <td><code>--project</code></td>
-          <td>Application to configure. Defaults to the project in the current directory.</td>
+          <td>
+            {{
+              demoLocale.isJa()
+                ? '設定対象のアプリケーション。省略時はカレントディレクトリから判定します。'
+                : 'Application to configure. Defaults to the project in the current directory.'
+            }}
+          </td>
         </tr>
         <tr>
           <td><code>--theme</code></td>
           <td>
-            Initial theme: <code>webLightTheme</code> (default), <code>webDarkTheme</code>,
-            <code>teamsLightTheme</code>, <code>teamsDarkTheme</code>, or
-            <code>teamsHighContrastTheme</code>.
+            @if (demoLocale.isJa()) {
+              初期テーマ: <code>webLightTheme</code>（既定）、<code>webDarkTheme</code>、
+              <code>teamsLightTheme</code>、<code>teamsDarkTheme</code>、
+              <code>teamsHighContrastTheme</code>
+            } @else {
+              Initial theme: <code>webLightTheme</code> (default), <code>webDarkTheme</code>,
+              <code>teamsLightTheme</code>, <code>teamsDarkTheme</code>, or
+              <code>teamsHighContrastTheme</code>.
+            }
           </td>
         </tr>
         <tr>
           <td><code>--skip-theme</code></td>
-          <td>Only add dependencies without registering <code>provideFluentTheme()</code>.</td>
+          <td>
+            @if (demoLocale.isJa()) {
+              依存パッケージの追加だけを行い、<code>provideFluentTheme()</code> を登録しません。
+            } @else {
+              Only add dependencies without registering <code>provideFluentTheme()</code>.
+            }
+          </td>
         </tr>
       </tbody>
     </table>
   </div>
 
-  <h3>Manual Installation</h3>
+  <h3>{{ demoLocale.isJa() ? '手動インストール' : 'Manual Installation' }}</h3>
   <app-code-block label="Terminal" [code]="npmInstallSnippet" />
 </section>
 
 <section class="demo-card" aria-label="Setup steps">
-  <h2>1. Provide the Theme</h2>
-  <p>
-    If you used <code>ng add</code>, this step is already done. Otherwise register
-    <code>provideFluentTheme()</code> in your root <code>ApplicationConfig</code>:
-  </p>
+  <h2>{{ demoLocale.isJa() ? '1. テーマを設定する' : '1. Provide the Theme' }}</h2>
+  @if (demoLocale.isJa()) {
+    <p>
+      <code>ng add</code> を使った場合、この設定は完了しています。手動で設定する場合はルートの
+      <code>ApplicationConfig</code> に <code>provideFluentTheme()</code> を追加します。
+    </p>
+  } @else {
+    <p>
+      If you used <code>ng add</code>, this step is already done. Otherwise register
+      <code>provideFluentTheme()</code> in your root <code>ApplicationConfig</code>:
+    </p>
+  }
   <app-code-block label="app.config.ts" [code]="appConfigSnippet" />
   <div class="demo-callout">
-    Pass the same initial theme on both server and client when using Angular SSR to avoid hydration
-    flicker.
+    {{
+      demoLocale.isJa()
+        ? 'Angular SSR を使う場合は、ハイドレーション時のちらつきを防ぐためサーバーとクライアントで同じ初期テーマを渡してください。'
+        : 'Pass the same initial theme on both server and client when using Angular SSR to avoid hydration flicker.'
+    }}
   </div>
 
-  <h2>2. Use a Component</h2>
-  <p>
-    Import standalone components from their per-component secondary entry points for tree-shaking:
-  </p>
+  <h2>{{ demoLocale.isJa() ? '2. コンポーネントを使う' : '2. Use a Component' }}</h2>
+  @if (demoLocale.isJa()) {
+    <p>
+      Tree-shaking
+      を効かせるため、各コンポーネントのセカンダリエントリーポイントからインポートします。
+    </p>
+  } @else {
+    <p>
+      Import standalone components from their per-component secondary entry points for tree-shaking:
+    </p>
+  }
   <app-code-block label="hello.ts" [code]="componentSnippet" />
 
-  <h2>Next Steps</h2>
-  <p>
-    Learn how to switch themes and style overlays in <a routerLink="/docs/theming">Theming</a>,
-    connect forms in <a routerLink="/docs/signal-forms">Signal Forms</a>, or explore the
-    <a routerLink="/components">Components</a> showcase.
-  </p>
+  <h2>{{ demoLocale.isJa() ? '次のステップ' : 'Next Steps' }}</h2>
+  @if (demoLocale.isJa()) {
+    <p>
+      テーマ切替やオーバーレイ対応は <a routerLink="/docs/theming">テーマ設定</a>、フォーム連携は
+      <a routerLink="/docs/signal-forms">Signal Forms</a>、各部品の動作は
+      <a routerLink="/components">コンポーネント一覧</a> を参照してください。
+    </p>
+  } @else {
+    <p>
+      Learn how to switch themes and style overlays in <a routerLink="/docs/theming">Theming</a>,
+      connect forms in <a routerLink="/docs/signal-forms">Signal Forms</a>, or explore the
+      <a routerLink="/components">Components</a> showcase.
+    </p>
+  }
 </section>

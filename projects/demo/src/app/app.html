@@ -1,6 +1,6 @@
 <fui-fluent-provider class="app-shell">
   <header class="app-header">
-    <a class="app-brand" routerLink="/" aria-label="Home">
+    <a class="app-brand" routerLink="/" [attr.aria-label]="demoLocale.isJa() ? 'ホーム' : 'Home'">
       <img class="app-brand-icon" src="favicon.svg" alt="" width="24" height="24" />
       <span class="app-brand-title">{{ title }}</span>
       <span class="app-badge">v{{ version }}</span>
@@ -11,25 +11,41 @@
         routerLinkActive="active"
         [routerLinkActiveOptions]="{ exact: true }"
         ariaCurrentWhenActive="page"
-        >Home</a
+        >{{ demoLocale.isJa() ? 'ホーム' : 'Home' }}</a
       >
-      <a routerLink="/docs" routerLinkActive="active" ariaCurrentWhenActive="page">Docs</a>
-      <a routerLink="/components" routerLinkActive="active" ariaCurrentWhenActive="page"
-        >Components</a
-      >
+      <a routerLink="/docs" routerLinkActive="active" ariaCurrentWhenActive="page">{{
+        demoLocale.isJa() ? 'ドキュメント' : 'Docs'
+      }}</a>
+      <a routerLink="/components" routerLinkActive="active" ariaCurrentWhenActive="page">{{
+        demoLocale.isJa() ? 'コンポーネント' : 'Components'
+      }}</a>
       <a [href]="githubUrl" target="_blank" rel="noopener noreferrer">GitHub</a>
     </nav>
-    <div class="app-theme-switch" role="group" aria-label="Theme">
-      @for (t of demoTheme.themes; track t.key) {
-        <button
-          type="button"
-          class="demo-btn"
-          [attr.aria-pressed]="demoTheme.key() === t.key"
-          (click)="demoTheme.select(t.key)"
-        >
-          {{ t.label }}
-        </button>
-      }
+    <div class="app-controls">
+      <div class="app-locale-switch" role="group" aria-label="Language">
+        @for (l of demoLocale.locales; track l.key) {
+          <button
+            type="button"
+            class="demo-btn"
+            [attr.aria-pressed]="demoLocale.locale() === l.key"
+            (click)="demoLocale.select(l.key)"
+          >
+            {{ l.label }}
+          </button>
+        }
+      </div>
+      <div class="app-theme-switch" role="group" aria-label="Theme">
+        @for (t of demoTheme.themes; track t.key) {
+          <button
+            type="button"
+            class="demo-btn"
+            [attr.aria-pressed]="demoTheme.key() === t.key"
+            (click)="demoTheme.select(t.key)"
+          >
+            {{ t.label }}
+          </button>
+        }
+      </div>
     </div>
   </header>
 
@@ -38,10 +54,17 @@
   </main>
 
   <footer class="app-footer">
-    <p>
-      This is an unofficial community project and is not affiliated with, endorsed by, or sponsored
-      by Microsoft or Google.
-    </p>
+    @if (demoLocale.isJa()) {
+      <p>
+        本プロジェクトは非公式のコミュニティプロジェクトであり、Microsoft または Google
+        と提携・承認・後援関係にはありません。
+      </p>
+    } @else {
+      <p>
+        This is an unofficial community project and is not affiliated with, endorsed by, or
+        sponsored by Microsoft or Google.
+      </p>
+    }
     <p>
       <a href="https://github.com/neko3cs/ngx-fluentui-angular/blob/main/LICENSE">MIT License</a>
       ·

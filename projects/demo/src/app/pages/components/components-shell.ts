@@ -3,6 +3,7 @@ import { toSignal } from '@angular/core/rxjs-interop';
 import { NavigationEnd, Router, RouterLink, RouterLinkActive, RouterOutlet } from '@angular/router';
 import { FuiInput } from '@neko3cs/ngx-fluentui-angular/input';
 import { filter, map, startWith } from 'rxjs';
+import { DemoLocaleService } from '../../demo-locale.service';
 import { CodeBlock } from '../../shared/code-block';
 import { COMPONENT_CATEGORIES, COMPONENT_DOCS_BY_PATH } from './component-docs.data';
 
@@ -15,6 +16,7 @@ import { COMPONENT_CATEGORIES, COMPONENT_DOCS_BY_PATH } from './component-docs.d
 })
 export class ComponentsShell {
   private readonly router = inject(Router);
+  protected readonly demoLocale = inject(DemoLocaleService);
 
   protected readonly query = signal('');
 
@@ -29,7 +31,8 @@ export class ComponentsShell {
         (item) =>
           item.label.toLowerCase().includes(q) ||
           item.path.toLowerCase().includes(q) ||
-          category.title.toLowerCase().includes(q),
+          category.title.toLowerCase().includes(q) ||
+          category.titleJa.toLowerCase().includes(q),
       ),
     })).filter((category) => category.items.length > 0);
   });

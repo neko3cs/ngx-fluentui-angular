@@ -1,16 +1,32 @@
-<h1 class="demo-page-title">Theming</h1>
-<p class="demo-lead">
-  <code>&#64;neko3cs/ngx-fluentui-angular/theme</code> applies official
-  <code>&#64;fluentui/tokens</code> themes as CSS custom properties across Light DOM, CDK overlays,
-  and SSR.
-</p>
+<h1 class="demo-page-title">{{ demoLocale.isJa() ? 'テーマ設定' : 'Theming' }}</h1>
+@if (demoLocale.isJa()) {
+  <p class="demo-lead">
+    <code>&#64;neko3cs/ngx-fluentui-angular/theme</code> は公式の
+    <code>&#64;fluentui/tokens</code> を CSS カスタムプロパティとして適用し、Light DOM・CDK
+    オーバーレイ・SSR で一貫した見た目を保ちます。
+  </p>
+} @else {
+  <p class="demo-lead">
+    <code>&#64;neko3cs/ngx-fluentui-angular/theme</code> applies official
+    <code>&#64;fluentui/tokens</code> themes as CSS custom properties across Light DOM, CDK
+    overlays, and SSR.
+  </p>
+}
 
 <section class="demo-card" aria-label="Built-in themes">
-  <h2>Built-In Themes</h2>
-  <p>
-    All built-in themes, factories, and token maps are re-exported from
-    <code>&#64;neko3cs/ngx-fluentui-angular/theme</code> — no separate install required:
-  </p>
+  <h2>{{ demoLocale.isJa() ? '組み込みテーマ' : 'Built-In Themes' }}</h2>
+  @if (demoLocale.isJa()) {
+    <p>
+      組み込みテーマ・生成関数・トークンマップはすべて
+      <code>&#64;neko3cs/ngx-fluentui-angular/theme</code>
+      から再エクスポートされているため、個別のインストールは不要です。
+    </p>
+  } @else {
+    <p>
+      All built-in themes, factories, and token maps are re-exported from
+      <code>&#64;neko3cs/ngx-fluentui-angular/theme</code> — no separate install required:
+    </p>
+  }
   <div class="demo-row">
     <span class="demo-pill">webLightTheme</span>
     <span class="demo-pill">webDarkTheme</span>
@@ -18,45 +34,102 @@
     <span class="demo-pill">teamsDarkTheme</span>
     <span class="demo-pill">teamsHighContrastTheme</span>
   </div>
-  <p>
-    Try switching between Light, Dark, and High Contrast in the top-right header, or see live
-    subtree examples on the <a routerLink="/components/theme">Theme component page</a>.
-  </p>
+  @if (demoLocale.isJa()) {
+    <p>
+      右上のヘッダーから Light / Dark / High Contrast
+      を切り替えられます。ネストされたサブツリーの例は
+      <a routerLink="/components/theme">Theme コンポーネントページ</a> を参照してください。
+    </p>
+  } @else {
+    <p>
+      Try switching between Light, Dark, and High Contrast in the top-right header, or see live
+      subtree examples on the <a routerLink="/components/theme">Theme component page</a>.
+    </p>
+  }
 </section>
 
 <section class="demo-card" aria-label="Runtime theme switching">
-  <h2>Application-Wide Theme Switching</h2>
-  <p>
-    Inject <code>FluentThemeService</code> and call <code>setTheme()</code> to replace the active
-    root theme, or <code>patchTheme()</code> to override individual tokens:
-  </p>
+  <h2>
+    {{ demoLocale.isJa() ? 'アプリ全体のテーマ切替' : 'Application-Wide Theme Switching' }}
+  </h2>
+  @if (demoLocale.isJa()) {
+    <p>
+      <code>FluentThemeService</code> を注入し、<code>setTheme()</code>
+      でルートテーマを切り替えます。個別のトークンだけ上書きしたい場合は
+      <code>patchTheme()</code> を使えます。
+    </p>
+  } @else {
+    <p>
+      Inject <code>FluentThemeService</code> and call <code>setTheme()</code> to replace the active
+      root theme, or <code>patchTheme()</code> to override individual tokens:
+    </p>
+  }
   <app-code-block label="theme-toggle.ts" [code]="switchThemeSnippet" />
 </section>
 
 <section class="demo-card" aria-label="Subtree theming and overlays">
-  <h2>Subtree Theming &amp; CDK Overlays</h2>
-  <p>
-    Wrap any template region in <code>&lt;fui-fluent-provider&gt;</code> to scope a different theme
-    or text direction (<code>dir="rtl"</code>):
-  </p>
+  <h2>
+    {{
+      demoLocale.isJa() ? 'サブツリーテーマと CDK オーバーレイ' : 'Subtree Theming & CDK Overlays'
+    }}
+  </h2>
+  @if (demoLocale.isJa()) {
+    <p>
+      テンプレートの一部を <code>&lt;fui-fluent-provider&gt;</code>
+      で囲むと、その範囲だけ別のテーマや書字方向（<code>dir="rtl"</code>）を適用できます。
+    </p>
+  } @else {
+    <p>
+      Wrap any template region in <code>&lt;fui-fluent-provider&gt;</code> to scope a different
+      theme or text direction (<code>dir="rtl"</code>):
+    </p>
+  }
   <app-code-block label="Template" [code]="subtreeSnippet" />
-  <p>
-    Built-in overlay components (<code>FuiDialog</code>, <code>FuiDrawer</code>,
-    <code>FuiPopover</code>, <code>FuiMenu</code>, <code>FuiDropdown</code>,
-    <code>FuiCombobox</code>, <code>FuiTooltip</code>) automatically propagate the nearest theme
-    scope and <code>dir</code>. For custom CDK overlays, add <code>fuiOverlayTheme</code> (or call
-    <code>bindFluentOverlayTheme(overlayRef, injector?)</code>):
-  </p>
+  @if (demoLocale.isJa()) {
+    <p>
+      組み込みのオーバーレイ部品（<code>FuiDialog</code>・<code>FuiDrawer</code>・
+      <code>FuiPopover</code>・<code>FuiMenu</code>・<code>FuiDropdown</code>・
+      <code>FuiCombobox</code>・<code>FuiTooltip</code>）は最寄りのテーマスコープと
+      <code>dir</code> を自動で引き継ぎます。独自の CDK オーバーレイでは
+      <code>fuiOverlayTheme</code>（または <code>bindFluentOverlayTheme()</code>）を付与します。
+    </p>
+  } @else {
+    <p>
+      Built-in overlay components (<code>FuiDialog</code>, <code>FuiDrawer</code>,
+      <code>FuiPopover</code>, <code>FuiMenu</code>, <code>FuiDropdown</code>,
+      <code>FuiCombobox</code>, <code>FuiTooltip</code>) automatically propagate the nearest theme
+      scope and <code>dir</code>. For custom CDK overlays, add <code>fuiOverlayTheme</code> (or call
+      <code>bindFluentOverlayTheme(overlayRef, injector?)</code>):
+    </p>
+  }
   <app-code-block label="Custom CDK Overlay" [code]="overlaySnippet" />
 </section>
 
 <section class="demo-card" aria-label="Design tokens and custom brand">
-  <h2>Design Tokens &amp; Custom Brand Themes</h2>
-  <p>Reference Fluent 2 CSS custom properties directly in component stylesheets:</p>
+  <h2>
+    {{
+      demoLocale.isJa()
+        ? 'デザイントークンとカスタムブランド'
+        : 'Design Tokens & Custom Brand Themes'
+    }}
+  </h2>
+  @if (demoLocale.isJa()) {
+    <p>Fluent 2 の CSS カスタムプロパティをコンポーネントの CSS からそのまま参照できます。</p>
+  } @else {
+    <p>Reference Fluent 2 CSS custom properties directly in component stylesheets:</p>
+  }
   <app-code-block label="panel.css" [code]="tokensCssSnippet" />
-  <p>
-    Create custom brand themes with <code>createLightTheme</code>, <code>createDarkTheme</code>,
-    <code>createTeamsDarkTheme</code>, or <code>createHighContrastTheme</code>:
-  </p>
+  @if (demoLocale.isJa()) {
+    <p>
+      <code>createLightTheme</code> / <code>createDarkTheme</code> /
+      <code>createTeamsDarkTheme</code> / <code>createHighContrastTheme</code>
+      を使って独自ブランドカラーのテーマを生成できます。
+    </p>
+  } @else {
+    <p>
+      Create custom brand themes with <code>createLightTheme</code>, <code>createDarkTheme</code>,
+      <code>createTeamsDarkTheme</code>, or <code>createHighContrastTheme</code>:
+    </p>
+  }
   <app-code-block label="custom-theme.ts" [code]="customBrandSnippet" />
 </section>

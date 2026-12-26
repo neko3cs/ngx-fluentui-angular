@@ -3,15 +3,17 @@
     <div class="sidebar__search">
       <fui-input
         size="small"
-        placeholder="Filter components..."
-        aria-label="Filter components"
+        [placeholder]="demoLocale.isJa() ? 'コンポーネントを検索...' : 'Filter components...'"
+        [attr.aria-label]="demoLocale.isJa() ? 'コンポーネントを検索' : 'Filter components'"
         [(value)]="query"
       />
     </div>
     <div class="sidebar__groups">
       @for (category of filteredCategories(); track category.title) {
         <section class="sidebar__group">
-          <h2 class="sidebar__heading">{{ category.title }}</h2>
+          <h2 class="sidebar__heading">
+            {{ demoLocale.isJa() ? category.titleJa : category.title }}
+          </h2>
           <ul>
             @for (item of category.items; track item.path) {
               <li>
@@ -26,7 +28,11 @@
           </ul>
         </section>
       } @empty {
-        <p class="demo-meta sidebar__empty">No matching components.</p>
+        <p class="demo-meta sidebar__empty">
+          {{
+            demoLocale.isJa() ? '該当するコンポーネントがありません。' : 'No matching components.'
+          }}
+        </p>
       }
     </div>
   </nav>
@@ -36,29 +42,29 @@
     @if (activeDoc(); as doc) {
       <section class="demo-card component-ref" aria-label="Usage and API Reference">
         <div class="component-ref__header">
-          <h2>Usage &amp; API Reference</h2>
+          <h2>{{ demoLocale.isJa() ? '使い方・API リファレンス' : 'Usage & API Reference' }}</h2>
           @if (doc.signalForms) {
             <span class="demo-pill">Signal Forms: {{ doc.signalForms }}</span>
           }
         </div>
 
-        <h3>Import</h3>
+        <h3>{{ demoLocale.isJa() ? 'インポート' : 'Import' }}</h3>
         <app-code-block label="TypeScript" [code]="doc.importCode" />
 
-        <h3>Template</h3>
+        <h3>{{ demoLocale.isJa() ? 'テンプレート' : 'Template' }}</h3>
         <app-code-block label="HTML" [code]="doc.templateCode" />
 
         <div class="demo-table-wrap">
           <table class="demo-table">
             <tbody>
               <tr>
-                <th>Entry point</th>
+                <th>{{ demoLocale.isJa() ? 'エントリーポイント' : 'Entry point' }}</th>
                 <td>
                   <code>{{ doc.entryPoint }}</code>
                 </td>
               </tr>
               <tr>
-                <th>Selectors</th>
+                <th>{{ demoLocale.isJa() ? 'セレクタ' : 'Selectors' }}</th>
                 <td>
                   <div class="component-ref__chips">
                     @for (selector of doc.selectors; track selector) {
@@ -68,7 +74,7 @@
                 </td>
               </tr>
               <tr>
-                <th>Key inputs</th>
+                <th>{{ demoLocale.isJa() ? '主な入力' : 'Key inputs' }}</th>
                 <td>
                   <div class="component-ref__chips">
                     @for (prop of doc.keyInputs; track prop) {

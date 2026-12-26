@@ -11,12 +11,14 @@ export interface ComponentDocItem {
 
 export interface ComponentCategory {
   readonly title: string;
+  readonly titleJa: string;
   readonly items: readonly ComponentDocItem[];
 }
 
 export const COMPONENT_CATEGORIES: readonly ComponentCategory[] = [
   {
     title: 'Theme',
+    titleJa: 'テーマ',
     items: [
       {
         path: 'theme',
@@ -31,6 +33,7 @@ export const COMPONENT_CATEGORIES: readonly ComponentCategory[] = [
   },
   {
     title: 'Buttons & Links',
+    titleJa: 'ボタン・リンク',
     items: [
       {
         path: 'button',
@@ -69,6 +72,7 @@ export const COMPONENT_CATEGORIES: readonly ComponentCategory[] = [
   },
   {
     title: 'Forms',
+    titleJa: 'フォーム',
     items: [
       {
         path: 'field',
@@ -237,6 +241,7 @@ export const COMPONENT_CATEGORIES: readonly ComponentCategory[] = [
   },
   {
     title: 'Display & Surfaces',
+    titleJa: '表示・サーフェス',
     items: [
       {
         path: 'text',
@@ -371,6 +376,7 @@ export const COMPONENT_CATEGORIES: readonly ComponentCategory[] = [
   },
   {
     title: 'Notifications & Overlays',
+    titleJa: '通知・オーバーレイ',
     items: [
       {
         path: 'message-bar',
@@ -475,6 +481,7 @@ export const COMPONENT_CATEGORIES: readonly ComponentCategory[] = [
   },
   {
     title: 'Navigation & Menus',
+    titleJa: 'ナビゲーション・メニュー',
     items: [
       {
         path: 'breadcrumb',

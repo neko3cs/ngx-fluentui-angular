@@ -1,5 +1,6 @@
-import { ChangeDetectionStrategy, Component } from '@angular/core';
+import { ChangeDetectionStrategy, Component, inject } from '@angular/core';
 import { RouterLink, RouterLinkActive, RouterOutlet } from '@angular/router';
+import { DemoLocaleService } from '../../demo-locale.service';
 
 @Component({
   changeDetection: ChangeDetectionStrategy.OnPush,
@@ -9,10 +10,12 @@ import { RouterLink, RouterLinkActive, RouterOutlet } from '@angular/router';
   templateUrl: './docs-shell.html',
 })
 export class DocsShell {
+  protected readonly demoLocale = inject(DemoLocaleService);
+
   protected readonly items = [
-    { path: 'quick-start', label: 'Quick Start' },
-    { path: 'theming', label: 'Theming' },
-    { path: 'signal-forms', label: 'Signal Forms' },
-    { path: 'accessibility', label: 'Accessibility' },
+    { path: 'quick-start', label: 'Quick Start', labelJa: 'クイックスタート' },
+    { path: 'theming', label: 'Theming', labelJa: 'テーマ設定' },
+    { path: 'signal-forms', label: 'Signal Forms', labelJa: 'Signal Forms' },
+    { path: 'accessibility', label: 'Accessibility', labelJa: 'アクセシビリティ' },
   ];
 }

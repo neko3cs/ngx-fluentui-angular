@@ -1,11 +1,12 @@
 import { JsonPipe } from '@angular/common';
-import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
+import { ChangeDetectionStrategy, Component, inject, signal } from '@angular/core';
 import { FormField, email, form, required } from '@angular/forms/signals';
 import { FuiButton } from '@neko3cs/ngx-fluentui-angular/button';
 import { FuiCheckbox } from '@neko3cs/ngx-fluentui-angular/checkbox';
 import { FuiDropdown, FuiOption } from '@neko3cs/ngx-fluentui-angular/dropdown';
 import { FuiField } from '@neko3cs/ngx-fluentui-angular/field';
 import { FuiInput } from '@neko3cs/ngx-fluentui-angular/input';
+import { DemoLocaleService } from '../../demo-locale.service';
 import { CodeBlock } from '../../shared/code-block';
 
 @Component({
@@ -25,6 +26,7 @@ import { CodeBlock } from '../../shared/code-block';
   templateUrl: './signal-forms.page.html',
 })
 export class SignalFormsPage {
+  protected readonly demoLocale = inject(DemoLocaleService);
   protected readonly model = signal({ email: '', pet: '', accepted: false });
   protected readonly submitted = signal(false);
 
