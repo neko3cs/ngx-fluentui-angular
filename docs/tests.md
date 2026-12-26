@@ -32,16 +32,24 @@ UI コンポーネントライブラリとして、実装詳細（プライベ�
 | **SSR / ビルド検証** | ライブラリ（`@angular/build:library`）＋ `projects/demo` | セカンダリエントリーポイントのビルド成功、Tree-shaking / 型定義出力確認、SSR / Prerendering ビルドの非クラッシュ確認 |
 | **静的解析** | ワークスペース全体 | TypeScript 厳格型チェック（`strict` / `strictTemplates`）、Oxlint、Oxfmt |
 | **React v9 との見比べ（手動）** | `projects/storybook` | React v9 版と Angular 版を左右に並べ、外観・状態・キーボード操作・フォーカス・ホバーの差を人が確認（手順は次節） |
-| **視覚・手動確認** | `projects/demo` | Light / Dark テーマ、High Contrast（`forced-colors`）、フォーカスリング、実ブラウザ上での操作感 |
+| **視覚・手動確認（ローカル）** | `projects/demo` | Light / Dark テーマ、High Contrast（`forced-colors`）、フォーカスリング、実ブラウザ上での SSR / 操作感の検証用アプリ（公開ドキュメントサイトは Storybook へ移行済み） |
 
-### Storybook での見比べ
+### Storybook の構成と React v9 との見比べ
 
-`npm run storybook` で <http://localhost:6006> に起動します。ライブラリのソースを直接読み込むため、事前の `npm run build:lib` は不要です。`npm run build:storybook` で `dist/storybook` に静的ビルドを出力します。
+`npm run storybook` で <http://localhost:6006> に起動します。ライブラリのソースを直接読み込むため、事前の `npm run build:lib` は不要です。`npm run build:storybook` で `dist/storybook` に静的ビルドを出力し、GitHub Pages（`https://ngx-fluentui-angular.neko3cs.net/`）へ公開します。
 
-1. `Matrix` ストーリーで、`appearance` × `size` × 状態の一覧を見比べる。表が画面に収まらない場合は `F` キーで全画面表示にする。
-2. `Playground` ストーリーで、Controls から props を変えて見比べる。変更は両方へ同時に反映される。入力値や選択値は、それぞれの版が個別に保持する。
+Storybook は次の 3 セクションで構成します。
+
+* **`Concepts/*`**: 利用者向けの導入ガイド（Introduction、Quick Start、Theming、Signal Forms、Accessibility）を MDX で記述（`projects/storybook/src/concepts/`）
+* **`Components/*`**: 実装済みコンポーネントのドキュメント・Controls・バリアント例（`projects/storybook/src/components/`）
+* **`Comparison/*`**: 開発者向けの React v9 版との左右見比べストーリー（`projects/storybook/src/<name>/`）
+
+React v9 と見比べるときは、次の手順で確認します。
+
+1. `Comparison/*` の `Matrix` ストーリーで、`appearance` × `size` × 状態の一覧を見比べる。表が画面に収まらない場合は `F` キーで全画面表示にする。
+2. `Comparison/*` の `Playground` ストーリーで、Controls から props を変えて見比べる。変更は両方へ同時に反映される。入力値や選択値は、それぞれの版が個別に保持する。
 3. 両方で同じ操作（`Tab`・矢印キー・`Enter` / `Space`・`Escape`、ホバー、クリック）を行い、フォーカスやオーバーレイの挙動を見比べる。
-4. ツールバーでテーマ（Light / Dark）と方向（LTR / RTL）を切り替え、1〜3 を繰り返す。
+4. ツールバーでテーマ（Web Light / Web Dark / Teams Light / Teams Dark / Teams High Contrast）と方向（LTR / RTL）を切り替え、1〜3 を繰り返す。
 
 合否は人が判断します。わずかな描画差で失敗しやすいため、スクリーンショットの一致による自動判定は行いません。比較対象は常に React v9 とし、Angular 版の過去の画像とは比較しません。
 

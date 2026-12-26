@@ -5,7 +5,8 @@ import { CardPlayground } from './card-playground';
 import { ReactCardPlayground, type ReactCardPlaygroundProps } from './card.react';
 
 const meta = preview.type<{ args: ReactCardPlaygroundProps }>().meta({
-  title: 'Card',
+  title: 'Comparison/Card',
+  parameters: { layout: 'fullscreen' },
   render: renderComparison({ react: ReactCardPlayground, angular: CardPlayground }),
   args: {
     appearance: 'filled',

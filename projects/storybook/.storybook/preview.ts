@@ -1,28 +1,52 @@
+import { DOCUMENT } from '@angular/common';
+import { effect, inject, provideEnvironmentInitializer } from '@angular/core';
+import addonDocs from '@storybook/addon-docs';
 import { applicationConfig, definePreview } from '@storybook/angular-vite';
-import { provideFluentTheme } from '@neko3cs/ngx-fluentui-angular/theme';
-import { comparisonDir, comparisonTheme } from '../src/comparison/comparison-settings';
+import { FluentThemeService, provideFluentTheme } from '@neko3cs/ngx-fluentui-angular/theme';
+import {
+  STORY_THEMES,
+  comparisonDir,
+  comparisonTheme,
+  isStoryThemeKey,
+} from '../src/comparison/comparison-settings';
 
 export default definePreview({
-  addons: [],
+  addons: [addonDocs()],
   parameters: {
-    layout: 'fullscreen',
+    layout: 'padded',
     controls: { expanded: true },
+    docs: {
+      toc: true,
+    },
+    options: {
+      storySort: {
+        order: [
+          'Concepts',
+          ['Introduction', 'Quick Start', 'Theming', 'Signal Forms', 'Accessibility'],
+          'Components',
+          'Comparison',
+        ],
+      },
+    },
   },
   globalTypes: {
     theme: {
-      description: 'Theme of both versions',
+      description: 'Fluent 2 theme',
       toolbar: {
         title: 'Theme',
         icon: 'paintbrush',
         items: [
-          { value: 'light', title: 'Light' },
-          { value: 'dark', title: 'Dark' },
+          { value: 'webLight', title: 'Web Light' },
+          { value: 'webDark', title: 'Web Dark' },
+          { value: 'teamsLight', title: 'Teams Light' },
+          { value: 'teamsDark', title: 'Teams Dark' },
+          { value: 'teamsHighContrast', title: 'Teams High Contrast' },
         ],
         dynamicTitle: true,
       },
     },
     dir: {
-      description: 'Text direction of both versions',
+      description: 'Text direction',
       toolbar: {
         title: 'Direction',
         icon: 'transfer',
@@ -34,11 +58,24 @@ export default definePreview({
       },
     },
   },
-  initialGlobals: { theme: 'light', dir: 'ltr' },
+  initialGlobals: { theme: 'webLight', dir: 'ltr' },
   decorators: [
-    applicationConfig({ providers: [provideFluentTheme()] }),
+    applicationConfig({
+      providers: [
+        provideFluentTheme(),
+        provideEnvironmentInitializer(() => {
+          const themeService = inject(FluentThemeService);
+          const doc = inject(DOCUMENT);
+          effect(() => {
+            themeService.setTheme(STORY_THEMES[comparisonTheme()]);
+            doc.documentElement.dir = comparisonDir();
+          });
+        }),
+      ],
+    }),
     (story, { globals }) => {
-      comparisonTheme.set(globals['theme'] === 'dark' ? 'dark' : 'light');
+      const theme = globals['theme'];
+      comparisonTheme.set(isStoryThemeKey(theme) ? theme : 'webLight');
       comparisonDir.set(globals['dir'] === 'rtl' ? 'rtl' : 'ltr');
       return story();
     },

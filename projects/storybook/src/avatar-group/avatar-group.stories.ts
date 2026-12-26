@@ -14,7 +14,8 @@ import {
 } from './avatar-group.react';
 
 const meta = preview.type<{ args: ReactAvatarGroupPlaygroundProps }>().meta({
-  title: 'AvatarGroup',
+  title: 'Comparison/AvatarGroup',
+  parameters: { layout: 'fullscreen' },
   render: renderComparison({ react: ReactAvatarGroupPlayground, angular: AvatarGroupPlayground }),
   args: { layout: 'spread', size: 32, indicator: undefined },
   argTypes: {

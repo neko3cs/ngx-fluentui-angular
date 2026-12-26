@@ -5,7 +5,8 @@ import { MenuPlayground } from './menu-playground';
 import { ReactMenuMatrix, ReactMenuPlayground, type ReactMenuPlaygroundProps } from './menu.react';
 
 const meta = preview.type<{ args: ReactMenuPlaygroundProps }>().meta({
-  title: 'Menu',
+  title: 'Comparison/Menu',
+  parameters: { layout: 'fullscreen' },
   render: renderComparison({ react: ReactMenuPlayground, angular: MenuPlayground }),
   args: {
     inline: false,

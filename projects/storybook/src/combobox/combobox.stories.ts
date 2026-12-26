@@ -10,7 +10,8 @@ import {
 } from './combobox.react';
 
 const meta = preview.type<{ args: ReactComboboxPlaygroundProps }>().meta({
-  title: 'Combobox',
+  title: 'Comparison/Combobox',
+  parameters: { layout: 'fullscreen' },
   render: renderComparison({ react: ReactComboboxPlayground, angular: ComboboxPlayground }),
   args: {
     placeholder: 'Select an animal',

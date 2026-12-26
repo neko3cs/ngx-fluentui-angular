@@ -5,7 +5,8 @@ import { ToastPlayground } from './toast-playground';
 import { ReactToastPlayground, type ReactToastPlaygroundProps } from './toast.react';
 
 const meta = preview.type<{ args: ReactToastPlaygroundProps }>().meta({
-  title: 'Toast',
+  title: 'Comparison/Toast',
+  parameters: { layout: 'fullscreen' },
   render: renderComparison({ react: ReactToastPlayground, angular: ToastPlayground }),
   args: { inline: true, position: 'bottom-end', timeout: 3000 },
   argTypes: {

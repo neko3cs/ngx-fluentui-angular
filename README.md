@@ -19,7 +19,7 @@
 
 An Angular-native UI component library (`@neko3cs/ngx-fluentui-angular`) following Microsoft's **Fluent 2 Design System (`@fluentui/react-components` v9)**.
 
-[Live Demo](https://ngx-fluentui-angular.neko3cs.net/) | [npm Package](https://www.npmjs.com/package/@neko3cs/ngx-fluentui-angular)
+[Storybook & Docs](https://ngx-fluentui-angular.neko3cs.net/) | [npm Package](https://www.npmjs.com/package/@neko3cs/ngx-fluentui-angular)
 
 ## Supported Environments
 
@@ -294,7 +294,7 @@ export class Signup {
 
 ## Documentation & Roadmap
 
-- Live Demo: [https://ngx-fluentui-angular.neko3cs.net/](https://ngx-fluentui-angular.neko3cs.net/)
+- Storybook & Docs: [https://ngx-fluentui-angular.neko3cs.net/](https://ngx-fluentui-angular.neko3cs.net/)
 - Architecture & ADRs: [docs/architecture.md](./docs/architecture.md) (Japanese)
 - Testing Strategy: [docs/tests.md](./docs/tests.md) (Japanese)
 - Component Parity Matrix & Roadmap: [docs/parity.md](./docs/parity.md) (Japanese)

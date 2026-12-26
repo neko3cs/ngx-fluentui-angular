@@ -1,4 +1,4 @@
-name: Deploy Demo
+name: Deploy Storybook
 
 on:
   push:
@@ -6,11 +6,10 @@ on:
       - main
     paths:
       - 'projects/ngx-fluentui-angular/**'
-      - 'projects/demo/**'
-      - 'angular.json'
+      - 'projects/storybook/**'
       - 'package.json'
       - 'package-lock.json'
-      - '.github/workflows/deploy-demo.yml'
+      - '.github/workflows/deploy-storybook.yml'
   workflow_dispatch:
 
 permissions:
@@ -38,22 +37,18 @@ jobs:
       - name: Install dependencies
         run: npm ci
 
-      - name: Build library
-        run: npm run build:lib
-
-      - name: Build demo for GitHub Pages
-        run: npm run build:demo:pages
+      - name: Build Storybook
+        run: npm run build:storybook
 
       - name: Prepare GitHub Pages artifacts
         run: |
-          cp dist/demo/browser/index.csr.html dist/demo/browser/404.html
-          touch dist/demo/browser/.nojekyll
-          printf 'ngx-fluentui-angular.neko3cs.net\n' > dist/demo/browser/CNAME
+          touch dist/storybook/.nojekyll
+          printf 'ngx-fluentui-angular.neko3cs.net\n' > dist/storybook/CNAME
 
       - name: Upload Pages artifact
         uses: actions/upload-pages-artifact@v3
         with:
-          path: dist/demo/browser
+          path: dist/storybook
 
   deploy:
     needs: build

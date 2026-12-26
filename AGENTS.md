@@ -11,7 +11,7 @@ Run `npm run build:lib` alone before `npm run typecheck`, `npm run test:lib` (af
 - `npm run format` / `npm run format:check` — Format or check project files, workspace JSON and workflow YAML with Oxfmt. Keep the `angular-html` association for templates such as `button.html`.
 - `npm run lint` — Run Oxlint on TypeScript under `projects/`. Warnings fail CI. CSS and HTML are formatted only.
 - `npm start` — Start the `demo` dev server (`ng serve demo`).
-- `npm run storybook` / `npm run build:storybook` — Compare the React v9 and Angular versions side by side (`projects/storybook`, see `docs/tests.md`). Uses library sources, so `build:lib` is not needed.
+- `npm run storybook` / `npm run build:storybook` — Run or build the Storybook documentation site (Concepts guides, component stories, and side-by-side React v9 comparison in `projects/storybook`, see `docs/tests.md`). Uses library sources, so `build:lib` is not needed.
 
 ## Key References
 

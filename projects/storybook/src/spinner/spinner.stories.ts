@@ -10,7 +10,8 @@ import {
 } from './spinner.react';
 
 const meta = preview.type<{ args: ReactSpinnerPlaygroundProps }>().meta({
-  title: 'Spinner',
+  title: 'Comparison/Spinner',
+  parameters: { layout: 'fullscreen' },
   render: renderComparison({ react: ReactSpinnerPlayground, angular: SpinnerPlayground }),
   args: {
     appearance: 'primary',

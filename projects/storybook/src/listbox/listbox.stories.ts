@@ -4,7 +4,8 @@ import { ListboxPlayground } from './listbox-playground';
 import { ReactListboxPlayground, type ReactListboxPlaygroundProps } from './listbox.react';
 
 const meta = preview.type<{ args: ReactListboxPlaygroundProps }>().meta({
-  title: 'Listbox',
+  title: 'Comparison/Listbox',
+  parameters: { layout: 'fullscreen' },
   render: renderComparison({ react: ReactListboxPlayground, angular: ListboxPlayground }),
   args: { multiselect: false, disableAutoFocus: false },
   argTypes: {

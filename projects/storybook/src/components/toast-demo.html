@@ -1,0 +1,17 @@
+<div
+  style="
+    position: relative;
+    min-height: 180px;
+    padding: 16px;
+    border: 1px dashed var(--colorNeutralStroke1);
+    border-radius: var(--borderRadiusMedium);
+  "
+>
+  <div style="display: flex; gap: 8px; flex-wrap: wrap">
+    <button fuiButton type="button" appearance="primary" (click)="dispatch()">
+      Dispatch toast
+    </button>
+    <button fuiButton type="button" (click)="dismissAll()">Dismiss all</button>
+  </div>
+  <fui-toaster [inline]="inline()" [toasterId]="toasterId" [position]="position()" />
+</div>

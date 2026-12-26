@@ -6,7 +6,8 @@ import { TabsPlayground } from './tabs-playground';
 import { ReactTabsMatrix, ReactTabsPlayground, type ReactTabsPlaygroundProps } from './tabs.react';
 
 const meta = preview.type<{ args: ReactTabsPlaygroundProps }>().meta({
-  title: 'Tabs',
+  title: 'Comparison/Tabs',
+  parameters: { layout: 'fullscreen' },
   render: renderComparison({ react: ReactTabsPlayground, angular: TabsPlayground }),
   args: {
     appearance: 'transparent',

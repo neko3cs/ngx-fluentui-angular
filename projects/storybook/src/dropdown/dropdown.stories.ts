@@ -10,7 +10,8 @@ import {
 } from './dropdown.react';
 
 const meta = preview.type<{ args: ReactDropdownPlaygroundProps }>().meta({
-  title: 'Dropdown',
+  title: 'Comparison/Dropdown',
+  parameters: { layout: 'fullscreen' },
   render: renderComparison({ react: ReactDropdownPlayground, angular: DropdownPlayground }),
   args: {
     placeholder: 'Select an animal',

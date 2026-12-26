@@ -1,0 +1,120 @@
+import { Meta } from '@storybook/addon-docs/blocks';
+
+<Meta title="Concepts/Theming" />
+
+# Theming
+
+`@neko3cs/ngx-fluentui-angular` uses official `@fluentui/tokens` CSS custom properties (`--colorBrandBackground`, `--fontFamilyBase`, `--borderRadiusMedium`, etc.) to render Fluent 2 themes consistently across Light DOM, CDK overlays, and SSR.
+
+> **Tip:** Use the **Theme** and **Direction** buttons in the Storybook toolbar to switch any component story between Web Light, Web Dark, Teams Light, Teams Dark, Teams High Contrast, and LTR / RTL.
+
+## Built-In Themes
+
+All built-in themes and token helpers are re-exported from `@neko3cs/ngx-fluentui-angular/theme`:
+
+- `webLightTheme`
+- `webDarkTheme`
+- `teamsLightTheme`
+- `teamsDarkTheme`
+- `teamsHighContrastTheme`
+
+## Application-Wide Theme Switching
+
+Inject `FluentThemeService` to switch or patch the root theme at runtime:
+
+```ts
+import { ChangeDetectionStrategy, Component, inject } from '@angular/core';
+import { FuiButton } from '@neko3cs/ngx-fluentui-angular/button';
+import {
+  FluentThemeService,
+  webDarkTheme,
+  webLightTheme,
+} from '@neko3cs/ngx-fluentui-angular/theme';
+
+@Component({
+  selector: 'app-theme-toggle',
+  changeDetection: ChangeDetectionStrategy.OnPush,
+  imports: [FuiButton],
+  template: `
+    <button fuiButton type="button" (click)="useLight()">Light</button>
+    <button fuiButton type="button" (click)="useDark()">Dark</button>
+  `,
+})
+export class ThemeToggle {
+  private readonly themeService = inject(FluentThemeService);
+
+  useLight(): void {
+    this.themeService.setTheme(webLightTheme);
+  }
+
+  useDark(): void {
+    this.themeService.setTheme(webDarkTheme);
+  }
+}
+```
+
+Use `themeService.patchTheme({ colorBrandBackground: '#005a9e' })` to override individual design tokens without replacing the entire theme.
+
+## Subtree Theming & Overlays
+
+Wrap a section of your template in `<fui-fluent-provider>` to override the theme or text direction (`dir`) for a subtree:
+
+```html
+<fui-fluent-provider [theme]="darkTheme" dir="rtl">
+  <button fuiButton appearance="primary" type="button">Scoped Dark RTL</button>
+</fui-fluent-provider>
+```
+
+Because Angular CDK overlays render under `<body>`, built-in overlay components (`FuiDialog`, `FuiDrawer`, `FuiPopover`, `FuiMenu`, `FuiDropdown`, `FuiCombobox`, `FuiTooltip`) automatically propagate the nearest `FluentProvider` scope and `dir`. For your own custom `cdkConnectedOverlay`, add `fuiOverlayTheme` (or call `bindFluentOverlayTheme(overlayRef, injector?)`):
+
+```html
+<ng-template
+  cdkConnectedOverlay
+  fuiOverlayTheme
+  [cdkConnectedOverlayOrigin]="origin"
+  [cdkConnectedOverlayOpen]="open()"
+>
+  <div>Themed overlay content</div>
+</ng-template>
+```
+
+## Using Design Tokens
+
+Reference Fluent 2 CSS custom properties directly in component stylesheets:
+
+```css
+.panel {
+  background-color: var(--colorNeutralBackground2);
+  color: var(--colorNeutralForeground1);
+  border: 1px solid var(--colorNeutralStroke1);
+  border-radius: var(--borderRadiusMedium);
+  padding: var(--spacingVerticalM) var(--spacingHorizontalL);
+}
+```
+
+Or import the typed `tokens` map and theme factories (`createLightTheme`, `createDarkTheme`, `createTeamsDarkTheme`, `createHighContrastTheme`, `BrandVariants`) from `@neko3cs/ngx-fluentui-angular/theme` to build custom brand themes:
+
+```ts
+import { type BrandVariants, createLightTheme } from '@neko3cs/ngx-fluentui-angular/theme';
+
+const myBrand: BrandVariants = {
+  10: '#020305',
+  20: '#111723',
+  30: '#16263d',
+  40: '#193253',
+  50: '#1b3f6a',
+  60: '#1b4c82',
+  70: '#18599b',
+  80: '#1267b4',
+  90: '#3174c2',
+  100: '#4f82c8',
+  110: '#6790cf',
+  120: '#7d9ed5',
+  130: '#92acdc',
+  140: '#a6bae2',
+  150: '#bac9e9',
+  160: '#cdd8ef',
+};
+
+export const myLightTheme = createLightTheme(myBrand);
+```

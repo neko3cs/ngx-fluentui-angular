@@ -1,0 +1,108 @@
+import { Meta } from '@storybook/addon-docs/blocks';
+
+<Meta title="Concepts/Signal Forms" />
+
+# Signal Forms
+
+`@neko3cs/ngx-fluentui-angular` treats Angular's **Signal Forms** (`@angular/forms/signals`) as its primary form interface. All form controls bind directly with `[formField]` without requiring `ControlValueAccessor`.
+
+## Supported Form Controls
+
+| Component | Entry Point | Signal Forms Interface |
+| --- | --- | --- |
+| `FuiInput` | `/input` | `FormValueControl<string>` |
+| `FuiTextarea` | `/textarea` | `FormValueControl<string>` |
+| `FuiSelect` | `/select` | `FormValueControl<string>` |
+| `FuiDropdown` | `/dropdown` | `FormValueControl<string>` (`readonly string[]` with `multiselect`) |
+| `FuiCombobox` | `/combobox` | `FormValueControl<string>` (`readonly string[]` with `multiselect`) |
+| `FuiListbox` | `/dropdown` | `FormValueControl<string>` (`readonly string[]` with `multiselect`) |
+| `FuiRadioGroup` | `/radio` | `FormValueControl<string>` |
+| `FuiSlider` | `/slider` | `FormValueControl<number>` |
+| `FuiSpinButton` | `/spinbutton` | `FormValueControl<number \| null>` |
+| `FuiSwitch` | `/switch` | `FormCheckboxControl` |
+| `FuiCheckbox` | `/checkbox` | `FormCheckboxControl` |
+
+`FuiField` (`/field`) wraps any of these controls to associate labels, hints, required indicators, and validation messages via `FUI_FIELD_CONTEXT`.
+
+## Example: Validation with `FuiField`
+
+```ts
+import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
+import { FormField, email, form, required } from '@angular/forms/signals';
+import { FuiButton } from '@neko3cs/ngx-fluentui-angular/button';
+import { FuiCheckbox } from '@neko3cs/ngx-fluentui-angular/checkbox';
+import { FuiDropdown, FuiOption } from '@neko3cs/ngx-fluentui-angular/dropdown';
+import { FuiField } from '@neko3cs/ngx-fluentui-angular/field';
+import { FuiInput } from '@neko3cs/ngx-fluentui-angular/input';
+
+@Component({
+  changeDetection: ChangeDetectionStrategy.OnPush,
+  selector: 'app-signup',
+  imports: [FormField, FuiButton, FuiCheckbox, FuiDropdown, FuiField, FuiInput, FuiOption],
+  template: `
+    <form (submit)="$event.preventDefault(); submit()">
+      <fui-field
+        label="Email"
+        [required]="f.email().required()"
+        [validationState]="showError(f.email()) ? 'error' : 'none'"
+        [validationMessage]="showError(f.email()) ? f.email().errors()[0]?.message : undefined"
+      >
+        <fui-input [formField]="f.email" type="email" />
+      </fui-field>
+
+      <fui-field
+        label="Favorite pet"
+        [required]="f.pet().required()"
+        [validationState]="showError(f.pet()) ? 'error' : 'none'"
+        [validationMessage]="showError(f.pet()) ? f.pet().errors()[0]?.message : undefined"
+      >
+        <fui-dropdown [formField]="f.pet" placeholder="Select a pet">
+          <fui-option value="cat">Cat</fui-option>
+          <fui-option value="dog">Dog</fui-option>
+        </fui-dropdown>
+      </fui-field>
+
+      <fui-field
+        [required]="f.accepted().required()"
+        [validationState]="showError(f.accepted()) ? 'error' : 'none'"
+        [validationMessage]="
+          showError(f.accepted()) ? f.accepted().errors()[0]?.message : undefined
+        "
+      >
+        <fui-checkbox [formField]="f.accepted" label="I agree to the terms of service" />
+      </fui-field>
+
+      <button fuiButton type="submit" appearance="primary">Submit</button>
+    </form>
+  `,
+})
+export class Signup {
+  protected readonly model = signal({ email: '', pet: '', accepted: false });
+  protected readonly f = form(this.model, (path) => {
+    required(path.email, { message: 'Email is required.' });
+    email(path.email, { message: 'Enter a valid email address.' });
+    required(path.pet, { message: 'Please select a pet.' });
+    required(path.accepted, { message: 'You must accept the terms.' });
+  });
+
+  protected showError(state: { touched(): boolean; invalid(): boolean }): boolean {
+    return state.touched() && state.invalid();
+  }
+
+  protected submit(): void {
+    if (this.f().valid()) {
+      // Submit this.model()
+    } else {
+      this.f().markAsTouched();
+    }
+  }
+}
+```
+
+## Notes on `multiselect` Controls
+
+For `FuiDropdown`, `FuiCombobox`, and `FuiListbox`:
+
+- Single-select mode uses `string`.
+- Multi-select mode (`[multiselect]="true"`) uses `readonly string[]`.
+- When reading `value()` programmatically via `viewChild()`, narrow the type with `typeof value === 'string'` before calling string methods.

@@ -1,0 +1,40 @@
+import { Meta } from '@storybook/addon-docs/blocks';
+
+<Meta title="Concepts/Introduction" />
+
+# ngx-fluentui-angular
+
+An Angular-native UI component library (`@neko3cs/ngx-fluentui-angular`) following Microsoft's **Fluent 2 Design System** (`@fluentui/react-components` v9).
+
+> **Note:** This is an unofficial community project and is not affiliated with, endorsed by, or sponsored by Microsoft or Google.
+
+## Key Features
+
+- **Official Fluent 2 Design Tokens**: Uses `@fluentui/tokens` (`webLightTheme`, `webDarkTheme`, `teamsLightTheme`, `teamsDarkTheme`, `teamsHighContrastTheme`) directly as CSS custom properties for accurate colors, typography, dark mode, and high-contrast support.
+- **Angular-Native Light DOM**: Built with Standalone Components, Signals, and Light DOM — no Shadow DOM wrapper mismatches, full CSS custom property inheritance, and predictable SSR output.
+- **First-Class Signal Forms Support**: Form controls implement `FormValueControl` and `FormCheckboxControl` from `@angular/forms/signals` for type-safe `[formField]` binding.
+- **Zoneless & SSR Ready**: Designed for `provideZonelessChangeDetection()` and Angular SSR / Hydration / Prerendering out of the box.
+- **Tree-Shakeable Entry Points**: Distributed with per-component secondary entry points (e.g., `@neko3cs/ngx-fluentui-angular/button`).
+
+## Supported Environments
+
+| Requirement | Version / Support |
+| --- | --- |
+| Angular | `^22.3.0` (`@angular/core`, `@angular/common`, `@angular/forms`, `@angular/platform-browser`) |
+| Angular CDK & ARIA | `@angular/cdk` `^22.3.0`, `@angular/aria` `^22.3.0` |
+| Fluent 2 Tokens | `@fluentui/tokens` `^1.0.0-alpha.25` (installed automatically) |
+| Change Detection | Zoneless (`provideZonelessChangeDetection()`) |
+| Rendering | CSR, SSR, Hydration, Prerendering |
+
+## Exploring This Storybook
+
+- **Concepts**: Guides for installation, theming, Signal Forms integration, and accessibility.
+- **Components**: Interactive documentation, controls, and variant examples for all implemented components. Use the **Theme** and **Direction** toolbar controls above to preview any component across all five Fluent 2 themes and LTR/RTL layouts.
+- **Comparison**: Side-by-side developer parity views rendering `@fluentui/react-components` v9 alongside `@neko3cs/ngx-fluentui-angular`.
+
+## Links
+
+- [GitHub Repository](https://github.com/neko3cs/ngx-fluentui-angular)
+- [npm Package](https://www.npmjs.com/package/@neko3cs/ngx-fluentui-angular)
+- [Component Parity Matrix (Japanese)](https://github.com/neko3cs/ngx-fluentui-angular/blob/main/docs/parity.md)
+- [README (Japanese)](https://github.com/neko3cs/ngx-fluentui-angular/blob/main/README.ja.md)

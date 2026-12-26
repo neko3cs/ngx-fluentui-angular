@@ -10,7 +10,8 @@ import {
 } from './input.react';
 
 const meta = preview.type<{ args: ReactInputPlaygroundProps }>().meta({
-  title: 'Input',
+  title: 'Comparison/Input',
+  parameters: { layout: 'fullscreen' },
   render: renderComparison({ react: ReactInputPlayground, angular: InputPlayground }),
   args: {
     placeholder: 'Placeholder',

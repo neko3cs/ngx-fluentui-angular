@@ -10,7 +10,8 @@ import {
 } from './popover.react';
 
 const meta = preview.type<{ args: ReactPopoverPlaygroundProps }>().meta({
-  title: 'Popover',
+  title: 'Comparison/Popover',
+  parameters: { layout: 'fullscreen' },
   render: renderComparison({ react: ReactPopoverPlayground, angular: PopoverPlayground }),
   args: {
     positioning: 'above',

@@ -1,0 +1,38 @@
+import { Meta } from '@storybook/addon-docs/blocks';
+
+<Meta title="Concepts/Accessibility" />
+
+# Accessibility
+
+`@neko3cs/ngx-fluentui-angular` tracks the ARIA roles, keyboard interactions, and focus management rules of `@fluentui/react-components` v9.
+
+## Keyboard Navigation
+
+| Component Family | Key Interactions |
+| --- | --- |
+| Buttons & Links | `Enter` / `Space` activation; `disabledFocusable` keeps buttons in the tab order with `aria-disabled="true"` while blocking activation |
+| Dropdown, Combobox & Listbox | `ArrowUp` / `ArrowDown`, `Home` / `End`, `Enter` / `Space` selection, `Escape` to close, typeahead search in Dropdown |
+| Menu | `ArrowUp` / `ArrowDown` item traversal, `ArrowRight` / `ArrowLeft` submenu open/close, `Enter` / `Space`, `Escape` |
+| Dialog & Drawer | Focus trapping for modal overlays, `Escape` dismissal (when not `alert`), focus restoration to the trigger on close |
+| Tabs & RadioGroup | Roving focus with arrow keys (`ArrowLeft` / `ArrowRight` or `ArrowUp` / `ArrowDown` depending on orientation) |
+| Slider & SpinButton | Arrow keys, `PageUp` / `PageDown`, `Home` / `End` for step and boundary adjustments |
+
+## `disabled` vs `disabledFocusable`
+
+Buttons, tabs, and interactive controls support `disabledFocusable` in addition to `disabled`. Use `disabledFocusable` when a disabled control should remain reachable via keyboard navigation — for example, so users can read an attached `FuiTooltip` explaining why the action is unavailable.
+
+```html
+<button
+  fuiButton
+  [disabledFocusable]="true"
+  fuiTooltip="Save requires at least one change"
+  type="button"
+>
+  Save
+</button>
+```
+
+## High Contrast & RTL
+
+- **High Contrast**: All components use Fluent 2 semantic tokens and work with `teamsHighContrastTheme` as well as OS `forced-colors` mode.
+- **RTL Support**: Set `dir="rtl"` on `document.documentElement` or `<fui-fluent-provider dir="rtl">`. Logical CSS properties (`margin-inline`, `padding-inline`, `inset-inline-start`) and overlay positioning adapt automatically.

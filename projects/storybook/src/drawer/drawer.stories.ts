@@ -5,7 +5,8 @@ import { DrawerPlayground } from './drawer-playground';
 import { ReactDrawerPlayground, type ReactDrawerPlaygroundProps } from './drawer.react';
 
 const meta = preview.type<{ args: ReactDrawerPlaygroundProps }>().meta({
-  title: 'Drawer',
+  title: 'Comparison/Drawer',
+  parameters: { layout: 'fullscreen' },
   render: renderComparison({ react: ReactDrawerPlayground, angular: DrawerPlayground }),
   args: {
     type: 'overlay',

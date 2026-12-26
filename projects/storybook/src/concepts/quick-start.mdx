@@ -1,0 +1,79 @@
+import { Meta } from '@storybook/addon-docs/blocks';
+
+<Meta title="Concepts/Quick Start" />
+
+# Quick Start
+
+Get started with `@neko3cs/ngx-fluentui-angular` in an Angular 22+ application.
+
+## Installation
+
+### Recommended: Angular CLI Schematic
+
+```bash
+ng add @neko3cs/ngx-fluentui-angular
+```
+
+This adds `@angular/cdk` and `@angular/aria` (aligned with your existing CDK version, if present) and registers `provideFluentTheme(webLightTheme)` in your application config.
+
+| Option | Description |
+| --- | --- |
+| `--project` | Application to configure. Defaults to the project in the current directory. |
+| `--theme` | Initial theme: `webLightTheme` (default), `webDarkTheme`, `teamsLightTheme`, `teamsDarkTheme`, or `teamsHighContrastTheme`. |
+| `--skip-theme` | Only add dependencies without registering `provideFluentTheme()`. |
+
+### Manual Installation
+
+```bash
+npm install @neko3cs/ngx-fluentui-angular @angular/cdk @angular/aria
+```
+
+`@fluentui/tokens` is installed automatically as a dependency and re-exported from `@neko3cs/ngx-fluentui-angular/theme`.
+
+## 1. Provide the Theme
+
+If you used `ng add`, this step is already done. Otherwise, register `provideFluentTheme()` in your root `ApplicationConfig`:
+
+```ts
+// app.config.ts
+import { ApplicationConfig, provideZonelessChangeDetection } from '@angular/core';
+import { provideFluentTheme, webLightTheme } from '@neko3cs/ngx-fluentui-angular/theme';
+
+export const appConfig: ApplicationConfig = {
+  providers: [provideZonelessChangeDetection(), provideFluentTheme(webLightTheme)],
+};
+```
+
+> Pass the same initial theme on both server and client when using Angular SSR to avoid hydration flicker.
+
+## 2. Use a Component
+
+Import standalone components from their secondary entry points for optimal tree-shaking:
+
+```ts
+import { ChangeDetectionStrategy, Component } from '@angular/core';
+import { FuiButton } from '@neko3cs/ngx-fluentui-angular/button';
+
+@Component({
+  selector: 'app-hello',
+  changeDetection: ChangeDetectionStrategy.OnPush,
+  imports: [FuiButton],
+  template: `
+    <button fuiButton appearance="primary" type="button">Hello Fluent</button>
+  `,
+})
+export class Hello {}
+```
+
+## 3. Secondary Entry Points
+
+Each component family is published as a secondary entry point under `@neko3cs/ngx-fluentui-angular/<entry>`:
+
+- **Core & Theme**: `/theme`, `/core`
+- **Buttons & Links**: `/button`, `/link`
+- **Forms**: `/field`, `/label`, `/input`, `/textarea`, `/checkbox`, `/switch`, `/radio`, `/slider`, `/spinbutton`, `/select`, `/dropdown`, `/combobox`
+- **Display & Surfaces**: `/text`, `/divider`, `/badge`, `/avatar`, `/persona`, `/image`, `/card`, `/spinner`, `/progress`, `/skeleton`
+- **Notifications & Overlays**: `/message-bar`, `/toast`, `/tooltip`, `/popover`, `/dialog`, `/drawer`
+- **Navigation & Menus**: `/breadcrumb`, `/tabs`, `/menu`
+
+You can also import symbols from the root `@neko3cs/ngx-fluentui-angular` entry point, which re-exports all components.

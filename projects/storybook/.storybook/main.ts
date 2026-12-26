@@ -5,7 +5,9 @@ import { mergeConfig } from 'vite';
 const fromHere = (path: string) => fileURLToPath(new URL(path, import.meta.url));
 
 export default defineMain({
-  stories: ['../src/**/*.stories.ts'],
+  stories: ['../src/**/*.mdx', '../src/**/*.stories.ts'],
+  addons: ['@storybook/addon-docs'],
+  staticDirs: ['../public'],
   framework: {
     name: '@storybook/angular-vite',
     options: {

@@ -12,10 +12,10 @@ import {
   input,
   viewChild,
 } from '@angular/core';
-import { FluentProvider, webDarkTheme, webLightTheme } from '@neko3cs/ngx-fluentui-angular/theme';
+import { FluentProvider } from '@neko3cs/ngx-fluentui-angular/theme';
 import { type ComponentType, createElement } from 'react';
 import { type Root, createRoot } from 'react-dom/client';
-import { comparisonDir, comparisonTheme } from './comparison-settings';
+import { STORY_THEMES, comparisonDir, comparisonTheme } from './comparison-settings';
 import { ReactSurface } from './react-surface';
 
 /**
@@ -44,9 +44,7 @@ export class Comparison {
   readonly args = input<Record<string, unknown>>({});
 
   protected readonly dir = comparisonDir;
-  protected readonly theme = computed(() =>
-    comparisonTheme() === 'dark' ? webDarkTheme : webLightTheme,
-  );
+  protected readonly theme = computed(() => STORY_THEMES[comparisonTheme()]);
 
   private readonly reactHost = viewChild.required<ElementRef<HTMLElement>>('reactHost');
   private root: Root | undefined;

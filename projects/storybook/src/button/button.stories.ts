@@ -10,7 +10,8 @@ import {
 } from './button.react';
 
 const meta = preview.type<{ args: ReactButtonPlaygroundProps }>().meta({
-  title: 'Button',
+  title: 'Comparison/Button',
+  parameters: { layout: 'fullscreen' },
   render: renderComparison({ react: ReactButtonPlayground, angular: ButtonPlayground }),
   args: {
     label: 'Button',
