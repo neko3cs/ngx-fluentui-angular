@@ -31,7 +31,10 @@
       [attr.aria-labelledby]="labelledBy()"
       [attr.aria-describedby]="content()?.ariaDescribedBy() ?? null"
     >
-      <ng-container [ngTemplateOutlet]="content()?.template ?? null" />
+      <ng-container
+        [ngTemplateOutlet]="content()?.template ?? null"
+        [ngTemplateOutletInjector]="surfaceInjector"
+      />
     </div>
   }
 </ng-template>

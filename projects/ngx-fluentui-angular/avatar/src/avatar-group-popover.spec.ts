@@ -106,16 +106,53 @@ describe('FuiAvatarGroupPopover', () => {
   });
 
   it('creates the avatars, which load images, only while it is open', async () => {
-    const { fixture, host } = await setup();
-    const count = () => document.querySelectorAll('fui-avatar').length;
-    const itemsInList = fixture.nativeElement as HTMLElement;
-    expect(itemsInList.querySelectorAll('fui-avatar').length).toBe(1);
-    host.open.set(true);
-    await fixture.whenStable();
-    expect(count()).toBe(3);
-    host.open.set(false);
-    await fixture.whenStable();
-    expect(count()).toBe(1);
+    const srcDescriptor = Object.getOwnPropertyDescriptor(HTMLImageElement.prototype, 'src')!;
+    const loadedSrcs: string[] = [];
+    Object.defineProperty(HTMLImageElement.prototype, 'src', {
+      configurable: true,
+      get() {
+        return srcDescriptor.get!.call(this);
+      },
+      set(value: string) {
+        loadedSrcs.push(value);
+        srcDescriptor.set!.call(this, value);
+      },
+    });
+    try {
+      @Component({
+        imports: [FuiAvatarGroup, FuiAvatarGroupItem, FuiAvatarGroupPopover],
+        template: `
+          <fui-avatar-group aria-label="Members">
+            <fui-avatar-group-item name="Ann Bee" image="/ann.png" />
+            <fui-avatar-group-popover [(open)]="open">
+              <fui-avatar-group-item name="Cid Dee" image="/cid.png" />
+              <fui-avatar-group-item name="Eve Fox" image="/eve.png" />
+            </fui-avatar-group-popover>
+          </fui-avatar-group>
+        `,
+      })
+      class ImageHost {
+        readonly open = signal(false);
+      }
+
+      vi.spyOn(TestBed.inject(InteractivityChecker), 'isVisible').mockReturnValue(true);
+      const fixture = TestBed.createComponent(ImageHost);
+      document.body.appendChild(fixture.nativeElement);
+      await fixture.whenStable();
+      try {
+        expect(loadedSrcs).toEqual(['/ann.png']);
+        fixture.componentInstance.open.set(true);
+        await fixture.whenStable();
+        expect(loadedSrcs).toEqual(['/ann.png', '/cid.png', '/eve.png']);
+        fixture.componentInstance.open.set(false);
+        await fixture.whenStable();
+        expect(document.querySelectorAll('fui-avatar').length).toBe(1);
+      } finally {
+        fixture.nativeElement.remove();
+      }
+    } finally {
+      Object.defineProperty(HTMLImageElement.prototype, 'src', srcDescriptor);
+    }
   });
 
   it('leaves the items next to it alone', async () => {

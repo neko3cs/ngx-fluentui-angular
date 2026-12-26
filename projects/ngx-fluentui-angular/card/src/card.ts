@@ -11,9 +11,11 @@ import {
   booleanAttribute,
   computed,
   contentChild,
+  forwardRef,
   inject,
   input,
   model,
+  signal,
 } from '@angular/core';
 import { FuiIdGenerator, getTabbableElements } from '@neko3cs/ngx-fluentui-angular/core';
 import { TabKeyTracker } from './tab-key-tracker';
@@ -83,6 +85,17 @@ export class FuiCardFloatingAction {}
 export class FuiCardHeader {
   /** @internal */
   readonly titleId = inject(FuiIdGenerator).next('card-header');
+
+  constructor() {
+    const card = inject(
+      forwardRef(() => FuiCard),
+      { optional: true },
+    );
+    if (card) {
+      card.registerHeader(this.titleId);
+      inject(DestroyRef).onDestroy(() => card.unregisterHeader(this.titleId));
+    }
+  }
 }
 
 /** Full-bleed preview (image, video, etc.) of {@link FuiCard}. */
@@ -137,7 +150,7 @@ export class FuiCard {
   private readonly hostElement = inject<ElementRef<HTMLElement>>(ElementRef).nativeElement;
   private readonly interactivity = inject(InteractivityChecker);
   private readonly tabKey = inject(TabKeyTracker);
-  private readonly header = contentChild(FuiCardHeader);
+  private readonly headerTitleIds = signal<readonly string[]>([]);
   protected readonly floatingAction = contentChild(FuiCardFloatingAction, {
     // Not the one of a nested card. Only direct children are projected.
     descendants: false,
@@ -184,8 +197,18 @@ export class FuiCard {
   });
 
   protected readonly labelledBy = computed(() =>
-    this.selectLabel() ? null : (this.header()?.titleId ?? null),
+    this.selectLabel() ? null : (this.headerTitleIds()[0] ?? null),
   );
+
+  /** @internal */
+  registerHeader(titleId: string): void {
+    this.headerTitleIds.update((ids) => (ids.includes(titleId) ? ids : [...ids, titleId]));
+  }
+
+  /** @internal */
+  unregisterHeader(titleId: string): void {
+    this.headerTitleIds.update((ids) => ids.filter((id) => id !== titleId));
+  }
 
   constructor() {
     if (isPlatformBrowser(inject(PLATFORM_ID))) {
@@ -197,12 +220,19 @@ export class FuiCard {
         }
       };
       this.hostElement.addEventListener('click', blockWhenDisabled, true);
-      const unregisterTab = this.tabKey.register(this.hostElement, (event, active) => {
-        const mode = this.activeFocusMode();
-        if (mode && mode !== 'off') {
-          this.onTab(event, active === this.hostElement, mode, active);
-        }
-      });
+      const unregisterTab = this.tabKey.register(
+        this.hostElement,
+        (event, active) => {
+          const mode = this.activeFocusMode();
+          if (mode && mode !== 'off') {
+            this.onTab(event, active === this.hostElement, mode, active);
+          }
+        },
+        () => {
+          const mode = this.activeFocusMode();
+          return mode !== null && mode !== 'off';
+        },
+      );
       inject(DestroyRef).onDestroy(() => {
         this.hostElement.removeEventListener('click', blockWhenDisabled, true);
         unregisterTab();
@@ -304,7 +334,22 @@ export class FuiCard {
   }
 
   private tabbableElements(): HTMLElement[] {
-    return getTabbableElements(this.hostElement, this.interactivity);
+    return getTabbableElements(this.hostElement, this.interactivity).filter(
+      (element) => !this.isInsideNestedFocusCard(element),
+    );
+  }
+
+  private isInsideNestedFocusCard(element: HTMLElement): boolean {
+    for (
+      let parent = element.parentElement;
+      parent && parent !== this.hostElement;
+      parent = parent.parentElement
+    ) {
+      if (this.tabKey.isFocusModeCard(parent)) {
+        return true;
+      }
+    }
+    return false;
   }
 
   protected onCheckboxChange(event: Event): void {

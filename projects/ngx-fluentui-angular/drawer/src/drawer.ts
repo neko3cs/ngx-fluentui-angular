@@ -92,7 +92,7 @@ export class FuiOverlayDrawer extends FuiModalBase {
   protected readonly content = computed(() => this.contentInput() ?? this.ownContent());
   /** Connects content that is declared in {@link FuiDrawer} to this drawer. */
   protected readonly contentInjector = Injector.create({
-    parent: inject(Injector),
+    parent: this.surfaceInjector,
     providers: [
       { provide: DRAWER_TITLE_ID, useValue: this.titleId },
       { provide: FuiModalBase, useValue: this },

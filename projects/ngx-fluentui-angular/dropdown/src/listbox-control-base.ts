@@ -107,7 +107,8 @@ export abstract class FuiListboxControlBase<T extends FuiListboxValue> extends F
     });
 
     // Highlight another option when the highlighted one is removed, hidden or disabled.
-    effect(() => {
+    // Runs after render so newly added `@for` options already have their required `value` input.
+    afterRenderEffect(() => {
       if (this.isOpen() && !this.activeOption())
         this.activeId.set(this.initialActiveOption()?.id ?? null);
     });

@@ -396,6 +396,60 @@ describe('FuiCard', () => {
       expect([host.selected(), inputs[0].checked, host.changes()]).toEqual([false, false, 1]);
     });
 
+    it('does not borrow a nested card header as the outer checkbox label', async () => {
+      @Component({
+        imports: [FuiCard, FuiCardHeader],
+        template: `
+          <fui-card id="outer" selectable>
+            <fui-card id="inner" selectable>
+              <fui-card-header>Inner title</fui-card-header>
+            </fui-card>
+          </fui-card>
+        `,
+      })
+      class NestedHeaderHost {}
+      const fixture = TestBed.createComponent(NestedHeaderHost);
+      await fixture.whenStable();
+      const outer = (fixture.nativeElement as HTMLElement).querySelector('#outer')!;
+      const inner = (fixture.nativeElement as HTMLElement).querySelector('#inner')!;
+      const outerCheckbox = outer.querySelector<HTMLInputElement>(
+        ':scope > input[type="checkbox"]',
+      )!;
+      const innerCheckbox = inner.querySelector<HTMLInputElement>(
+        ':scope > input[type="checkbox"]',
+      )!;
+      expect(outerCheckbox.hasAttribute('aria-labelledby')).toBe(false);
+      expect(innerCheckbox.getAttribute('aria-labelledby')).toBeTruthy();
+    });
+
+    it('wraps Shift+Tab to a nested no-tab card itself rather than its inner button', async () => {
+      vi.spyOn(TestBed.inject(InteractivityChecker), 'isVisible').mockReturnValue(true);
+      @Component({
+        imports: [FuiCard],
+        template: `
+          <fui-card id="outer" focusMode="no-tab">
+            <button id="outer-btn" type="button">Outer</button>
+            <fui-card id="inner" focusMode="no-tab">
+              <button id="inner-btn" type="button">Inner</button>
+            </fui-card>
+          </fui-card>
+        `,
+      })
+      class NestedNoTabHost {}
+      const fixture = TestBed.createComponent(NestedNoTabHost);
+      document.body.appendChild(fixture.nativeElement);
+      await fixture.whenStable();
+      try {
+        const outerBtn = document.getElementById('outer-btn')!;
+        outerBtn.focus();
+        const event = press(outerBtn, 'Tab', { shiftKey: true });
+        expect(event.defaultPrevented).toBe(true);
+        expect(document.activeElement!.id).toBe('inner');
+      } finally {
+        fixture.nativeElement.remove();
+      }
+    });
+
     it('keeps Tab inside a no-tab card when closing a Menu or Popover on the last element', async () => {
       vi.spyOn(TestBed.inject(InteractivityChecker), 'isVisible').mockReturnValue(true);
       @Component({

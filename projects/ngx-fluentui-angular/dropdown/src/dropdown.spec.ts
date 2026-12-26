@@ -814,6 +814,40 @@ describe('FuiDropdown', () => {
     expect(btn.hasAttribute('aria-invalid')).toBe(false);
   });
 
+  it('renders options added or replaced while the popup is open without NG0950', async () => {
+    @Component({
+      imports: [FuiDropdown, FuiOption],
+      template: `
+        <fui-dropdown [(value)]="selected">
+          @for (item of items(); track item) {
+            <fui-option [value]="item">{{ item }}</fui-option>
+          }
+        </fui-dropdown>
+      `,
+    })
+    class DynamicOptionsHost {
+      readonly items = signal<string[]>([]);
+      readonly selected = signal('');
+    }
+    const fixture = TestBed.createComponent(DynamicOptionsHost);
+    document.body.appendChild(fixture.nativeElement);
+    await fixture.whenStable();
+    try {
+      trigger(fixture.nativeElement).click();
+      await fixture.whenStable();
+      expect(options()).toHaveLength(0);
+
+      fixture.componentInstance.items.set(['Kiwi', 'Lemon']);
+      await fixture.whenStable();
+      expect(options().map((o) => o.textContent!.trim())).toEqual(['Kiwi', 'Lemon']);
+      options()[1].click();
+      await fixture.whenStable();
+      expect(fixture.componentInstance.selected()).toBe('Lemon');
+    } finally {
+      fixture.nativeElement.remove();
+    }
+  });
+
   it('uses a 1px popup min-height and scrolls the active option into view on positionChange', async () => {
     const scrolled: HTMLElement[] = [];
     HTMLElement.prototype.scrollIntoView = function (this: HTMLElement) {

@@ -12,6 +12,7 @@ import { DOCUMENT } from '@angular/common';
 import {
   DestroyRef,
   Injectable,
+  InjectionToken,
   Directive,
   ElementRef,
   Injector,
@@ -76,6 +77,9 @@ export class FuiDialogOpenChange {
 /** `moveBefore()` keeps the state of the moved element, e.g. its scroll position. */
 type ContainerElement = HTMLElement & { moveBefore?(node: Node, child: Node | null): void };
 
+/** Identifies the modal whose surface an injected trigger is rendered inside. */
+const FUI_MODAL_SURFACE_OWNER = new InjectionToken<FuiModalBase>('FuiModalBase surface owner');
+
 /** Keeps the empty overlay until the exit animation has finished. */
 const DETACH_DELAY_MS = 600;
 
@@ -102,6 +106,11 @@ class ModalScrollLock {
 export abstract class FuiModalBase {
   private readonly document = inject(DOCUMENT);
   private readonly injector = inject(Injector);
+  /** Provides {@link FUI_MODAL_SURFACE_OWNER} to content rendered inside the surface. */
+  protected readonly surfaceInjector = Injector.create({
+    parent: this.injector,
+    providers: [{ provide: FUI_MODAL_SURFACE_OWNER, useValue: this }],
+  });
   private readonly viewContainer = inject(ViewContainerRef);
   private readonly interactivity = inject(InteractivityChecker);
   private readonly modalTemplate = viewChild.required<TemplateRef<unknown>>('modal');
@@ -229,8 +238,12 @@ export abstract class FuiModalBase {
   }
 
   /** @internal */
-  onTrigger(element: HTMLElement, action: FuiDialogTriggerAction | undefined, event: Event): void {
-    const isInside = this.surface()?.nativeElement.contains(element) ?? false;
+  onTrigger(
+    element: HTMLElement,
+    action: FuiDialogTriggerAction | undefined,
+    event: Event,
+    isInside = this.surface()?.nativeElement.contains(element) ?? false,
+  ): void {
     const shouldOpen = (action ?? (isInside ? 'close' : 'open')) === 'open';
     if (shouldOpen && !isInside) {
       this.triggerElement = element;
@@ -342,12 +355,13 @@ export abstract class FuiModalBase {
 @Directive({ selector: '[fuiDialogTrigger]', host: { '(click)': 'onClick($event)' } })
 export class FuiDialogTrigger {
   private readonly modal = inject(FuiModalBase);
+  private readonly surfaceOwner = inject(FUI_MODAL_SURFACE_OWNER, { optional: true });
   private readonly hostElement = inject<ElementRef<HTMLElement>>(ElementRef).nativeElement;
 
   /** What a click does. Defaults to `'close'` inside the surface, else `'open'`. */
   readonly action = input<FuiDialogTriggerAction | undefined>(undefined);
 
   protected onClick(event: Event): void {
-    this.modal.onTrigger(this.hostElement, this.action(), event);
+    this.modal.onTrigger(this.hostElement, this.action(), event, this.surfaceOwner === this.modal);
   }
 }

@@ -175,7 +175,8 @@
     border-color: Highlight;
   }
 
-  :where(.fui-option--disabled) {
+  :where(.fui-option--disabled),
+  :where(.fui-listbox--disabled) :where(.fui-option) {
     color: GrayText;
   }
 
