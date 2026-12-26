@@ -1,9 +1,3 @@
-<h1 class="demo-page-title">Toast</h1>
-<p class="demo-lead">
-  <code>&#64;neko3cs/ngx-fluentui-angular/toast</code> — temporary notifications dispatched with
-  <code>FuiToastService</code> and shown by <code>fui-toaster</code>.
-</p>
-
 <fui-toaster />
 
 <section class="demo-card" aria-label="Toast showcase">
@@ -13,7 +7,11 @@
       <button
         fuiButton
         type="button"
-        (click)="toast.dispatchToast('This is ' + intent, { intent })"
+        (click)="
+          toast.dispatchToast(demoLocale.isJa() ? intent + ' の通知です' : 'This is ' + intent, {
+            intent,
+          })
+        "
       >
         {{ intent }}
       </button>
@@ -40,12 +38,14 @@
       type="button"
       (click)="toast.dispatchToast(rich, { intent: 'success', timeout: -1 })"
     >
-      Rich, stays open
+      {{ demoLocale.isJa() ? 'リッチ表示（自動で閉じない）' : 'Rich, stays open' }}
     </button>
     <button fuiButton type="button" (click)="toast.dispatchToast(inverted, { intent: 'warning' })">
-      Inverted
+      {{ demoLocale.isJa() ? '反転スタイル' : 'Inverted' }}
     </button>
-    <button fuiButton type="button" (click)="save()">Update in place</button>
+    <button fuiButton type="button" (click)="save()">
+      {{ demoLocale.isJa() ? 'その場で更新' : 'Update in place' }}
+    </button>
     <button
       fuiButton
       type="button"
@@ -55,22 +55,37 @@
         toast.dismissAllToasts('inline')
       "
     >
-      Dismiss all
+      {{ demoLocale.isJa() ? 'すべて閉じる' : 'Dismiss all' }}
     </button>
   </div>
-  <p class="demo-meta">
-    Hover or focus a toast to pause its timeout. <kbd class="demo-kbd">Delete</kbd> dismisses the
-    focused toast, <kbd class="demo-kbd">Esc</kbd> dismisses all.
-  </p>
+  @if (demoLocale.isJa()) {
+    <p class="demo-meta">
+      トーストにホバーまたはフォーカスすると自動消去タイマーが一時停止します。
+      <kbd class="demo-kbd">Delete</kbd> でフォーカス中のトーストを閉じ、<kbd class="demo-kbd"
+        >Esc</kbd
+      >
+      ですべて閉じます。
+    </p>
+  } @else {
+    <p class="demo-meta">
+      Hover or focus a toast to pause its timeout. <kbd class="demo-kbd">Delete</kbd> dismisses the
+      focused toast, <kbd class="demo-kbd">Esc</kbd> dismisses all.
+    </p>
+  }
 
   <h3>Inline</h3>
   <div class="demo-nested" style="position: relative; height: 200px; overflow: hidden">
     <button
       fuiButton
       type="button"
-      (click)="toast.dispatchToast('Inside of this box', { toasterId: 'inline', intent: 'info' })"
+      (click)="
+        toast.dispatchToast(demoLocale.isJa() ? 'この枠内に表示しました' : 'Inside of this box', {
+          toasterId: 'inline',
+          intent: 'info',
+        })
+      "
     >
-      Show inline
+      {{ demoLocale.isJa() ? 'インライン表示' : 'Show inline' }}
     </button>
     <fui-toaster inline toasterId="inline" limit="2" />
   </div>
@@ -80,28 +95,42 @@
     <fui-toaster toasterId="subtree" position="bottom-end" limit="2" />
   </fui-fluent-provider>
   <button fuiButton type="button" (click)="dispatchInSubtree()">
-    Dispatch 3 toasts (limit 2, dark, RTL)
+    {{
+      demoLocale.isJa()
+        ? '3 件発行（上限 2・ダーク・RTL）'
+        : 'Dispatch 3 toasts (limit 2, dark, RTL)'
+    }}
   </button>
 </section>
 
 <ng-template #rich>
   <fui-toast>
     <fui-toast-title
-      >Email sent<a fuiLink fuiToastTitleAction href="#undo" (click)="$event.preventDefault()"
-        >Undo</a
-      ></fui-toast-title
+      >{{ demoLocale.isJa() ? 'メールを送信しました' : 'Email sent'
+      }}<a fuiLink fuiToastTitleAction href="#undo" (click)="$event.preventDefault()">{{
+        demoLocale.isJa() ? '元に戻す' : 'Undo'
+      }}</a></fui-toast-title
     >
     <fui-toast-body
-      >Your message was delivered.<span fuiToastBodySubtitle>Just now</span></fui-toast-body
+      >{{ demoLocale.isJa() ? 'メッセージが配信されました。' : 'Your message was delivered.'
+      }}<span fuiToastBodySubtitle>{{
+        demoLocale.isJa() ? 'たった今' : 'Just now'
+      }}</span></fui-toast-body
     >
     <fui-toast-footer
-      ><button fuiLink type="button" fuiToastTrigger>Dismiss</button></fui-toast-footer
+      ><button fuiLink type="button" fuiToastTrigger>
+        {{ demoLocale.isJa() ? '閉じる' : 'Dismiss' }}
+      </button></fui-toast-footer
     >
   </fui-toast>
 </ng-template>
 <ng-template #inverted>
   <fui-toast appearance="inverted">
-    <fui-toast-title>Low disk space</fui-toast-title>
-    <fui-toast-body>Free up some space.</fui-toast-body>
+    <fui-toast-title>{{
+      demoLocale.isJa() ? 'ディスク容量不足' : 'Low disk space'
+    }}</fui-toast-title>
+    <fui-toast-body>{{
+      demoLocale.isJa() ? '空き容量を確保してください。' : 'Free up some space.'
+    }}</fui-toast-body>
   </fui-toast>
 </ng-template>

@@ -1,5 +1,6 @@
-import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
+import { ChangeDetectionStrategy, Component, inject, signal } from '@angular/core';
 import { FuiTab, FuiTabIcon, FuiTabList } from '@neko3cs/ngx-fluentui-angular/tabs';
+import { DemoLocaleService } from '../../demo-locale.service';
 
 @Component({
   changeDetection: ChangeDetectionStrategy.OnPush,
@@ -8,7 +9,12 @@ import { FuiTab, FuiTabIcon, FuiTabList } from '@neko3cs/ngx-fluentui-angular/ta
   templateUrl: './tabs-demo.page.html',
 })
 export class TabsDemoPage {
-  protected readonly panels = ['overview', 'activity', 'settings'];
+  protected readonly demoLocale = inject(DemoLocaleService);
+  protected readonly panels = [
+    { value: 'overview', label: 'Overview', labelJa: '概要' },
+    { value: 'activity', label: 'Activity', labelJa: 'アクティビティ' },
+    { value: 'settings', label: 'Settings', labelJa: '設定' },
+  ];
   protected readonly circular = ['subtle-circular', 'filled-circular'] as const;
   protected readonly selected = signal<string | undefined>('overview');
   protected readonly iconPath =

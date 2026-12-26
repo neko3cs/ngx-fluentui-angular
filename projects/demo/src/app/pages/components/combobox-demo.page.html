@@ -1,17 +1,21 @@
-<h1 class="demo-page-title">Combobox</h1>
-<p class="demo-lead">
-  <code>&#64;neko3cs/ngx-fluentui-angular/combobox</code> — a text input with
-  <code>fui-option</code> children, usable with Signal Forms.
-</p>
-
 <section class="demo-card" aria-label="Combobox showcase">
   <h3>Modes</h3>
   <div class="demo-field-grid">
-    <fui-combobox placeholder="Options only" aria-label="Options only">
+    <fui-combobox
+      [placeholder]="demoLocale.t('Options only', '選択肢のみ')"
+      aria-label="Options only"
+    >
       @for (fruit of fruits; track fruit) {<fui-option [value]="fruit">{{
           fruit
         }}</fui-option>}</fui-combobox
-    ><fui-combobox filter placeholder="filter" aria-label="Filter">
+    ><fui-combobox
+      filter
+      [noOptionsMessage]="
+        demoLocale.t('We couldn\'t find any matches', '一致する候補が見つかりません')
+      "
+      placeholder="filter"
+      aria-label="Filter"
+    >
       @for (fruit of fruits; track fruit) {<fui-option [value]="fruit">{{
           fruit
         }}</fui-option>}</fui-combobox
@@ -42,12 +46,20 @@
   <p class="demo-meta">clearable: {{ clearable() || '(none)' }}</p>
   <h3>Groups</h3>
   <div class="demo-field-grid">
-    <fui-combobox filter placeholder="Land or sea" aria-label="Groups"
-      ><fui-option-group label="Land"
-        ><fui-option value="cat">Cat</fui-option
-        ><fui-option value="dog" disabled>Dog</fui-option></fui-option-group
-      ><fui-option-group label="Sea"
-        ><fui-option value="fish">Fish</fui-option></fui-option-group
+    <fui-combobox
+      filter
+      [noOptionsMessage]="
+        demoLocale.t('We couldn\'t find any matches', '一致する候補が見つかりません')
+      "
+      [placeholder]="demoLocale.t('Land or sea', '陸または海')"
+      aria-label="Groups"
+      ><fui-option-group [label]="demoLocale.t('Land', '陸')"
+        ><fui-option value="cat">{{ demoLocale.t('Cat', '猫') }}</fui-option
+        ><fui-option value="dog" disabled>{{
+          demoLocale.t('Dog', '犬')
+        }}</fui-option></fui-option-group
+      ><fui-option-group [label]="demoLocale.t('Sea', '海')"
+        ><fui-option value="fish">{{ demoLocale.t('Fish', '魚') }}</fui-option></fui-option-group
       ></fui-combobox
     >
   </div>
@@ -88,19 +100,27 @@
 </section>
 <section class="demo-card" aria-label="Combobox Signal Forms">
   <h3>Signal Forms + &lt;fui-field&gt;</h3>
-  <form class="demo-field-grid" (submit)="$event.preventDefault(); f().markAsTouched()">
+  <form class="demo-field-grid" novalidate (submit)="$event.preventDefault(); f().markAsTouched()">
     <fui-field
-      label="Fruit"
+      [label]="demoLocale.isJa() ? 'フルーツ' : 'Fruit'"
       [required]="f.fruit().required()"
       [validationMessage]="
         f.fruit().touched() && f.fruit().invalid() ? f.fruit().errors()[0].message : undefined
       "
-      ><fui-combobox [formField]="f.fruit" filter>
+      ><fui-combobox
+        [formField]="f.fruit"
+        filter
+        [noOptionsMessage]="
+          demoLocale.t('We couldn\'t find any matches', '一致する候補が見つかりません')
+        "
+        [placeholder]="demoLocale.t('Search fruit...', 'フルーツを検索...')"
+      >
         @for (fruit of fruits; track fruit) {<fui-option [value]="fruit">{{ fruit }}</fui-option>}
       </fui-combobox></fui-field
     >
     <div class="demo-row">
-      <button fuiButton type="submit" appearance="primary">Submit</button
+      <button fuiButton type="submit" appearance="primary">
+        {{ demoLocale.isJa() ? '送信' : 'Submit' }}</button
       ><span class="demo-meta">Model: {{ model() | json }}</span>
     </div>
   </form>

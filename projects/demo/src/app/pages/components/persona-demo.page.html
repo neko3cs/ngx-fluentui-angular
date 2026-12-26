@@ -1,8 +1,3 @@
-<h1 class="demo-page-title">Persona</h1>
-<p class="demo-lead">
-  <code>&#64;neko3cs/ngx-fluentui-angular/persona</code> — an avatar with up to four lines of text.
-</p>
-
 <section class="demo-card" aria-label="Persona showcase">
   <h3>Size</h3>
   <div class="demo-row">
@@ -34,10 +29,15 @@
     <fui-persona
       size="huge"
       name="Kevin Sturgis"
-      secondaryText="Engineer"
-      tertiaryText="Tokyo"
+      [secondaryText]="demoLocale.isJa() ? 'エンジニア' : 'Engineer'"
+      [tertiaryText]="demoLocale.isJa() ? '東京' : 'Tokyo'"
       quaternaryText="9:00"
       textAlignment="center"
-    /><fui-persona presenceOnly name="Kevin Sturgis" secondaryText="Busy" presence="busy" />
+    /><fui-persona
+      presenceOnly
+      name="Kevin Sturgis"
+      [secondaryText]="demoLocale.isJa() ? '取り込み中' : 'Busy'"
+      presence="busy"
+    />
   </div>
 </section>

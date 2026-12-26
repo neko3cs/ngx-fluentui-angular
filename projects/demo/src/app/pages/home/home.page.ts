@@ -4,6 +4,7 @@ import { FuiButton } from '@neko3cs/ngx-fluentui-angular/button';
 import { FuiCheckbox } from '@neko3cs/ngx-fluentui-angular/checkbox';
 import { FuiInput } from '@neko3cs/ngx-fluentui-angular/input';
 import { FluentProvider } from '@neko3cs/ngx-fluentui-angular/theme';
+import { DemoLocaleService } from '../../demo-locale.service';
 import { DemoThemeService } from '../../demo-theme.service';
 
 @Component({
@@ -13,6 +14,7 @@ import { DemoThemeService } from '../../demo-theme.service';
   templateUrl: './home.page.html',
 })
 export class HomePage {
+  protected readonly demoLocale = inject(DemoLocaleService);
   protected readonly demoTheme = inject(DemoThemeService);
   protected readonly count = signal(0);
 

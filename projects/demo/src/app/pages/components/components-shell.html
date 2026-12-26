@@ -1,16 +1,96 @@
 <div class="shell">
   <nav class="sidebar" aria-label="Components">
-    <ul>
-      @for (item of items; track item.path) {
-        <li>
-          <a [routerLink]="item.path" routerLinkActive="active" ariaCurrentWhenActive="page">{{
-            item.label
-          }}</a>
-        </li>
+    <div class="sidebar__search">
+      <fui-input
+        size="small"
+        [placeholder]="demoLocale.t('Filter components...', 'コンポーネントを検索...')"
+        [aria-label]="demoLocale.t('Filter components', 'コンポーネントを検索')"
+        [(value)]="query"
+      />
+    </div>
+    <div class="sidebar__groups">
+      @for (category of filteredCategories(); track category.title) {
+        <section class="sidebar__group">
+          <h2 class="sidebar__heading">{{ category.title }}</h2>
+          <ul>
+            @for (item of category.items; track item.path) {
+              <li>
+                <a
+                  [routerLink]="item.path"
+                  routerLinkActive="active"
+                  ariaCurrentWhenActive="page"
+                  >{{ item.label }}</a
+                >
+              </li>
+            }
+          </ul>
+        </section>
+      } @empty {
+        <p class="demo-meta sidebar__empty">
+          {{
+            demoLocale.isJa() ? '該当するコンポーネントがありません。' : 'No matching components.'
+          }}
+        </p>
       }
-    </ul>
+    </div>
   </nav>
   <div class="content">
+    @if (activeDoc(); as doc) {
+      <h1 class="demo-page-title">{{ doc.label }}</h1>
+      <p class="demo-lead">
+        <code>{{ doc.entryPoint }}</code> — {{ demoLocale.isJa() ? doc.summaryJa : doc.summaryEn }}
+      </p>
+    }
     <router-outlet />
+
+    @if (activeDoc(); as doc) {
+      <section class="demo-card component-ref" aria-label="Usage and API Reference">
+        <div class="component-ref__header">
+          <h2>Usage &amp; API Reference</h2>
+          @if (doc.signalForms) {
+            <span class="demo-pill">Signal Forms: {{ doc.signalForms }}</span>
+          }
+        </div>
+
+        <h3>Import</h3>
+        <app-code-block label="TypeScript" [code]="doc.importCode" />
+
+        <h3>Template</h3>
+        <app-code-block label="HTML" [code]="doc.templateCode" />
+
+        <div class="demo-table-wrap">
+          <table class="demo-table">
+            <tbody>
+              <tr>
+                <th>Entry point</th>
+                <td>
+                  <code>{{ doc.entryPoint }}</code>
+                </td>
+              </tr>
+              <tr>
+                <th>Selectors</th>
+                <td>
+                  <div class="component-ref__chips">
+                    @for (selector of doc.selectors; track selector) {
+                      <code>{{ selector }}</code>
+                    }
+                  </div>
+                </td>
+              </tr>
+              <tr>
+                <th>Key inputs</th>
+                <td>
+                  <div class="component-ref__chips">
+                    @for (prop of doc.keyInputs; track prop) {
+                      <code>{{ prop }}</code>
+                    }
+                  </div>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+    }
   </div>
 </div>

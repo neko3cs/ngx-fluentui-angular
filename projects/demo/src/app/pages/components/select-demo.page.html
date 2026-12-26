@@ -1,27 +1,21 @@
-<h1 class="demo-page-title">Select</h1>
-<p class="demo-lead">
-  <code>&#64;neko3cs/ngx-fluentui-angular/select</code> — a native <code>select</code> as a Signal
-  Forms <code>FormValueControl&lt;string&gt;</code>.
-</p>
-
 <section class="demo-card" aria-label="Select showcase">
   <h3>Appearance</h3>
   <div class="demo-field-grid">
     <fui-select appearance="outline" aria-label="outline" value="red"
-      ><option value="red">Red</option>
-      <option value="green">Green</option></fui-select
+      ><option value="red">{{ demoLocale.t('Red', '赤') }}</option>
+      <option value="green">{{ demoLocale.t('Green', '緑') }}</option></fui-select
     >
     <fui-select appearance="underline" aria-label="underline" value="red"
-      ><option value="red">Red</option>
-      <option value="green">Green</option></fui-select
+      ><option value="red">{{ demoLocale.t('Red', '赤') }}</option>
+      <option value="green">{{ demoLocale.t('Green', '緑') }}</option></fui-select
     >
     <fui-select appearance="filled-darker" aria-label="filled-darker" value="red"
-      ><option value="red">Red</option>
-      <option value="green">Green</option></fui-select
+      ><option value="red">{{ demoLocale.t('Red', '赤') }}</option>
+      <option value="green">{{ demoLocale.t('Green', '緑') }}</option></fui-select
     >
     <fui-select appearance="filled-lighter" aria-label="filled-lighter" value="red"
-      ><option value="red">Red</option>
-      <option value="green">Green</option></fui-select
+      ><option value="red">{{ demoLocale.t('Red', '赤') }}</option>
+      <option value="green">{{ demoLocale.t('Green', '緑') }}</option></fui-select
     >
   </div>
   <h3>Size</h3>
@@ -39,27 +33,30 @@
   <h3>Disabled</h3>
   <div class="demo-field-grid">
     <fui-select disabled aria-label="disabled" value="a"
-      ><option value="a">disabled</option></fui-select
+      ><option value="a">{{ demoLocale.t('disabled', '無効') }}</option></fui-select
     >
   </div>
 </section>
 <section class="demo-card" aria-label="Select Signal Forms">
   <h3>Signal Forms + &lt;fui-field&gt;</h3>
-  <form class="demo-field-grid" (submit)="$event.preventDefault(); f().markAsTouched()">
+  <form class="demo-field-grid" novalidate (submit)="$event.preventDefault(); f().markAsTouched()">
     <fui-field
-      label="Color"
+      [label]="demoLocale.isJa() ? 'カラー' : 'Color'"
       [required]="f.color().required()"
       [validationMessage]="
         f.color().touched() && f.color().invalid() ? f.color().errors()[0].message : undefined
       "
       ><fui-select [formField]="f.color"
-        ><option value="">Choose a color</option>
-        <option value="red">Red</option>
-        <option value="green">Green</option></fui-select
+        ><option value="">
+          {{ demoLocale.isJa() ? '色を選択してください' : 'Choose a color' }}
+        </option>
+        <option value="red">{{ demoLocale.isJa() ? '赤' : 'Red' }}</option>
+        <option value="green">{{ demoLocale.isJa() ? '緑' : 'Green' }}</option></fui-select
       ></fui-field
     >
     <div class="demo-row">
-      <button fuiButton type="submit" appearance="primary">Submit</button
+      <button fuiButton type="submit" appearance="primary">
+        {{ demoLocale.isJa() ? '送信' : 'Submit' }}</button
       ><span class="demo-meta">Model: {{ model() | json }}</span>
     </div>
   </form>

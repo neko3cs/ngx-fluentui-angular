@@ -1,4 +1,4 @@
-import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
+import { ChangeDetectionStrategy, Component, inject, signal } from '@angular/core';
 import { FuiButton } from '@neko3cs/ngx-fluentui-angular/button';
 import { FuiField } from '@neko3cs/ngx-fluentui-angular/field';
 import { FuiInput } from '@neko3cs/ngx-fluentui-angular/input';
@@ -8,6 +8,7 @@ import {
   FuiPopoverTrigger,
 } from '@neko3cs/ngx-fluentui-angular/popover';
 import { FluentProvider, webDarkTheme } from '@neko3cs/ngx-fluentui-angular/theme';
+import { DemoLocaleService } from '../../demo-locale.service';
 
 @Component({
   changeDetection: ChangeDetectionStrategy.OnPush,
@@ -24,6 +25,7 @@ import { FluentProvider, webDarkTheme } from '@neko3cs/ngx-fluentui-angular/them
   templateUrl: './popover-demo.page.html',
 })
 export class PopoverDemoPage {
+  protected readonly demoLocale = inject(DemoLocaleService);
   protected readonly darkTheme = webDarkTheme;
   protected readonly open = signal(false);
   protected readonly variants = [

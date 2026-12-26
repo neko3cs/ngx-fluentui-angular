@@ -1,31 +1,35 @@
-<h1 class="demo-page-title">Menu</h1>
-<p class="demo-lead">
-  <code>&#64;neko3cs/ngx-fluentui-angular/menu</code> — a <code>fuiMenuTrigger</code> and an
-  <code>ng-template fuiMenuPopover</code> in <code>fui-menu</code>.
-</p>
-
 <section class="demo-card" aria-label="Menu showcase">
-  <p class="demo-meta">Last action: {{ last() }}</p>
+  <p class="demo-meta">{{ demoLocale.t('Last action:', '最後の操作:') }} {{ last() }}</p>
   <h3>MenuButton, icons, submenu</h3>
   <div class="demo-row">
     <fui-menu hasIcons
-      ><button fuiMenuButton type="button" fuiMenuTrigger>File</button>
+      ><button fuiMenuButton type="button" fuiMenuTrigger>
+        {{ demoLocale.isJa() ? 'ファイル' : 'File' }}
+      </button>
       <ng-template fuiMenuPopover
         ><fui-menu-list>
           <fui-menu-item secondaryContent="Ctrl+N" (click)="last.set('New')"
             ><svg fuiMenuItemIcon viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
               <path [attr.d]="iconPath" /></svg
-            >New</fui-menu-item
+            >{{ demoLocale.isJa() ? '新規作成' : 'New' }}</fui-menu-item
           >
-          <fui-menu-item subText="From this device" (click)="last.set('Open')">Open</fui-menu-item>
-          <fui-menu-item disabled>Disabled</fui-menu-item>
+          <fui-menu-item
+            [subText]="demoLocale.isJa() ? 'このデバイスから' : 'From this device'"
+            (click)="last.set('Open')"
+            >{{ demoLocale.isJa() ? '開く' : 'Open' }}</fui-menu-item
+          >
+          <fui-menu-item disabled>{{ demoLocale.isJa() ? '無効' : 'Disabled' }}</fui-menu-item>
           <fui-menu
-            ><fui-menu-item fuiMenuTrigger>Export</fui-menu-item
+            ><fui-menu-item fuiMenuTrigger>{{
+              demoLocale.isJa() ? 'エクスポート' : 'Export'
+            }}</fui-menu-item
             ><ng-template fuiMenuPopover
               ><fui-menu-list>
                 <fui-menu-item (click)="last.set('PDF')">PDF</fui-menu-item>
                 <fui-menu
-                  ><fui-menu-item fuiMenuTrigger>Image</fui-menu-item
+                  ><fui-menu-item fuiMenuTrigger>{{
+                    demoLocale.isJa() ? '画像' : 'Image'
+                  }}</fui-menu-item
                   ><ng-template fuiMenuPopover
                     ><fui-menu-list
                       ><fui-menu-item (click)="last.set('PNG')">PNG</fui-menu-item
@@ -41,29 +45,41 @@
             href="https://react.fluentui.dev"
             target="_blank"
             rel="noopener noreferrer"
-            >Link</a
+            >{{ demoLocale.isJa() ? 'リンク' : 'Link' }}</a
           >
-          <fui-menu-item (click)="dialogOpen.set(true)">Open a dialog</fui-menu-item>
+          <fui-menu-item (click)="dialogOpen.set(true)">{{
+            demoLocale.isJa() ? 'ダイアログを開く' : 'Open a dialog'
+          }}</fui-menu-item>
         </fui-menu-list></ng-template
       ></fui-menu
     >
     <fui-menu [(checkedValues)]="checked"
-      ><button fuiMenuButton type="button" appearance="subtle" fuiMenuTrigger>View</button>
+      ><button fuiMenuButton type="button" appearance="subtle" fuiMenuTrigger>
+        {{ demoLocale.isJa() ? '表示' : 'View' }}
+      </button>
       <ng-template fuiMenuPopover
         ><fui-menu-list hasCheckmarks>
           <fui-menu-group
-            ><fui-menu-group-header>Show</fui-menu-group-header
-            ><fui-menu-item-checkbox name="show" value="ruler">Ruler</fui-menu-item-checkbox
-            ><fui-menu-item-checkbox name="show" value="grid"
-              >Grid</fui-menu-item-checkbox
-            ></fui-menu-group
+            ><fui-menu-group-header>{{
+              demoLocale.isJa() ? '表示項目' : 'Show'
+            }}</fui-menu-group-header
+            ><fui-menu-item-checkbox name="show" value="ruler">{{
+              demoLocale.isJa() ? '定規' : 'Ruler'
+            }}</fui-menu-item-checkbox
+            ><fui-menu-item-checkbox name="show" value="grid">{{
+              demoLocale.isJa() ? 'グリッド' : 'Grid'
+            }}</fui-menu-item-checkbox></fui-menu-group
           >
           <fui-menu-divider /><fui-menu-group
-            ><fui-menu-group-header>Size</fui-menu-group-header
-            ><fui-menu-item-radio name="size" value="small">Small</fui-menu-item-radio
-            ><fui-menu-item-radio name="size" value="large"
-              >Large</fui-menu-item-radio
-            ></fui-menu-group
+            ><fui-menu-group-header>{{
+              demoLocale.isJa() ? 'サイズ' : 'Size'
+            }}</fui-menu-group-header
+            ><fui-menu-item-radio name="size" value="small">{{
+              demoLocale.isJa() ? '小' : 'Small'
+            }}</fui-menu-item-radio
+            ><fui-menu-item-radio name="size" value="large">{{
+              demoLocale.isJa() ? '大' : 'Large'
+            }}</fui-menu-item-radio></fui-menu-group
           >
         </fui-menu-list></ng-template
       ></fui-menu
@@ -164,34 +180,54 @@
   <h3>Switch items, split group, safeZone, inline</h3>
   <div class="demo-row">
     <fui-menu inline [(checkedValues)]="checked">
-      <button fuiMenuButton type="button" fuiMenuTrigger>Settings</button>
+      <button fuiMenuButton type="button" fuiMenuTrigger>
+        {{ demoLocale.t('Settings', '設定') }}
+      </button>
       <ng-template fuiMenuPopover>
         <fui-menu-list>
           <fui-menu-item-switch name="network" value="wifi">Wi-Fi</fui-menu-item-switch>
-          <fui-menu-item-switch name="network" value="bluetooth" subText="Not connected"
+          <fui-menu-item-switch
+            name="network"
+            value="bluetooth"
+            [subText]="demoLocale.t('Not connected', '未接続')"
             >Bluetooth</fui-menu-item-switch
           >
           <fui-menu-item-switch name="network" value="vpn" disabled>VPN</fui-menu-item-switch>
           <fui-menu-divider />
           <fui-menu-split-group>
-            <fui-menu-item (click)="last.set('Open')">Open</fui-menu-item>
+            <fui-menu-item (click)="last.set('Open')">{{
+              demoLocale.t('Open', '開く')
+            }}</fui-menu-item>
             <fui-menu safeZone>
-              <fui-menu-item fuiMenuTrigger aria-label="Open with" />
+              <fui-menu-item
+                fuiMenuTrigger
+                [attr.aria-label]="demoLocale.t('Open with', 'アプリを選択して開く')"
+              />
               <ng-template fuiMenuPopover>
                 <fui-menu-list>
-                  <fui-menu-item (click)="last.set('Browser')">Browser</fui-menu-item>
-                  <fui-menu-item (click)="last.set('Desktop app')">Desktop app</fui-menu-item>
-                  <fui-menu-item (click)="last.set('Editor')">Editor</fui-menu-item>
+                  <fui-menu-item (click)="last.set('Browser')">{{
+                    demoLocale.t('Browser', 'ブラウザー')
+                  }}</fui-menu-item>
+                  <fui-menu-item (click)="last.set('Desktop app')">{{
+                    demoLocale.t('Desktop app', 'デスクトップアプリ')
+                  }}</fui-menu-item>
+                  <fui-menu-item (click)="last.set('Editor')">{{
+                    demoLocale.t('Editor', 'エディター')
+                  }}</fui-menu-item>
                 </fui-menu-list>
               </ng-template>
             </fui-menu>
           </fui-menu-split-group>
           <fui-menu safeZone>
-            <fui-menu-item fuiMenuTrigger>Share</fui-menu-item>
+            <fui-menu-item fuiMenuTrigger>{{ demoLocale.t('Share', '共有') }}</fui-menu-item>
             <ng-template fuiMenuPopover>
               <fui-menu-list>
-                <fui-menu-item (click)="last.set('Mail')">Mail</fui-menu-item>
-                <fui-menu-item (click)="last.set('Chat')">Chat</fui-menu-item>
+                <fui-menu-item (click)="last.set('Mail')">{{
+                  demoLocale.t('Mail', 'メール')
+                }}</fui-menu-item>
+                <fui-menu-item (click)="last.set('Chat')">{{
+                  demoLocale.t('Chat', 'チャット')
+                }}</fui-menu-item>
               </fui-menu-list>
             </ng-template>
           </fui-menu>
@@ -241,9 +277,13 @@
   <fui-dialog [(open)]="dialogOpen"
     ><ng-template fuiDialogSurface
       ><fui-dialog-body
-        ><fui-dialog-title>Opened from a menu</fui-dialog-title
+        ><fui-dialog-title>{{
+          demoLocale.t('Opened from a menu', 'メニューから開きました')
+        }}</fui-dialog-title
         ><fui-dialog-actions
-          ><button fuiButton type="button" fuiDialogTrigger>Close</button></fui-dialog-actions
+          ><button fuiButton type="button" fuiDialogTrigger>
+            {{ demoLocale.t('Close', '閉じる') }}
+          </button></fui-dialog-actions
         ></fui-dialog-body
       ></ng-template
     ></fui-dialog

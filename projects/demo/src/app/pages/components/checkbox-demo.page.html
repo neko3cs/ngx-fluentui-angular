@@ -1,14 +1,8 @@
-<h1 class="demo-page-title">Checkbox</h1>
-<p class="demo-lead">
-  <code>&#64;neko3cs/ngx-fluentui-angular/checkbox</code> — a Signal Forms
-  <code>FormCheckboxControl</code> with <code>checked</code> and <code>indeterminate</code> models.
-</p>
-
 <section class="demo-card" aria-label="Checkbox showcase">
   <h3>Select all (checked / indeterminate)</h3>
   <div class="demo-row">
     <fui-checkbox
-      label="Select all"
+      [label]="demoLocale.isJa() ? 'すべて選択' : 'Select all'"
       [checked]="allChecked()"
       [indeterminate]="someChecked() && !allChecked()"
       (checkedChange)="setAll($event)"
@@ -17,7 +11,7 @@
   <div class="demo-row">
     @for (item of items(); track item.id) {
       <fui-checkbox
-        [label]="item.label"
+        [label]="demoLocale.isJa() ? item.labelJa : item.label"
         [checked]="item.checked"
         (checkedChange)="toggle(item.id, $event)"
       />
@@ -26,35 +20,56 @@
 
   <h3>States</h3>
   <div class="demo-row">
-    <fui-checkbox label="Unchecked" />
-    <fui-checkbox label="Checked" [(checked)]="demoChecked" />
-    <fui-checkbox label="Disabled" disabled />
-    <fui-checkbox label="Disabled checked" disabled [checked]="true" />
+    <fui-checkbox [label]="demoLocale.isJa() ? '未選択' : 'Unchecked'" />
+    <fui-checkbox [label]="demoLocale.isJa() ? '選択済み' : 'Checked'" [(checked)]="demoChecked" />
+    <fui-checkbox [label]="demoLocale.isJa() ? '無効' : 'Disabled'" disabled />
+    <fui-checkbox
+      [label]="demoLocale.isJa() ? '無効（選択済み）' : 'Disabled checked'"
+      disabled
+      [checked]="true"
+    />
   </div>
   <span class="demo-meta">checked: {{ demoChecked() }}</span>
 
   <h3>Size, shape, labelPosition</h3>
   <div class="demo-row">
-    <fui-checkbox label="Medium" [checked]="true" />
-    <fui-checkbox label="Large" size="large" [checked]="true" />
-    <fui-checkbox label="Circular" shape="circular" [checked]="true" />
-    <fui-checkbox label="Label before" labelPosition="before" [checked]="true" />
+    <fui-checkbox [label]="demoLocale.isJa() ? '標準サイズ' : 'Medium'" [checked]="true" />
+    <fui-checkbox
+      [label]="demoLocale.isJa() ? '大サイズ' : 'Large'"
+      size="large"
+      [checked]="true"
+    />
+    <fui-checkbox
+      [label]="demoLocale.isJa() ? '円形' : 'Circular'"
+      shape="circular"
+      [checked]="true"
+    />
+    <fui-checkbox
+      [label]="demoLocale.isJa() ? 'ラベルを前に配置' : 'Label before'"
+      labelPosition="before"
+      [checked]="true"
+    />
   </div>
 </section>
 
 <section class="demo-card" aria-label="Checkbox Signal Forms">
   <h3>Signal Forms + &lt;fui-field&gt; validation</h3>
-  <form class="demo-field-grid" (submit)="$event.preventDefault(); submit()">
+  <form class="demo-field-grid" novalidate (submit)="$event.preventDefault(); submit()">
     <fui-field
-      label="Terms"
+      [label]="demoLocale.isJa() ? '利用規約' : 'Terms'"
       [required]="f.accepted().required()"
       [validationState]="showError() ? 'error' : 'none'"
       [validationMessage]="showError() ? f.accepted().errors()[0]?.message : undefined"
     >
-      <fui-checkbox [formField]="f.accepted" label="I agree to the terms of service" />
+      <fui-checkbox
+        [formField]="f.accepted"
+        [label]="demoLocale.isJa() ? '利用規約に同意する' : 'I agree to the terms of service'"
+      />
     </fui-field>
     <div class="demo-row">
-      <button fuiButton type="submit" appearance="primary">Accept</button>
+      <button fuiButton type="submit" appearance="primary">
+        {{ demoLocale.isJa() ? '同意する' : 'Accept' }}
+      </button>
       <span class="demo-meta">Model: {{ model() | json }} · Submitted: {{ submitted() }}</span>
     </div>
   </form>

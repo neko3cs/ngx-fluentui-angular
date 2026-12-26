@@ -2,6 +2,11 @@ import { RenderMode, ServerRoute } from '@angular/ssr';
 
 export const serverRoutes: ServerRoute[] = [
   { path: '', renderMode: RenderMode.Prerender },
+  { path: 'docs', renderMode: RenderMode.Prerender },
+  { path: 'docs/quick-start', renderMode: RenderMode.Prerender },
+  { path: 'docs/theming', renderMode: RenderMode.Prerender },
+  { path: 'docs/signal-forms', renderMode: RenderMode.Prerender },
+  { path: 'docs/accessibility', renderMode: RenderMode.Prerender },
   { path: 'components', renderMode: RenderMode.Prerender },
   { path: 'components/theme', renderMode: RenderMode.Prerender },
   { path: 'components/button', renderMode: RenderMode.Prerender },

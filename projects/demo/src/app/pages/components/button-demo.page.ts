@@ -1,10 +1,11 @@
-import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
+import { ChangeDetectionStrategy, Component, inject, signal } from '@angular/core';
 import {
   FuiButton,
   FuiButtonIcon,
   FuiCompoundButton,
   FuiToggleButton,
 } from '@neko3cs/ngx-fluentui-angular/button';
+import { DemoLocaleService } from '../../demo-locale.service';
 
 const PLUS_PATH =
   'M10 3a.75.75 0 0 1 .75.75v5.5h5.5a.75.75 0 0 1 0 1.5h-5.5v5.5a.75.75 0 0 1-1.5 0v-5.5h-5.5a.75.75 0 0 1 0-1.5h5.5v-5.5A.75.75 0 0 1 10 3Z';
@@ -18,6 +19,7 @@ const ARROW_PATH =
   templateUrl: './button-demo.page.html',
 })
 export class ButtonDemoPage {
+  protected readonly demoLocale = inject(DemoLocaleService);
   protected readonly plusPath = PLUS_PATH;
   protected readonly arrowPath = ARROW_PATH;
   protected readonly clicks = signal(0);

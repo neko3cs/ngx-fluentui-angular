@@ -1,9 +1,3 @@
-<h1 class="demo-page-title">Popover</h1>
-<p class="demo-lead">
-  <code>&#64;neko3cs/ngx-fluentui-angular/popover</code> — a <code>fuiPopoverTrigger</code> button
-  and an <code>ng-template fuiPopoverSurface</code> in <code>fui-popover</code>.
-</p>
-
 <section class="demo-card" aria-label="Popover showcase">
   <h3>Appearance &amp; size</h3>
   <div class="demo-row">
@@ -12,9 +6,9 @@
         <button fuiButton type="button" fuiPopoverTrigger>
           {{ variant.appearance }}, {{ variant.size }}
         </button>
-        <ng-template fuiPopoverSurface [aria-label]="variant.appearance"
-          >Popover content</ng-template
-        >
+        <ng-template fuiPopoverSurface [aria-label]="variant.appearance">{{
+          demoLocale.isJa() ? 'ポップオーバーの内容' : 'Popover content'
+        }}</ng-template>
       </fui-popover>
     }
   </div>
@@ -24,47 +18,68 @@
     <fui-popover trapFocus withArrow positioning="below-start" [(open)]="open">
       <button fuiButton type="button" fuiPopoverTrigger>trapFocus</button>
       <ng-template fuiPopoverSurface aria-labelledby="popover-title">
-        <h3 id="popover-title" style="margin-top: 0">Rename</h3>
-        <fui-field label="Name"><fui-input /></fui-field>
+        <h3 id="popover-title" style="margin-top: 0">
+          {{ demoLocale.isJa() ? '名前を変更' : 'Rename' }}
+        </h3>
+        <fui-field [label]="demoLocale.isJa() ? '名前' : 'Name'"><fui-input /></fui-field>
         <div class="demo-row" style="margin: 12px 0 0">
           <button fuiButton type="button" appearance="primary" (click)="open.set(false)">
-            Save
+            {{ demoLocale.isJa() ? '保存' : 'Save' }}
           </button>
-          <button fuiButton type="button" (click)="open.set(false)">Cancel</button>
+          <button fuiButton type="button" (click)="open.set(false)">
+            {{ demoLocale.isJa() ? 'キャンセル' : 'Cancel' }}
+          </button>
         </div>
       </ng-template>
     </fui-popover>
     <fui-popover withArrow>
-      <button fuiButton type="button" fuiPopoverTrigger>Without trapFocus</button>
+      <button fuiButton type="button" fuiPopoverTrigger>
+        {{ demoLocale.t('Without trapFocus', 'trapFocus なし') }}
+      </button>
       <ng-template fuiPopoverSurface aria-label="Links">
-        <button fuiButton type="button">One</button> <button fuiButton type="button">Two</button>
+        <button fuiButton type="button">{{ demoLocale.t('One', '1 つ目') }}</button>
+        <button fuiButton type="button">{{ demoLocale.t('Two', '2 つ目') }}</button>
       </ng-template>
     </fui-popover>
     <fui-popover openOnHover>
       <button fuiButton type="button" fuiPopoverTrigger>openOnHover</button>
-      <ng-template fuiPopoverSurface aria-label="Hovered">Opened by hovering</ng-template>
+      <ng-template fuiPopoverSurface aria-label="Hovered">{{
+        demoLocale.t('Opened by hovering', 'ホバーで開きました')
+      }}</ng-template>
     </fui-popover>
     <fui-popover openOnContext positioning="after-top">
-      <button fuiButton type="button" fuiPopoverTrigger>openOnContext (right-click)</button>
-      <ng-template fuiPopoverSurface aria-label="Context">Opened at the pointer</ng-template>
+      <button fuiButton type="button" fuiPopoverTrigger>
+        {{ demoLocale.t('openOnContext (right-click)', 'openOnContext（右クリック）') }}
+      </button>
+      <ng-template fuiPopoverSurface aria-label="Context">{{
+        demoLocale.t('Opened at the pointer', 'ポインターの位置に開きました')
+      }}</ng-template>
     </fui-popover>
     <fui-popover inline>
       <button fuiButton type="button" fuiPopoverTrigger>inline</button>
       <ng-template fuiPopoverSurface aria-label="Inline"
-        ><button fuiButton type="button">Next to the trigger in the DOM</button></ng-template
+        ><button fuiButton type="button">
+          {{ demoLocale.t('Next to the trigger in the DOM', 'DOM 上でトリガーの直後に配置') }}
+        </button></ng-template
       >
     </fui-popover>
     <fui-popover coverTarget positioning="below-start">
       <button fuiButton type="button" fuiPopoverTrigger>coverTarget</button>
-      <ng-template fuiPopoverSurface aria-label="Covering">Covers the trigger</ng-template>
+      <ng-template fuiPopoverSurface aria-label="Covering">{{
+        demoLocale.t('Covers the trigger', 'トリガーを覆って表示')
+      }}</ng-template>
     </fui-popover>
   </div>
 
   <h3>Subtree theme &amp; RTL</h3>
   <fui-fluent-provider class="demo-nested" [theme]="darkTheme" dir="rtl">
     <fui-popover withArrow positioning="after">
-      <button fuiButton type="button" fuiPopoverTrigger>after (dark, RTL)</button>
-      <ng-template fuiPopoverSurface aria-label="Dark">Popover content</ng-template>
+      <button fuiButton type="button" fuiPopoverTrigger>
+        {{ demoLocale.t('after (dark, RTL)', 'after（ダーク、RTL）') }}
+      </button>
+      <ng-template fuiPopoverSurface aria-label="Dark">{{
+        demoLocale.t('Popover content', 'ポップオーバーの内容')
+      }}</ng-template>
     </fui-popover>
   </fui-fluent-provider>
 </section>

@@ -1,117 +1,154 @@
-<h1 class="demo-page-title">Dropdown</h1>
-<p class="demo-lead">
-  <code>&#64;neko3cs/ngx-fluentui-angular/dropdown</code> — a Signal Forms
-  <code>FormValueControl&lt;string&gt;</code> with <code>fui-option</code> children.
-</p>
-
 <section class="demo-card" aria-label="Dropdown keyboard">
   <h3>Keyboard</h3>
-  <p>
-    <kbd class="demo-kbd">Enter</kbd> / <kbd class="demo-kbd">Space</kbd> /
-    <kbd class="demo-kbd">↓</kbd> open the list, <kbd class="demo-kbd">↑</kbd>
-    <kbd class="demo-kbd">↓</kbd> move the active option, <kbd class="demo-kbd">Enter</kbd> selects,
-    <kbd class="demo-kbd">Esc</kbd> closes.
-  </p>
+  @if (demoLocale.isJa()) {
+    <p>
+      <kbd class="demo-kbd">Enter</kbd> / <kbd class="demo-kbd">Space</kbd> /
+      <kbd class="demo-kbd">↓</kbd> でリストを開き、<kbd class="demo-kbd">↑</kbd>
+      <kbd class="demo-kbd">↓</kbd> で候補移動、<kbd class="demo-kbd">Enter</kbd> で選択、
+      <kbd class="demo-kbd">Esc</kbd> で閉じます。
+    </p>
+  } @else {
+    <p>
+      <kbd class="demo-kbd">Enter</kbd> / <kbd class="demo-kbd">Space</kbd> /
+      <kbd class="demo-kbd">↓</kbd> open the list, <kbd class="demo-kbd">↑</kbd>
+      <kbd class="demo-kbd">↓</kbd> move the active option,
+      <kbd class="demo-kbd">Enter</kbd> selects, <kbd class="demo-kbd">Esc</kbd> closes.
+    </p>
+  }
 </section>
 
 <section class="demo-card" aria-label="Dropdown showcase">
   <h3>Appearance &amp; placeholder</h3>
   <div class="demo-row">
-    <fui-dropdown placeholder="outline (default)" aria-label="Outline">
-      <fui-option value="cat">Cat</fui-option>
-      <fui-option value="dog">Dog</fui-option>
-      <fui-option value="fish" disabled>Fish (disabled option)</fui-option>
-      <fui-option value="bird">Bird</fui-option>
+    <fui-dropdown
+      [placeholder]="demoLocale.isJa() ? '動物を選択（outline）' : 'outline (default)'"
+      aria-label="Outline"
+    >
+      <fui-option value="cat">{{ demoLocale.isJa() ? '猫' : 'Cat' }}</fui-option>
+      <fui-option value="dog">{{ demoLocale.isJa() ? '犬' : 'Dog' }}</fui-option>
+      <fui-option value="fish" disabled>{{
+        demoLocale.isJa() ? '魚（無効）' : 'Fish (disabled option)'
+      }}</fui-option>
+      <fui-option value="bird">{{ demoLocale.isJa() ? '鳥' : 'Bird' }}</fui-option>
     </fui-dropdown>
     <fui-dropdown appearance="underline" placeholder="underline" aria-label="Underline">
-      <fui-option value="cat">Cat</fui-option>
-      <fui-option value="dog">Dog</fui-option>
+      <fui-option value="cat">{{ demoLocale.t('Cat', '猫') }}</fui-option>
+      <fui-option value="dog">{{ demoLocale.t('Dog', '犬') }}</fui-option>
     </fui-dropdown>
     <fui-dropdown appearance="filled-darker" placeholder="filled-darker" aria-label="Filled darker">
-      <fui-option value="cat">Cat</fui-option>
-      <fui-option value="dog">Dog</fui-option>
+      <fui-option value="cat">{{ demoLocale.t('Cat', '猫') }}</fui-option>
+      <fui-option value="dog">{{ demoLocale.t('Dog', '犬') }}</fui-option>
     </fui-dropdown>
     <fui-dropdown
       appearance="filled-lighter"
       placeholder="filled-lighter"
       aria-label="Filled lighter"
     >
-      <fui-option value="cat">Cat</fui-option>
-      <fui-option value="dog">Dog</fui-option>
+      <fui-option value="cat">{{ demoLocale.t('Cat', '猫') }}</fui-option>
+      <fui-option value="dog">{{ demoLocale.t('Dog', '犬') }}</fui-option>
     </fui-dropdown>
   </div>
 
   <h3>Size &amp; state</h3>
   <div class="demo-row">
     <fui-dropdown size="small" placeholder="small" aria-label="Small">
-      <fui-option value="a">Option A</fui-option>
+      <fui-option value="a">{{ demoLocale.t('Option A', '項目 A') }}</fui-option>
     </fui-dropdown>
     <fui-dropdown size="medium" placeholder="medium" aria-label="Medium">
-      <fui-option value="a">Option A</fui-option>
+      <fui-option value="a">{{ demoLocale.t('Option A', '項目 A') }}</fui-option>
     </fui-dropdown>
     <fui-dropdown size="large" placeholder="large" aria-label="Large">
-      <fui-option value="a">Option A</fui-option>
+      <fui-option value="a">{{ demoLocale.t('Option A', '項目 A') }}</fui-option>
     </fui-dropdown>
     <fui-dropdown disabled value="a" aria-label="Disabled">
-      <fui-option value="a">Disabled</fui-option>
+      <fui-option value="a">{{ demoLocale.t('Disabled', '無効') }}</fui-option>
     </fui-dropdown>
   </div>
 
   <h3>Multiselect, groups &amp; subtree theme</h3>
   <fui-fluent-provider class="demo-nested" [theme]="darkTheme">
-    <fui-dropdown multiselect placeholder="Pets" aria-label="Pets" [(value)]="pets">
-      <fui-option-group label="Land"
-        ><fui-option value="cat">Cat</fui-option
-        ><fui-option value="dog">Dog</fui-option></fui-option-group
+    <fui-dropdown
+      multiselect
+      [placeholder]="demoLocale.t('Pets', 'ペット')"
+      aria-label="Pets"
+      [(value)]="pets"
+    >
+      <fui-option-group [label]="demoLocale.t('Land', '陸')"
+        ><fui-option value="cat">{{ demoLocale.t('Cat', '猫') }}</fui-option
+        ><fui-option value="dog">{{ demoLocale.t('Dog', '犬') }}</fui-option></fui-option-group
       >
-      <fui-option-group label="Sea"><fui-option value="fish">Fish</fui-option></fui-option-group>
+      <fui-option-group [label]="demoLocale.t('Sea', '海')"
+        ><fui-option value="fish">{{ demoLocale.t('Fish', '魚') }}</fui-option></fui-option-group
+      >
     </fui-dropdown>
-    <p class="demo-meta">Selected: {{ pets() | json }}</p>
+    <p class="demo-meta">{{ demoLocale.t('Selected:', '選択中:') }} {{ pets() | json }}</p>
   </fui-fluent-provider>
 
   <h3>clearable &amp; inlinePopup</h3>
   <div class="demo-row">
-    <fui-dropdown clearable placeholder="clearable" aria-label="Clearable" [(value)]="clearable">
-      <fui-option value="cat">Cat</fui-option>
-      <fui-option value="dog">Dog</fui-option>
+    <fui-dropdown
+      clearable
+      [clearLabel]="demoLocale.t('Clear selection', '選択をクリア')"
+      placeholder="clearable"
+      aria-label="Clearable"
+      [(value)]="clearable"
+    >
+      <fui-option value="cat">{{ demoLocale.t('Cat', '猫') }}</fui-option>
+      <fui-option value="dog">{{ demoLocale.t('Dog', '犬') }}</fui-option>
     </fui-dropdown>
     <fui-dropdown inlinePopup placeholder="inlinePopup" aria-label="Inline popup">
-      <fui-option value="cat">Cat</fui-option>
-      <fui-option value="dog">Dog</fui-option>
+      <fui-option value="cat">{{ demoLocale.t('Cat', '猫') }}</fui-option>
+      <fui-option value="dog">{{ demoLocale.t('Dog', '犬') }}</fui-option>
     </fui-dropdown>
-    <span class="demo-meta">clearable: {{ clearable() || '(none)' }}</span>
+    <span class="demo-meta"
+      >clearable: {{ clearable() || demoLocale.t('(none)', '（なし）') }}</span
+    >
   </div>
 
   <h3>Dynamic options (&#64;for)</h3>
   <div class="demo-row">
-    <fui-dropdown [(value)]="fruit" placeholder="Pick a fruit" aria-label="Fruit">
+    <fui-dropdown
+      [(value)]="fruit"
+      [placeholder]="demoLocale.t('Pick a fruit', 'フルーツを選択')"
+      aria-label="Fruit"
+    >
       @for (item of fruits(); track item.id) {
         <fui-option [value]="item.id">{{ item.label }}</fui-option>
       }
     </fui-dropdown>
-    <button fuiButton type="button" (click)="swapped.set(!swapped())">Swap options</button>
-    <span class="demo-meta">value: {{ fruit() || '(none)' }}</span>
+    <button fuiButton type="button" (click)="swapped.set(!swapped())">
+      {{ demoLocale.t('Swap options', '選択肢を入れ替え') }}
+    </button>
+    <span class="demo-meta">value: {{ fruit() || demoLocale.t('(none)', '（なし）') }}</span>
   </div>
 </section>
 
 <section class="demo-card" aria-label="Listbox showcase">
   <h3>Listbox</h3>
-  <p>
-    <code>fui-listbox</code> shows the options without a popup. <kbd class="demo-kbd">↑</kbd>
-    <kbd class="demo-kbd">↓</kbd> move the active option, <kbd class="demo-kbd">Enter</kbd> /
-    <kbd class="demo-kbd">Space</kbd> select it.
-  </p>
+  @if (demoLocale.isJa()) {
+    <p>
+      <code>fui-listbox</code> はポップアップなしで選択肢を表示します。<kbd class="demo-kbd">↑</kbd>
+      <kbd class="demo-kbd">↓</kbd> で移動し、<kbd class="demo-kbd">Enter</kbd> /
+      <kbd class="demo-kbd">Space</kbd> で選択します。
+    </p>
+  } @else {
+    <p>
+      <code>fui-listbox</code> shows the options without a popup. <kbd class="demo-kbd">↑</kbd>
+      <kbd class="demo-kbd">↓</kbd> move the active option, <kbd class="demo-kbd">Enter</kbd> /
+      <kbd class="demo-kbd">Space</kbd> select it.
+    </p>
+  }
   <div class="demo-field-grid">
     <fui-listbox aria-label="Pet" [(value)]="listed">
-      <fui-option value="cat">Cat</fui-option>
-      <fui-option value="dog">Dog</fui-option>
-      <fui-option value="fish" disabled>Fish</fui-option>
-      <fui-option value="bird">Bird</fui-option>
+      <fui-option value="cat">{{ demoLocale.isJa() ? '猫' : 'Cat' }}</fui-option>
+      <fui-option value="dog">{{ demoLocale.isJa() ? '犬' : 'Dog' }}</fui-option>
+      <fui-option value="fish" disabled>{{ demoLocale.isJa() ? '魚' : 'Fish' }}</fui-option>
+      <fui-option value="bird">{{ demoLocale.isJa() ? '鳥' : 'Bird' }}</fui-option>
     </fui-listbox>
     <fui-listbox multiselect aria-label="Pets" [(value)]="listedMany">
-      <fui-option value="cat">Cat</fui-option>
-      <fui-option value="dog">Dog</fui-option>
-      <fui-option value="bird">Bird</fui-option>
+      <fui-option value="cat">{{ demoLocale.isJa() ? '猫' : 'Cat' }}</fui-option>
+      <fui-option value="dog">{{ demoLocale.isJa() ? '犬' : 'Dog' }}</fui-option>
+      <fui-option value="bird">{{ demoLocale.isJa() ? '鳥' : 'Bird' }}</fui-option>
     </fui-listbox>
   </div>
   <p class="demo-meta">single: {{ listed() }} · multiselect: {{ listedMany() | json }}</p>
@@ -119,21 +156,26 @@
 
 <section class="demo-card" aria-label="Dropdown Signal Forms">
   <h3>Signal Forms + &lt;fui-field&gt; validation</h3>
-  <form class="demo-field-grid" (submit)="$event.preventDefault(); submit()">
+  <form class="demo-field-grid" novalidate (submit)="$event.preventDefault(); submit()">
     <fui-field
-      label="Favorite pet"
+      [label]="demoLocale.isJa() ? '好きなペット' : 'Favorite pet'"
       [required]="f.pet().required()"
       [validationState]="showError() ? 'error' : 'none'"
       [validationMessage]="showError() ? f.pet().errors()[0]?.message : undefined"
     >
-      <fui-dropdown [formField]="f.pet" placeholder="Select a pet">
-        <fui-option value="cat">Cat</fui-option>
-        <fui-option value="dog">Dog</fui-option>
-        <fui-option value="bird">Bird</fui-option>
+      <fui-dropdown
+        [formField]="f.pet"
+        [placeholder]="demoLocale.isJa() ? 'ペットを選択' : 'Select a pet'"
+      >
+        <fui-option value="cat">{{ demoLocale.isJa() ? '猫' : 'Cat' }}</fui-option>
+        <fui-option value="dog">{{ demoLocale.isJa() ? '犬' : 'Dog' }}</fui-option>
+        <fui-option value="bird">{{ demoLocale.isJa() ? '鳥' : 'Bird' }}</fui-option>
       </fui-dropdown>
     </fui-field>
     <div class="demo-row">
-      <button fuiButton type="submit" appearance="primary">Submit</button>
+      <button fuiButton type="submit" appearance="primary">
+        {{ demoLocale.isJa() ? '送信' : 'Submit' }}
+      </button>
       <span class="demo-meta">Model: {{ model() | json }} · Submitted: {{ submitted() }}</span>
     </div>
   </form>

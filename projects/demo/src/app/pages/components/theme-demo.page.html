@@ -1,15 +1,17 @@
-<h1 class="demo-page-title">Theme</h1>
-<p class="demo-lead">
-  <code>provideFluentTheme()</code>, <code>FluentThemeService</code> and
-  <code>&lt;fui-fluent-provider&gt;</code> apply Fluent 2 tokens as CSS custom properties.
-</p>
-
 <section class="demo-card" aria-label="Global theme">
   <h2>Global theme</h2>
-  <p>
-    Use the Light / Dark / High Contrast switch in the header, or the buttons below. Current:
-    <strong>{{ demoTheme.key() }}</strong>
-  </p>
+  @if (demoLocale.isJa()) {
+    <p>
+      ヘッダーの Light / Dark / High Contrast
+      スイッチ、または下のボタンから全体テーマを切り替えられます。現在:
+      <strong>{{ demoTheme.key() }}</strong>
+    </p>
+  } @else {
+    <p>
+      Use the Light / Dark / High Contrast switch in the header, or the buttons below. Current:
+      <strong>{{ demoTheme.key() }}</strong>
+    </p>
+  }
   <div class="demo-row">
     @for (t of demoTheme.themes; track t.key) {
       <button
@@ -27,23 +29,38 @@
 
 <section class="demo-card" aria-label="Nested FluentProvider">
   <h2>Nested FluentProvider</h2>
-  <p>
-    Overrides the parent theme for its DOM subtree only. Direction can be set via
-    <code>dir</code>.
-  </p>
+  @if (demoLocale.isJa()) {
+    <p>
+      親テーマをこの DOM サブツリー内でのみ上書きします。書字方向は
+      <code>dir</code> で指定できます。
+    </p>
+  } @else {
+    <p>
+      Overrides the parent theme for its DOM subtree only. Direction can be set via
+      <code>dir</code>.
+    </p>
+  }
   <div class="demo-grid">
     <fui-fluent-provider class="demo-nested" [theme]="demoTheme.invertedTheme()">
       <h3>Inverted ({{ demoTheme.invertedLabel() }})</h3>
       <div class="demo-row">
-        <button fuiButton type="button" appearance="primary">Nested Primary</button>
-        <button fuiButton type="button">Nested Secondary</button>
+        <button fuiButton type="button" appearance="primary">
+          {{ demoLocale.t('Nested Primary', 'ネスト（プライマリ）') }}
+        </button>
+        <button fuiButton type="button">
+          {{ demoLocale.t('Nested Secondary', 'ネスト（セカンダリ）') }}
+        </button>
       </div>
     </fui-fluent-provider>
     <fui-fluent-provider class="demo-nested" dir="rtl">
       <h3>dir="rtl"</h3>
       <div class="demo-row">
-        <button fuiButton type="button" appearance="primary">Primary</button>
-        <button fuiButton type="button">Secondary</button>
+        <button fuiButton type="button" appearance="primary">
+          {{ demoLocale.t('Primary', 'プライマリ') }}
+        </button>
+        <button fuiButton type="button">
+          {{ demoLocale.t('Secondary', 'セカンダリ') }}
+        </button>
       </div>
     </fui-fluent-provider>
   </div>
@@ -51,11 +68,21 @@
 
 <section class="demo-card" aria-label="Overlay theme">
   <h2><code>FLUENT_THEME_SCOPE</code> / <code>fuiOverlayTheme</code></h2>
-  <p>
-    <code>FLUENT_THEME_SCOPE</code> exposes the subtree's theme scope id. Adding
-    <code>[fuiOverlayTheme]</code> to a <code>cdkConnectedOverlay</code> template propagates that
-    scope and <code>dir</code> to overlays rendered under <code>document.body</code>.
-  </p>
+  @if (demoLocale.isJa()) {
+    <p>
+      <code>FLUENT_THEME_SCOPE</code> はサブツリーのテーマスコープ ID を公開します。
+      <code>cdkConnectedOverlay</code> のテンプレートに
+      <code>[fuiOverlayTheme]</code> を付与すると、
+      <code>document.body</code> 直下に描画されるオーバーレイへスコープと
+      <code>dir</code> が伝播されます。
+    </p>
+  } @else {
+    <p>
+      <code>FLUENT_THEME_SCOPE</code> exposes the subtree's theme scope id. Adding
+      <code>[fuiOverlayTheme]</code> to a <code>cdkConnectedOverlay</code> template propagates that
+      scope and <code>dir</code> to overlays rendered under <code>document.body</code>.
+    </p>
+  }
   <fui-fluent-provider class="demo-nested" [theme]="demoTheme.invertedTheme()">
     <div class="demo-row">
       <button
@@ -66,7 +93,11 @@
         #overlayOrigin="cdkOverlayOrigin"
         (click)="overlayOpen.set(!overlayOpen())"
       >
-        {{ overlayOpen() ? 'Close' : 'Open' }} inverted overlay
+        {{
+          overlayOpen()
+            ? demoLocale.t('Close inverted overlay', '反転オーバーレイを閉じる')
+            : demoLocale.t('Open inverted overlay', '反転オーバーレイを開く')
+        }}
       </button>
     </div>
     <ng-template
@@ -77,11 +108,18 @@
       (overlayOutsideClick)="overlayOpen.set(false)"
     >
       <div class="demo-card">
-        <p class="demo-meta">
-          Rendered in CDK overlay with <code>data-fui-theme-scope</code> ({{
-            demoTheme.invertedLabel()
-          }}).
-        </p>
+        @if (demoLocale.isJa()) {
+          <p class="demo-meta">
+            <code>data-fui-theme-scope</code>（{{ demoTheme.invertedLabel() }}）を付けて CDK
+            オーバーレイ内に描画しています。
+          </p>
+        } @else {
+          <p class="demo-meta">
+            Rendered in CDK overlay with <code>data-fui-theme-scope</code> ({{
+              demoTheme.invertedLabel()
+            }}).
+          </p>
+        }
       </div>
     </ng-template>
   </fui-fluent-provider>

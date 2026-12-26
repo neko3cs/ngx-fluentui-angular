@@ -1,5 +1,6 @@
-import { ChangeDetectionStrategy, Component } from '@angular/core';
+import { ChangeDetectionStrategy, Component, inject } from '@angular/core';
 import { FuiPersona } from '@neko3cs/ngx-fluentui-angular/persona';
+import { DemoLocaleService } from '../../demo-locale.service';
 
 @Component({
   changeDetection: ChangeDetectionStrategy.OnPush,
@@ -7,4 +8,6 @@ import { FuiPersona } from '@neko3cs/ngx-fluentui-angular/persona';
   selector: 'app-persona-demo-page',
   templateUrl: './persona-demo.page.html',
 })
-export class PersonaDemoPage {}
+export class PersonaDemoPage {
+  protected readonly demoLocale = inject(DemoLocaleService);
+}

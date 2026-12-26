@@ -1,13 +1,13 @@
-<h1 class="demo-page-title">Tooltip</h1>
-<p class="demo-lead">
-  <code>&#64;neko3cs/ngx-fluentui-angular/tooltip</code> — apply <code>fuiTooltip</code> to a
-  focusable element. Shown on hover and focus, hidden with <kbd class="demo-kbd">Esc</kbd>.
-</p>
-
 <section class="demo-card" aria-label="Tooltip showcase">
   <h3>Relationship</h3>
   <div class="demo-row">
-    <button fuiButton type="button" iconOnly fuiTooltip="Add item" fuiTooltipRelationship="label">
+    <button
+      fuiButton
+      type="button"
+      iconOnly
+      [fuiTooltip]="demoLocale.isJa() ? '項目を追加' : 'Add item'"
+      fuiTooltipRelationship="label"
+    >
       <svg fuiButtonIcon viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
         <path [attr.d]="plusPath" />
       </svg>
@@ -15,15 +15,23 @@
     <button
       fuiButton
       type="button"
-      fuiTooltip="Saves a copy on this device"
+      [fuiTooltip]="
+        demoLocale.isJa() ? 'このデバイスにコピーを保存します' : 'Saves a copy on this device'
+      "
       fuiTooltipRelationship="description"
     >
-      description
+      {{ demoLocale.isJa() ? '説明付き' : 'description' }}
     </button>
     <button fuiButton type="button" [fuiTooltip]="rich" fuiTooltipRelationship="description">
-      Template
+      {{ demoLocale.isJa() ? 'テンプレート' : 'Template' }}
     </button>
-    <ng-template #rich>A <strong>rich</strong> description</ng-template>
+    <ng-template #rich>
+      @if (demoLocale.isJa()) {
+        <strong>リッチテキスト</strong>の説明です
+      } @else {
+        A <strong>rich</strong> description
+      }
+    </ng-template>
   </div>
 
   <h3>Appearance &amp; arrow</h3>
@@ -31,7 +39,7 @@
     <button
       fuiButton
       type="button"
-      fuiTooltip="Normal with an arrow"
+      [fuiTooltip]="demoLocale.t('Normal with an arrow', '矢印付き（normal）')"
       fuiTooltipRelationship="description"
       fuiTooltipWithArrow
     >
@@ -40,7 +48,7 @@
     <button
       fuiButton
       type="button"
-      fuiTooltip="Inverted with an arrow"
+      [fuiTooltip]="demoLocale.t('Inverted with an arrow', '矢印付き（inverted）')"
       fuiTooltipRelationship="description"
       fuiTooltipWithArrow
       fuiTooltipAppearance="inverted"

@@ -1,19 +1,16 @@
-<h1 class="demo-page-title">Label</h1>
-<p class="demo-lead">
-  <code>&#64;neko3cs/ngx-fluentui-angular/label</code> — apply <code>fuiLabel</code> to a native
-  <code>label</code>.
-</p>
-
 <section class="demo-card" aria-label="Label showcase">
   <h3>Size</h3>
   <div class="demo-row">
-    <label fuiLabel size="small">small</label>
-    <label fuiLabel size="medium">medium</label>
-    <label fuiLabel size="large">large</label>
+    <label fuiLabel size="small">{{ demoLocale.isJa() ? '小ラベル' : 'small' }}</label>
+    <label fuiLabel size="medium">{{ demoLocale.isJa() ? '標準ラベル' : 'medium' }}</label>
+    <label fuiLabel size="large">{{ demoLocale.isJa() ? '大ラベル' : 'large' }}</label>
   </div>
   <h3>State</h3>
   <div class="demo-row">
-    <label fuiLabel weight="semibold">semibold</label><label fuiLabel required>required</label
-    ><label fuiLabel disabled required>disabled</label>
+    <label fuiLabel weight="semibold">{{ demoLocale.isJa() ? '太字ラベル' : 'semibold' }}</label>
+    <label fuiLabel required>{{ demoLocale.isJa() ? '必須項目' : 'required' }}</label>
+    <label fuiLabel disabled required>{{
+      demoLocale.isJa() ? '無効な必須項目' : 'disabled'
+    }}</label>
   </div>
 </section>

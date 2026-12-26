@@ -1,19 +1,18 @@
-<h1 class="demo-page-title">Card</h1>
-<p class="demo-lead">
-  <code>&#64;neko3cs/ngx-fluentui-angular/card</code> — <code>fui-card</code> with header, preview
-  and footer.
-</p>
-
 <section class="demo-card" aria-label="Card showcase">
   <h3>Appearance</h3>
   <div class="demo-grid">
     <fui-card appearance="filled"
       ><fui-card-header
-        ><fui-avatar fuiCardHeaderImage name="filled" color="colorful" shape="square" />filled<span
-          fuiCardHeaderDescription
-          >Description</span
-        ></fui-card-header
-      ><fui-card-footer><button fuiButton type="button">Open</button></fui-card-footer></fui-card
+        ><fui-avatar fuiCardHeaderImage name="filled" color="colorful" shape="square" />{{
+          demoLocale.isJa() ? '標準カード' : 'filled'
+        }}<span fuiCardHeaderDescription>{{
+          demoLocale.isJa() ? '説明テキスト' : 'Description'
+        }}</span></fui-card-header
+      ><fui-card-footer
+        ><button fuiButton type="button">
+          {{ demoLocale.isJa() ? '開く' : 'Open' }}
+        </button></fui-card-footer
+      ></fui-card
     >
     <fui-card appearance="filled-alternative"
       ><fui-card-header
@@ -22,26 +21,41 @@
           name="filled-alternative"
           color="colorful"
           shape="square"
-        />filled-alternative<span fuiCardHeaderDescription>Description</span></fui-card-header
-      ><fui-card-footer><button fuiButton type="button">Open</button></fui-card-footer></fui-card
+        />{{ demoLocale.isJa() ? '代替背景' : 'filled-alternative'
+        }}<span fuiCardHeaderDescription>{{
+          demoLocale.isJa() ? '説明テキスト' : 'Description'
+        }}</span></fui-card-header
+      ><fui-card-footer
+        ><button fuiButton type="button">
+          {{ demoLocale.isJa() ? '開く' : 'Open' }}
+        </button></fui-card-footer
+      ></fui-card
     >
     <fui-card appearance="outline"
       ><fui-card-header
-        ><fui-avatar
-          fuiCardHeaderImage
-          name="outline"
-          color="colorful"
-          shape="square"
-        />outline<span fuiCardHeaderDescription>Description</span></fui-card-header
-      ><fui-card-footer><button fuiButton type="button">Open</button></fui-card-footer></fui-card
+        ><fui-avatar fuiCardHeaderImage name="outline" color="colorful" shape="square" />{{
+          demoLocale.isJa() ? 'アウトライン' : 'outline'
+        }}<span fuiCardHeaderDescription>{{
+          demoLocale.isJa() ? '説明テキスト' : 'Description'
+        }}</span></fui-card-header
+      ><fui-card-footer
+        ><button fuiButton type="button">
+          {{ demoLocale.isJa() ? '開く' : 'Open' }}
+        </button></fui-card-footer
+      ></fui-card
     >
     <fui-card appearance="subtle"
       ><fui-card-header
-        ><fui-avatar fuiCardHeaderImage name="subtle" color="colorful" shape="square" />subtle<span
-          fuiCardHeaderDescription
-          >Description</span
-        ></fui-card-header
-      ><fui-card-footer><button fuiButton type="button">Open</button></fui-card-footer></fui-card
+        ><fui-avatar fuiCardHeaderImage name="subtle" color="colorful" shape="square" />{{
+          demoLocale.isJa() ? 'サブトル' : 'subtle'
+        }}<span fuiCardHeaderDescription>{{
+          demoLocale.isJa() ? '説明テキスト' : 'Description'
+        }}</span></fui-card-header
+      ><fui-card-footer
+        ><button fuiButton type="button">
+          {{ demoLocale.isJa() ? '開く' : 'Open' }}
+        </button></fui-card-footer
+      ></fui-card
     >
   </div>
   <h3>Preview &amp; orientation</h3>
@@ -55,23 +69,21 @@
           alt=""
           style="height: 120px" /></fui-card-preview
       ><fui-card-header
-        ><fui-avatar
-          fuiCardHeaderImage
-          name="Vertical"
-          color="colorful"
-          shape="square"
-        />Vertical<span fuiCardHeaderDescription>Description</span></fui-card-header
+        ><fui-avatar fuiCardHeaderImage name="Vertical" color="colorful" shape="square" />{{
+          demoLocale.t('Vertical', '縦向き')
+        }}<span fuiCardHeaderDescription>{{
+          demoLocale.t('Description', '説明テキスト')
+        }}</span></fui-card-header
       ></fui-card
     ><fui-card orientation="horizontal"
       ><fui-card-preview
         ><img src="favicon.svg" alt="" style="width: 80px; height: 80px" /></fui-card-preview
       ><fui-card-header
-        ><fui-avatar
-          fuiCardHeaderImage
-          name="Horizontal"
-          color="colorful"
-          shape="square"
-        />Horizontal<span fuiCardHeaderDescription>Description</span></fui-card-header
+        ><fui-avatar fuiCardHeaderImage name="Horizontal" color="colorful" shape="square" />{{
+          demoLocale.t('Horizontal', '横向き')
+        }}<span fuiCardHeaderDescription>{{
+          demoLocale.t('Description', '説明テキスト')
+        }}</span></fui-card-header
       ></fui-card
     >
   </div>
@@ -79,30 +91,27 @@
   <div class="demo-grid">
     <fui-card interactive (click)="clicks.set(clicks() + 1)"
       ><fui-card-header
-        ><fui-avatar
-          fuiCardHeaderImage
-          name="Interactive"
-          color="colorful"
-          shape="square"
-        />Interactive<span fuiCardHeaderDescription>Description</span></fui-card-header
-      >Clicks: {{ clicks() }}</fui-card
+        ><fui-avatar fuiCardHeaderImage name="Interactive" color="colorful" shape="square" />{{
+          demoLocale.t('Interactive', 'クリック可能')
+        }}<span fuiCardHeaderDescription>{{
+          demoLocale.t('Description', '説明テキスト')
+        }}</span></fui-card-header
+      >{{ demoLocale.t('Clicks:', 'クリック数:') }} {{ clicks() }}</fui-card
     ><fui-card selectable [(selected)]="selected"
       ><fui-card-header
-        ><fui-avatar
-          fuiCardHeaderImage
-          name="Selectable"
-          color="colorful"
-          shape="square"
-        />Selectable<span fuiCardHeaderDescription>Description</span></fui-card-header
-      >Selected: {{ selected() }}</fui-card
+        ><fui-avatar fuiCardHeaderImage name="Selectable" color="colorful" shape="square" />{{
+          demoLocale.t('Selectable', '選択可能')
+        }}<span fuiCardHeaderDescription>{{
+          demoLocale.t('Description', '説明テキスト')
+        }}</span></fui-card-header
+      >{{ demoLocale.t('Selected:', '選択中:') }} {{ selected() }}</fui-card
     ><fui-card interactive disabled (click)="clicks.set(clicks() + 1)"
       ><fui-card-header
-        ><fui-avatar
-          fuiCardHeaderImage
-          name="Disabled"
-          color="colorful"
-          shape="square"
-        />Disabled<span fuiCardHeaderDescription>Description</span></fui-card-header
+        ><fui-avatar fuiCardHeaderImage name="Disabled" color="colorful" shape="square" />{{
+          demoLocale.t('Disabled', '無効')
+        }}<span fuiCardHeaderDescription>{{
+          demoLocale.t('Description', '説明テキスト')
+        }}</span></fui-card-header
       ></fui-card
     >
   </div>
@@ -111,22 +120,28 @@
     <fui-card selectable [(selected)]="floatingSelected">
       <fui-checkbox
         fuiCardFloatingAction
-        aria-label="Select the card"
+        [aria-label]="demoLocale.t('Select the card', 'カードを選択')"
         [(checked)]="floatingSelected"
       />
-      <fui-card-header>Selectable</fui-card-header>
-      Selected: {{ floatingSelected() }}
+      <fui-card-header>{{ demoLocale.t('Selectable', '選択可能') }}</fui-card-header>
+      {{ demoLocale.t('Selected:', '選択中:') }} {{ floatingSelected() }}
     </fui-card>
   </div>
   <h3>focusMode</h3>
-  <p>Press Tab to reach a card, Enter to move into it and Escape to return to it.</p>
+  <p>
+    {{
+      demoLocale.isJa()
+        ? 'Tab でカードへ移動し、Enter で内部へフォーカスを移し、Escape でカードへ戻ります。'
+        : 'Press Tab to reach a card, Enter to move into it and Escape to return to it.'
+    }}
+  </p>
   <div class="demo-grid">
     @for (mode of focusModes; track mode) {
       <fui-card [attr.aria-label]="mode" [focusMode]="mode">
         <fui-card-header>{{ mode }}</fui-card-header>
         <fui-card-footer>
-          <button fuiButton type="button">Open</button>
-          <button fuiButton type="button">Share</button>
+          <button fuiButton type="button">{{ demoLocale.t('Open', '開く') }}</button>
+          <button fuiButton type="button">{{ demoLocale.t('Share', '共有') }}</button>
         </fui-card-footer>
       </fui-card>
     }

@@ -1,15 +1,9 @@
-<h1 class="demo-page-title">Divider</h1>
-<p class="demo-lead">
-  <code>&#64;neko3cs/ngx-fluentui-angular/divider</code> — a horizontal or vertical separator with
-  optional content.
-</p>
-
 <section class="demo-card" aria-label="Divider showcase">
   <h3>Appearance</h3>
-  <fui-divider appearance="default">default</fui-divider>
-  <fui-divider appearance="subtle">subtle</fui-divider>
-  <fui-divider appearance="brand">brand</fui-divider>
-  <fui-divider appearance="strong">strong</fui-divider>
+  <fui-divider appearance="default">{{ demoLocale.isJa() ? '標準' : 'default' }}</fui-divider>
+  <fui-divider appearance="subtle">{{ demoLocale.isJa() ? '控えめ' : 'subtle' }}</fui-divider>
+  <fui-divider appearance="brand">{{ demoLocale.isJa() ? 'ブランド' : 'brand' }}</fui-divider>
+  <fui-divider appearance="strong">{{ demoLocale.isJa() ? '強調' : 'strong' }}</fui-divider>
   <h3>Alignment &amp; inset</h3>
   <fui-divider /><fui-divider alignContent="start">start</fui-divider
   ><fui-divider alignContent="end">end</fui-divider><fui-divider inset>inset</fui-divider>

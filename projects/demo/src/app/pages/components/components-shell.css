@@ -1,15 +1,45 @@
 .shell {
   display: grid;
-  grid-template-columns: 200px minmax(0, 1fr);
+  grid-template-columns: 230px minmax(0, 1fr);
   gap: var(--spacingHorizontalXXL);
 }
 
-.sidebar ul {
+.sidebar {
   position: sticky;
   top: var(--spacingVerticalL);
+  align-self: start;
+  max-height: calc(100vh - 32px);
   display: flex;
   flex-direction: column;
-  gap: var(--spacingVerticalXS);
+  gap: var(--spacingVerticalM);
+}
+
+.sidebar__search fui-input {
+  width: 100%;
+}
+
+.sidebar__groups {
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacingVerticalM);
+  padding-inline-end: var(--spacingHorizontalXS);
+}
+
+.sidebar__heading {
+  margin: 0 0 var(--spacingVerticalXS);
+  padding: 0 var(--spacingHorizontalM);
+  color: var(--colorNeutralForeground3);
+  font-size: var(--fontSizeBase200);
+  font-weight: var(--fontWeightSemibold);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.sidebar ul {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
   margin: 0;
   padding: 0;
   list-style: none;
@@ -17,7 +47,7 @@
 
 .sidebar a {
   display: block;
-  padding: var(--spacingVerticalS) var(--spacingHorizontalM);
+  padding: var(--spacingVerticalXS) var(--spacingHorizontalM);
   border-radius: var(--borderRadiusMedium);
   color: var(--colorNeutralForeground2);
   text-decoration: none;
@@ -34,13 +64,48 @@
   box-shadow: inset 3px 0 0 var(--colorBrandBackground);
 }
 
+.sidebar__empty {
+  padding: 0 var(--spacingHorizontalM);
+}
+
+.component-ref {
+  margin-top: var(--spacingVerticalXL);
+}
+
+.component-ref__header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--spacingVerticalS) var(--spacingHorizontalM);
+  margin-bottom: var(--spacingVerticalS);
+}
+
+.component-ref__header h2 {
+  margin: 0;
+}
+
+.component-ref__chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--spacingVerticalXS) var(--spacingHorizontalXS);
+}
+
 @media (max-width: 768px) {
   .shell {
     grid-template-columns: minmax(0, 1fr);
   }
 
-  .sidebar ul {
+  .sidebar {
     position: static;
+    max-height: none;
+  }
+
+  .sidebar__groups {
+    overflow-y: visible;
+  }
+
+  .sidebar ul {
     flex-direction: row;
     flex-wrap: wrap;
   }

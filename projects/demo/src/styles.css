@@ -194,6 +194,63 @@ pre.demo-code code {
   font-size: var(--fontSizeBase200);
 }
 
+.demo-table-wrap {
+  overflow-x: auto;
+  margin: var(--spacingVerticalM) 0;
+}
+
+.demo-table {
+  width: 100%;
+  border-collapse: collapse;
+  border: var(--strokeWidthThin) solid var(--colorNeutralStroke2);
+  border-radius: var(--borderRadiusMedium);
+  overflow: hidden;
+  font-size: var(--fontSizeBase300);
+}
+
+.demo-table th,
+.demo-table td {
+  padding: var(--spacingVerticalS) var(--spacingHorizontalM);
+  text-align: start;
+  vertical-align: top;
+  border-bottom: var(--strokeWidthThin) solid var(--colorNeutralStroke2);
+}
+
+.demo-table th {
+  background: var(--colorNeutralBackground3);
+  color: var(--colorNeutralForeground1);
+  font-weight: var(--fontWeightSemibold);
+}
+
+.demo-table tbody tr:last-child td {
+  border-bottom: none;
+}
+
+.demo-callout {
+  padding: var(--spacingVerticalM) var(--spacingHorizontalL);
+  margin: var(--spacingVerticalM) 0;
+  border-radius: var(--borderRadiusMedium);
+  border-inline-start: 4px solid var(--colorBrandBackground);
+  background: var(--colorNeutralBackground3);
+  color: var(--colorNeutralForeground1);
+}
+
+.demo-callout > :last-child {
+  margin-bottom: 0;
+}
+
+.demo-pill {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px var(--spacingHorizontalS);
+  border-radius: var(--borderRadiusCircular);
+  border: var(--strokeWidthThin) solid var(--colorBrandStroke1);
+  background: var(--colorBrandBackground2);
+  color: var(--colorBrandForeground2);
+  font-size: var(--fontSizeBase200);
+  font-weight: var(--fontWeightSemibold);
+}
+
 @media (max-width: 640px) {
   h1 {
     font-size: var(--fontSizeHero700);

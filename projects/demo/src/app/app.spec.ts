@@ -30,6 +30,7 @@ function clickByText(scope: HTMLElement, selector: string, text: string): HTMLEl
 
 describe('App', () => {
   beforeEach(async () => {
+    globalThis.localStorage?.removeItem('ngx-fluentui-demo-locale');
     await TestBed.configureTestingModule({
       imports: [App],
       providers: [provideRouter(routes), provideFluentTheme(webLightTheme)],
@@ -51,6 +52,7 @@ describe('App', () => {
       ]);
       expect(links).toEqual([
         ['Home', '/'],
+        ['Docs', '/docs'],
         ['Components', '/components'],
         ['GitHub', 'https://github.com/neko3cs/ngx-fluentui-angular'],
       ]);
@@ -81,6 +83,41 @@ describe('App', () => {
       clickByText(switcher, 'button', 'Light');
       await root.whenStable();
       expect(themeService.theme()).toBe(webLightTheme);
+    });
+
+    it('switches language between EN and 日本語 across Home, Docs, and Components', async () => {
+      const doc = TestBed.inject(DOCUMENT);
+      const { root, el } = await renderAt('/docs/quick-start');
+      const localeSwitcher = el.querySelector('.app-locale-switch') as HTMLElement;
+
+      clickByText(localeSwitcher, 'button', '日本語');
+      await root.whenStable();
+      expect(doc.documentElement.lang).toBe('ja');
+      expect(el.querySelector('.demo-lead')?.textContent).toContain('インストールして');
+
+      await TestBed.inject(Router).navigateByUrl('/docs/signal-forms');
+      await root.whenStable();
+      clickByText(el, 'button[type="submit"]', '送信');
+      await root.whenStable();
+      expect(el.textContent).toContain('メールアドレスは必須です。');
+
+      await TestBed.inject(Router).navigateByUrl('/components/image');
+      await root.whenStable();
+      const searchInput = el.querySelector<HTMLInputElement>('nav[aria-label="Components"] input')!;
+      expect(searchInput.getAttribute('placeholder')).toBe('コンポーネントを検索...');
+      expect(searchInput.getAttribute('aria-label')).toBe('コンポーネントを検索');
+      expect(el.querySelector('.demo-lead')?.textContent).toContain('ネイティブの img 要素に');
+
+      searchInput.value = 'ダイアログ';
+      searchInput.dispatchEvent(new Event('input'));
+      await root.whenStable();
+      expect(el.querySelector('nav[aria-label="Components"]')?.textContent).toContain('Dialog');
+
+      clickByText(localeSwitcher, 'button', 'EN');
+      await root.whenStable();
+      expect(doc.documentElement.lang).toBe('en');
+      expect(searchInput.getAttribute('placeholder')).toBe('Filter components...');
+      expect(el.querySelector('.demo-lead')?.textContent).toContain('Apply fuiImage');
     });
   });
 
@@ -122,11 +159,36 @@ describe('App', () => {
     });
   });
 
+  describe('docs', () => {
+    it('redirects /docs to quick-start and renders the docs sidebar', async () => {
+      const { el } = await renderAt('/docs');
+      expect(el.querySelector('nav[aria-label="Documentation"]')?.textContent).toContain(
+        'Quick Start',
+      );
+      expect(el.querySelector('h1')?.textContent).toBe('Quick Start');
+    });
+
+    it.each([
+      ['quick-start', 'Quick Start'],
+      ['theming', 'Theming'],
+      ['signal-forms', 'Signal Forms'],
+      ['accessibility', 'Accessibility'],
+    ])('renders the %s guide page', async (path, title) => {
+      const { el } = await renderAt(`/docs/${path}`);
+      expect(el.querySelector('h1')?.textContent?.trim()).toBe(title);
+    });
+  });
+
   describe('components', () => {
-    it('redirects /components to the theme page and renders the sidebar', async () => {
+    it('redirects /components to the theme page and renders the categorized sidebar and API reference', async () => {
       const { el } = await renderAt('/components');
-      expect(el.querySelector('nav[aria-label="Components"]')?.textContent).toContain('Dropdown');
+      const sidebar = el.querySelector('nav[aria-label="Components"]') as HTMLElement;
+      expect(sidebar.textContent).toContain('Forms');
+      expect(sidebar.textContent).toContain('Dropdown');
       expect(el.querySelector('app-theme-demo-page')).not.toBeNull();
+      expect(
+        el.querySelector('section[aria-label="Usage and API Reference"]')?.textContent,
+      ).toContain('@neko3cs/ngx-fluentui-angular/theme');
     });
 
     it('renders the theme page', async () => {

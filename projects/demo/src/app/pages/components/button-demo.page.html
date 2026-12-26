@@ -1,19 +1,23 @@
-<h1 class="demo-page-title">Button</h1>
-<p class="demo-lead">
-  <code>&#64;neko3cs/ngx-fluentui-angular/button</code> — apply <code>fuiButton</code> to
-  <code>button</code> or <code>a</code>.
-</p>
-
 <section class="demo-card" aria-label="Button showcase">
-  <p class="demo-meta">Action count: {{ clicks() }}</p>
+  <p class="demo-meta">{{ demoLocale.t('Action count:', 'クリック回数:') }} {{ clicks() }}</p>
 
   <h3>Appearance</h3>
   <div class="demo-row">
-    <button fuiButton type="button" (click)="inc()">Secondary</button>
-    <button fuiButton type="button" appearance="primary" (click)="inc()">Primary</button>
-    <button fuiButton type="button" appearance="outline" (click)="inc()">Outline</button>
-    <button fuiButton type="button" appearance="subtle" (click)="inc()">Subtle</button>
-    <button fuiButton type="button" appearance="transparent" (click)="inc()">Transparent</button>
+    <button fuiButton type="button" (click)="inc()">
+      {{ demoLocale.isJa() ? 'セカンダリ' : 'Secondary' }}
+    </button>
+    <button fuiButton type="button" appearance="primary" (click)="inc()">
+      {{ demoLocale.isJa() ? 'プライマリ' : 'Primary' }}
+    </button>
+    <button fuiButton type="button" appearance="outline" (click)="inc()">
+      {{ demoLocale.isJa() ? 'アウトライン' : 'Outline' }}
+    </button>
+    <button fuiButton type="button" appearance="subtle" (click)="inc()">
+      {{ demoLocale.isJa() ? 'サブトル' : 'Subtle' }}
+    </button>
+    <button fuiButton type="button" appearance="transparent" (click)="inc()">
+      {{ demoLocale.isJa() ? '透過' : 'Transparent' }}
+    </button>
   </div>
 
   <h3>Size</h3>
@@ -36,15 +40,21 @@
       <svg fuiButtonIcon viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
         <path [attr.d]="plusPath" />
       </svg>
-      Icon Before
+      {{ demoLocale.t('Icon Before', 'アイコンを前に配置') }}
     </button>
     <button fuiButton type="button" iconPosition="after" (click)="inc()">
       <svg fuiButtonIcon viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
         <path [attr.d]="arrowPath" />
       </svg>
-      Icon After
+      {{ demoLocale.t('Icon After', 'アイコンを後ろに配置') }}
     </button>
-    <button fuiButton type="button" iconOnly aria-label="Add item" (click)="inc()">
+    <button
+      fuiButton
+      type="button"
+      iconOnly
+      [attr.aria-label]="demoLocale.t('Add item', '項目を追加')"
+      (click)="inc()"
+    >
       <svg fuiButtonIcon viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
         <path [attr.d]="plusPath" />
       </svg>
@@ -52,34 +62,50 @@
   </div>
 
   <h3>disabled vs disabledFocusable</h3>
-  <p class="demo-meta">
-    <code>disabled</code> removes the button from the tab order;
-    <code>disabledFocusable</code> keeps it focusable but suppresses clicks. Neither button
-    increases the counter above.
-  </p>
+  @if (demoLocale.isJa()) {
+    <p class="demo-meta">
+      <code>disabled</code> は Tab 順から除外され、<code>disabledFocusable</code>
+      はフォーカス可能なままクリックのみを抑止します。どちらも上のカウンターは増えません。
+    </p>
+  } @else {
+    <p class="demo-meta">
+      <code>disabled</code> removes the button from the tab order;
+      <code>disabledFocusable</code> keeps it focusable but suppresses clicks. Neither button
+      increases the counter above.
+    </p>
+  }
   <div class="demo-row">
-    <button fuiButton type="button" disabled (click)="inc()">Disabled</button>
-    <button fuiButton type="button" disabledFocusable (click)="inc()">Disabled Focusable</button>
+    <button fuiButton type="button" disabled (click)="inc()">
+      {{ demoLocale.t('Disabled', '無効') }}
+    </button>
+    <button fuiButton type="button" disabledFocusable (click)="inc()">
+      {{ demoLocale.t('Disabled Focusable', '無効（フォーカス可能）') }}
+    </button>
     <button fuiButton type="button" appearance="primary" disabledFocusable (click)="inc()">
-      Primary Disabled Focusable
+      {{ demoLocale.t('Primary Disabled Focusable', 'プライマリ・無効（フォーカス可能）') }}
     </button>
   </div>
 
   <h3>CompoundButton</h3>
   <div class="demo-row">
-    <button fuiCompoundButton type="button" secondaryContent="Secondary content" (click)="inc()">
-      Compound
+    <button
+      fuiCompoundButton
+      type="button"
+      [secondaryContent]="demoLocale.isJa() ? '補足テキスト' : 'Secondary content'"
+      (click)="inc()"
+    >
+      {{ demoLocale.isJa() ? '複合ボタン' : 'Compound' }}
     </button>
     <button
       fuiCompoundButton
       type="button"
       appearance="primary"
-      secondaryContent="With an icon"
+      [secondaryContent]="demoLocale.isJa() ? 'アイコン付き' : 'With an icon'"
       (click)="inc()"
     >
       <svg fuiButtonIcon viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
         <path [attr.d]="plusPath" /></svg
-      >Primary
+      >{{ demoLocale.isJa() ? 'プライマリ' : 'Primary' }}
     </button>
     <button
       fuiCompoundButton
@@ -98,7 +124,15 @@
   <h3>ToggleButton</h3>
   <div class="demo-row">
     <button fuiToggleButton type="button" [(checked)]="toggled">
-      {{ toggled() ? 'Checked' : 'Unchecked' }}
+      {{
+        toggled()
+          ? demoLocale.isJa()
+            ? 'チェック済み'
+            : 'Checked'
+          : demoLocale.isJa()
+            ? '未チェック'
+            : 'Unchecked'
+      }}
     </button>
     <button fuiToggleButton type="button" appearance="primary" [checked]="true">primary</button>
     <button fuiToggleButton type="button" appearance="outline" [checked]="true">outline</button>
@@ -114,7 +148,11 @@
 
   <h3>Link buttons</h3>
   <div class="demo-row">
-    <a fuiButton href="#button-link" (click)="onAnchor($event)">Anchor Button</a>
-    <a fuiButton href="#button-link-disabled" disabled (click)="inc()">Disabled Anchor</a>
+    <a fuiButton href="#button-link" (click)="onAnchor($event)">{{
+      demoLocale.t('Anchor Button', 'アンカーボタン')
+    }}</a>
+    <a fuiButton href="#button-link-disabled" disabled (click)="inc()">{{
+      demoLocale.t('Disabled Anchor', '無効なアンカー')
+    }}</a>
   </div>
 </section>

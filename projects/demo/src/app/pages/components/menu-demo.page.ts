@@ -1,5 +1,5 @@
 import { JsonPipe } from '@angular/common';
-import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
+import { ChangeDetectionStrategy, Component, inject, signal } from '@angular/core';
 import { FuiButton, FuiMenuButton, FuiSplitButton } from '@neko3cs/ngx-fluentui-angular/button';
 import {
   FuiDialog,
@@ -26,6 +26,7 @@ import {
   FuiMenuTrigger,
 } from '@neko3cs/ngx-fluentui-angular/menu';
 import { FluentProvider, webDarkTheme } from '@neko3cs/ngx-fluentui-angular/theme';
+import { DemoLocaleService } from '../../demo-locale.service';
 
 @Component({
   changeDetection: ChangeDetectionStrategy.OnPush,
@@ -59,6 +60,7 @@ import { FluentProvider, webDarkTheme } from '@neko3cs/ngx-fluentui-angular/them
   templateUrl: './menu-demo.page.html',
 })
 export class MenuDemoPage {
+  protected readonly demoLocale = inject(DemoLocaleService);
   protected readonly darkTheme = webDarkTheme;
   protected readonly last = signal('none');
   protected readonly dialogOpen = signal(false);

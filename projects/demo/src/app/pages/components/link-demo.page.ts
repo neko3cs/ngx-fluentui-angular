@@ -1,5 +1,6 @@
-import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
+import { ChangeDetectionStrategy, Component, inject, signal } from '@angular/core';
 import { FuiLink } from '@neko3cs/ngx-fluentui-angular/link';
+import { DemoLocaleService } from '../../demo-locale.service';
 
 @Component({
   changeDetection: ChangeDetectionStrategy.OnPush,
@@ -8,5 +9,6 @@ import { FuiLink } from '@neko3cs/ngx-fluentui-angular/link';
   templateUrl: './link-demo.page.html',
 })
 export class LinkDemoPage {
+  protected readonly demoLocale = inject(DemoLocaleService);
   protected readonly clicks = signal(0);
 }

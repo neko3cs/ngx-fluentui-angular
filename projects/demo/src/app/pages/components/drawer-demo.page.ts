@@ -1,4 +1,4 @@
-import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
+import { ChangeDetectionStrategy, Component, inject, signal } from '@angular/core';
 import { FuiButton, FuiButtonIcon } from '@neko3cs/ngx-fluentui-angular/button';
 import { FuiDialogTrigger } from '@neko3cs/ngx-fluentui-angular/dialog';
 import {
@@ -15,6 +15,7 @@ import {
 } from '@neko3cs/ngx-fluentui-angular/drawer';
 import { FuiField } from '@neko3cs/ngx-fluentui-angular/field';
 import { FuiInput } from '@neko3cs/ngx-fluentui-angular/input';
+import { DemoLocaleService } from '../../demo-locale.service';
 
 @Component({
   changeDetection: ChangeDetectionStrategy.OnPush,
@@ -38,6 +39,7 @@ import { FuiInput } from '@neko3cs/ngx-fluentui-angular/input';
   templateUrl: './drawer-demo.page.html',
 })
 export class DrawerDemoPage {
+  protected readonly demoLocale = inject(DemoLocaleService);
   protected readonly dismissPath =
     'M4.09 4.22l.06-.07a.5.5 0 0 1 .63-.06l.07.06L10 9.29l5.15-5.14a.5.5 0 0 1 .63-.06l.07.06c.18.17.2.44.06.63l-.06.07L10.71 10l5.14 5.15c.18.17.2.44.06.63l-.06.07a.5.5 0 0 1-.63.06l-.07-.06L10 10.71l-5.15 5.14a.5.5 0 0 1-.63.06l-.07-.06a.5.5 0 0 1-.06-.63l.06-.07L9.29 10 4.15 4.85a.5.5 0 0 1-.06-.63Z';
   protected readonly variants = [
