@@ -1,0 +1,72 @@
+<section class="demo-card" aria-label="Toolbar showcase">
+  <h3>Default (Roving Focus, Toggle &amp; Radio Groups)</h3>
+  <fui-toolbar
+    [(checkedValues)]="checkedValues"
+    [attr.aria-label]="demoLocale.isJa() ? '書式設定ツールバー' : 'Text formatting toolbar'"
+  >
+    <button fuiToolbarButton type="button" appearance="primary" (click)="lastAction.set('Save')">
+      {{ demoLocale.isJa() ? '保存' : 'Save' }}
+    </button>
+    <button fuiToolbarButton type="button" (click)="lastAction.set('Undo')">
+      {{ demoLocale.isJa() ? '元に戻す' : 'Undo' }}
+    </button>
+    <button fuiToolbarButton type="button" disabledFocusable>
+      {{ demoLocale.isJa() ? 'やり直し (無効)' : 'Redo (disabledFocusable)' }}
+    </button>
+
+    <fui-toolbar-divider />
+
+    <fui-toolbar-group>
+      <button fuiToolbarToggleButton name="textOptions" value="bold">
+        <strong>B</strong>
+      </button>
+      <button fuiToolbarToggleButton name="textOptions" value="italic">
+        <em>I</em>
+      </button>
+      <button fuiToolbarToggleButton name="textOptions" value="underline">
+        <u>U</u>
+      </button>
+    </fui-toolbar-group>
+
+    <fui-toolbar-divider />
+
+    <fui-toolbar-radio-group [attr.aria-label]="demoLocale.isJa() ? '配置' : 'Alignment'">
+      <button fuiToolbarRadioButton name="align" value="left">
+        {{ demoLocale.isJa() ? '左揃え' : 'Left' }}
+      </button>
+      <button fuiToolbarRadioButton name="align" value="center">
+        {{ demoLocale.isJa() ? '中央' : 'Center' }}
+      </button>
+      <button fuiToolbarRadioButton name="align" value="right">
+        {{ demoLocale.isJa() ? '右揃え' : 'Right' }}
+      </button>
+    </fui-toolbar-radio-group>
+  </fui-toolbar>
+  <span class="demo-meta">
+    {{ formatState() }}
+    @if (lastAction()) {
+      <span> · Last action: {{ lastAction() }}</span>
+    }
+  </span>
+
+  <h3>Sizes (small / medium / large) &amp; Vertical</h3>
+  <div class="demo-row" style="align-items: flex-start">
+    <fui-toolbar size="small" aria-label="Small toolbar">
+      <button fuiToolbarButton type="button">Small 1</button>
+      <fui-toolbar-divider />
+      <button fuiToolbarButton type="button">Small 2</button>
+    </fui-toolbar>
+
+    <fui-toolbar size="large" aria-label="Large toolbar">
+      <button fuiToolbarButton type="button">Large 1</button>
+      <fui-toolbar-divider />
+      <button fuiToolbarButton type="button">Large 2</button>
+    </fui-toolbar>
+
+    <fui-toolbar vertical aria-label="Vertical toolbar">
+      <button fuiToolbarButton type="button">Top</button>
+      <fui-toolbar-divider />
+      <button fuiToolbarButton type="button">Bottom</button>
+    </fui-toolbar>
+  </div>
+</section>

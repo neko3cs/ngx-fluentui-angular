@@ -1,0 +1,52 @@
+/* Fluent 2 Toolbar styles based on @fluentui/react-toolbar v9 & @fluentui/tokens */
+
+:where(.fui-toolbar) {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  padding: 4px 8px;
+  box-sizing: border-box;
+}
+
+:where(.fui-toolbar--vertical) {
+  flex-direction: column;
+  width: fit-content;
+}
+
+:where(.fui-toolbar--small) {
+  padding: 0 4px;
+}
+
+:where(.fui-toolbar--large) {
+  padding: 4px 20px;
+}
+
+:where(.fui-toolbar-group),
+:where(.fui-toolbar-radio-group) {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+}
+
+:where(.fui-toolbar-group--vertical),
+:where(.fui-toolbar-radio-group--vertical) {
+  flex-direction: column;
+  width: fit-content;
+}
+
+:where(.fui-toolbar-divider) {
+  display: inline-flex;
+  align-self: stretch;
+  align-items: center;
+  padding: 0 12px;
+}
+
+:where(.fui-toolbar-divider--horizontal) {
+  display: flex;
+  width: 100%;
+  padding: 8px 0;
+}
+
+:where(.fui-toolbar-divider .fui-divider--vertical) {
+  min-height: 20px;
+}

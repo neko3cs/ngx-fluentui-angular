@@ -1,0 +1,20 @@
+<fui-toolbar
+  [size]="size()"
+  [vertical]="vertical()"
+  [(checkedValues)]="checkedValues"
+  aria-label="Formatting"
+>
+  <button fuiToolbarButton type="button" appearance="primary">Save</button>
+  <button fuiToolbarButton type="button">Undo</button>
+  <fui-toolbar-divider />
+  <fui-toolbar-group>
+    <button fuiToolbarToggleButton name="textOptions" value="bold">Bold</button>
+    <button fuiToolbarToggleButton name="textOptions" value="italic">Italic</button>
+  </fui-toolbar-group>
+  <fui-toolbar-divider />
+  <fui-toolbar-radio-group>
+    <button fuiToolbarRadioButton name="align" value="left">Left</button>
+    <button fuiToolbarRadioButton name="align" value="center">Center</button>
+    <button fuiToolbarRadioButton name="align" value="right">Right</button>
+  </fui-toolbar-radio-group>
+</fui-toolbar>
