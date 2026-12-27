@@ -1,0 +1,38 @@
+<table class="sb-matrix">
+  <thead>
+    <tr>
+      <td></td>
+      @for (size of sizes; track size) {
+        <th scope="col">{{ size }}</th>
+      }
+    </tr>
+  </thead>
+  <tbody>
+    @for (color of colors; track color) {
+      <tr>
+        <th scope="row">Rating / {{ color }}</th>
+        @for (size of sizes; track size) {
+          <td>
+            <fui-rating
+              [aria-label]="'Rating ' + color + ' ' + size"
+              [color]="color"
+              [size]="size"
+              [step]="0.5"
+              [value]="3.5"
+            />
+          </td>
+        }
+      </tr>
+    }
+    @for (color of colors; track color) {
+      <tr>
+        <th scope="row">Display / {{ color }}</th>
+        @for (size of sizes; track size) {
+          <td>
+            <fui-rating-display [color]="color" [size]="size" [value]="3.5" [count]="42" />
+          </td>
+        }
+      </tr>
+    }
+  </tbody>
+</table>

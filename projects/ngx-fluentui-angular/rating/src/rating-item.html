@@ -1,0 +1,90 @@
+@if (showHalfInput()) {
+  <input
+    class="fui-rating-item__input fui-rating-item__input--lower-half"
+    type="radio"
+    [attr.name]="name()"
+    [value]="halfValue()"
+    [checked]="halfChecked()"
+    [disabled]="disabled()"
+    [attr.aria-label]="halfLabel()"
+    (click)="onRadioClick($event)"
+    (change)="onSelect(halfValue(), $event)"
+    (mouseenter)="onHover(halfValue())"
+  />
+}
+@if (interactive) {
+  <input
+    class="fui-rating-item__input"
+    [class.fui-rating-item__input--upper-half]="showHalfInput()"
+    type="radio"
+    [attr.name]="name()"
+    [value]="value()"
+    [checked]="fullChecked()"
+    [disabled]="disabled()"
+    [attr.aria-label]="fullLabel()"
+    (click)="onRadioClick($event)"
+    (change)="onSelect(value(), $event)"
+    (mouseenter)="onHover(value())"
+  />
+}
+
+@if (iconFillWidth() > 0) {
+  <div
+    class="fui-rating-item__indicator fui-rating-item__selected"
+    [class.fui-rating-item__indicator--brand]="color() === 'brand'"
+    [class.fui-rating-item__indicator--marigold]="color() === 'marigold'"
+    [class.fui-rating-item__selected--half]="iconFillWidth() === 0.5"
+    aria-hidden="true"
+  >
+    @if (iconFilledTemplate(); as tpl) {
+      <ng-container [ngTemplateOutlet]="tpl" />
+    } @else {
+      <svg viewBox="0 0 20 20" width="1em" height="1em" fill="currentColor" focusable="false">
+        <path
+          d="M9.1 2.9a1 1 0 0 1 1.8 0l1.93 3.91 4.31.63a1 1 0 0 1 .56 1.7l-3.12 3.05.73 4.3a1 1 0 0 1-1.45 1.05L10 15.51l-3.86 2.03a1 1 0 0 1-1.45-1.05l.74-4.3L2.3 9.14a1 1 0 0 1 .56-1.7l4.31-.63z"
+        />
+      </svg>
+    }
+  </div>
+}
+
+@if (iconFillWidth() < 1) {
+  <div
+    class="fui-rating-item__indicator fui-rating-item__unselected"
+    [class.fui-rating-item__indicator--filled]="appearance() === 'filled'"
+    [class.fui-rating-item__indicator--brand]="color() === 'brand' && appearance() === 'outline'"
+    [class.fui-rating-item__indicator--marigold]="
+      color() === 'marigold' && appearance() === 'outline'
+    "
+    [class.fui-rating-item__indicator--brand-filled]="
+      color() === 'brand' && appearance() === 'filled'
+    "
+    [class.fui-rating-item__indicator--marigold-filled]="
+      color() === 'marigold' && appearance() === 'filled'
+    "
+    [class.fui-rating-item__unselected--half]="iconFillWidth() === 0.5"
+    aria-hidden="true"
+  >
+    @if (appearance() === 'filled') {
+      @if (iconFilledTemplate(); as tpl) {
+        <ng-container [ngTemplateOutlet]="tpl" />
+      } @else {
+        <svg viewBox="0 0 20 20" width="1em" height="1em" fill="currentColor" focusable="false">
+          <path
+            d="M9.1 2.9a1 1 0 0 1 1.8 0l1.93 3.91 4.31.63a1 1 0 0 1 .56 1.7l-3.12 3.05.73 4.3a1 1 0 0 1-1.45 1.05L10 15.51l-3.86 2.03a1 1 0 0 1-1.45-1.05l.74-4.3L2.3 9.14a1 1 0 0 1 .56-1.7l4.31-.63z"
+          />
+        </svg>
+      }
+    } @else {
+      @if (iconOutlineTemplate(); as tpl) {
+        <ng-container [ngTemplateOutlet]="tpl" />
+      } @else {
+        <svg viewBox="0 0 20 20" width="1em" height="1em" fill="currentColor" focusable="false">
+          <path
+            d="M9.1 2.9a1 1 0 0 1 1.8 0l1.93 3.91 4.31.63a1 1 0 0 1 .56 1.7l-3.12 3.05.73 4.3a1 1 0 0 1-1.45 1.05L10 15.51l-3.86 2.03a1 1 0 0 1-1.45-1.05l.74-4.3L2.3 9.14a1 1 0 0 1 .56-1.7l4.31-.63zm.9.44L8.07 7.25a1 1 0 0 1-.75.55L3 8.43l3.12 3.04a1 1 0 0 1 .3.89l-.75 4.3 3.87-2.03a1 1 0 0 1 .93 0l3.86 2.03-.74-4.3a1 1 0 0 1 .29-.89L17 8.43l-4.32-.63a1 1 0 0 1-.75-.55z"
+          />
+        </svg>
+      }
+    }
+  </div>
+}

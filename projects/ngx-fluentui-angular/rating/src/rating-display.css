@@ -1,0 +1,36 @@
+/* Fluent 2 RatingDisplay styles based on @fluentui/react-rating v9 & @fluentui/tokens */
+
+:where(.fui-rating-display) {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+}
+
+:where(.fui-rating-display) .fui-rating-display__label {
+  color: var(--colorNeutralForeground1);
+  margin-inline-start: var(--spacingHorizontalXS);
+  font-family: var(--fontFamilyBase);
+  font-size: var(--fontSizeBase200);
+  font-weight: var(--fontWeightRegular);
+  line-height: var(--lineHeightBase200);
+}
+
+:where(.fui-rating-display) .fui-rating-display__label--large {
+  font-size: var(--fontSizeBase300);
+  line-height: var(--lineHeightBase300);
+  margin-inline-start: var(--spacingHorizontalSNudge);
+}
+
+:where(.fui-rating-display) .fui-rating-display__label--extra-large {
+  font-size: var(--fontSizeBase400);
+  line-height: var(--lineHeightBase400);
+  margin-inline-start: var(--spacingHorizontalS);
+}
+
+:where(.fui-rating-display) .fui-rating-display__value {
+  font-weight: var(--fontWeightSemibold);
+}
+
+:where(.fui-rating-display) .fui-rating-display__count--divider::before {
+  content: '· ';
+}

@@ -277,6 +277,7 @@ describe('App', () => {
       ['combobox', 'Combobox'],
       ['search', 'SearchBox'],
       ['infolabel', 'InfoLabel'],
+      ['rating', 'Rating'],
       ['badge', 'Badge'],
       ['avatar', 'Avatar'],
       ['persona', 'Persona'],

@@ -350,6 +350,27 @@ export const COMPONENT_CATEGORIES: readonly ComponentCategory[] = [
         importCode: `import { FuiInfoLabel } from '@neko3cs/ngx-fluentui-angular/infolabel';`,
         templateCode: `<fui-info-label for="api-key" info="Generate an API key from Settings.">\n  API key\n</fui-info-label>`,
       },
+      {
+        path: 'rating',
+        label: 'Rating',
+        keywordsJa: ['レーティング', '評価', '星', 'スター'],
+        entryPoint: '@neko3cs/ngx-fluentui-angular/rating',
+        summaryEn:
+          'Interactive Rating implementing Signal Forms FormValueControl<number> with half-star steps, custom icons, and read-only RatingDisplay.',
+        summaryJa:
+          'Signal Forms の FormValueControl<number> を実装したレーティング入力（0.5 刻み・カスタムアイコン対応）と読み取り専用の RatingDisplay を提供します。',
+        selectors: [
+          'fui-rating',
+          'fui-rating-display',
+          'fui-rating-item',
+          'ng-template[fuiRatingIconFilled]',
+          'ng-template[fuiRatingIconOutline]',
+        ],
+        signalForms: 'FormValueControl<number>',
+        keyInputs: ['value', 'max', 'step', 'size', 'color', 'itemLabel', 'compact', 'count'],
+        importCode: `import { FuiRating, FuiRatingDisplay } from '@neko3cs/ngx-fluentui-angular/rating';`,
+        templateCode: `<fui-rating [(value)]="score" [step]="0.5" color="marigold" aria-label="Rating" />`,
+      },
     ],
   },
   {
