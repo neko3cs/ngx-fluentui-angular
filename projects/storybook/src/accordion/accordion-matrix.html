@@ -1,0 +1,30 @@
+<div class="sb-stack">
+  <div class="sb-section">
+    <span class="sb-section-label">Header sizes</span>
+    <fui-accordion [(openItems)]="sizeOpenItems" multiple collapsible>
+      @for (size of sizes; track size) {
+        <fui-accordion-item [value]="size">
+          <fui-accordion-header [size]="size">Header ({{ size }})</fui-accordion-header>
+          <fui-accordion-panel>Panel for {{ size }}</fui-accordion-panel>
+        </fui-accordion-item>
+      }
+    </fui-accordion>
+  </div>
+
+  <div class="sb-section">
+    <span class="sb-section-label">Expand icon end + Icon + Disabled</span>
+    <fui-accordion [(openItems)]="endOpenItems" collapsible>
+      <fui-accordion-item value="1">
+        <fui-accordion-header expandIconPosition="end">
+          <span fuiAccordionHeaderIcon>★</span>
+          End chevron with icon
+        </fui-accordion-header>
+        <fui-accordion-panel>Expanded panel content</fui-accordion-panel>
+      </fui-accordion-item>
+      <fui-accordion-item value="2" disabled>
+        <fui-accordion-header expandIconPosition="end">Disabled item</fui-accordion-header>
+        <fui-accordion-panel>Disabled panel content</fui-accordion-panel>
+      </fui-accordion-item>
+    </fui-accordion>
+  </div>
+</div>

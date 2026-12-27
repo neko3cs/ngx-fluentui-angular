@@ -290,6 +290,7 @@ describe('App', () => {
       ['progress', 'ProgressBar'],
       ['skeleton', 'Skeleton'],
       ['tags', 'Tag'],
+      ['accordion', 'Accordion'],
       ['message-bar', 'MessageBar'],
       ['toast', 'Toast'],
       ['tooltip', 'Tooltip'],
