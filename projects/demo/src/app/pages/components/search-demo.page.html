@@ -1,0 +1,89 @@
+<section class="demo-card" aria-label="SearchBox showcase">
+  <h3>Appearance</h3>
+  <div class="demo-field-grid">
+    <fui-search-box
+      placeholder="outline (default)"
+      aria-label="Outline"
+      [clearLabel]="demoLocale.isJa() ? '検索語を消去' : 'Clear'"
+    />
+    <fui-search-box
+      appearance="underline"
+      placeholder="underline"
+      aria-label="Underline"
+      [clearLabel]="demoLocale.isJa() ? '検索語を消去' : 'Clear'"
+    />
+    <fui-search-box
+      appearance="filled-darker"
+      placeholder="filled-darker"
+      aria-label="Filled darker"
+      [clearLabel]="demoLocale.isJa() ? '検索語を消去' : 'Clear'"
+    />
+    <fui-search-box
+      appearance="filled-lighter"
+      placeholder="filled-lighter"
+      aria-label="Filled lighter"
+      [clearLabel]="demoLocale.isJa() ? '検索語を消去' : 'Clear'"
+    />
+  </div>
+
+  <h3>Size</h3>
+  <div class="demo-field-grid">
+    <fui-search-box size="small" placeholder="small" aria-label="Small" />
+    <fui-search-box size="medium" placeholder="medium" aria-label="Medium" />
+    <fui-search-box size="large" placeholder="large" aria-label="Large" />
+  </div>
+
+  <h3>contentBefore / contentAfter</h3>
+  <div class="demo-field-grid">
+    <fui-search-box
+      [placeholder]="demoLocale.isJa() ? 'タグで絞り込み' : 'Filter by tag'"
+      aria-label="Filter by tag"
+    >
+      <span fuiSearchBoxContentBefore aria-hidden="true">#</span>
+      <span fuiSearchBoxContentAfter>Ctrl+K</span>
+    </fui-search-box>
+  </div>
+
+  <h3>disabled / readonly</h3>
+  <div class="demo-field-grid">
+    <fui-search-box
+      [placeholder]="demoLocale.isJa() ? '無効' : 'Disabled'"
+      aria-label="Disabled"
+      disabled
+    />
+    <fui-search-box
+      aria-label="Readonly"
+      readonly
+      [value]="demoLocale.isJa() ? '読み取り専用' : 'Read only'"
+    />
+  </div>
+</section>
+
+<section class="demo-card" aria-label="SearchBox Signal Forms">
+  <h3>Signal Forms + &lt;fui-field&gt; validation</h3>
+  <form class="demo-field-grid" novalidate (submit)="$event.preventDefault(); submit()">
+    <fui-field
+      [label]="demoLocale.isJa() ? 'キーワード検索' : 'Search query'"
+      [required]="f.query().required()"
+      [hint]="
+        demoLocale.isJa()
+          ? '消去ボタンまたは Escape キーで入力をクリアできます。'
+          : 'Click the dismiss button or press Escape to clear.'
+      "
+      [validationState]="showError(f.query()) ? 'error' : 'none'"
+      [validationMessage]="showError(f.query()) ? f.query().errors()[0]?.message : undefined"
+    >
+      <fui-search-box
+        [formField]="f.query"
+        [placeholder]="demoLocale.isJa() ? 'キーワードを入力' : 'Type a keyword'"
+        [clearLabel]="demoLocale.isJa() ? '検索語を消去' : 'Clear'"
+      />
+    </fui-field>
+    <div class="demo-row">
+      <button fuiButton type="submit" appearance="primary">
+        {{ demoLocale.isJa() ? '検索' : 'Search' }}
+      </button>
+      <span class="demo-meta">Model: {{ model() | json }} · Submitted: {{ submitted() }}</span>
+    </div>
+  </form>
+</section>

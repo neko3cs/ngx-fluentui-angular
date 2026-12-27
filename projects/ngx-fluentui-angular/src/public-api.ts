@@ -25,6 +25,7 @@ export * from '@neko3cs/ngx-fluentui-angular/persona';
 export * from '@neko3cs/ngx-fluentui-angular/popover';
 export * from '@neko3cs/ngx-fluentui-angular/progress';
 export * from '@neko3cs/ngx-fluentui-angular/radio';
+export * from '@neko3cs/ngx-fluentui-angular/search';
 export * from '@neko3cs/ngx-fluentui-angular/select';
 export * from '@neko3cs/ngx-fluentui-angular/skeleton';
 export * from '@neko3cs/ngx-fluentui-angular/slider';

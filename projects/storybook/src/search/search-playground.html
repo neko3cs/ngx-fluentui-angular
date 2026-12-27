@@ -1,0 +1,16 @@
+<fui-search-box
+  aria-label="SearchBox"
+  [placeholder]="placeholder()"
+  [appearance]="appearance()"
+  [size]="size()"
+  [disabled]="disabled()"
+  [readonly]="readonly()"
+  [invalid]="invalid()"
+>
+  @if (contentBefore()) {
+    <span fuiSearchBoxContentBefore>{{ contentBefore() }}</span>
+  }
+  @if (contentAfter()) {
+    <span fuiSearchBoxContentAfter>{{ contentAfter() }}</span>
+  }
+</fui-search-box>
