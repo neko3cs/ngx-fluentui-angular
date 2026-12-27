@@ -87,6 +87,7 @@
     "./tabs": "./tabs/public-api.ts",
     "./tag-picker": "./tag-picker/public-api.ts",
     "./tags": "./tags/public-api.ts",
+    "./teaching-popover": "./teaching-popover/public-api.ts",
     "./text": "./text/public-api.ts",
     "./textarea": "./textarea/public-api.ts",
     "./theme": "./theme/public-api.ts",

@@ -298,6 +298,7 @@ describe('App', () => {
       ['popover', 'Popover'],
       ['dialog', 'Dialog'],
       ['drawer', 'Drawer'],
+      ['teaching-popover', 'TeachingPopover'],
       ['breadcrumb', 'Breadcrumb'],
       ['tabs', 'TabList'],
       ['menu', 'Menu'],

@@ -1,0 +1,22 @@
+@if (secondary(); as secondaryLabel) {
+  <button
+    type="button"
+    class="fui-teaching-popover-footer__button"
+    [class.fui-teaching-popover-footer__button--brand-secondary]="isBrand()"
+    (click)="secondaryClick.emit($event)"
+  >
+    {{ secondaryLabel }}
+  </button>
+}
+@if (primary(); as primaryLabel) {
+  <button
+    type="button"
+    class="fui-teaching-popover-footer__button"
+    [class.fui-teaching-popover-footer__button--primary]="!isBrand()"
+    [class.fui-teaching-popover-footer__button--brand-primary]="isBrand()"
+    (click)="onPrimaryClick($event)"
+  >
+    {{ primaryLabel }}
+  </button>
+}
+<ng-content />

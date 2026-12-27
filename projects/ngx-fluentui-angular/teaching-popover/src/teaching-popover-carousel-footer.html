@@ -1,0 +1,21 @@
+@if (layout() === 'right-aligned') {
+  <div class="fui-teaching-popover-carousel-footer__indicator">
+    <ng-content />
+  </div>
+  <button fuiTeachingPopoverCarouselFooterButton navType="prev" [altText]="initialStepText()">
+    {{ previousText() }}
+  </button>
+  <button fuiTeachingPopoverCarouselFooterButton navType="next" [altText]="finalStepText()">
+    {{ nextText() }}
+  </button>
+} @else {
+  <button fuiTeachingPopoverCarouselFooterButton navType="prev" [altText]="initialStepText()">
+    {{ previousText() }}
+  </button>
+  <div class="fui-teaching-popover-carousel-footer__indicator">
+    <ng-content />
+  </div>
+  <button fuiTeachingPopoverCarouselFooterButton navType="next" [altText]="finalStepText()">
+    {{ nextText() }}
+  </button>
+}

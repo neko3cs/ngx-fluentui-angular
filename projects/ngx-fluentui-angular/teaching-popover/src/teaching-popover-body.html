@@ -1,0 +1,9 @@
+<div
+  class="fui-teaching-popover-body__media"
+  [class.fui-teaching-popover-body__media--short]="mediaLength() === 'short'"
+  [class.fui-teaching-popover-body__media--medium]="mediaLength() === 'medium'"
+  [class.fui-teaching-popover-body__media--tall]="mediaLength() === 'tall'"
+>
+  <ng-content select="[fuiTeachingPopoverMedia]" />
+</div>
+<ng-content />

@@ -1,0 +1,26 @@
+<fui-popover
+  [(open)]="open"
+  [positioning]="positioning()"
+  [target]="resolvedTarget()"
+  [withArrow]="withArrow()"
+  [trapFocus]="trapFocus()"
+  [appearance]="appearance()"
+  [inline]="inline()"
+  [closeOnScroll]="closeOnScroll()"
+>
+  <ng-content />
+  @if (surface(); as surfaceDir) {
+    <ng-template
+      fuiPopoverSurface
+      [aria-label]="surfaceDir.ariaLabel()"
+      [aria-labelledby]="surfaceDir.ariaLabelledBy()"
+    >
+      <div
+        class="fui-teaching-popover-surface"
+        [class.fui-teaching-popover-surface--brand]="appearance() === 'brand'"
+      >
+        <ng-container [ngTemplateOutlet]="surfaceDir.template" />
+      </div>
+    </ng-template>
+  }
+</fui-popover>

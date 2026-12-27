@@ -282,6 +282,14 @@ export const routes: Routes = [
           import('./pages/components/drawer-demo.page').then((m) => m.DrawerDemoPage),
       },
       {
+        path: 'teaching-popover',
+        title: 'TeachingPopover — ngx-fluentui-angular',
+        loadComponent: () =>
+          import('./pages/components/teaching-popover-demo.page').then(
+            (m) => m.TeachingPopoverDemoPage,
+          ),
+      },
+      {
         path: 'breadcrumb',
         title: 'Breadcrumb — ngx-fluentui-angular',
         loadComponent: () =>

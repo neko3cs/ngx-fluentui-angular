@@ -48,6 +48,7 @@ export const serverRoutes: ServerRoute[] = [
   { path: 'components/popover', renderMode: RenderMode.Prerender },
   { path: 'components/dialog', renderMode: RenderMode.Prerender },
   { path: 'components/drawer', renderMode: RenderMode.Prerender },
+  { path: 'components/teaching-popover', renderMode: RenderMode.Prerender },
   { path: 'components/breadcrumb', renderMode: RenderMode.Prerender },
   { path: 'components/tabs', renderMode: RenderMode.Prerender },
   { path: 'components/menu', renderMode: RenderMode.Prerender },
