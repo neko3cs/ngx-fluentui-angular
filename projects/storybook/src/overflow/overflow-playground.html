@@ -1,0 +1,47 @@
+<div
+  fuiOverflow
+  #ov="fuiOverflow"
+  [overflowDirection]="overflowDirection()"
+  [minimumVisible]="minimumVisible()"
+  [style.width.px]="width()"
+  style="
+    display: flex;
+    gap: 4px;
+    border: 1px solid var(--colorNeutralStroke2);
+    padding: 4px;
+    overflow: hidden;
+  "
+>
+  @for (item of items; track item.id) {
+    <button
+      fuiButton
+      appearance="subtle"
+      type="button"
+      [fuiOverflowItem]="item.id"
+      [priority]="item.priority"
+    >
+      {{ item.label }}
+    </button>
+  }
+  <fui-menu>
+    <button
+      fuiButton
+      appearance="subtle"
+      type="button"
+      fuiMenuTrigger
+      fuiOverflowMenu
+      #menu="fuiOverflowMenu"
+    >
+      +{{ menu.overflowCount() }}
+    </button>
+    <ng-template fuiMenuPopover>
+      <fui-menu-list>
+        @for (item of items; track item.id) {
+          @if (!ov.isItemVisible(item.id)) {
+            <fui-menu-item>{{ item.label }}</fui-menu-item>
+          }
+        }
+      </fui-menu-list>
+    </ng-template>
+  </fui-menu>
+</div>

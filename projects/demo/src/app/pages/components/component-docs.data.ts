@@ -1047,6 +1047,33 @@ export const COMPONENT_CATEGORIES: readonly ComponentCategory[] = [
         importCode: `import { FuiToolbar, FuiToolbarButton, FuiToolbarToggleButton, FuiToolbarDivider } from '@neko3cs/ngx-fluentui-angular/toolbar';`,
         templateCode: `<fui-toolbar [(checkedValues)]="checkedValues" aria-label="Formatting">\n  <button fuiToolbarButton type="button">Save</button>\n  <fui-toolbar-divider />\n  <button fuiToolbarToggleButton name="textOptions" value="bold">Bold</button>\n</fui-toolbar>`,
       },
+      {
+        path: 'overflow',
+        label: 'Overflow',
+        keywordsJa: ['オーバーフロー', '折りたたみ', '優先度', 'レスポンシブ'],
+        entryPoint: '@neko3cs/ngx-fluentui-angular/overflow',
+        summaryEn:
+          'Responsive overflow manager directives for Toolbar, TabList, and Breadcrumb with priority, pinned items, groups, dividers, and overflow menu state signals.',
+        summaryJa:
+          'Toolbar・TabList・Breadcrumb と組み合わせて幅に応じて優先度の低い項目から隠し、件数・表示状態をシグナルで公開する Overflow ディレクティブ群です。',
+        selectors: [
+          '[fuiOverflow]',
+          '[fuiOverflowItem]',
+          '[fuiOverflowDivider]',
+          '[fuiOverflowMenu]',
+        ],
+        keyInputs: [
+          'overflowAxis',
+          'overflowDirection',
+          'padding',
+          'minimumVisible',
+          'priority',
+          'pinned',
+          'groupId',
+        ],
+        importCode: `import { FuiOverflow, FuiOverflowItem, FuiOverflowDivider, FuiOverflowMenu } from '@neko3cs/ngx-fluentui-angular/overflow';`,
+        templateCode: `<fui-toolbar fuiOverflow #ov="fuiOverflow">\n  <button fuiToolbarButton fuiOverflowItem="save" pinned>Save</button>\n  <button fuiToolbarButton fuiOverflowItem="export" [priority]="-1">Export</button>\n  <button fuiToolbarButton fuiOverflowMenu #menu="fuiOverflowMenu">+{{ menu.overflowCount() }}</button>\n</fui-toolbar>`,
+      },
     ],
   },
 ];

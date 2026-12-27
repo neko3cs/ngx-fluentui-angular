@@ -72,6 +72,7 @@
     "./menu": "./menu/public-api.ts",
     "./message-bar": "./message-bar/public-api.ts",
     "./nav": "./nav/public-api.ts",
+    "./overflow": "./overflow/public-api.ts",
     "./persona": "./persona/public-api.ts",
     "./popover": "./popover/public-api.ts",
     "./progress": "./progress/public-api.ts",

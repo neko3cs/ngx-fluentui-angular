@@ -1,0 +1,148 @@
+<section class="demo-card" aria-label="Overflow showcase">
+  <h3>Container Width</h3>
+  <div class="demo-row">
+    <label>
+      {{ demoLocale.isJa() ? 'コンテナ幅' : 'Container width' }}:
+      <strong>{{ containerWidth() }}px</strong>
+      <input
+        type="range"
+        min="200"
+        max="640"
+        [value]="containerWidth()"
+        (input)="onWidthChange($event)"
+        style="margin-inline-start: 8px; vertical-align: middle"
+      />
+    </label>
+  </div>
+
+  <h3>With Toolbar &amp; Overflow Menu (Priority + Pinned)</h3>
+  <div
+    [style.width.px]="containerWidth()"
+    style="
+      border: 1px solid var(--colorNeutralStroke2);
+      border-radius: var(--borderRadiusMedium);
+      overflow: hidden;
+    "
+  >
+    <fui-toolbar fuiOverflow #toolbarOverflow="fuiOverflow" aria-label="Overflowing toolbar">
+      <button fuiToolbarButton type="button" fuiOverflowItem="save" pinned groupId="file">
+        Save
+      </button>
+      <button fuiToolbarButton type="button" fuiOverflowItem="copy" [priority]="2" groupId="file">
+        Copy
+      </button>
+      <fui-toolbar-divider fuiOverflowDivider="file" />
+      <button fuiToolbarButton type="button" fuiOverflowItem="paste" [priority]="1" groupId="edit">
+        Paste
+      </button>
+      <button fuiToolbarButton type="button" fuiOverflowItem="cut" [priority]="0" groupId="edit">
+        Cut
+      </button>
+      <fui-toolbar-divider fuiOverflowDivider="edit" />
+      <button fuiToolbarButton type="button" fuiOverflowItem="share" [priority]="2" groupId="share">
+        Share
+      </button>
+      <button
+        fuiToolbarButton
+        type="button"
+        fuiOverflowItem="export"
+        [priority]="-1"
+        groupId="share"
+      >
+        Export
+      </button>
+
+      <fui-menu>
+        <button
+          fuiToolbarButton
+          type="button"
+          fuiMenuTrigger
+          fuiOverflowMenu
+          #tbMenu="fuiOverflowMenu"
+          aria-label="More actions"
+        >
+          +{{ tbMenu.overflowCount() }}
+        </button>
+        <ng-template fuiMenuPopover>
+          <fui-menu-list>
+            @for (item of toolbarItems; track item.id) {
+              @if (!toolbarOverflow.isItemVisible(item.id)) {
+                <fui-menu-item>{{ item.label }}</fui-menu-item>
+              }
+            }
+          </fui-menu-list>
+        </ng-template>
+      </fui-menu>
+    </fui-toolbar>
+  </div>
+  <span class="demo-meta">Hidden toolbar items: {{ toolbarOverflow.overflowCount() }}</span>
+
+  <h3>With TabList</h3>
+  <div
+    [style.width.px]="containerWidth()"
+    style="
+      border: 1px solid var(--colorNeutralStroke2);
+      border-radius: var(--borderRadiusMedium);
+      overflow: hidden;
+    "
+  >
+    <fui-tab-list
+      fuiOverflow
+      #tabOverflow="fuiOverflow"
+      [(selectedValue)]="selectedTab"
+      aria-label="Overflowing tabs"
+    >
+      @for (tab of tabs; track tab.id) {
+        <button fuiTab [value]="tab.id" [fuiOverflowItem]="tab.id">{{ tab.label }}</button>
+      }
+      <fui-menu>
+        <button
+          fuiButton
+          appearance="subtle"
+          size="small"
+          type="button"
+          fuiMenuTrigger
+          fuiOverflowMenu
+          #tabMenu="fuiOverflowMenu"
+          aria-label="More tabs"
+        >
+          +{{ tabMenu.overflowCount() }}
+        </button>
+        <ng-template fuiMenuPopover>
+          <fui-menu-list>
+            @for (tab of tabs; track tab.id) {
+              @if (!tabOverflow.isItemVisible(tab.id)) {
+                <fui-menu-item (click)="selectedTab.set(tab.id)">{{ tab.label }}</fui-menu-item>
+              }
+            }
+          </fui-menu-list>
+        </ng-template>
+      </fui-menu>
+    </fui-tab-list>
+  </div>
+
+  <h3>With Breadcrumb</h3>
+  <div
+    [style.width.px]="containerWidth()"
+    style="
+      border: 1px solid var(--colorNeutralStroke2);
+      border-radius: var(--borderRadiusMedium);
+      padding: 4px 8px;
+      overflow: hidden;
+    "
+  >
+    <fui-breadcrumb fuiOverflow #crumbOverflow="fuiOverflow" aria-label="Overflowing breadcrumb">
+      @for (crumb of crumbs; track crumb.id; let last = $last) {
+        <li fuiBreadcrumbItem [fuiOverflowItem]="crumb.id" [priority]="crumb.priority">
+          <button fuiBreadcrumbButton type="button" [current]="last">{{ crumb.label }}</button>
+        </li>
+        @if (!last) {
+          <li fuiBreadcrumbDivider></li>
+        }
+      }
+      <li fuiOverflowMenu #crumbMenu="fuiOverflowMenu" style="list-style: none">
+        <span class="demo-meta">(+{{ crumbMenu.overflowCount() }} hidden)</span>
+      </li>
+    </fui-breadcrumb>
+  </div>
+</section>
