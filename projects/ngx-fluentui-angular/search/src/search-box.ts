@@ -1,3 +1,4 @@
+import { optionalNumberAttribute } from '@neko3cs/ngx-fluentui-angular/core';
 import {
   ChangeDetectionStrategy,
   Component,
@@ -8,7 +9,6 @@ import {
   contentChild,
   input,
   model,
-  numberAttribute,
   viewChild,
 } from '@angular/core';
 import type { FormValueControl } from '@angular/forms/signals';
@@ -19,9 +19,6 @@ export type FuiSearchBoxAppearance = 'outline' | 'underline' | 'filled-darker' |
 
 /** Size variant for {@link FuiSearchBox}. */
 export type FuiSearchBoxSize = 'small' | 'medium' | 'large';
-
-const optionalNumber = (value: unknown): number | undefined =>
-  value == null || value === '' ? undefined : numberAttribute(value);
 
 /** Replaces the default leading search icon (React v9 `contentBefore`). */
 @Directive({ selector: '[fuiSearchBoxContentBefore]' })
@@ -78,8 +75,12 @@ export class FuiSearchBox extends FuiFormControlBase implements FormValueControl
   /** Accessible label for the dismiss (clear) button. Defaults to `'Clear'`. */
   readonly clearLabel = input('Clear');
 
-  readonly minLength = input<number | undefined, unknown>(undefined, { transform: optionalNumber });
-  readonly maxLength = input<number | undefined, unknown>(undefined, { transform: optionalNumber });
+  readonly minLength = input<number | undefined, unknown>(undefined, {
+    transform: optionalNumberAttribute,
+  });
+  readonly maxLength = input<number | undefined, unknown>(undefined, {
+    transform: optionalNumberAttribute,
+  });
 
   protected readonly resolvedSize = computed<FuiSearchBoxSize>(
     () => this.size() ?? this.fieldContext?.size() ?? 'medium',

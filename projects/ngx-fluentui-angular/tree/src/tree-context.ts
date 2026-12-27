@@ -83,3 +83,38 @@ export const FUI_TREE_LEVEL_CONTEXT = new InjectionToken<FuiTreeLevelContext>(
 export const FUI_TREE_ITEM_CONTEXT = new InjectionToken<FuiTreeItemContext>(
   'FUI_TREE_ITEM_CONTEXT',
 );
+
+/** @internal */
+export function computeNextOpenItems(
+  current: readonly FuiTreeItemValue[],
+  value: FuiTreeItemValue,
+  open: boolean,
+): readonly FuiTreeItemValue[] {
+  const exists = current.includes(value);
+  if (open) {
+    return exists ? current : [...current, value];
+  }
+  return exists ? current.filter((v) => v !== value) : current;
+}
+
+/** @internal */
+export function computeNextCheckedItems(
+  prev: ReadonlyMap<FuiTreeItemValue, FuiTreeCheckedValue>,
+  value: FuiTreeItemValue,
+  mode: FuiTreeSelectionMode,
+): {
+  checked: FuiTreeCheckedValue;
+  checkedItems: ReadonlyMap<FuiTreeItemValue, FuiTreeCheckedValue>;
+} {
+  const next = new Map(prev);
+  const nextChecked = prev.get(value) !== true;
+  if (mode === 'single') {
+    next.clear();
+  }
+  if (nextChecked) {
+    next.set(value, true);
+  } else if (mode === 'multiselect') {
+    next.delete(value);
+  }
+  return { checked: nextChecked, checkedItems: next };
+}

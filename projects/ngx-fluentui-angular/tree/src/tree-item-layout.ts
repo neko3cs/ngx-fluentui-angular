@@ -2,26 +2,15 @@ import {
   ChangeDetectionStrategy,
   Component,
   computed,
+  Directive,
   inject,
   ViewEncapsulation,
 } from '@angular/core';
 import { FUI_TREE_ITEM_CONTEXT, FUI_TREE_ROOT_CONTEXT } from './tree-context';
 
-@Component({
-  selector: 'fui-tree-item-layout',
-  templateUrl: './tree-item-layout.html',
-  changeDetection: ChangeDetectionStrategy.OnPush,
-  encapsulation: ViewEncapsulation.None,
-  host: {
-    class: 'fui-tree-item-layout',
-    '[class.fui-tree-item-layout--small]': 'size() === "small"',
-    '[class.fui-tree-item-layout--leaf]': 'itemType() === "leaf"',
-    '[class.fui-tree-item-layout--branch]': 'itemType() === "branch"',
-    '[class.fui-tree-item-layout--subtle-alpha]': 'appearance() === "subtle-alpha"',
-    '[class.fui-tree-item-layout--transparent]': 'appearance() === "transparent"',
-  },
-})
-export class FuiTreeItemLayout {
+/** @internal */
+@Directive()
+export abstract class FuiTreeItemLayoutBase {
   private readonly rootContext = inject(FUI_TREE_ROOT_CONTEXT, { optional: true });
   private readonly itemContext = inject(FUI_TREE_ITEM_CONTEXT, { optional: true });
 
@@ -46,3 +35,19 @@ export class FuiTreeItemLayout {
     event.stopPropagation();
   }
 }
+
+@Component({
+  selector: 'fui-tree-item-layout',
+  templateUrl: './tree-item-layout.html',
+  changeDetection: ChangeDetectionStrategy.OnPush,
+  encapsulation: ViewEncapsulation.None,
+  host: {
+    class: 'fui-tree-item-layout',
+    '[class.fui-tree-item-layout--small]': 'size() === "small"',
+    '[class.fui-tree-item-layout--leaf]': 'itemType() === "leaf"',
+    '[class.fui-tree-item-layout--branch]': 'itemType() === "branch"',
+    '[class.fui-tree-item-layout--subtle-alpha]': 'appearance() === "subtle-alpha"',
+    '[class.fui-tree-item-layout--transparent]': 'appearance() === "transparent"',
+  },
+})
+export class FuiTreeItemLayout extends FuiTreeItemLayoutBase {}

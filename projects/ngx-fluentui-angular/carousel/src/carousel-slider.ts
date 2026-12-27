@@ -1,3 +1,4 @@
+import { isElementRtl } from '@neko3cs/ngx-fluentui-angular/core';
 import { Directionality } from '@angular/cdk/bidi';
 import {
   ChangeDetectionStrategy,
@@ -73,10 +74,6 @@ export class FuiCarouselSlider {
   });
 
   private isRtl(): boolean {
-    const dirAttr = this.hostElement.closest('[dir]')?.getAttribute('dir');
-    if (dirAttr === 'rtl' || dirAttr === 'ltr') {
-      return dirAttr === 'rtl';
-    }
-    return this.directionality?.value === 'rtl';
+    return isElementRtl(this.hostElement, this.directionality);
   }
 }

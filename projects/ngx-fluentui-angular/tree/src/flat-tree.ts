@@ -12,6 +12,8 @@ import {
   ViewEncapsulation,
 } from '@angular/core';
 import {
+  computeNextCheckedItems,
+  computeNextOpenItems,
   FUI_TREE_LEVEL_CONTEXT,
   FUI_TREE_ROOT_CONTEXT,
   type FuiTreeAppearance,
@@ -105,15 +107,7 @@ export class FuiFlatTree {
     type: FuiTreeOpenChangeType,
     event: Event,
   ): void {
-    const current = this.openItems();
-    const exists = current.includes(value);
-    const next = open
-      ? exists
-        ? current
-        : [...current, value]
-      : exists
-        ? current.filter((v) => v !== value)
-        : current;
+    const next = computeNextOpenItems(this.openItems(), value, open);
     this.openItems.set(next);
     this.openChange.emit({ value, open, openItems: next, type, event });
   }
@@ -123,31 +117,8 @@ export class FuiFlatTree {
     if (!mode) {
       return;
     }
-    const prev = this.checkedItems();
-    const next = new Map(prev);
-    let nextChecked: FuiTreeCheckedValue;
-    if (mode === 'single') {
-      const wasChecked = prev.get(value) === true;
-      next.clear();
-      nextChecked = !wasChecked;
-      if (nextChecked) {
-        next.set(value, true);
-      }
-    } else {
-      nextChecked = prev.get(value) !== true;
-      if (nextChecked) {
-        next.set(value, true);
-      } else {
-        next.delete(value);
-      }
-    }
-    this.checkedItems.set(next);
-    this.checkedChange.emit({
-      value,
-      checked: nextChecked,
-      checkedItems: next,
-      selectionMode: mode,
-      event,
-    });
+    const { checked, checkedItems } = computeNextCheckedItems(this.checkedItems(), value, mode);
+    this.checkedItems.set(checkedItems);
+    this.checkedChange.emit({ value, checked, checkedItems, selectionMode: mode, event });
   }
 }

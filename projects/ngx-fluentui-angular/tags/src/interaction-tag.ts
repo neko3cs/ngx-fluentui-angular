@@ -10,7 +10,7 @@ import {
   input,
   output,
 } from '@angular/core';
-import { FuiIdGenerator } from '@neko3cs/ngx-fluentui-angular/core';
+import { FuiIdGenerator, optionalBooleanAttribute } from '@neko3cs/ngx-fluentui-angular/core';
 import {
   FUI_INTERACTION_TAG_CONTEXT,
   FUI_TAG_GROUP_CONTEXT,
@@ -20,9 +20,6 @@ import {
   type FuiTagSize,
 } from './tag-context';
 import { FuiInteractionTagSecondary } from './interaction-tag-secondary';
-
-const optionalBoolean = (value: unknown): boolean | undefined =>
-  value == null ? undefined : booleanAttribute(value);
 
 /**
  * Fluent 2 InteractionTag following `@fluentui/react-tags` v9.
@@ -86,7 +83,7 @@ export class FuiInteractionTag {
 
   /** Selected state (also reflects `TagGroup.selectedValues`). */
   readonly selected = input<boolean | undefined, unknown>(undefined, {
-    transform: optionalBoolean,
+    transform: optionalBooleanAttribute,
   });
 
   /** Disables both primary and secondary actions. */

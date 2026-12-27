@@ -26,13 +26,9 @@ export class DemoLocaleService {
 
   constructor() {
     afterNextRender(() => {
-      try {
-        const saved = globalThis.localStorage?.getItem(STORAGE_KEY);
-        if (saved === 'en' || saved === 'ja') {
-          this.applyLocale(saved);
-        }
-      } catch {
-        // Ignore storage errors in restricted environments.
+      const saved = this.readStoredLocale();
+      if (saved) {
+        this.applyLocale(saved);
       }
     });
   }
@@ -43,10 +39,23 @@ export class DemoLocaleService {
 
   select(locale: DemoLocale): void {
     this.applyLocale(locale);
+    this.writeStoredLocale(locale);
+  }
+
+  private readStoredLocale(): DemoLocale | null {
+    try {
+      const saved = globalThis.localStorage?.getItem(STORAGE_KEY);
+      return saved === 'en' || saved === 'ja' ? saved : null;
+    } catch {
+      return null;
+    }
+  }
+
+  private writeStoredLocale(locale: DemoLocale): void {
     try {
       globalThis.localStorage?.setItem(STORAGE_KEY, locale);
     } catch {
-      // Ignore storage errors in restricted environments.
+      // Storage may be unavailable in restricted/private browsing contexts.
     }
   }
 
