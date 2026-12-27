@@ -37,7 +37,6 @@ export class DemoLocaleService {
     });
   }
 
-  /** Returns `ja` when Japanese mode is active, otherwise `en`. */
   t(en: string, ja: string): string {
     return this._locale() === 'ja' ? ja : en;
   }

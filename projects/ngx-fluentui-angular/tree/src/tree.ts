@@ -68,6 +68,11 @@ import { handleTreeItemKeydown } from './tree-navigation';
     '[attr.hidden]': 'isHiddenSubtree() ? "" : null',
   },
 })
+/**
+ * Fluent 2 hierarchical Tree (`fui-tree`).
+ * Acts as a root `role="tree"` (or `"treegrid"`) container at level 1, and automatically becomes
+ * a `role="group"` subtree when nested inside a `FuiTreeItem` branch.
+ */
 export class FuiTree {
   private readonly elementRef = inject<ElementRef<HTMLElement>>(ElementRef);
   private readonly parentRoot = inject(FUI_TREE_ROOT_CONTEXT, { optional: true, skipSelf: true });

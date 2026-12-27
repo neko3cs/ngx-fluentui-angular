@@ -37,6 +37,11 @@ let nextListItemId = 0;
     '(keydown)': 'onKeydown($event)',
   },
 })
+/**
+ * Item inside `FuiList` (`li[fuiListItem]` / `fui-list-item`).
+ * Emits `itemAction` on click or Enter; unless prevented via `preventDefault()`,
+ * primary activation also toggles selection when `FuiList.selectionMode` is active.
+ */
 export class FuiListItem {
   readonly elementRef = inject<ElementRef<HTMLElement>>(ElementRef);
   private readonly listContext = inject(FUI_LIST_CONTEXT, { optional: true });

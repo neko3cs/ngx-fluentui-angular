@@ -50,6 +50,11 @@ import { handleTreeItemKeydown } from './tree-navigation';
     '[attr.role]': 'hostRole()',
   },
 })
+/**
+ * Fluent 2 flat-data Tree (`fui-flat-tree`).
+ * Renders a flat list of `FuiFlatTreeItem` nodes whose hierarchy is expressed via `level`,
+ * `setSize`, and `posInSet` (typically computed by `createFuiHeadlessFlatTree()`).
+ */
 export class FuiFlatTree {
   private readonly elementRef = inject<ElementRef<HTMLElement>>(ElementRef);
 

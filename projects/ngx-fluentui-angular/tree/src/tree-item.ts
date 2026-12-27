@@ -52,6 +52,10 @@ let nextTreeItemId = 0;
     '(keydown)': 'onKeydown($event)',
   },
 })
+/**
+ * Tree item (`fui-tree-item`) participating in `FuiTree` ARIA hierarchy, expansion, selection,
+ * and roving keyboard navigation.
+ */
 export class FuiTreeItem {
   private readonly elementRef = inject<ElementRef<HTMLElement>>(ElementRef);
   private readonly rootContext = inject(FUI_TREE_ROOT_CONTEXT, { optional: true });

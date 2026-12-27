@@ -44,6 +44,11 @@ const FOCUSABLE_DESCENDANT_SELECTOR =
     '[attr.aria-multiselectable]': 'selectionMode() === "multiselect" ? "true" : null',
   },
 })
+/**
+ * Fluent 2 List container (`ul[fuiList]` / `fui-list`).
+ * Automatically switches ARIA roles (`list` / `listbox` / `grid`) and roving keyboard navigation
+ * based on `selectionMode` and `navigationMode`.
+ */
 export class FuiList {
   readonly items = contentChildren(FuiListItem);
 
