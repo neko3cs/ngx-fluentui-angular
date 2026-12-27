@@ -86,6 +86,7 @@
     "./spinner": "./spinner/public-api.ts",
     "./swatch-picker": "./swatch-picker/public-api.ts",
     "./switch": "./switch/public-api.ts",
+    "./table": "./table/public-api.ts",
     "./tabs": "./tabs/public-api.ts",
     "./tag-picker": "./tag-picker/public-api.ts",
     "./tags": "./tags/public-api.ts",

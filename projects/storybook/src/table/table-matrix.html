@@ -1,0 +1,37 @@
+<div class="sb-stack">
+  <div class="sb-section">
+    <span class="sb-section-label">Table Sizes (extra-small / small / medium)</span>
+    @for (size of sizes; track size) {
+      <table fuiTable [size]="size" [attr.aria-label]="size + ' table'">
+        <thead fuiTableHeader>
+          <tr fuiTableRow>
+            <th fuiTableHeaderCell>File ({{ size }})</th>
+            <th fuiTableHeaderCell>Author</th>
+            <th fuiTableHeaderCell>Updated</th>
+          </tr>
+        </thead>
+        <tbody fuiTableBody>
+          @for (item of previewItems; track item.id) {
+            <tr fuiTableRow>
+              <td fuiTableCell>
+                <fui-table-cell-layout>{{ item.file }}</fui-table-cell-layout>
+              </td>
+              <td fuiTableCell>{{ item.author }}</td>
+              <td fuiTableCell>{{ item.updated }}</td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    }
+  </div>
+
+  <div class="sb-section">
+    <span class="sb-section-label">DataGrid (sortable + multiselect)</span>
+    <sb-table-playground
+      size="medium"
+      [sortable]="true"
+      selectionMode="multiselect"
+      [subtleSelection]="false"
+    />
+  </div>
+</div>

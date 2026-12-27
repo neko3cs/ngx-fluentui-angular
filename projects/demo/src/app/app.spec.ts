@@ -305,6 +305,7 @@ describe('App', () => {
       ['nav', 'Nav'],
       ['toolbar', 'Toolbar'],
       ['overflow', 'Overflow'],
+      ['table', 'Table'],
     ])('renders the %s page', async (path, title) => {
       const { el } = await renderAt(`/components/${path}`);
       expect(el.querySelector('h1')?.textContent).toBe(title);
