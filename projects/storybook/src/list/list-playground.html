@@ -1,0 +1,13 @@
+<ul
+  fuiList
+  [selectionMode]="resolvedSelectionMode()"
+  [navigationMode]="resolvedNavigationMode()"
+  [(selectedItems)]="selectedItems"
+  aria-label="List playground"
+>
+  @for (item of items; track item.value) {
+    <li fuiListItem [value]="item.value" [disabledSelection]="item.disabled">
+      {{ item.label }}
+    </li>
+  }
+</ul>

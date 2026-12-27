@@ -336,6 +336,12 @@ export const routes: Routes = [
         loadComponent: () =>
           import('./pages/components/tree-demo.page').then((m) => m.TreeDemoPage),
       },
+      {
+        path: 'list',
+        title: 'List — ngx-fluentui-angular',
+        loadComponent: () =>
+          import('./pages/components/list-demo.page').then((m) => m.ListDemoPage),
+      },
     ],
   },
   { path: '**', redirectTo: '' },

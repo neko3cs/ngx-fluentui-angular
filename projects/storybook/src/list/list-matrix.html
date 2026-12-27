@@ -1,0 +1,26 @@
+<div class="sb-stack">
+  <div class="sb-section">
+    <span class="sb-section-label">Static List (role="list")</span>
+    <ul fuiList aria-label="Static list">
+      @for (item of items; track item.value) {
+        <li fuiListItem [value]="item.value">{{ item.label }}</li>
+      }
+    </ul>
+  </div>
+
+  <div class="sb-section">
+    <span class="sb-section-label">Multiselect List (role="listbox")</span>
+    <ul
+      fuiList
+      selectionMode="multiselect"
+      [(selectedItems)]="selectedItems"
+      aria-label="Multiselect list"
+    >
+      @for (item of items; track item.value) {
+        <li fuiListItem [value]="item.value" [disabledSelection]="item.disabled">
+          {{ item.label }}
+        </li>
+      }
+    </ul>
+  </div>
+</div>

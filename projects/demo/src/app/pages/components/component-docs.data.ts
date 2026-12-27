@@ -1148,6 +1148,27 @@ export const COMPONENT_CATEGORIES: readonly ComponentCategory[] = [
         importCode: `import { FuiTree, FuiTreeItem, FuiTreeItemLayout, FuiFlatTree, FuiFlatTreeItem, createFuiHeadlessFlatTree } from '@neko3cs/ngx-fluentui-angular/tree';`,
         templateCode: `<fui-tree [(openItems)]="openItems" aria-label="Files">\n  <fui-tree-item itemType="branch" value="src">\n    <fui-tree-item-layout>src</fui-tree-item-layout>\n    <fui-tree>\n      <fui-tree-item itemType="leaf" value="app">\n        <fui-tree-item-layout>app.ts</fui-tree-item-layout>\n      </fui-tree-item>\n    </fui-tree>\n  </fui-tree-item>\n</fui-tree>`,
       },
+      {
+        path: 'list',
+        label: 'List',
+        keywordsJa: ['リスト', '一覧', '選択リスト', 'コンポジット'],
+        entryPoint: '@neko3cs/ngx-fluentui-angular/list',
+        summaryEn:
+          'Accessible List and ListItem with automatic ARIA role switching (list / listbox / grid), single and multiselect, disabledSelection, itemAction, and items/composite keyboard navigation.',
+        summaryJa:
+          '選択状態や navigationMode に応じて ARIA ロール（list / listbox / grid）とキーボード操作を切り替える List / ListItem コンポーネントです。',
+        selectors: ['ul[fuiList]', 'fui-list', 'li[fuiListItem]', 'fui-list-item'],
+        keyInputs: [
+          'navigationMode',
+          'selectionMode',
+          'selectedItems',
+          'value',
+          'disabledSelection',
+          'checkmark',
+        ],
+        importCode: `import { FuiList, FuiListItem } from '@neko3cs/ngx-fluentui-angular/list';`,
+        templateCode: `<ul fuiList selectionMode="multiselect" [(selectedItems)]="selectedItems" aria-label="Tasks">\n  <li fuiListItem value="a">Alpha</li>\n  <li fuiListItem value="b">Beta</li>\n</ul>`,
+      },
     ],
   },
 ];

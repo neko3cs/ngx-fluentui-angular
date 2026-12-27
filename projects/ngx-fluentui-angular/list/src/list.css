@@ -1,0 +1,61 @@
+/* Fluent UI v9 List / ListItem styles */
+
+.fui-list {
+  display: block;
+  padding: 0;
+  margin: 0;
+  text-indent: 0;
+  list-style-type: none;
+  box-sizing: border-box;
+}
+
+.fui-list-item {
+  padding: 0;
+  margin: 0;
+  text-indent: 0;
+  list-style-type: none;
+  box-sizing: border-box;
+  border-radius: var(--borderRadiusMedium);
+  color: var(--colorNeutralForeground1);
+  font-family: var(--fontFamilyBase);
+  font-size: var(--fontSizeBase300);
+  line-height: var(--lineHeightBase300);
+}
+
+.fui-list-item:focus-visible {
+  outline: var(--strokeWidthThick) solid var(--colorStrokeFocus2);
+  outline-offset: -2px;
+  border-radius: var(--borderRadiusMedium);
+}
+
+.fui-list-item--interactive {
+  display: flex;
+  align-items: center;
+  gap: var(--spacingHorizontalS);
+  cursor: pointer;
+}
+
+.fui-list-item--disabled {
+  cursor: default;
+}
+
+.fui-list-item__checkmark {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  align-self: center;
+  flex: 0 0 auto;
+  padding: 4px;
+}
+
+.fui-list-item__checkbox {
+  width: 16px;
+  height: 16px;
+  margin: 0;
+  accent-color: var(--colorCompoundBrandBackground);
+  cursor: pointer;
+}
+
+.fui-list-item__checkbox:disabled {
+  cursor: default;
+}
