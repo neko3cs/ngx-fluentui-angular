@@ -100,7 +100,7 @@ describe('FuiOverflow', () => {
     return { fixture, host: fixture.componentInstance, container, items, divider, menuBtn };
   }
 
-  it('keeps all items visible when container is wide enough and hides overflow menu', () => {
+  it('コンテナ幅が十分なとき、全項目を表示しオーバーフローメニューを非表示にする', () => {
     const { host, menuBtn } = setup();
     const ov = host.overflow();
     expect(ov.overflowCount()).toBe(0);
@@ -110,7 +110,7 @@ describe('FuiOverflow', () => {
     expect(menuBtn.hidden).toBe(true);
   });
 
-  it('hides lower-priority items first as width shrinks and restores when width grows', () => {
+  it('幅が狭まると優先度の低い項目から非表示にし、広がると復元する', () => {
     const { fixture, host, container, items, menuBtn } = setup();
     // Give item 'd' high priority and item 'b' lowest priority
     host.priorityB.set(-2);
@@ -142,7 +142,7 @@ describe('FuiOverflow', () => {
     expect(menuBtn.hidden).toBe(true);
   });
 
-  it('respects pinned, overflowDirection="start", minimumVisible, and hides empty group divider', () => {
+  it('pinned・overflowDirection="start"・minimumVisible に従い、空グループの区切り線を非表示にする', () => {
     const { fixture, host, container, divider } = setup();
     host.direction.set('start');
     host.pinnedA.set(true);
@@ -174,7 +174,7 @@ describe('FuiOverflow', () => {
     expect(divider.hasAttribute('data-overflowing')).toBe(true);
   });
 
-  it('supports vertical overflowAxis', () => {
+  it('垂直方向の overflowAxis をサポートする', () => {
     const { fixture, host, container } = setup();
     host.axis.set('vertical');
     fixture.detectChanges();
@@ -191,7 +191,7 @@ describe('FuiOverflow', () => {
     expect(host.overflow().isItemVisible('d')).toBe(false);
   });
 
-  it('renders cleanly under SSR with all items visible', async () => {
+  it('SSR 環境で全項目を表示したままエラーなくレンダリングする', async () => {
     const html = await renderApplication(
       (context) =>
         bootstrapApplication(

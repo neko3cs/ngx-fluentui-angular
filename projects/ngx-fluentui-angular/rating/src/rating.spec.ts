@@ -15,7 +15,7 @@ import {
 import { FuiRatingDisplay } from './rating-display';
 
 describe('FuiRating & FuiRatingDisplay', () => {
-  it('renders rating items, supports [(value)] selection, hover preview, size, color, and itemLabel', async () => {
+  it('評価項目を描画し、[(value)] 選択・ホバープレビュー・size・color・itemLabel をサポートする', async () => {
     @Component({
       imports: [FuiRating],
       template: `<fui-rating
@@ -74,7 +74,7 @@ describe('FuiRating & FuiRatingDisplay', () => {
     expect(host.querySelector('.fui-rating-item__indicator--brand')).not.toBeNull();
   });
 
-  it('navigates in step increments (1 and 0.5) via arrow keys, Home, and End', async () => {
+  it('矢印キー・Home・End で step 単位（1 および 0.5）に値を移動する', async () => {
     @Component({
       imports: [FuiRating],
       template: `<fui-rating [(value)]="score" [step]="step()" [max]="5" aria-label="Score" />`,
@@ -138,7 +138,7 @@ describe('FuiRating & FuiRatingDisplay', () => {
     expect(fixture.componentInstance.score()).toBe(2);
   });
 
-  it('supports custom filled and outline icon templates', async () => {
+  it('カスタムの filled / outline アイコンテンプレートをサポートする', async () => {
     @Component({
       imports: [FuiRating, FuiRatingIconFilled, FuiRatingIconOutline],
       template: `
@@ -157,7 +157,7 @@ describe('FuiRating & FuiRatingDisplay', () => {
     expect(fixture.nativeElement.querySelectorAll('.custom-outline').length).toBe(2);
   });
 
-  it('syncs with Signal Forms ([formField]) and integrates with <fui-field>', async () => {
+  it('Signal Forms ([formField]) と同期し、<fui-field> と連携する', async () => {
     @Component({
       imports: [FuiField, FuiRating, FormField],
       template: `
@@ -230,7 +230,7 @@ describe('FuiRating & FuiRatingDisplay', () => {
     expect(fixture.componentInstance.model().frozen).toBe(4);
   });
 
-  it('renders FuiRatingDisplay with value, count, compact mode, and ARIA labelling', async () => {
+  it('FuiRatingDisplay で value・count・compact モードと ARIA ラベルを描画する', async () => {
     @Component({
       imports: [FuiRatingDisplay],
       template: `<fui-rating-display
@@ -268,7 +268,7 @@ describe('FuiRating & FuiRatingDisplay', () => {
     expect(host.querySelectorAll('fui-rating-item').length).toBe(1);
   });
 
-  it('renders safely on the server (SSR)', async () => {
+  it('SSR 環境でエラーなくレンダリングする', async () => {
     @Component({
       selector: 'app-ssr-rating',
       imports: [FuiRating, FuiRatingDisplay],

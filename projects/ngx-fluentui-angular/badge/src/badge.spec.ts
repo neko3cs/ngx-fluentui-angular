@@ -32,7 +32,7 @@ describe('badges', () => {
     return { fixture, host: fixture.componentInstance, el };
   }
 
-  it('renders Badge variants with its icon slot', async () => {
+  it('Badge のバリエーションとアイコンスロット指定時、対応するクラスとアイコンが描画される', async () => {
     const { el } = await setup();
     const badge = el.querySelector('fui-badge')!;
     for (const name of ['tint', 'tint-danger', 'rounded', 'large', 'icon-after']) {
@@ -42,7 +42,7 @@ describe('badges', () => {
     expect(badge.textContent).toContain('New');
   });
 
-  it('CounterBadge caps large numbers, hides zero and supports dot', async () => {
+  it('CounterBadge の count 指定時、上限値丸め・0 非表示・dot 表示が機能する', async () => {
     const { fixture, host, el } = await setup();
     const badge = el.querySelector('fui-counter-badge')!;
     expect(badge.textContent!.trim()).toBe('5');
@@ -66,7 +66,7 @@ describe('badges', () => {
     expect(badge.classList).toContain('fui-badge--dot');
   });
 
-  it('PresenceBadge exposes the status as an image label', async () => {
+  it('PresenceBadge の status 指定時、画像ラベルとしてステータスが公開される', async () => {
     const { fixture, host, el } = await setup();
     const [badge, custom] = el.querySelectorAll('fui-presence-badge');
     expect(badge.getAttribute('role')).toBe('img');
@@ -88,7 +88,7 @@ describe('badges', () => {
     expect(badge.getAttribute('aria-label')).toBe('out of office');
   });
 
-  it('renders on the server', async () => {
+  it('SSR 実行時、エラーなく描画される', async () => {
     expect(await renderOnServer(HostComponent)).toContain('aria-label="available"');
   });
 });

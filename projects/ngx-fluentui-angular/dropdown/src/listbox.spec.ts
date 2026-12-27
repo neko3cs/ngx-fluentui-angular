@@ -58,7 +58,7 @@ describe('FuiListbox', () => {
     return { fixture, host: fixture.componentInstance, el, root, key, active };
   }
 
-  it('renders a focusable listbox with the forwarded id and label', async () => {
+  it('転送された id とラベルを持つフォーカス可能な listbox を描画すること', async () => {
     const { el, root, active } = await setup();
     expect(root.getAttribute('role')).toBe('listbox');
     expect(root.tabIndex).toBe(0);
@@ -69,7 +69,7 @@ describe('FuiListbox', () => {
     expect(active()).toBe('Cat');
   });
 
-  it('starts at the selected option, or without an active one', async () => {
+  it('選択済みオプションがあればそこから、なければアクティブなしで開始すること', async () => {
     expect((await setup((host) => host.value.set('fish'))).active()).toBe('Fish');
 
     const { active, key } = await setup((host) => host.disableAutoFocus.set(true));
@@ -78,7 +78,7 @@ describe('FuiListbox', () => {
     expect(active()).toBe('Cat');
   });
 
-  it('scrolls the list, but not the page, to the active option', async () => {
+  it('ページではなくリスト内のみをアクティブオプションまでスクロールすること', async () => {
     const scrollIntoView = vi.fn();
     HTMLElement.prototype.scrollIntoView = scrollIntoView;
     const rect = vi
@@ -111,7 +111,7 @@ describe('FuiListbox', () => {
     }
   });
 
-  it('moves the active option with the keyboard, including disabled options', async () => {
+  it('disabled オプションを含めてキーボードでアクティブオプションを移動できること', async () => {
     const { active, key } = await setup();
     expect((await key('ArrowDown')).defaultPrevented).toBe(true);
     expect(active()).toBe('Dog');
@@ -132,7 +132,7 @@ describe('FuiListbox', () => {
     expect((await key('Tab')).defaultPrevented).toBe(false);
   });
 
-  it('selects with Enter, Space, Alt+ArrowUp and click, except for disabled options', async () => {
+  it('disabled オプションを除き Enter・Space・Alt+ArrowUp・クリックで選択できること', async () => {
     const { fixture, host, el, key, active } = await setup();
     await key('Enter');
     expect(host.value()).toBe('cat');
@@ -157,7 +157,7 @@ describe('FuiListbox', () => {
     expect(active()).toBe('Cat');
   });
 
-  it('toggles options with multiselect', async () => {
+  it('multiselect 時にオプションの選択状態を切り替えられること', async () => {
     const { host, el, root, key } = await setup((h) => {
       h.multiselect.set(true);
       h.value.set(['dog']);
@@ -171,7 +171,7 @@ describe('FuiListbox', () => {
     expect(host.value()).toEqual(['cat']);
   });
 
-  it('does not change the active option on hover, and drops it when it is removed', async () => {
+  it('ホバーでアクティブオプションを変更せず、要素削除時はアクティブ状態を解除すること', async () => {
     const { fixture, host, el, root, key, active } = await setup();
     el.querySelectorAll('fui-option')[1].dispatchEvent(new MouseEvent('mouseenter'));
     await fixture.whenStable();
@@ -182,13 +182,13 @@ describe('FuiListbox', () => {
     expect(root.hasAttribute('aria-activedescendant')).toBe(false);
   });
 
-  it('emits touch on blur', async () => {
+  it('blur 時に touch を発火すること', async () => {
     const { host, root } = await setup();
     root.dispatchEvent(new FocusEvent('blur'));
     expect(host.touches()).toBe(1);
   });
 
-  it('binds to Signal Forms and fui-field', async () => {
+  it('Signal Forms と fui-field に連携すること', async () => {
     @Component({
       imports: [FormField, FuiField, FuiListbox, FuiOption],
       template: `
@@ -244,7 +244,7 @@ describe('FuiListbox', () => {
     expect(host.model().pet).toBe('');
   });
 
-  it('renders on the server', async () => {
+  it('SSR 環境で正常にレンダリングすること', async () => {
     const html = await renderOnServer(HostComponent);
     expect(html).toContain('role="listbox"');
     expect(html).toContain('Ferret');

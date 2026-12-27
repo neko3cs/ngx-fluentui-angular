@@ -19,7 +19,7 @@ function pressSpace(input: HTMLInputElement): void {
 }
 
 describe('FuiCheckbox', () => {
-  it('renders defaults and supports standalone two-way [(checked)] binding', async () => {
+  it('デフォルト描画時、単体の双方向 [(checked)] バインディングが機能する', async () => {
     @Component({
       imports: [FuiCheckbox],
       template: `<fui-checkbox [(checked)]="on" label="Agree" name="agree" />`,
@@ -56,7 +56,7 @@ describe('FuiCheckbox', () => {
     expect(input.checked).toBe(true);
   });
 
-  it('toggles when the label text is clicked', async () => {
+  it('ラベルテキストをクリックしたとき、チェック状態がトグルされる', async () => {
     @Component({
       imports: [FuiCheckbox],
       template: `<fui-checkbox [(checked)]="on" label="Click me" />`,
@@ -72,7 +72,7 @@ describe('FuiCheckbox', () => {
     expect(fixture.componentInstance.on()).toBe(true);
   });
 
-  it('supports indeterminate (aria-checked="mixed") and clears it on user toggle', async () => {
+  it('indeterminate 指定時、aria-checked="mixed" が設定されユーザートグルで解除される', async () => {
     @Component({
       imports: [FuiCheckbox],
       template: `<fui-checkbox [(checked)]="on" [(indeterminate)]="mixed" label="All" />`,
@@ -106,7 +106,7 @@ describe('FuiCheckbox', () => {
     expect(input.getAttribute('aria-checked')).toBe('mixed');
   });
 
-  it('applies size, shape and labelPosition classes', async () => {
+  it('size・shape・labelPosition 指定時、対応するクラスが適用される', async () => {
     @Component({
       imports: [FuiCheckbox],
       template: `<fui-checkbox
@@ -136,7 +136,7 @@ describe('FuiCheckbox', () => {
     expect(host.className).not.toMatch(/--(large|circular|label-before)/);
   });
 
-  it('renders both the label input and projected content in the label', async () => {
+  it('label 入力と投影コンテンツの両方がある場合、ラベル内に両方描画される', async () => {
     @Component({
       imports: [FuiCheckbox],
       template: `<fui-checkbox label="Accept"> the <b>terms</b></fui-checkbox> <fui-checkbox />`,
@@ -152,7 +152,7 @@ describe('FuiCheckbox', () => {
     expect(labels[1].textContent).toBe('');
   });
 
-  it('forwards id and aria attributes to the inner input without duplicating them on the host', async () => {
+  it('id と aria 属性を指定時、ホストに重複させず内部 input へ転送される', async () => {
     @Component({
       imports: [FuiCheckbox],
       template: `<fui-checkbox id="my-cb" aria-label="Opt in" aria-describedby="help" />`,
@@ -172,7 +172,7 @@ describe('FuiCheckbox', () => {
     expect(input.getAttribute('aria-describedby')).toBe('help');
   });
 
-  it('does not toggle when disabled', async () => {
+  it('disabled=true のとき、クリックしてもトグルされない', async () => {
     @Component({
       imports: [FuiCheckbox],
       template: `<fui-checkbox [(checked)]="on" disabled label="D" />`,
@@ -193,7 +193,7 @@ describe('FuiCheckbox', () => {
     expect(fixture.componentInstance.on()).toBe(false);
   });
 
-  it('blocks click and Space toggles when readonly and sets aria-readonly', async () => {
+  it('readonly=true のとき、aria-readonly が設定されクリックと Space によるトグルが抑止される', async () => {
     @Component({
       imports: [FuiCheckbox],
       template: `<fui-checkbox [(checked)]="on" [(indeterminate)]="mixed" readonly label="R" />`,
@@ -230,7 +230,7 @@ describe('FuiCheckbox', () => {
     expect(input.checked).toBe(true);
   });
 
-  it('syncs with Signal Forms ([formField]): checked, disabled, readonly, required, invalid, touched', async () => {
+  it('Signal Forms ([formField]) 連携時、checked・disabled・readonly・required・invalid・touched が同期される', async () => {
     @Component({
       imports: [FuiCheckbox, FormField],
       template: `
@@ -293,7 +293,7 @@ describe('FuiCheckbox', () => {
     expect(b.disabled).toBe(false);
   });
 
-  it('exposes focus() that focuses the inner input', async () => {
+  it('focus() 呼び出し時、内部 input 要素にフォーカスが移る', async () => {
     @Component({ imports: [FuiCheckbox], template: `<fui-checkbox />` })
     class HostComponent {
       readonly checkbox = viewChild.required(FuiCheckbox);
@@ -310,7 +310,7 @@ describe('FuiCheckbox', () => {
     }
   });
 
-  it('reflects standalone invalid and emits (touch) on blur', async () => {
+  it('単体 invalid 指定時に状態が反映され、blur 時に (touch) が発火する', async () => {
     @Component({
       imports: [FuiCheckbox],
       template: `<fui-checkbox [invalid]="bad()" (touch)="touches.set(touches() + 1)" />`,
@@ -336,7 +336,7 @@ describe('FuiCheckbox', () => {
   });
 
   describe('inside <fui-field>', () => {
-    it('wires id, label[for], aria-describedby, aria-invalid, required and size', async () => {
+    it('<fui-field> 内配置時、id・label[for]・aria-describedby・aria-invalid・required・size が連動する', async () => {
       @Component({
         imports: [FuiField, FuiCheckbox],
         template: `
@@ -375,7 +375,7 @@ describe('FuiCheckbox', () => {
       expect(host.classList.contains('fui-checkbox--large')).toBe(true);
     });
 
-    it('lets explicit size override the field size', async () => {
+    it('明示的に size を指定したとき、<fui-field> の size より優先される', async () => {
       @Component({
         imports: [FuiField, FuiCheckbox],
         template: `
@@ -396,7 +396,7 @@ describe('FuiCheckbox', () => {
       );
     });
 
-    it('stays medium in a small/medium field', async () => {
+    it('small / medium の <fui-field> 内では Checkbox サイズが medium のまま維持される', async () => {
       @Component({
         imports: [FuiField, FuiCheckbox],
         template: `<fui-field label="X" size="small"><fui-checkbox /></fui-field>`,
@@ -411,7 +411,7 @@ describe('FuiCheckbox', () => {
       ).toBe(false);
     });
 
-    it('merges field ids with explicit aria-describedby without duplicates', async () => {
+    it('明示的 aria-describedby がある場合、<fui-field> の ID と重複なくマージされる', async () => {
       @Component({
         imports: [FuiField, FuiCheckbox],
         template: `
@@ -439,7 +439,7 @@ describe('FuiCheckbox', () => {
       expect(new Set(merged).size).toBe(3);
     });
 
-    it('falls back to aria-labelledby when label[for] does not match the input id', async () => {
+    it('label[for] が input の id と一致しないとき、aria-labelledby へフォールバックする', async () => {
       @Component({
         imports: [FuiField, FuiCheckbox],
         template: `
@@ -459,7 +459,7 @@ describe('FuiCheckbox', () => {
       expect(input.getAttribute('aria-labelledby')).toBe(label.id);
     });
 
-    it('unregisters a destroyed fui-checkbox id from <fui-field>', async () => {
+    it('fui-checkbox 破棄時、<fui-field> から登録済み id が解除される', async () => {
       @Component({
         imports: [FuiField, FuiCheckbox],
         template: `
@@ -484,7 +484,7 @@ describe('FuiCheckbox', () => {
       expect(label.htmlFor).toMatch(/fui-field-\d+-control$/);
     });
 
-    it('shows Signal Forms validation errors through <fui-field>', async () => {
+    it('Signal Forms バリデーションエラー発生時、<fui-field> 経由でエラーが表示される', async () => {
       @Component({
         imports: [FuiField, FuiCheckbox, FormField],
         template: `
@@ -522,7 +522,7 @@ describe('FuiCheckbox', () => {
     });
   });
 
-  it('renders on the server without touching browser globals', async () => {
+  it('SSR 実行時、ブラウザグローバルを参照せず描画される', async () => {
     @Component({
       selector: 'fui-ssr-root',
       imports: [FuiField, FuiCheckbox],

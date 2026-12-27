@@ -56,7 +56,7 @@ describe('FuiBreadcrumb', () => {
     return { fixture, host: fixture.componentInstance, home, docs, page };
   }
 
-  it('is a named landmark with a list, hiding dividers from assistive technology', async () => {
+  it('初期描画時、名前付きランドマークとリスト構造を持ち区切り文字が支援技術から隠される', async () => {
     const { fixture, home } = await setup();
     const el = fixture.nativeElement as HTMLElement;
     const nav = el.querySelector('nav')!;
@@ -73,7 +73,7 @@ describe('FuiBreadcrumb', () => {
     expect(home.hasAttribute('tabindex')).toBe(false);
   });
 
-  it('marks the current page and suppresses its clicks', async () => {
+  it('current=true のとき、現在ページとしてマークされクリックが抑止される', async () => {
     const { fixture, host, home, page } = await setup();
     expect(home.hasAttribute('aria-current')).toBe(false);
     expect(page.getAttribute('aria-current')).toBe('page');
@@ -90,7 +90,7 @@ describe('FuiBreadcrumb', () => {
     expect(page.getAttribute('href')).toBe('#page');
   });
 
-  it('is one tab stop with arrow keys in the arrow focus mode', async () => {
+  it('focusMode="arrow" のとき、単一タブストップとなり Arrow キーで移動できる', async () => {
     const { fixture, host, home, docs, page } = await setup();
     expect(press(home, 'ArrowRight').defaultPrevented).toBe(false);
     host.focusMode.set('arrow');
@@ -114,7 +114,7 @@ describe('FuiBreadcrumb', () => {
     expect(document.activeElement).toBe(docs);
   });
 
-  it('renders on the server', async () => {
+  it('SSR 実行時、エラーなく描画される', async () => {
     const html = await renderOnServer(HostComponent);
     expect(html).toContain('aria-label="Path"');
     expect(html).toContain('aria-current="page"');

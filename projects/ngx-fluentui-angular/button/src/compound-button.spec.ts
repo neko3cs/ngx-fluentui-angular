@@ -27,7 +27,7 @@ describe('FuiCompoundButton', () => {
     readonly clicks = signal(0);
   }
 
-  it('renders the icon, label and secondary content with inherited button classes', async () => {
+  it('初期描画時、継承ボタンクラス付きでアイコン・ラベル・セカンダリコンテンツが描画される', async () => {
     const fixture = TestBed.createComponent(HostComponent);
     await fixture.whenStable();
     const el = fixture.nativeElement as HTMLElement;
@@ -47,7 +47,7 @@ describe('FuiCompoundButton', () => {
     expect(el.querySelector('a .fui-compound-button__secondary b')?.textContent).toBe('Rich');
   });
 
-  it('suppresses clicks but stays focusable with disabledFocusable', async () => {
+  it('disabledFocusable=true のとき、フォーカス可能のままクリックが抑止される', async () => {
     const fixture = TestBed.createComponent(HostComponent);
     await fixture.whenStable();
     const button = (fixture.nativeElement as HTMLElement).querySelector('button')!;
@@ -62,7 +62,7 @@ describe('FuiCompoundButton', () => {
     expect(button.disabled).toBe(false);
   });
 
-  it('renders on the server', async () => {
+  it('SSR 実行時、エラーなく描画される', async () => {
     expect(await renderOnServer(HostComponent)).toContain('Details');
   });
 });

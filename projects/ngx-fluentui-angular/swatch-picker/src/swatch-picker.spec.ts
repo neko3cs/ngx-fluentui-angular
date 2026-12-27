@@ -17,7 +17,7 @@ import type {
 import { FuiSwatchPickerRow } from './swatch-picker-row';
 
 describe('FuiSwatchPicker', () => {
-  it('renders row layout with radiogroup/radio ARIA, selection, size/shape/spacing, and arrow navigation', async () => {
+  it('row レイアウトで radiogroup/radio ARIA・選択・size/shape/spacing・矢印キー移動を描画およびサポートする', async () => {
     @Component({
       imports: [FuiSwatchPicker, FuiColorSwatch],
       template: `
@@ -97,7 +97,7 @@ describe('FuiSwatchPicker', () => {
     expect(buttons[3].getAttribute('tabindex')).toBe('0');
   });
 
-  it('renders grid layout with grid/row/gridcell ARIA and 2D arrow navigation', async () => {
+  it('grid レイアウトで grid/row/gridcell ARIA と 2D 矢印キー移動をサポートする', async () => {
     @Component({
       imports: [FuiSwatchPicker, FuiSwatchPickerRow, FuiColorSwatch, FuiEmptySwatch],
       template: `
@@ -155,7 +155,7 @@ describe('FuiSwatchPicker', () => {
     expect(document.activeElement).toBe(cells[1]);
   });
 
-  it('supports FuiImageSwatch selection and background image', async () => {
+  it('FuiImageSwatch の選択と背景画像表示をサポートする', async () => {
     @Component({
       imports: [FuiSwatchPicker, FuiImageSwatch],
       template: `
@@ -196,7 +196,7 @@ describe('FuiSwatchPicker', () => {
     expect(buttons[1].getAttribute('aria-checked')).toBe('true');
   });
 
-  it('syncs with Signal Forms ([formField]) and <fui-field>', async () => {
+  it('Signal Forms ([formField]) と同期し、<fui-field> と連携する', async () => {
     @Component({
       imports: [FuiField, FuiSwatchPicker, FuiColorSwatch, FormField],
       template: `
@@ -261,7 +261,7 @@ describe('FuiSwatchPicker', () => {
     expect(fixture.componentInstance.model().frozen).toBe('yellow');
   });
 
-  it('renders safely on the server (SSR)', async () => {
+  it('SSR 環境でエラーなくレンダリングする', async () => {
     @Component({
       selector: 'app-ssr-swatch-picker',
       imports: [FuiSwatchPicker, FuiColorSwatch],

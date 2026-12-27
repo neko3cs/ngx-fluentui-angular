@@ -71,7 +71,7 @@ describe('FuiTooltip', () => {
     document.querySelectorAll('.cdk-overlay-container').forEach((el) => el.remove());
   });
 
-  it('shows after a delay on hover and stays open while the tooltip is hovered', async () => {
+  it('ホバー後の遅延で表示され、ツールチップ上にホバーしている間は開いたままになる', async () => {
     const { wait, button, pointer } = await setup();
     const first = button('first');
     pointer(first, 'enter');
@@ -94,7 +94,7 @@ describe('FuiTooltip', () => {
     expect(texts()).toEqual([]);
   });
 
-  it('does not show when the pointer leaves before the delay', async () => {
+  it('遅延時間前にポインターが離れた場合は表示されない', async () => {
     const { wait, button, pointer } = await setup();
     pointer(button('first'), 'enter');
     wait(100);
@@ -103,13 +103,13 @@ describe('FuiTooltip', () => {
     expect(texts()).toEqual([]);
   });
 
-  it('ignores programmatic focus', async () => {
+  it('プログラムによるフォーカスでは表示されない', async () => {
     const { wait, button } = await setup();
     button('first').focus();
     wait(500);
     expect(texts()).toEqual([]);
   });
-  it('shows on focus, and immediately replaces another visible tooltip', async () => {
+  it('フォーカス時に表示され、他の表示中ツールチップを即座に置き換える', async () => {
     const { wait, button, pointer } = await setup();
     press(button('first'), 'Tab');
     button('first').focus();
@@ -129,7 +129,7 @@ describe('FuiTooltip', () => {
     expect(texts()).toEqual([]);
   });
 
-  it('hides with Escape without reaching other handlers', async () => {
+  it('Escape キーで閉じ、他のハンドラーへイベントを伝播させない', async () => {
     const { wait, button } = await setup();
     const keydown = vi.fn();
     press(button('first'), 'Tab');
@@ -144,7 +144,7 @@ describe('FuiTooltip', () => {
     document.body.removeEventListener('keydown', keydown);
   });
 
-  it('exposes text according to the relationship', async () => {
+  it('relationship 設定に応じて適切な ARIA 属性でテキストを公開する', async () => {
     const { fixture, host, button } = await setup();
     const first = button('first');
     expect(first.getAttribute('aria-label')).toBe('First');
@@ -165,7 +165,7 @@ describe('FuiTooltip', () => {
     expect(first.getAttribute('aria-describedby') || null).toBeNull();
   });
 
-  it('references a template while it is visible, keeping existing descriptions', async () => {
+  it('表示中にテンプレートを参照し、既存の aria-describedby の記述を保持する', async () => {
     const { wait, button } = await setup();
     const rich = button('rich');
     expect(rich.getAttribute('aria-describedby')).toBe('help');
@@ -179,7 +179,7 @@ describe('FuiTooltip', () => {
     expect(rich.getAttribute('aria-describedby')).toBe('help');
   });
 
-  it('hides when the text is removed or the trigger is destroyed', async () => {
+  it('テキスト削除またはトリガー破棄時にツールチップを非表示にする', async () => {
     const { fixture, host, wait, button } = await setup();
     press(button('first'), 'Tab');
     button('first').focus();
@@ -196,7 +196,7 @@ describe('FuiTooltip', () => {
     expect(texts()).toEqual([]);
   });
 
-  it('keeps an enclosing popover open when the tooltip is clicked', async () => {
+  it('ツールチップをクリックしても包含する popover を閉じない', async () => {
     @Component({
       imports: [FuiPopover, FuiPopoverSurface, FuiPopoverTrigger, FuiTooltip],
       template: `
@@ -228,7 +228,7 @@ describe('FuiTooltip', () => {
     expect(fixture.componentInstance.open()).toBe(false);
   });
 
-  it('propagates the subtree theme and dir', async () => {
+  it('サブツリーの theme と dir を伝播する', async () => {
     const { fixture, wait, button } = await setup();
     press(button('first'), 'Tab');
     button('first').focus();
@@ -242,7 +242,7 @@ describe('FuiTooltip', () => {
     expect(pane.getAttribute('dir')).toBe('rtl');
   });
 
-  it('renders the label on the server', async () => {
+  it('SSR 環境でラベル属性をレンダリングする', async () => {
     expect(await renderOnServer(HostComponent)).toContain('aria-label="Second"');
   });
 });

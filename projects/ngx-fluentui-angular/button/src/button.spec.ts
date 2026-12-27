@@ -17,7 +17,7 @@ import {
 } from './button';
 
 describe('FuiButton', () => {
-  it('renders native button and anchor elements with default classes and preserves native attributes', async () => {
+  it('初期描画時、ネイティブ button / anchor 要素にデフォルトクラスが付与されネイティブ属性が保持される', async () => {
     @Component({
       imports: [FuiButton],
       template: `
@@ -48,7 +48,7 @@ describe('FuiButton', () => {
     expect(anchor.textContent?.trim()).toBe('Docs');
   });
 
-  it('reactively updates appearance, size, shape, iconPosition, and iconOnly in zoneless mode', async () => {
+  it('Zoneless モードで appearance・size・shape・iconPosition・iconOnly を変更時、クラスがリアクティブに更新される', async () => {
     @Component({
       imports: [FuiButton, FuiButtonIcon],
       template: `
@@ -116,7 +116,7 @@ describe('FuiButton', () => {
     expect(button.classList.contains('fui-button--transparent')).toBe(true);
   });
 
-  it('sets native disabled attribute on <button> when disabled is true', async () => {
+  it('<button> で disabled=true のとき、ネイティブ disabled 属性が設定される', async () => {
     @Component({
       imports: [FuiButton],
       template: `
@@ -150,7 +150,7 @@ describe('FuiButton', () => {
     expect(fixture.componentInstance.clicks()).toBe(1);
   });
 
-  it('keeps <button> focusable with aria-disabled, suppresses click/auxclick/Enter/Space, and re-enables cleanly', async () => {
+  it('<button> で disabledFocusable=true のとき、aria-disabled 付きでフォーカス可能のまま click・auxclick・Enter・Space を抑止し再有効化できる', async () => {
     @Component({
       imports: [FuiButton],
       template: `
@@ -242,7 +242,7 @@ describe('FuiButton', () => {
     expect(fixture.componentInstance.clicks()).toBe(1);
   });
 
-  it('preserves user-specified tabindex, [attr.tabindex], [aria-disabled], and [attr.aria-disabled]', async () => {
+  it('ユーザー指定の tabindex・[attr.tabindex]・[aria-disabled]・[attr.aria-disabled] がある場合、上書きせず保持される', async () => {
     @Component({
       imports: [FuiButton],
       template: `
@@ -315,7 +315,7 @@ describe('FuiButton', () => {
     expect(fixture.componentInstance.attrClicks()).toBe(1);
   });
 
-  it('removes href (even when [href] changes while disabled), sets role="link", suppresses auxclick, and restores href', async () => {
+  it('<a> が disabled のとき、href を除去して role="link" を設定・auxclick を抑止し、解除時に href を復元する', async () => {
     @Component({
       imports: [FuiButton],
       template: `
@@ -385,7 +385,7 @@ describe('FuiButton', () => {
     expect(fixture.componentInstance.clicks()).toBe(1);
   });
 
-  it('adds role="button", tabindex="0", Enter (non-repeat), and Space (keyup) activation for <a fuiButton> without href', async () => {
+  it('href なしの <a fuiButton> のとき、role="button" と tabindex="0" が付与され Enter（非リピート）と Space（keyup）で起動できる', async () => {
     @Component({
       imports: [FuiButton],
       template: `<a fuiButton (click)="clicks.set(clicks() + 1)">Action Anchor</a>`,
@@ -441,7 +441,7 @@ describe('FuiButton', () => {
     expect(fixture.componentInstance.clicks()).toBe(2);
   });
 
-  it('recognizes RouterLink as a link target (no role="button") and handles initially disabled RouterLink', async () => {
+  it('RouterLink 付きのとき、リンク対象として扱われ role="button" を付けず初期 disabled も正しく処理される', async () => {
     @Component({ template: `Target` })
     class TargetComponent {}
 
@@ -493,7 +493,7 @@ describe('FuiButton', () => {
     expect(disabledLink.getAttribute('aria-disabled')).toBeNull();
   });
 
-  it('does not revive a stale cached href when [routerLink] becomes null while disabled, and restores bound [tabindex]/[role]', async () => {
+  it('disabled 中に [routerLink] が null になったとき、古いキャッシュ href を復活させずバインドされた [tabindex] / [role] を復元する', async () => {
     @Component({ template: `Target` })
     class TargetComponent {}
 
@@ -546,7 +546,7 @@ describe('FuiButton', () => {
     expect(boundAnchor.getAttribute('role')).toBe('menuitem');
   });
 
-  it('supports shorthand boolean attributes and renders an empty icon wrapper when no icon is projected', async () => {
+  it('短縮 boolean 属性指定時およびアイコン未投影時、属性が反映され空のアイコンラッパーが描画される', async () => {
     @Component({
       imports: [FuiButton],
       template: `<button fuiButton disabledFocusable iconOnly aria-label="Close"></button>`,
@@ -564,7 +564,7 @@ describe('FuiButton', () => {
     expect(iconWrapper.childNodes.length).toBe(0);
   });
 
-  it('guards against pre-hydration event replay on SSR for disabledFocusable, aria-disabled buttons, and disabled anchors', async () => {
+  it('SSR 実行時、disabledFocusable・aria-disabled ボタンおよび disabled アンカーのハイドレーション前イベント再生が防止される', async () => {
     @Component({
       imports: [FuiButton],
       template: `
@@ -602,7 +602,7 @@ describe('FuiButton', () => {
     expect(anchor.style.pointerEvents).toBe('none');
   });
 
-  it('sanitizes unsafe [href] URLs (prevents javascript: XSS) and accepts SafeUrl', async () => {
+  it('[href] に危険な URL を渡したとき javascript: XSS をサニタイズし、SafeUrl は許可する', async () => {
     @Component({
       imports: [FuiButton],
       template: `
@@ -626,7 +626,7 @@ describe('FuiButton', () => {
     expect(safeLink.getAttribute('href')).toBe('javascript:void(0)');
   });
 
-  it('preserves [tabindex], [role], [attr.tabindex], [attr.role], and [attr.href] on both <button> and <a>', async () => {
+  it('<button> と <a> の両方で [tabindex]・[role]・[attr.tabindex]・[attr.role]・[attr.href] が保持される', async () => {
     @Component({
       imports: [FuiButton],
       template: `
@@ -675,7 +675,7 @@ describe('FuiButton', () => {
     expect(nullRouter.getAttribute('tabindex')).toBe('0');
   });
 
-  it('hydrates SSR-rendered disabled controls cleanly and allows re-enabling after hydration', async () => {
+  it('SSR 描画された disabled コントロールをハイドレーションしたとき、正常に復元され後から再有効化できる', async () => {
     const sharedDisabled = signal(true);
     const sharedClicks = signal(0);
 

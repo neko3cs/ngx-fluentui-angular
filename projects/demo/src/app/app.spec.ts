@@ -38,7 +38,7 @@ describe('App', () => {
   });
 
   describe('shell', () => {
-    it('renders title, version, navigation, theme switch and disclaimer', async () => {
+    it('初期表示時、タイトル・バージョン・ナビゲーション・テーマ切替・免責事項が描画される', async () => {
       const { el } = await renderAt('/');
 
       expect(el.querySelector('.app-brand-title')?.textContent).toContain(
@@ -67,7 +67,7 @@ describe('App', () => {
       );
     });
 
-    it('switches global theme between Light, Dark and High Contrast', async () => {
+    it('テーマ切替時、グローバルテーマが Light・Dark・High Contrast 間で切り替わる', async () => {
       const { root, el } = await renderAt('/');
       const themeService = TestBed.inject(FluentThemeService);
       const switcher = el.querySelector('.app-theme-switch') as HTMLElement;
@@ -85,7 +85,7 @@ describe('App', () => {
       expect(themeService.theme()).toBe(webLightTheme);
     });
 
-    it('switches language between EN and 日本語 across Home, Docs, and Components', async () => {
+    it('言語切替時、Home・Docs・Components 全体で EN と日本語が切り替わる', async () => {
       const doc = TestBed.inject(DOCUMENT);
       const { root, el } = await renderAt('/docs/quick-start');
       const localeSwitcher = el.querySelector('.app-locale-switch') as HTMLElement;
@@ -122,7 +122,7 @@ describe('App', () => {
   });
 
   describe('home (LP)', () => {
-    it('renders hero, quick start and live preview with a nested FluentProvider scope', async () => {
+    it('Home 表示時、ヒーロー・クイックスタート・ネストされた FluentProvider スコープ付きライブプレビューが描画される', async () => {
       const doc = TestBed.inject(DOCUMENT);
       const { el } = await renderAt('/');
 
@@ -144,7 +144,7 @@ describe('App', () => {
       expect(el.querySelector('fui-fluent-provider[dir="rtl"]')).not.toBeNull();
     });
 
-    it('inverts the nested theme when the global theme changes', async () => {
+    it('グローバルテーマ変更時、ネストされたプレビューのテーマが反転する', async () => {
       const doc = TestBed.inject(DOCUMENT);
       const { root, el } = await renderAt('/');
 
@@ -160,7 +160,7 @@ describe('App', () => {
   });
 
   describe('docs', () => {
-    it('redirects /docs to quick-start and renders the docs sidebar', async () => {
+    it('/docs 遷移時、quick-start へリダイレクトされ Docs サイドバーが描画される', async () => {
       const { el } = await renderAt('/docs');
       expect(el.querySelector('nav[aria-label="Documentation"]')?.textContent).toContain(
         'Quick Start',
@@ -173,14 +173,14 @@ describe('App', () => {
       ['theming', 'Theming'],
       ['signal-forms', 'Signal Forms'],
       ['accessibility', 'Accessibility'],
-    ])('renders the %s guide page', async (path, title) => {
+    ])('/docs/%s 遷移時、ガイドページが描画される', async (path, title) => {
       const { el } = await renderAt(`/docs/${path}`);
       expect(el.querySelector('h1')?.textContent?.trim()).toBe(title);
     });
   });
 
   describe('components', () => {
-    it('redirects /components to the theme page and renders the categorized sidebar and API reference', async () => {
+    it('/components 遷移時、theme ページへリダイレクトされカテゴリ別サイドバーと API リファレンスが描画される', async () => {
       const { el } = await renderAt('/components');
       const sidebar = el.querySelector('nav[aria-label="Components"]') as HTMLElement;
       expect(sidebar.textContent).toContain('Forms');
@@ -191,13 +191,13 @@ describe('App', () => {
       ).toContain('@neko3cs/ngx-fluentui-angular/theme');
     });
 
-    it('renders the theme page', async () => {
+    it('/components/theme 遷移時、テーマページが描画される', async () => {
       const { el } = await renderAt('/components/theme');
       expect(el.querySelector('section[aria-label="Nested FluentProvider"]')).not.toBeNull();
       expect(el.querySelector('section[aria-label="Overlay theme"]')).not.toBeNull();
     });
 
-    it('renders Button variations and suppresses disabledFocusable clicks', async () => {
+    it('Button ページ表示時、バリエーションが描画され disabledFocusable のクリックが抑止される', async () => {
       const { root, el } = await renderAt('/components/button');
       const showcase = el.querySelector('section[aria-label="Button showcase"]') as HTMLElement;
 
@@ -214,7 +214,7 @@ describe('App', () => {
       expect(showcase.textContent).toContain('Action count: 1');
     });
 
-    it('renders Field with ARIA associations and switches validation state', async () => {
+    it('Field ページ表示時、ARIA 関連付けが描画されバリデーション状態を切り替えられる', async () => {
       const { root, el } = await renderAt('/components/field');
       const showcase = el.querySelector('section[aria-label="Field showcase"]') as HTMLElement;
 
@@ -229,7 +229,7 @@ describe('App', () => {
       expect(showcase.textContent).toContain('Email verified.');
     });
 
-    it('renders the Input page and validates the Signal Forms sample', async () => {
+    it('Input ページ表示時、Signal Forms サンプルのバリデーションが動作する', async () => {
       const { root, el } = await renderAt('/components/input');
       expect(el.querySelector('section[aria-label="Input showcase"]')).not.toBeNull();
 
@@ -239,7 +239,7 @@ describe('App', () => {
       expect(forms.textContent).toContain('Name is required.');
     });
 
-    it('renders the Checkbox page with select-all behavior', async () => {
+    it('Checkbox ページ表示時、全選択の連動動作が機能する', async () => {
       const { root, el } = await renderAt('/components/checkbox');
       const showcase = el.querySelector('section[aria-label="Checkbox showcase"]') as HTMLElement;
       expect(showcase).not.toBeNull();
@@ -256,7 +256,7 @@ describe('App', () => {
       expect(selectAll.indeterminate).toBe(false);
     });
 
-    it('renders the Dropdown page', async () => {
+    it('/components/dropdown 遷移時、Dropdown ページが描画される', async () => {
       const { el } = await renderAt('/components/dropdown');
       expect(el.querySelector('section[aria-label="Dropdown showcase"]')).not.toBeNull();
       expect(el.querySelector('section[aria-label="Dropdown Signal Forms"]')).not.toBeNull();
@@ -308,13 +308,13 @@ describe('App', () => {
       ['table', 'Table'],
       ['tree', 'Tree'],
       ['list', 'List'],
-    ])('renders the %s page', async (path, title) => {
+    ])('/components/%s 遷移時、コンポーネントページが描画される', async (path, title) => {
       const { el } = await renderAt(`/components/${path}`);
       expect(el.querySelector('h1')?.textContent).toBe(title);
       expect(el.querySelector(`section[aria-label="${title} showcase"]`)).not.toBeNull();
     });
 
-    it('renders CompoundButton and ToggleButton on the Button page', async () => {
+    it('Button ページ表示時、CompoundButton と ToggleButton が描画される', async () => {
       const { root, el } = await renderAt('/components/button');
       expect(el.querySelector('.fui-compound-button__secondary')?.textContent).toContain(
         'Secondary content',
@@ -324,7 +324,7 @@ describe('App', () => {
       expect(toggle.getAttribute('aria-pressed')).toBe('true');
     });
 
-    it('dismisses a MessageBar and dispatches a Toast', async () => {
+    it('MessageBar / Toast 操作時、MessageBar が閉じられ Toast が送出される', async () => {
       const { root, el } = await renderAt('/components/message-bar');
       el.querySelector<HTMLElement>('[aria-label="Dismiss warning"]')!.click();
       await root.whenStable();
@@ -339,7 +339,7 @@ describe('App', () => {
       );
     });
 
-    it('redirects unknown URLs to the home page', async () => {
+    it('未定義 URL 遷移時、ホームページへリダイレクトされる', async () => {
       const { el } = await renderAt('/does-not-exist');
       expect(el.querySelector('app-home-page')).not.toBeNull();
     });

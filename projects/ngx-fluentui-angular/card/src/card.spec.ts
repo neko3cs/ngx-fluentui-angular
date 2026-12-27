@@ -79,7 +79,7 @@ describe('FuiCard', () => {
     return { fixture, host, card };
   }
 
-  it('renders slots and variants without interaction by default', async () => {
+  it('デフォルト描画時、インタラクション無効のまま各スロットとバリエーションが描画される', async () => {
     const { card } = await setup({});
     expect(card.getAttribute('role')).toBe('group');
     expect(card.hasAttribute('tabindex')).toBe(false);
@@ -93,7 +93,7 @@ describe('FuiCard', () => {
     expect(card.querySelector('.fui-card-footer__action i')).not.toBeNull();
   });
 
-  it('interactive cards are focusable and Enter clicks them', async () => {
+  it('インタラクティブカードではフォーカス可能になり Enter キーでクリックされる', async () => {
     const { host, card } = await setup({ interactive: true });
     expect(card.tabIndex).toBe(0);
     press(card, 'Enter');
@@ -103,7 +103,7 @@ describe('FuiCard', () => {
     expect(host.clicks()).toBe(1);
   });
 
-  it('selectable cards toggle by click or checkbox, but not by nested buttons', async () => {
+  it('選択可能カードではクリックやチェックボックスでトグルされるが、ネストされたボタンではトグルされない', async () => {
     const { fixture, host, card } = await setup({ selectable: true });
     const checkbox = card.querySelector<HTMLInputElement>('input[type="checkbox"]')!;
     expect(
@@ -129,7 +129,7 @@ describe('FuiCard', () => {
     expect(host.selected()).toBe(false);
   });
 
-  it('disabled cards suppress clicks', async () => {
+  it('disabled カードではクリックが抑止される', async () => {
     const { host, card } = await setup({ interactive: true, selectable: true, disabled: true });
     card.click();
     expect([host.clicks(), host.selected()]).toEqual([0, false]);
@@ -208,13 +208,16 @@ describe('FuiCard', () => {
       ['tab-only', {}, '0'],
       ['tab-only', { selectable: true }, null],
       ['tab-only', { disabled: true }, null],
-    ] as const)('%s with %o has tabindex %s', async (mode, state, expected) => {
-      const { get } = await setupFocus(mode, state);
-      expect(get('card').getAttribute('tabindex')).toBe(expected);
-    });
+    ] as const)(
+      'focusMode=%s・状態 %o のとき、tabindex が %s になる',
+      async (mode, state, expected) => {
+        const { get } = await setupFocus(mode, state);
+        expect(get('card').getAttribute('tabindex')).toBe(expected);
+      },
+    );
 
     it.each(['no-tab', 'tab-exit', 'tab-only'] as const)(
-      '%s: Enter moves into the card and Escape back',
+      'focusMode=%s のとき、Enter でカード内へフォーカス移動し Escape でカードへ戻る',
       async (mode) => {
         const { host, pressOn } = await setupFocus(mode, { interactive: true });
         const keydown = vi.fn();
@@ -230,7 +233,7 @@ describe('FuiCard', () => {
       },
     );
 
-    it('Enter clicks an interactive card without elements to move to', async () => {
+    it('内部にフォーカス可能要素がないインタラクティブカードで Enter 押下時、カードがクリックされる', async () => {
       const { host, pressOn } = await setupFocus('no-tab', {
         interactive: true,
         hasButtons: false,
@@ -239,7 +242,7 @@ describe('FuiCard', () => {
       expect(host.clicks()).toBe(1);
     });
 
-    it('Enter with a modifier does not click', async () => {
+    it('修飾キー付き Enter 押下時、クリックが発火しない', async () => {
       const { host, pressOn } = await setupFocus(undefined, { interactive: true });
       for (const init of [
         { ctrlKey: true },
@@ -254,7 +257,7 @@ describe('FuiCard', () => {
       expect(host.clicks()).toBe(1);
     });
 
-    it('leaves the focus alone that a popup of the card moves on Tab, while wrapping at the edge of no-tab', async () => {
+    it('カード内のポップアップが Tab でフォーカス移動した場合それを維持しつつ、no-tab の端では折り返す', async () => {
       const { get } = await setupFocus('no-tab');
       const popup = document.body.appendChild(document.createElement('button'));
       let target = get('first');
@@ -271,7 +274,7 @@ describe('FuiCard', () => {
       popup.remove();
     });
 
-    it('no-tab keeps Tab in the card, tab-exit does not', async () => {
+    it('no-tab では Tab がカード内に留まり、tab-exit ではカード外へ抜ける', async () => {
       const { fixture, host, pressOn } = await setupFocus('no-tab');
       expect(pressOn('last', 'Tab')).toEqual(['first', true]);
       expect(pressOn('first', 'Tab', { shiftKey: true })).toEqual(['last', true]);
@@ -282,7 +285,7 @@ describe('FuiCard', () => {
     });
 
     it.each(['tab-exit', 'tab-only'] as const)(
-      '%s: Shift+Tab from the first element skips the card',
+      'focusMode=%s のとき、先頭要素からの Shift+Tab でカード本体をスキップする',
       async (mode) => {
         const { get, pressOn } = await setupFocus(mode);
         vi.useFakeTimers({ toFake: ['setTimeout', 'clearTimeout'] });
@@ -301,30 +304,33 @@ describe('FuiCard', () => {
       ['tab-exit', true, 'card'],
       ['tab-only', false, 'card'],
       [undefined, false, 'last'],
-    ] as const)('%s: Tab skips the content: %s', async (mode, skips, reached) => {
-      const { get, pressOn } = await setupFocus(mode, { interactive: true });
-      vi.useFakeTimers({ toFake: ['setTimeout', 'clearTimeout'] });
-      // The browser would move the focus to the first element that is not inert.
-      pressOn('card', 'Tab');
-      expect(get('first').hasAttribute('inert')).toBe(skips);
-      vi.runAllTimers();
-      expect(get('first').hasAttribute('inert')).toBe(false);
+    ] as const)(
+      'focusMode=%s のとき、Tab によるコンテンツスキップが %s になる',
+      async (mode, skips, reached) => {
+        const { get, pressOn } = await setupFocus(mode, { interactive: true });
+        vi.useFakeTimers({ toFake: ['setTimeout', 'clearTimeout'] });
+        // The browser would move the focus to the first element that is not inert.
+        pressOn('card', 'Tab');
+        expect(get('first').hasAttribute('inert')).toBe(skips);
+        vi.runAllTimers();
+        expect(get('first').hasAttribute('inert')).toBe(false);
 
-      // Shift+Tab from the element after the card.
-      pressOn('after', 'Tab', { shiftKey: true });
-      get('last').focus();
-      expect(document.activeElement!.id).toBe(reached);
-      vi.runAllTimers();
+        // Shift+Tab from the element after the card.
+        pressOn('after', 'Tab', { shiftKey: true });
+        get('last').focus();
+        expect(document.activeElement!.id).toBe(reached);
+        vi.runAllTimers();
 
-      // Focused by a click or script.
-      get('after').focus();
-      get('last').focus();
-      expect(document.activeElement!.id).toBe('last');
-    });
+        // Focused by a click or script.
+        get('after').focus();
+        get('last').focus();
+        expect(document.activeElement!.id).toBe('last');
+      },
+    );
   });
 
   describe('floatingAction', () => {
-    it('is not taken from a nested card, and can be conditional', async () => {
+    it('floatingAction はネストされたカードから奪われず条件付き描画にも対応する', async () => {
       @Component({
         imports: [FuiCard, FuiCardFloatingAction],
         template: `
@@ -376,7 +382,7 @@ describe('FuiCard', () => {
       readonly changes = signal(0);
     }
 
-    it('replaces the hidden checkbox and does not toggle the card twice', async () => {
+    it('floatingAction 指定時、非表示チェックボックスを置き換えカードが二重トグルされない', async () => {
       const fixture = TestBed.createComponent(FloatingHost);
       await fixture.whenStable();
       const host = fixture.componentInstance;
@@ -396,7 +402,7 @@ describe('FuiCard', () => {
       expect([host.selected(), inputs[0].checked, host.changes()]).toEqual([false, false, 1]);
     });
 
-    it('does not borrow a nested card header as the outer checkbox label', async () => {
+    it('ネストされたカードのヘッダーを外側チェックボックスのラベルとして流用しない', async () => {
       @Component({
         imports: [FuiCard, FuiCardHeader],
         template: `
@@ -422,7 +428,7 @@ describe('FuiCard', () => {
       expect(innerCheckbox.getAttribute('aria-labelledby')).toBeTruthy();
     });
 
-    it('wraps Shift+Tab to a nested no-tab card itself rather than its inner button', async () => {
+    it('Shift+Tab 折り返し時、ネストされた no-tab カードの内部ボタンではなくカード自身へフォーカスする', async () => {
       vi.spyOn(TestBed.inject(InteractivityChecker), 'isVisible').mockReturnValue(true);
       @Component({
         imports: [FuiCard],
@@ -450,7 +456,7 @@ describe('FuiCard', () => {
       }
     });
 
-    it('handles nested tab-only and tab-exit cards inside a no-tab card', async () => {
+    it('no-tab カード内にネストされた tab-only / tab-exit カードでもフォーカス移動が正しく処理される', async () => {
       vi.spyOn(TestBed.inject(InteractivityChecker), 'isVisible').mockReturnValue(true);
       @Component({
         imports: [FuiCard],
@@ -492,7 +498,7 @@ describe('FuiCard', () => {
       }
     });
 
-    it('keeps Tab inside a no-tab card when closing a Menu or Popover on the last element', async () => {
+    it('末尾要素の Menu / Popover を Tab で閉じたとき、no-tab カード内にフォーカスが留まる', async () => {
       vi.spyOn(TestBed.inject(InteractivityChecker), 'isVisible').mockReturnValue(true);
       @Component({
         imports: [
@@ -559,12 +565,12 @@ describe('FuiCard', () => {
       }
     });
 
-    it('renders on the server', async () => {
+    it('SSR 実行時、floatingAction スロット付きで描画される', async () => {
       expect(await renderOnServer(FloatingHost)).toContain('fui-card__floating-action');
     });
   });
 
-  it('renders on the server', async () => {
+  it('SSR 実行時、基本クラス付きで描画される', async () => {
     expect(await renderOnServer(HostComponent)).toContain('fui-card--outline');
   });
 });

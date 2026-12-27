@@ -20,7 +20,7 @@ function pointerEvent(type: string, init: PointerEventInit): PointerEvent {
 }
 
 describe('FuiColorPicker', () => {
-  it('shares HSV color and shape across ColorArea, ColorSlider, and AlphaSlider', async () => {
+  it('ColorArea・ColorSlider・AlphaSlider 間で HSV カラーと shape が共有される', async () => {
     @Component({
       imports: [FuiColorPicker, FuiColorArea, FuiColorSlider, FuiAlphaSlider],
       template: `
@@ -66,7 +66,7 @@ describe('FuiColorPicker', () => {
     expect(fixture.componentInstance.color().a).toBe(0.25);
   });
 
-  it('updates saturation and brightness via pointer drag and arrow keys in LTR and RTL', async () => {
+  it('LTR / RTL 環境でポインタドラッグおよび Arrow キー操作時、彩度と明度が更新される', async () => {
     @Component({
       imports: [FluentProvider, FuiColorPicker, FuiColorArea, FuiColorSlider],
       template: `
@@ -148,7 +148,7 @@ describe('FuiColorPicker', () => {
     expect(fixture.componentInstance.color().h).toBe(190);
   });
 
-  it('supports ColorSlider channels, vertical mode, and AlphaSlider transparency mode', async () => {
+  it('ColorSlider の各チャンネル・vertical モードおよび AlphaSlider の透過モードが機能する', async () => {
     @Component({
       imports: [FuiColorPicker, FuiColorSlider, FuiAlphaSlider],
       template: `
@@ -188,7 +188,7 @@ describe('FuiColorPicker', () => {
     expect(sliderInput.value).toBe('70');
   });
 
-  it('syncs with Signal Forms ([formField]) including disabled, readonly, and touched', async () => {
+  it('Signal Forms ([formField]) 連携時、disabled・readonly・touched を含めて同期される', async () => {
     @Component({
       imports: [FuiColorPicker, FuiColorArea, FuiColorSlider, FormField],
       template: `
@@ -250,7 +250,7 @@ describe('FuiColorPicker', () => {
     expect(fixture.componentInstance.f.accent().touched()).toBe(true);
   });
 
-  it('converts between HSV, HSL, CSS strings, and Hex', () => {
+  it('色変換ユーティリティ使用時、HSV・HSL・CSS 文字列・Hex 間で相互変換される', () => {
     const red: FuiHsvColor = { h: 0, s: 1, v: 1, a: 1 };
     expect(hsvToHex(red)).toBe('#ff0000');
     expect(hsvToHex({ h: 0, s: 1, v: 1, a: 0.5 }, true)).toBe('#ff000080');
@@ -260,7 +260,7 @@ describe('FuiColorPicker', () => {
     expect(hexToHsv('invalid')).toBeNull();
   });
 
-  it('renders safely on the server (SSR)', async () => {
+  it('SSR 実行時、安全に描画される', async () => {
     @Component({
       selector: 'app-ssr-color-picker',
       imports: [FuiColorPicker, FuiColorArea, FuiColorSlider, FuiAlphaSlider],

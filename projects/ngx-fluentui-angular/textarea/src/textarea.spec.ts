@@ -6,7 +6,7 @@ import { renderOnServer } from '../../testing/test-utils';
 import { FuiTextarea } from './textarea';
 
 describe('FuiTextarea', () => {
-  it('binds the value and reflects appearance, size and native attributes', async () => {
+  it('値をバインドし、appearance・size およびネイティブ属性が反映される', async () => {
     @Component({
       imports: [FuiTextarea],
       template: `
@@ -50,7 +50,7 @@ describe('FuiTextarea', () => {
     expect(area.value).toBe('');
   });
 
-  it('syncs [formField] state and shows errors through <fui-field> after touch', async () => {
+  it('[formField] の状態と同期し、touch 後に <fui-field> 経由でエラーを表示する', async () => {
     @Component({
       imports: [FormField, FuiField, FuiTextarea],
       template: `
@@ -107,7 +107,7 @@ describe('FuiTextarea', () => {
     expect([area.disabled, area.readOnly]).toEqual([false, true]);
   });
 
-  it('renders on the server', async () => {
+  it('SSR 環境で正常にレンダリングされる', async () => {
     @Component({
       selector: 'fui-ssr-root',
       imports: [FuiTextarea],

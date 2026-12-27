@@ -6,7 +6,7 @@ import { FluentThemeService } from './fluent-theme.service';
 import { provideFluentTheme } from './provide-fluent-theme';
 
 describe('FluentThemeService & provideFluentTheme', () => {
-  it('applies initial theme CSS variables to DOCUMENT via provideFluentTheme', () => {
+  it('provideFluentTheme 経由で初期テーマの CSS 変数を DOCUMENT に適用する', () => {
     TestBed.configureTestingModule({
       providers: [provideFluentTheme(webLightTheme)],
     });
@@ -20,7 +20,7 @@ describe('FluentThemeService & provideFluentTheme', () => {
     );
   });
 
-  it('applies CSP_NONCE to the injected root style element when configured', () => {
+  it('CSP_NONCE 設定時は注入されるルート style 要素に nonce を付与する', () => {
     TestBed.configureTestingModule({
       providers: [
         { provide: CSP_NONCE, useValue: 'test-nonce-123' },
@@ -34,7 +34,7 @@ describe('FluentThemeService & provideFluentTheme', () => {
     expect(styleEl?.getAttribute('nonce')).toBe('test-nonce-123');
   });
 
-  it('dynamically switches between webLightTheme, webDarkTheme, and patched custom themes', () => {
+  it('webLightTheme・webDarkTheme・パッチ済みカスタムテーマ間を動的に切り替えられる', () => {
     TestBed.configureTestingModule({
       providers: [provideFluentTheme(webLightTheme)],
     });
@@ -64,7 +64,7 @@ describe('FluentThemeService & provideFluentTheme', () => {
     expect(styleEl?.textContent).toContain('--colorBrandBackground:#123456;');
   });
 
-  it('reuses an existing SSR-rendered style element without creating duplicates', () => {
+  it('既存の SSR レンダリング済み style 要素を重複作成せず再利用する', () => {
     const doc = TestBed.inject(DOCUMENT);
     const ssrStyle = doc.createElement('style');
     ssrStyle.setAttribute('data-fui-theme', 'root');
@@ -88,7 +88,7 @@ describe('FluentThemeService & provideFluentTheme', () => {
     }
   });
 
-  it('falls back to webLightTheme when provideFluentTheme is not configured', () => {
+  it('provideFluentTheme 未設定時は webLightTheme にフォールバックする', () => {
     TestBed.configureTestingModule({});
 
     const service = TestBed.inject(FluentThemeService);

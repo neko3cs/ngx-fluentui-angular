@@ -135,7 +135,7 @@ describe('FuiAccordion', () => {
     return { fixture, host: fixture.componentInstance, root, buttons, panels };
   }
 
-  it('wires aria-expanded, aria-controls, and panel visibility', () => {
+  it('アコーディオン開閉時、aria-expanded・aria-controls・パネル表示状態が連動する', () => {
     const { buttons, panels } = setup();
     const btns = buttons();
     const pnls = panels();
@@ -155,7 +155,7 @@ describe('FuiAccordion', () => {
     expect(pnls[1].hasAttribute('inert')).toBe(true);
   });
 
-  it('switches open item in single mode and prevents collapsing the last open item when not collapsible', () => {
+  it('単一展開モードかつ collapsible=false のとき、開く項目が切り替わり最後の項目は閉じられない', () => {
     const { fixture, host, buttons, panels } = setup();
 
     // Single open item when !collapsible has aria-disabled="true" (disabledFocusable)
@@ -180,7 +180,7 @@ describe('FuiAccordion', () => {
     expect(buttons()[1].getAttribute('aria-disabled')).toBe('true');
   });
 
-  it('allows collapsing all items when collapsible is true', () => {
+  it('collapsible=true のとき、すべての項目を閉じられる', () => {
     const { fixture, host, buttons, panels } = setup();
     host.collapsible.set(true);
     fixture.detectChanges();
@@ -194,7 +194,7 @@ describe('FuiAccordion', () => {
     expect(buttons()[0].getAttribute('aria-expanded')).toBe('false');
   });
 
-  it('supports multiple open items with and without collapsible', () => {
+  it('multiple=true のとき、collapsible の有無に応じて複数項目を開閉できる', () => {
     const { fixture, host, buttons, panels } = setup();
     host.multiple.set(true);
     fixture.detectChanges();
@@ -222,7 +222,7 @@ describe('FuiAccordion', () => {
     expect(host.openItems()).toEqual([]);
   });
 
-  it('respects disabled on AccordionItem', () => {
+  it('AccordionItem が disabled のとき、操作による開閉が抑止される', () => {
     const { fixture, host, buttons } = setup();
     host.disabledSecond.set(true);
     fixture.detectChanges();
@@ -233,7 +233,7 @@ describe('FuiAccordion', () => {
     expect(host.openItems()).toEqual(['1']);
   });
 
-  it('supports linear arrow-key navigation and skips disabled items', () => {
+  it('linear モードで Arrow キー押下時、disabled 項目をスキップしてフォーカス移動する', () => {
     const { fixture, host, buttons } = setup();
     host.navigation.set('linear');
     host.disabledSecond.set(true);
@@ -263,7 +263,7 @@ describe('FuiAccordion', () => {
     expect(document.activeElement).toBe(btns[0]);
   });
 
-  it('supports circular arrow-key navigation', () => {
+  it('circular モードで Arrow キー押下時、先頭と末尾を循環してフォーカス移動する', () => {
     const { fixture, host, buttons } = setup();
     host.navigation.set('circular');
     fixture.detectChanges();
@@ -280,7 +280,7 @@ describe('FuiAccordion', () => {
     expect(document.activeElement).toBe(btns[0]);
   });
 
-  it('isolates arrow-key navigation in nested accordions', () => {
+  it('ネストされた Accordion で Arrow キー押下時、フォーカス移動が各階層に分離される', () => {
     TestBed.configureTestingModule({
       providers: [provideZonelessChangeDetection()],
     });
@@ -301,7 +301,7 @@ describe('FuiAccordion', () => {
     expect(document.activeElement).toBe(inner2);
   });
 
-  it('applies size, expandIconPosition, inline, icon, and custom expand icon', () => {
+  it('size・expandIconPosition・inline・icon・カスタム展開アイコン指定時、対応するクラスとスロットが適用される', () => {
     const { fixture, host, root, buttons } = setup();
     host.size.set('large');
     host.expandIconPosition.set('end');
@@ -337,7 +337,7 @@ describe('FuiAccordion', () => {
     expect(btn.querySelector('.fui-accordion-header__expand-icon')).toBeNull();
   });
 
-  it('renders cleanly under SSR', async () => {
+  it('SSR 実行時、エラーなく描画される', async () => {
     const html = await renderApplication(
       (context) =>
         bootstrapApplication(

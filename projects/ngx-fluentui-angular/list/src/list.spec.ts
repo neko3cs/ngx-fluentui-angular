@@ -69,7 +69,7 @@ class ListTestHost {
 class ListSsrRoot {}
 
 describe('FuiList', () => {
-  it('switches ARIA roles based on selectionMode and navigationMode', () => {
+  it('selectionMode と navigationMode に応じて ARIA ロールを切り替えること', () => {
     const fixture = TestBed.createComponent(ListTestHost);
     fixture.detectChanges();
 
@@ -98,7 +98,7 @@ describe('FuiList', () => {
     expect(items[0].getAttribute('role')).toBe('row');
   });
 
-  it('supports multiselect, single selection, disabledSelection, and action preventDefault', () => {
+  it('複数選択・単一選択・disabledSelection・action の preventDefault に対応すること', () => {
     const fixture = TestBed.createComponent(ListTestHost);
     fixture.componentInstance.selectionMode.set('multiselect');
     fixture.componentInstance.disableB.set(true);
@@ -148,7 +148,7 @@ describe('FuiList', () => {
     expect(fixture.componentInstance.selectedItems()).toEqual(['a']);
   });
 
-  it('supports keyboard navigation in items and composite modes', () => {
+  it('items モードおよび composite モードでキーボードナビゲーションが動作すること', () => {
     const fixture = TestBed.createComponent(ListTestHost);
     fixture.componentInstance.navigationMode.set('composite');
     fixture.detectChanges();
@@ -196,7 +196,7 @@ describe('FuiList', () => {
     expect(document.activeElement).toBe(items[0]);
   });
 
-  it('renders cleanly during SSR', async () => {
+  it('SSR 環境で正常にレンダリングすること', async () => {
     const html = await renderApplication(
       (context) =>
         bootstrapApplication(ListSsrRoot, { providers: [provideServerRendering()] }, context),

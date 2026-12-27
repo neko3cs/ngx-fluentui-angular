@@ -15,7 +15,7 @@ import { FuiTagPickerOption } from './tag-picker-option';
 import { FuiTagPickerOptionGroup } from './tag-picker-option-group';
 
 describe('FuiTagPicker', () => {
-  it('filters options, selects via click/Enter, deletes via Backspace, and navigates between tags and input', async () => {
+  it('入力で候補を絞り込み、クリック/Enter で選択、Backspace で削除、タグと入力欄間を移動できる', async () => {
     @Component({
       imports: [
         FuiTag,
@@ -118,7 +118,7 @@ describe('FuiTagPicker', () => {
     expect(document.activeElement).toBe(input);
   });
 
-  it('supports TagPickerButton, TagPickerOptionGroup, and noPopover', async () => {
+  it('TagPickerButton・TagPickerOptionGroup・noPopover が正しく動作する', async () => {
     @Component({
       imports: [
         FuiTag,
@@ -180,7 +180,7 @@ describe('FuiTagPicker', () => {
     expect(document.querySelector('fui-tag-picker-list .fui-tag-picker-list')).toBeNull();
   });
 
-  it('syncs with Signal Forms ([formField]) and <fui-field>', async () => {
+  it('Signal Forms ([formField]) および <fui-field> と同期する', async () => {
     @Component({
       imports: [
         FuiField,
@@ -267,7 +267,7 @@ describe('FuiTagPicker', () => {
     expect(fixture.componentInstance.model().frozen).toEqual(['y']);
   });
 
-  it('renders safely on the server (SSR)', async () => {
+  it('SSR 環境で安全にレンダリングされる', async () => {
     @Component({
       selector: 'app-ssr-tag-picker',
       imports: [

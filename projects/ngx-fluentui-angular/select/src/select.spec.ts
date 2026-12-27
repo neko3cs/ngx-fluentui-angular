@@ -27,7 +27,7 @@ describe('FuiSelect', () => {
     readonly value = signal('green');
   }
 
-  it('syncs the selection in both directions, including options added later', async () => {
+  it('後から追加された option を含め、選択状態を双方向に同期する', async () => {
     const fixture = TestBed.createComponent(HostComponent);
     await fixture.whenStable();
     const host = (fixture.nativeElement as HTMLElement).querySelector('fui-select')!;
@@ -51,7 +51,7 @@ describe('FuiSelect', () => {
     expect(select.value).toBe('blue');
   });
 
-  it('syncs [formField] state and associates with <fui-field>', async () => {
+  it('[formField] の状態を同期し、<fui-field> と関連付ける', async () => {
     @Component({
       imports: [FormField, FuiField, FuiSelect],
       template: `
@@ -99,7 +99,7 @@ describe('FuiSelect', () => {
     expect(select.disabled).toBe(true);
   });
 
-  it('renders on the server', async () => {
+  it('SSR 環境でエラーなくレンダリングする', async () => {
     const html = await renderOnServer(HostComponent);
     expect(html).toMatch(/<option value="green" selected[^>]*>/);
     expect(html).toContain('<option value="red">red</option>');

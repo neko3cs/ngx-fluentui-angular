@@ -50,7 +50,7 @@ describe('FuiDropdown', () => {
       readonly touches = signal(0);
     }
 
-    it('searches by prefix and commits on Tab', async () => {
+    it('先頭文字入力で一致オプションを検索し、Tab で確定すること', async () => {
       const { btn, fixture } = await setup();
       press(btn, 'b');
       await fixture.whenStable();
@@ -58,7 +58,7 @@ describe('FuiDropdown', () => {
       expect(fixture.componentInstance.selected()).toBe('b');
     });
 
-    it('cycles through the enabled matches when a letter is repeated', async () => {
+    it('同じ文字を繰り返し入力したとき、有効な一致オプションを循環すること', async () => {
       @Component({
         imports: [FuiDropdown, FuiOption],
         template: `
@@ -122,7 +122,7 @@ describe('FuiDropdown', () => {
       };
     }
 
-    it('renders combobox semantics, placeholder and syncs [(value)] both ways', async () => {
+    it('combobox セマンティクスと placeholder を描画し、[(value)] を双方向同期すること', async () => {
       const { fixture, el, btn, host } = await setup();
       try {
         expect(host.classList.contains('fui-dropdown')).toBe(true);
@@ -150,7 +150,7 @@ describe('FuiDropdown', () => {
       }
     });
 
-    it('sizes the popup to the host, including its border', async () => {
+    it('ポップアップ幅をボーダー込みのホスト幅に合わせること', async () => {
       const { fixture, el, btn, host } = await setup();
       try {
         host.getBoundingClientRect = () => new DOMRect(10, 20, 250, 32);
@@ -164,7 +164,7 @@ describe('FuiDropdown', () => {
       }
     });
 
-    it('opens on click, selects an option, closes and returns focus to the trigger', async () => {
+    it('クリックで開き、オプション選択後に閉じてトリガーへフォーカスを戻すこと', async () => {
       const { fixture, el, btn } = await setup();
       try {
         btn.focus();
@@ -216,7 +216,7 @@ describe('FuiDropdown', () => {
       }
     });
 
-    it('closes on outside click and toggles on trigger click, and emits touch on blur', async () => {
+    it('外側クリックで閉じ、トリガークリックで開閉を切り替え、blur 時に touch を発火すること', async () => {
       const { fixture, el, btn } = await setup();
       try {
         btn.focus();
@@ -243,7 +243,7 @@ describe('FuiDropdown', () => {
       }
     });
 
-    it('supports keyboard navigation, skipping disabled options', async () => {
+    it('disabled オプションをスキップしながらキーボードナビゲーションできること', async () => {
       const { fixture, el, btn } = await setup();
       try {
         btn.focus();
@@ -316,7 +316,7 @@ describe('FuiDropdown', () => {
     });
   });
 
-  it('applies appearance, size, disabled and readonly', async () => {
+  it('appearance・size・disabled・readonly の各状態を反映すること', async () => {
     @Component({
       imports: [FuiDropdown, FuiOption],
       template: `
@@ -373,7 +373,7 @@ describe('FuiDropdown', () => {
   });
 
   it.each(['disabled', 'readonly'] as const)(
-    'closes an open popup when the control becomes %s',
+    'ポップアップが開いた状態でコントロールが %s になったときポップアップを閉じること',
     async (state) => {
       @Component({
         imports: [FuiDropdown, FuiOption],
@@ -414,7 +414,7 @@ describe('FuiDropdown', () => {
     },
   );
 
-  it('clears aria-controls and the active option after closing', async () => {
+  it('閉じた後に aria-controls とアクティブオプションをクリアすること', async () => {
     @Component({
       imports: [FuiDropdown, FuiOption],
       template: `<fui-dropdown><fui-option value="a">A</fui-option></fui-dropdown>`,
@@ -441,7 +441,7 @@ describe('FuiDropdown', () => {
     }
   });
 
-  it('keeps label and selection in sync with dynamic / async @for options', async () => {
+  it('動的・非同期の @for オプションに対してラベルと選択状態を同期すること', async () => {
     @Component({
       imports: [FuiDropdown, FuiOption],
       template: `
@@ -505,7 +505,7 @@ describe('FuiDropdown', () => {
     }
   });
 
-  it('forwards id and aria attributes to the trigger without duplicating them on the host', async () => {
+  it('id と ARIA 属性をホストに重複させずトリガーへ転送すること', async () => {
     @Component({
       imports: [FuiDropdown, FuiOption],
       template: `<fui-dropdown
@@ -560,7 +560,7 @@ describe('FuiDropdown', () => {
       });
     }
 
-    it('syncs value, disabled, readonly, required and touched -> invalid', async () => {
+    it('Signal Forms と value・disabled・readonly・required および touched → invalid を同期すること', async () => {
       const fixture = TestBed.createComponent(HostComponent);
       document.body.appendChild(fixture.nativeElement);
       try {
@@ -616,7 +616,7 @@ describe('FuiDropdown', () => {
     });
   });
 
-  it('exposes focus() that focuses the trigger', async () => {
+  it('focus() メソッドでトリガーにフォーカスできること', async () => {
     @Component({ imports: [FuiDropdown], template: `<fui-dropdown />` })
     class HostComponent {
       readonly dropdown = viewChild.required(FuiDropdown);
@@ -633,7 +633,7 @@ describe('FuiDropdown', () => {
   });
 
   describe('inside <fui-field>', () => {
-    it('wires id, label[for], aria-describedby, aria-invalid, aria-required and size', async () => {
+    it('<fui-field> 内で id・label[for]・aria-describedby・aria-invalid・aria-required・size を連携すること', async () => {
       @Component({
         imports: [FuiField, FuiDropdown, FuiOption],
         template: `
@@ -671,7 +671,7 @@ describe('FuiDropdown', () => {
       );
     });
 
-    it('lets explicit size override the field size and registers a user id', async () => {
+    it('明示的な size でフィールドの size を上書きし、ユーザー指定 id を登録すること', async () => {
       @Component({
         imports: [FuiField, FuiDropdown],
         template: `
@@ -691,7 +691,7 @@ describe('FuiDropdown', () => {
       );
     });
 
-    it('merges aria-describedby without duplicates and falls back to aria-labelledby', async () => {
+    it('aria-describedby を重複なくマージし、必要に応じて aria-labelledby へフォールバックすること', async () => {
       @Component({
         imports: [FuiField, FuiDropdown],
         template: `
@@ -721,7 +721,7 @@ describe('FuiDropdown', () => {
       expect(new Set(merged).size).toBe(2);
     });
 
-    it('unregisters a destroyed dropdown id from <fui-field>', async () => {
+    it('破棄された FuiDropdown の id を <fui-field> から登録解除すること', async () => {
       @Component({
         imports: [FuiField, FuiDropdown],
         template: `
@@ -746,7 +746,7 @@ describe('FuiDropdown', () => {
       expect(label.htmlFor).toMatch(/fui-field-\d+-control$/);
     });
 
-    it('shows Signal Forms validation errors through <fui-field>', async () => {
+    it('Signal Forms のバリデーションエラーを <fui-field> 経由で表示すること', async () => {
       @Component({
         imports: [FuiField, FuiDropdown, FuiOption, FormField],
         template: `
@@ -793,7 +793,7 @@ describe('FuiDropdown', () => {
     });
   });
 
-  it('reflects standalone invalid', async () => {
+  it('単体利用時の invalid 状態を反映すること', async () => {
     @Component({
       imports: [FuiDropdown],
       template: `<fui-dropdown [invalid]="bad()" required />`,
@@ -814,7 +814,7 @@ describe('FuiDropdown', () => {
     expect(btn.hasAttribute('aria-invalid')).toBe(false);
   });
 
-  it('adds fui-listbox--keyboard only during keyboard modality', async () => {
+  it('キーボード操作中のみ fui-listbox--keyboard クラスを付与すること', async () => {
     @Component({
       imports: [FuiDropdown, FuiOption],
       template: `
@@ -844,7 +844,7 @@ describe('FuiDropdown', () => {
     }
   });
 
-  it('does not overwrite the active option on mouseenter', async () => {
+  it('mouseenter でアクティブオプションを上書きしないこと', async () => {
     @Component({
       imports: [FuiDropdown, FuiOption],
       template: `
@@ -873,7 +873,7 @@ describe('FuiDropdown', () => {
     }
   });
 
-  it('renders options added or replaced while the popup is open without NG0950', async () => {
+  it('ポップアップが開いた状態でオプションを追加・置換しても NG0950 を起こさず描画すること', async () => {
     @Component({
       imports: [FuiDropdown, FuiOption],
       template: `
@@ -907,7 +907,7 @@ describe('FuiDropdown', () => {
     }
   });
 
-  it('uses a 1px popup min-height and scrolls the active option into view on positionChange', async () => {
+  it('ポップアップの minHeight に 1px を使用し、positionChange 時にアクティブオプションをスクロール表示すること', async () => {
     const scrolled: HTMLElement[] = [];
     HTMLElement.prototype.scrollIntoView = function (this: HTMLElement) {
       scrolled.push(this);
@@ -942,7 +942,7 @@ describe('FuiDropdown', () => {
     }
   });
 
-  it('renders on the server without touching browser globals', async () => {
+  it('SSR 環境でブラウザグローバルを参照せず正常にレンダリングすること', async () => {
     @Component({
       selector: 'fui-ssr-root',
       imports: [FuiField, FuiDropdown, FuiOption],

@@ -32,7 +32,7 @@ describe('FuiText', () => {
     readonly preset = signal<FuiTextPreset>('title1');
   }
 
-  it('applies the default typography, presets and overrides', async () => {
+  it('デフォルトのタイポグラフィ・プリセット・上書き指定が適用される', async () => {
     const fixture = TestBed.createComponent(HostComponent);
     await fixture.whenStable();
     const el = fixture.nativeElement as HTMLElement;
@@ -69,7 +69,7 @@ describe('FuiText', () => {
     expect(classes('h1')).not.toContain('fui-text--size-800');
   });
 
-  it('renders on the server', async () => {
+  it('SSR 環境で正常にレンダリングされる', async () => {
     expect(await renderOnServer(HostComponent)).toContain('fui-text--size-800');
   });
 });

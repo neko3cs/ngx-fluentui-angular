@@ -12,7 +12,7 @@ function drag(input: HTMLInputElement, value: number): void {
 }
 
 describe('FuiSlider', () => {
-  it('binds the value and exposes range ARIA attributes and progress', async () => {
+  it('値をバインドし、レンジの ARIA 属性と進捗スタイルを公開する', async () => {
     @Component({
       imports: [FluentProvider, FuiSlider],
       template: `
@@ -70,7 +70,7 @@ describe('FuiSlider', () => {
     expect(input.getAttribute('aria-orientation')).toBe('vertical');
   });
 
-  it('takes min / max and state from [formField] and associates with <fui-field>', async () => {
+  it('[formField] から min / max と状態を取得し、<fui-field> と関連付ける', async () => {
     @Component({
       imports: [FormField, FuiField, FuiSlider],
       template: `<fui-field label="Level"><fui-slider [formField]="f.level" /></fui-field>`,
@@ -109,7 +109,7 @@ describe('FuiSlider', () => {
     expect(input.disabled).toBe(true);
   });
 
-  it('renders on the server', async () => {
+  it('SSR 環境でエラーなくレンダリングする', async () => {
     @Component({
       selector: 'fui-ssr-root',
       imports: [FuiSlider],

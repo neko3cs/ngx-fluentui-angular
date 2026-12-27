@@ -25,7 +25,7 @@ describe('FuiPersona', () => {
     readonly presenceOnly = signal(false);
   }
 
-  it('renders the avatar and text lines without repeating the name', async () => {
+  it('名前を重複させずにアバターとテキスト行を描画する', async () => {
     const fixture = TestBed.createComponent(HostComponent);
     await fixture.whenStable();
     const persona = (fixture.nativeElement as HTMLElement).querySelector('fui-persona')!;
@@ -51,7 +51,7 @@ describe('FuiPersona', () => {
     expect(persona.querySelector('fui-presence-badge')!.getAttribute('aria-label')).toBe('away');
   });
 
-  it('renders on the server', async () => {
+  it('SSR 環境でエラーなくレンダリングする', async () => {
     expect(await renderOnServer(HostComponent)).toContain('Kevin Sturgis');
   });
 });

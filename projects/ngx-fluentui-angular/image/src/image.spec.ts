@@ -14,7 +14,7 @@ describe('FuiImage', () => {
   })
   class HostComponent {}
 
-  it('keeps the native image and applies variants', async () => {
+  it('ネイティブ img 要素を維持しつつバリアントクラスを適用すること', async () => {
     const fixture = TestBed.createComponent(HostComponent);
     await fixture.whenStable();
     const [plain, styled] = (fixture.nativeElement as HTMLElement).querySelectorAll('img');
@@ -26,7 +26,7 @@ describe('FuiImage', () => {
     }
   });
 
-  it('renders on the server', async () => {
+  it('SSR 環境で正常にレンダリングすること', async () => {
     expect(await renderOnServer(HostComponent)).toContain('alt="B"');
   });
 });

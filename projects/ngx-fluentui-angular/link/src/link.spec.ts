@@ -43,7 +43,7 @@ describe('FuiLink', () => {
     };
   }
 
-  it('renders native links and buttons with variants', async () => {
+  it('ネイティブのリンクとボタンにバリアントクラスを適用して描画すること', async () => {
     const { host, anchor, button } = await setup();
     expect(anchor.getAttribute('href')).toBe('#target');
     expect(anchor.hasAttribute('role')).toBe(false);
@@ -54,7 +54,7 @@ describe('FuiLink', () => {
     expect(host.clicks()).toBe(2);
   });
 
-  it('removes href and blocks clicks when disabled', async () => {
+  it('disabled 時に href を除去してクリックを無効化すること', async () => {
     const { fixture, host, anchor, button } = await setup();
     host.disabled.set(true);
     await fixture.whenStable();
@@ -69,7 +69,7 @@ describe('FuiLink', () => {
     expect(host.clicks()).toBe(0);
   });
 
-  it('stays in the tab order with disabledFocusable', async () => {
+  it('disabledFocusable 時にタブ移動順を維持すること', async () => {
     const { fixture, host, anchor } = await setup();
     host.disabledFocusable.set(true);
     await fixture.whenStable();
@@ -80,7 +80,7 @@ describe('FuiLink', () => {
     expect(host.clicks()).toBe(0);
   });
 
-  it('renders on the server', async () => {
+  it('SSR 環境で正常にレンダリングすること', async () => {
     expect(await renderOnServer(HostComponent)).toContain('href="#target"');
   });
 });

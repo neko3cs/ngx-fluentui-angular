@@ -42,7 +42,7 @@ describe('ng-add', () => {
     tree = await addApplication('app');
   });
 
-  it('adds CDK and Aria in the peer dependency range of the library', async () => {
+  it('依存関係が未設定のとき、ライブラリの peerDependencies 範囲で CDK と Aria を追加する', async () => {
     tree = await ngAdd();
 
     expect(dependencies()).toMatchObject({
@@ -52,29 +52,39 @@ describe('ng-add', () => {
     expect(runner.tasks.filter((task) => task.name === 'node-package')).toHaveLength(1);
   });
 
-  it('aligns Aria with the installed version of an existing CDK', async () => {
-    addDependencies({ '@angular/cdk': '^22.3.0' });
-    tree.create('/node_modules/@angular/cdk/package.json', '{ "version": "22.3.4" }');
+  it.each<{
+    name: string;
+    initial: Record<string, string>;
+    installedCdk?: string;
+    expected: Record<string, string>;
+  }>([
+    {
+      name: '既存の CDK がインストール済みの場合、そのバージョンに合わせて Aria を追加する',
+      initial: { '@angular/cdk': '^22.3.0' },
+      installedCdk: '22.3.4',
+      expected: { '@angular/cdk': '^22.3.0', '@angular/aria': '22.3.4' },
+    },
+    {
+      name: '既存 CDK のインストール済みバージョンが不明な場合、CDK のバージョン範囲を Aria に再利用する',
+      initial: { '@angular/cdk': '~22.3.1' },
+      expected: { '@angular/cdk': '~22.3.1', '@angular/aria': '~22.3.1' },
+    },
+    {
+      name: 'Aria がすでに設定されている場合、既存のバージョンを維持する',
+      initial: { '@angular/cdk': '22.3.4', '@angular/aria': '22.3.4' },
+      expected: { '@angular/cdk': '22.3.4', '@angular/aria': '22.3.4' },
+    },
+  ])('$name', async ({ initial, installedCdk, expected }) => {
+    addDependencies(initial);
+    if (installedCdk) {
+      tree.create('/node_modules/@angular/cdk/package.json', `{ "version": "${installedCdk}" }`);
+    }
     tree = await ngAdd();
 
-    expect(dependencies()).toMatchObject({ '@angular/cdk': '^22.3.0', '@angular/aria': '22.3.4' });
+    expect(dependencies()).toMatchObject(expected);
   });
 
-  it('reuses the CDK range for Aria when the installed version is unknown', async () => {
-    addDependencies({ '@angular/cdk': '~22.3.1' });
-    tree = await ngAdd();
-
-    expect(dependencies()).toMatchObject({ '@angular/cdk': '~22.3.1', '@angular/aria': '~22.3.1' });
-  });
-
-  it('keeps an existing Aria version', async () => {
-    addDependencies({ '@angular/cdk': '22.3.4', '@angular/aria': '22.3.4' });
-    tree = await ngAdd();
-
-    expect(dependencies()).toMatchObject({ '@angular/cdk': '22.3.4', '@angular/aria': '22.3.4' });
-  });
-
-  it('registers provideFluentTheme(webLightTheme) in app.config.ts', async () => {
+  it('デフォルト実行時、app.config.ts に provideFluentTheme(webLightTheme) を登録する', async () => {
     tree = await ngAdd();
 
     const config = tree.readContent(appConfigPath);
@@ -84,13 +94,13 @@ describe('ng-add', () => {
     );
   });
 
-  it('registers the selected theme', async () => {
+  it('theme オプション指定時、選択したテーマを登録する', async () => {
     tree = await ngAdd({ theme: 'teamsDarkTheme' });
 
     expect(tree.readContent(appConfigPath)).toContain('provideFluentTheme(teamsDarkTheme)');
   });
 
-  it('registers the provider in the root module of NgModule applications', async () => {
+  it('NgModule アプリケーションのとき、ルートモジュールにプロバイダーを登録する', async () => {
     tree = await addApplication('legacy', { standalone: false });
     tree = await ngAdd({ project: 'legacy' });
 
@@ -100,7 +110,7 @@ describe('ng-add', () => {
     expect(tree.readContent(module!)).toContain('provideFluentTheme(webLightTheme)');
   });
 
-  it('does not register the provider twice', async () => {
+  it('再実行時、プロバイダーを重複登録しない', async () => {
     tree = await ngAdd();
     const config = tree.readContent(appConfigPath);
     tree = await ngAdd({ theme: 'webDarkTheme' });
@@ -108,7 +118,7 @@ describe('ng-add', () => {
     expect(tree.readContent(appConfigPath)).toBe(config);
   });
 
-  it('ignores commented-out registrations and files that are not UTF-8', async () => {
+  it('コメントアウト済みの登録と非 UTF-8 ファイルを無視してプロバイダーを登録する', async () => {
     tree.create(
       '/projects/app/src/app/notes.ts',
       [
@@ -122,7 +132,7 @@ describe('ng-add', () => {
     expect(tree.readContent(appConfigPath)).toContain('provideFluentTheme(webLightTheme)');
   });
 
-  it('still adds dependencies and explains the manual setup when main.ts is not standard', async () => {
+  it('main.ts が標準構成でないとき、依存関係を追加しつつ手動セットアップ手順を警告する', async () => {
     const main = 'startApplication();\n';
     tree.overwrite('/projects/app/src/main.ts', main);
     const warnings: string[] = [];
@@ -136,7 +146,7 @@ describe('ng-add', () => {
     expect(warnings.join('\n')).toContain('providers: [provideFluentTheme(webLightTheme)]');
   });
 
-  it('configures the only application of a workspace that also contains a library', async () => {
+  it('ライブラリを含むワークスペースで唯一のアプリケーションを自動構成する', async () => {
     tree = await runner.runExternalSchematic(
       '@schematics/angular',
       'library',
@@ -148,7 +158,7 @@ describe('ng-add', () => {
     expect(tree.readContent(appConfigPath)).toContain('provideFluentTheme(webLightTheme)');
   });
 
-  it('only adds dependencies with skipTheme', async () => {
+  it('skipTheme 指定時、テーマ登録を行わず依存関係のみ追加する', async () => {
     const config = tree.readContent(appConfigPath);
     tree = await ngAdd({ skipTheme: true });
 
@@ -156,7 +166,7 @@ describe('ng-add', () => {
     expect(dependencies()).toHaveProperty('@angular/cdk');
   });
 
-  it('asks for --project when the application is ambiguous or unknown', async () => {
+  it('対象アプリケーションが曖昧または存在しないとき、--project 指定を促すエラーを投げる', async () => {
     tree = await addApplication('other');
 
     await expect(ngAdd()).rejects.toThrow('--project');

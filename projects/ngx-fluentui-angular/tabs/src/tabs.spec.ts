@@ -48,7 +48,7 @@ describe('FuiTabList', () => {
     return { fixture, host: fixture.componentInstance, list, tabs, attributes };
   }
 
-  it('exposes tab semantics and selects by click', async () => {
+  it('tab の ARIA セマンティクスが付与され、クリックでタブを選択できる', async () => {
     const { fixture, host, list, tabs, attributes } = await setup();
     expect(list.getAttribute('role')).toBe('tablist');
     expect(list.getAttribute('aria-orientation')).toBe('horizontal');
@@ -85,7 +85,7 @@ describe('FuiTabList', () => {
     expect(tabs().every((tab) => tab.disabled)).toBe(true);
   });
 
-  it('moves the focus with the keyboard without selecting, skipping disabled tabs', async () => {
+  it('キーボード操作で disabled タブをスキップしつつ選択を変えずにフォーカス移動できる', async () => {
     const { fixture, host, tabs } = await setup();
     const move = (key: string) => {
       press(document.activeElement!, key);
@@ -109,7 +109,7 @@ describe('FuiTabList', () => {
     expect(press(tabs()[2], 'ArrowRight').defaultPrevented).toBe(false);
   });
 
-  it('selects on focus with selectTabOnFocus', async () => {
+  it('selectTabOnFocus 指定時はフォーカス移動でタブが選択される', async () => {
     const { fixture, host, tabs } = await setup();
     host.onFocus.set(true);
     await fixture.whenStable();
@@ -118,7 +118,7 @@ describe('FuiTabList', () => {
     expect(host.value()).toBe('c');
   });
 
-  it('slides the indicator from the previous tab', async () => {
+  it('タブ切替時にインジケーターが前のタブ位置からスライドする', async () => {
     const { fixture, host, tabs } = await setup();
     const rects = [new DOMRect(0, 0, 100, 40), new DOMRect(), new DOMRect(200, 0, 50, 40)];
     const animate = vi.fn();
@@ -136,7 +136,7 @@ describe('FuiTabList', () => {
   });
 
   it.each(['subtle-circular', 'filled-circular'] as const)(
-    'has no sliding indicator with %s',
+    'appearance が %s の場合はスライドインジケーターを表示しない',
     async (appearance) => {
       const { fixture, host, list, tabs } = await setup();
       expect(list.className).not.toContain('fui-tab-list--circular');
@@ -163,7 +163,7 @@ describe('FuiTabList', () => {
     },
   );
 
-  it('renders on the server', async () => {
+  it('SSR 環境で正常にレンダリングされる', async () => {
     const html = await renderOnServer(HostComponent);
     expect(html).toContain('role="tablist"');
     expect(html).toContain('tabindex="0"');

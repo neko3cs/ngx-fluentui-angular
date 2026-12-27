@@ -45,7 +45,7 @@ describe('inlinePopup', () => {
   }
 
   for (const selector of ['fui-dropdown', 'fui-combobox'] as const) {
-    it(`renders the popup of ${selector} after its trigger`, async () => {
+    it(`inlinePopup=true のとき、${selector} のポップアップがトリガー直後に描画される`, async () => {
       const { fixture, control, trigger } = await open(selector, true);
       const listbox = control.querySelector<HTMLElement>('[role="listbox"]')!;
       expect(listbox.id).toBe(trigger.getAttribute('aria-controls'));
@@ -63,7 +63,7 @@ describe('inlinePopup', () => {
       expect(document.activeElement).toBe(trigger);
     });
 
-    it(`renders the popup of ${selector} in the overlay container by default`, async () => {
+    it(`デフォルトでは ${selector} のポップアップがオーバーレイコンテナ内に描画される`, async () => {
       const { control } = await open(selector, false);
       expect(control.querySelector('[role="listbox"]')).toBeNull();
       expect(document.querySelector('.cdk-overlay-container [role="listbox"]')).not.toBeNull();
@@ -71,7 +71,7 @@ describe('inlinePopup', () => {
     });
   }
 
-  it('respects an app that turned popovers off', async () => {
+  it('アプリ側でポップオーバーを無効化した場合、その設定に従う', async () => {
     TestBed.configureTestingModule({
       providers: [{ provide: OVERLAY_DEFAULT_CONFIG, useValue: { usePopover: false } }],
     });

@@ -17,7 +17,7 @@ import {
 import { FuiTagGroup } from './tag-group';
 
 describe('FuiTag, FuiTagGroup & FuiInteractionTag', () => {
-  it('renders Tag appearances, sizes, shapes, slots, and disabled state', async () => {
+  it('Tag の appearance・size・shape・スロット・disabled 状態が反映されてレンダリングされる', async () => {
     @Component({
       imports: [FuiTag, FuiTagIcon, FuiTagSecondaryText],
       template: `
@@ -65,7 +65,7 @@ describe('FuiTag, FuiTagGroup & FuiInteractionTag', () => {
     expect(surface.classList.contains('fui-tag__surface--disabled')).toBe(true);
   });
 
-  it('dismisses tags via click, Delete, and Backspace, and moves focus to a neighboring tag', async () => {
+  it('クリック・Delete・Backspace でタグを閉じ、隣接するタグへフォーカスを移動する', async () => {
     @Component({
       imports: [FuiTagGroup, FuiTag],
       template: `
@@ -122,7 +122,7 @@ describe('FuiTag, FuiTagGroup & FuiInteractionTag', () => {
     expect(fixture.componentInstance.tags()).toEqual([]);
   });
 
-  it('operates InteractionTag primary and secondary actions independently with selection and dismiss', async () => {
+  it('InteractionTag の primary / secondary アクションが選択・閉じる操作として独立して動作する', async () => {
     @Component({
       imports: [
         FuiTagGroup,
@@ -198,7 +198,7 @@ describe('FuiTag, FuiTagGroup & FuiInteractionTag', () => {
     expect(document.activeElement).toBe(primaries()[0]);
   });
 
-  it('renders safely on the server (SSR)', async () => {
+  it('SSR 環境で安全にレンダリングされる', async () => {
     @Component({
       selector: 'app-ssr-tags',
       imports: [

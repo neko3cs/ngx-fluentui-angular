@@ -14,7 +14,7 @@ describe('FuiLabel', () => {
   })
   class HostComponent {}
 
-  it('keeps native label association and reflects size, weight, required and disabled', async () => {
+  it('ネイティブ label の関連付けを維持しつつ size・weight・required・disabled を反映すること', async () => {
     const fixture = TestBed.createComponent(HostComponent);
     await fixture.whenStable();
     const [name, email] = (fixture.nativeElement as HTMLElement).querySelectorAll('label');
@@ -33,7 +33,7 @@ describe('FuiLabel', () => {
     expect(indicator.getAttribute('aria-hidden')).toBe('true');
   });
 
-  it('renders on the server', async () => {
+  it('SSR 環境で正常にレンダリングすること', async () => {
     expect(await renderOnServer(HostComponent)).toContain('fui-label--large');
   });
 });

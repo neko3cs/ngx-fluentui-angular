@@ -15,7 +15,7 @@ describe('FuiSpinner', () => {
     readonly label = signal('Loading');
   }
 
-  it('is a progressbar named by its label', async () => {
+  it('ラベルで命名された progressbar として描画する', async () => {
     const fixture = TestBed.createComponent(HostComponent);
     await fixture.whenStable();
     const spinner = (fixture.nativeElement as HTMLElement).querySelector('fui-spinner')!;
@@ -57,7 +57,7 @@ describe('FuiSpinner', () => {
 
     afterEach(() => vi.useRealTimers());
 
-    it('shows the spinner and label after the delay', () => {
+    it('delay 経過後にスピナーとラベルを表示する', () => {
       const { spinner, isShown, wait } = setup();
       expect(spinner.getAttribute('role')).toBe('progressbar');
       wait(199);
@@ -70,7 +70,7 @@ describe('FuiSpinner', () => {
       expect(spinner.hasAttribute('aria-labelledby')).toBe(true);
     });
 
-    it('starts over when the delay changes, but stays shown afterwards', () => {
+    it('表示前に delay が変わると計測をやり直し、表示後はそのまま維持する', () => {
       const { delay, isShown, wait } = setup();
       wait(150);
       delay.set(100);
@@ -84,7 +84,7 @@ describe('FuiSpinner', () => {
       expect(isShown()).toBe(true);
     });
 
-    it('is shown immediately without a positive delay', () => {
+    it('正の delay が指定されていないとき、即座に表示する', () => {
       const { delay, isShown, wait } = setup();
       delay.set(0);
       wait(0);
@@ -92,21 +92,21 @@ describe('FuiSpinner', () => {
       expect(vi.getTimerCount()).toBe(0);
     });
 
-    it('leaves no timer behind when it is destroyed', () => {
+    it('破棄時にタイマーを残さずクリーンアップする', () => {
       const { fixture } = setup();
       expect(vi.getTimerCount()).toBe(1);
       fixture.destroy();
       expect(vi.getTimerCount()).toBe(0);
     });
 
-    it('does not render the spinner on the server', async () => {
+    it('delay 指定時、SSR 環境ではスピナーを描画しない', async () => {
       const html = await renderOnServer(DelayHost);
       expect(html).toContain('role="progressbar"');
       expect(html).not.toContain('class="fui-spinner__');
     });
   });
 
-  it('renders on the server', async () => {
+  it('SSR 環境でエラーなくレンダリングする', async () => {
     expect(await renderOnServer(HostComponent)).toContain('Loading');
   });
 });

@@ -62,20 +62,23 @@ describe('FuiToaster', () => {
     readonly shortcut = (event: KeyboardEvent) => event.ctrlKey && event.key === 'm';
   }
 
-  it.each([0, 1])('dispatches once from an effect with %i existing toasts', async (count) => {
-    const { service, render } = await setup();
-    if (count) service.dispatchToast('existing');
-    let runs = 0;
-    TestBed.runInInjectionContext(() =>
-      effect(() => {
-        if (++runs < 3) service.dispatchToast('effect');
-      }),
-    );
-    render();
-    render();
-    expect(runs).toBe(1);
-    expect(toasts()).toHaveLength(count + 1);
-  });
+  it.each([0, 1])(
+    '既存トーストが %i 件の状態で effect から呼び出しても 1 回だけディスパッチされる',
+    async (count) => {
+      const { service, render } = await setup();
+      if (count) service.dispatchToast('existing');
+      let runs = 0;
+      TestBed.runInInjectionContext(() =>
+        effect(() => {
+          if (++runs < 3) service.dispatchToast('effect');
+        }),
+      );
+      render();
+      render();
+      expect(runs).toBe(1);
+      expect(toasts()).toHaveLength(count + 1);
+    },
+  );
 
   async function setup() {
     vi.useFakeTimers({ toFake: ['setTimeout', 'clearTimeout', 'Date'] });
@@ -98,7 +101,7 @@ describe('FuiToaster', () => {
     document.querySelectorAll('.cdk-overlay-container').forEach((el) => el.remove());
   });
 
-  it('raises the existing pane without restarting toast timeouts', async () => {
+  it('既存ペインを前面化する際、トーストのタイムアウトを再開始しない', async () => {
     const { service, render, wait } = await setup();
     service.dispatchToast('first', { timeout: 1000 });
     render();
@@ -114,7 +117,7 @@ describe('FuiToaster', () => {
     wait(500);
     expect(titles()).toEqual(['second']);
   });
-  it('shows a text toast, announces it and dismisses it after the timeout', async () => {
+  it('テキストトーストを表示・アナウンスし、タイムアウト後に自動的に閉じる', async () => {
     const { service, announce, render, wait } = await setup();
     const statuses: string[] = [];
     const id = service.dispatchToast('Hello', {
@@ -143,7 +146,7 @@ describe('FuiToaster', () => {
     expect(statuses).toEqual(['queued', 'visible', 'dismissed', 'unmounted']);
   });
 
-  it('is polite for info toasts unless overridden', async () => {
+  it('info トーストは上書き指定がない限り polite でアナウンスされる', async () => {
     const { service, announce, render } = await setup();
     service.dispatchToast('Info');
     render();
@@ -153,7 +156,7 @@ describe('FuiToaster', () => {
     expect(announce).toHaveBeenLastCalledWith('Now', 'assertive');
   });
 
-  it('renders templates with title, body, subtitle, action and trigger', async () => {
+  it('title・body・subtitle・action・trigger を含むテンプレートをレンダリングする', async () => {
     const { host, service, render } = await setup();
     service.dispatchToast(host.rich(), { toastId: 'rich', intent: 'error', timeout: -1 });
     render();
@@ -174,7 +177,7 @@ describe('FuiToaster', () => {
     expect(toasts()).toEqual([]);
   });
 
-  it('renders components, which can inject FuiToastRef', async () => {
+  it('FuiToastRef を注入できるコンポーネントをレンダリングする', async () => {
     @Component({ template: `<button type="button" (click)="toast.dismiss()">Undo</button>` })
     class UndoToast {
       protected readonly toast = inject(FuiToastRef);
@@ -187,7 +190,7 @@ describe('FuiToaster', () => {
     expect(toasts()).toEqual([]);
   });
 
-  it('pauses the timeout on hover, on focus and with pauseToast()', async () => {
+  it('ホバー・フォーカス・pauseToast() 呼び出しでタイムアウトを一時停止する', async () => {
     const { service, render, wait } = await setup();
     const id = service.dispatchToast('Hello');
     render();
@@ -222,7 +225,7 @@ describe('FuiToaster', () => {
     expect(titles()).toEqual([]);
   });
 
-  it('respects pauseOnHover: false and pauses on window blur when asked', async () => {
+  it('pauseOnHover: false を尊重し、指定時は window の blur で一時停止する', async () => {
     const { service, render, wait } = await setup();
     service.dispatchToast('Hover', { pauseOnHover: false });
     service.dispatchToast('Blur', { pauseOnWindowBlur: true });
@@ -240,7 +243,7 @@ describe('FuiToaster', () => {
     expect(titles()).toEqual([]);
   });
 
-  it('updates a toast in place, restarting the timeout and announcing it', async () => {
+  it('トーストをその場で更新し、タイムアウトを再開始してアナウンスする', async () => {
     const { service, announce, render, wait } = await setup();
     const toastId = service.dispatchToast('Saving', { timeout: -1 });
     render();
@@ -255,7 +258,7 @@ describe('FuiToaster', () => {
     expect(titles()).toEqual([]);
   });
 
-  it('queues toasts over the limit and shows them by priority', async () => {
+  it('上限を超えたトーストをキューに積み、優先度順に表示する', async () => {
     const { host, service, render } = await setup();
     host.limit.set(1);
     render();
@@ -276,7 +279,7 @@ describe('FuiToaster', () => {
     expect(titles()).toEqual([]);
   });
 
-  it('places toasts by position, newest closest to the edge, and ignores duplicate IDs', async () => {
+  it('position に応じて最新が端側になるよう配置し、重複 ID は無視する', async () => {
     const { host, service, render } = await setup();
     host.offset.set({ horizontal: 8, vertical: 4 });
     for (const text of ['a', 'b']) {
@@ -291,7 +294,7 @@ describe('FuiToaster', () => {
     expect(list.style.getPropertyValue('--fui-toaster-vertical')).toBe('4px');
   });
 
-  it('routes toasts by toasterId', async () => {
+  it('toasterId に応じて該当する toaster へトーストを振り分ける', async () => {
     const { service, render, wait } = await setup();
     service.dispatchToast('second', { toasterId: 'second' });
     render();
@@ -306,7 +309,7 @@ describe('FuiToaster', () => {
     expect(titles()).toEqual([]);
   });
 
-  it('handles Delete, Escape and the focus shortcut, and restores the focus', async () => {
+  it('Delete・Escape・フォーカスショートカットを処理し、閉じた後にフォーカスを復元する', async () => {
     const { service, render } = await setup();
     const origin = document.getElementById('origin')!;
     ['a', 'b', 'c'].forEach((text) => service.dispatchToast(text));
@@ -338,7 +341,7 @@ describe('FuiToaster', () => {
     expect(document.activeElement).toBe(origin);
   });
 
-  it('propagates the subtree theme and dir, and detaches the empty overlay', async () => {
+  it('サブツリーの theme と dir を伝播し、空になったオーバーレイを detach する', async () => {
     const { fixture, service, render, wait } = await setup();
     service.dispatchToast('Hello');
     render();
@@ -397,7 +400,7 @@ describe('FuiToaster', () => {
       return { fixture, host: fixture.componentInstance, announce, dispatch, wait, container };
     }
 
-    it('renders the toasts in place, announcing and dismissing them as usual', async () => {
+    it('inline 指定時はトーストをその場にレンダリングし、通常通りアナウンスと自動消去を行う', async () => {
       const { announce, dispatch, wait, container } = await setupInline();
       dispatch('Default');
       dispatch('Bottom', { position: 'bottom', intent: 'error', timeout: -1 });
@@ -412,7 +415,7 @@ describe('FuiToaster', () => {
       expect(titles()).toEqual(['Bottom']);
     });
 
-    it('handles the focus shortcut, Delete and Escape, and restores the focus', async () => {
+    it('inline 指定時もフォーカスショートカット・Delete・Escape を処理し、フォーカスを復元する', async () => {
       const { fixture, dispatch } = await setupInline();
       const origin = document.getElementById('origin')!;
       dispatch('first', { timeout: -1 });
@@ -429,7 +432,7 @@ describe('FuiToaster', () => {
       expect(document.activeElement).toBe(origin);
     });
 
-    it('moves visible toasts when it changes', async () => {
+    it('inline の値が切り替わると表示中トーストを移動する', async () => {
       const { fixture, host, dispatch, container } = await setupInline();
       dispatch('Hello', { timeout: -1 });
       for (const inline of [false, true]) {
@@ -440,7 +443,7 @@ describe('FuiToaster', () => {
       }
     });
 
-    it('resumes auto-dismiss when inline toggles while a toast has focus', async () => {
+    it('トーストにフォーカスがある状態で inline が切り替わると自動消去を再開する', async () => {
       vi.useFakeTimers({ toFake: ['setTimeout', 'clearTimeout', 'Date'] });
       try {
         const { fixture, host, dispatch } = await setupInline();
@@ -458,12 +461,12 @@ describe('FuiToaster', () => {
       }
     });
 
-    it('renders on the server', async () => {
+    it('inline 指定時に SSR 環境で正常にレンダリングされる', async () => {
       expect(await renderOnServer(InlineHost)).toContain('fui-toaster--inline');
     });
   });
 
-  it('does nothing on the server', async () => {
+  it('SSR 環境ではディスパッチを行わず静的内容のみレンダリングされる', async () => {
     @Component({
       selector: 'fui-ssr-root',
       imports: [FuiToaster, FuiToast, FuiToastTitle],
