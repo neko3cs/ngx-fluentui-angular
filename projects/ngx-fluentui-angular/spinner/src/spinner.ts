@@ -55,7 +55,7 @@ export class FuiSpinner {
   readonly size = input<FuiSpinnerSize>('medium');
 
   /** Label text. */
-  readonly label = input<string>('');
+  readonly label = input('');
 
   /** Label placement. Defaults to `'after'`. */
   readonly labelPosition = input<FuiSpinnerLabelPosition>('after');

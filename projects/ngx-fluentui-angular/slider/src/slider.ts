@@ -51,7 +51,7 @@ export class FuiSlider extends FuiFormControlBase implements FormValueControl<nu
   private readonly nativeInput = viewChild.required<ElementRef<HTMLInputElement>>('nativeInput');
 
   /** Current value (two-way bindable; synced by `[formField]`). */
-  readonly value = model<number>(0);
+  readonly value = model(0);
 
   /** Minimum value. Defaults to `0`. */
   readonly min = input<number | undefined, unknown>(undefined, { transform: optionalNumber });
@@ -69,7 +69,7 @@ export class FuiSlider extends FuiFormControlBase implements FormValueControl<nu
   readonly size = input<FuiSliderSize | undefined>(undefined);
 
   /** Human-readable value for assistive technologies (`aria-valuetext`). */
-  readonly valueText = input<string>('');
+  readonly valueText = input('');
 
   protected readonly resolvedMin = computed(() => this.min() ?? 0);
   protected readonly resolvedMax = computed(() => this.max() ?? 100);

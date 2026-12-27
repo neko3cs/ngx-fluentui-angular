@@ -142,11 +142,10 @@ export class FuiTreeItem {
 
   protected onClick(event: MouseEvent): void {
     const target = event.target as HTMLElement | null;
-    const closestItem = target?.closest('[role="treeitem"]');
-    if (closestItem !== this.elementRef.nativeElement) {
+    if (!target || target.closest('[role="treeitem"]') !== this.elementRef.nativeElement) {
       return;
     }
-    if (target?.closest('[data-fui-tree-stop-click]')) {
+    if (target.closest('[data-fui-tree-stop-click]')) {
       return;
     }
     this.rootContext?.setActiveValue(this.resolvedValue());

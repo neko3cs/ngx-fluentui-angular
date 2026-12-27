@@ -55,7 +55,7 @@ export class FuiImageSwatch {
   readonly value = input.required<string>();
 
   /** Button type attribute. Defaults to `'button'`. */
-  readonly type = input<string>('button');
+  readonly type = input('button');
 
   /** Overrides enclosing {@link FuiSwatchPicker} size. */
   readonly size = input<FuiSwatchSize | undefined>(undefined);

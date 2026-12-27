@@ -179,10 +179,10 @@ export class FuiCard {
   readonly selectable = input(false, { transform: booleanAttribute });
 
   /** Whether a selectable card is selected (two-way bindable). */
-  readonly selected = model<boolean>(false);
+  readonly selected = model(false);
 
   /** Accessible name of the selection checkbox. Defaults to the title in the card header. */
-  readonly selectLabel = input<string>('');
+  readonly selectLabel = input('');
 
   /** Disables the card and suppresses clicks on it. */
   readonly disabled = input(false, { transform: booleanAttribute });

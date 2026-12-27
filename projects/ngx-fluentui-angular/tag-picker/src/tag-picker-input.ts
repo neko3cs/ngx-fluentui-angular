@@ -36,7 +36,7 @@ export class FuiTagPickerInput {
   private readonly directionality = inject(Directionality, { optional: true });
 
   /** Current filter text (two-way bindable). */
-  readonly value = model<string>('');
+  readonly value = model('');
 
   protected readonly isRtl = computed(() => this.directionality?.value === 'rtl');
 

@@ -86,7 +86,7 @@ export class FuiAvatarGroupItem {
   protected readonly size = computed(() => (this.isOverflow ? 24 : this.group.size()));
 
   /** Name of the person or entity. */
-  readonly name = input<string>('');
+  readonly name = input('');
 
   /** Image URL. */
   readonly image = input<string | null | undefined>(undefined);

@@ -44,10 +44,10 @@ export class FuiSwitch extends FuiFormControlBase implements FormCheckboxControl
   private readonly nativeInput = viewChild.required<ElementRef<HTMLInputElement>>('nativeInput');
 
   /** On/off state (two-way bindable; synced by `[formField]`). */
-  readonly checked = model<boolean>(false);
+  readonly checked = model(false);
 
   /** Label text. Can be combined with projected content. */
-  readonly label = input<string>('');
+  readonly label = input('');
 
   /** Label placement. Defaults to `'after'`. */
   readonly labelPosition = input<FuiSwitchLabelPosition>('after');

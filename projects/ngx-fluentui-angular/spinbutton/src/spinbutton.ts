@@ -88,7 +88,7 @@ export class FuiSpinButton extends FuiFormControlBase implements FormValueContro
   /** Size. Falls back to `'small'` when the enclosing `<fui-field>` is `'small'`, else `'medium'`. */
   readonly size = input<FuiSpinButtonSize | undefined>(undefined);
 
-  readonly placeholder = input<string>('');
+  readonly placeholder = input('');
 
   protected readonly resolvedSize = computed<FuiSpinButtonSize>(
     () => this.size() ?? (this.fieldContext?.size() === 'small' ? 'small' : 'medium'),
@@ -158,18 +158,22 @@ export class FuiSpinButton extends FuiFormControlBase implements FormValueContro
       case 'PageDown':
         this.stepBy(-this.stepPage());
         break;
-      case 'Home':
-        if (event.shiftKey || this.min() === undefined) {
+      case 'Home': {
+        const min = this.min();
+        if (event.shiftKey || min === undefined) {
           return;
         }
-        this.setValue(this.min()!);
+        this.setValue(min);
         break;
-      case 'End':
-        if (event.shiftKey || this.max() === undefined) {
+      }
+      case 'End': {
+        const max = this.max();
+        if (event.shiftKey || max === undefined) {
           return;
         }
-        this.setValue(this.max()!);
+        this.setValue(max);
         break;
+      }
       case 'Escape':
         if (this.text() === this.formattedValue()) return;
         this.reset();

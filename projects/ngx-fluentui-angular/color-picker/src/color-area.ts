@@ -84,10 +84,10 @@ export class FuiColorArea {
   readonly disabled = input(false, { transform: booleanAttribute });
 
   /** Accessible label for the horizontal (saturation) slider. Defaults to `'Saturation'`. */
-  readonly saturationLabel = input<string>('Saturation');
+  readonly saturationLabel = input('Saturation');
 
   /** Accessible label for the vertical (brightness/value) slider. Defaults to `'Brightness'`. */
-  readonly brightnessLabel = input<string>('Brightness');
+  readonly brightnessLabel = input('Brightness');
 
   protected readonly isRtl = computed(() => this.dir() === 'rtl');
   protected readonly resolvedShape = computed<FuiColorPickerShape>(

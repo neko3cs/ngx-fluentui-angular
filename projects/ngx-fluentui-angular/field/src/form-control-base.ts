@@ -46,7 +46,7 @@ export abstract class FuiFormControlBase {
   /** Whether `<label for>` can name the inner element. Override with `false` for e.g. a `<div>`. */
   protected readonly labelable: boolean = true;
 
-  readonly name = input<string>('');
+  readonly name = input('');
 
   // Signal Forms state (kept in sync by the `[formField]` directive).
   readonly disabled = input(false, { transform: booleanAttribute });

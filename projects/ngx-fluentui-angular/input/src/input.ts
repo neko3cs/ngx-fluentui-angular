@@ -84,7 +84,7 @@ export class FuiInput implements FormValueControl<string> {
   });
 
   /** Current text value (two-way bindable; synced by `[formField]`). */
-  readonly value = model<string>('');
+  readonly value = model('');
 
   /** Visual appearance. Defaults to `'outline'`. */
   readonly appearance = input<FuiInputAppearance>('outline');
@@ -93,11 +93,11 @@ export class FuiInput implements FormValueControl<string> {
   readonly size = input<FuiInputSize | undefined>(undefined);
 
   /** Native input `type`. Defaults to `'text'`. */
-  readonly type = input<string>('text');
-  readonly placeholder = input<string>('');
-  readonly name = input<string>('');
-  readonly autocomplete = input<string>('');
-  readonly inputMode = input<string>('', { alias: 'inputmode' });
+  readonly type = input('text');
+  readonly placeholder = input('');
+  readonly name = input('');
+  readonly autocomplete = input('');
+  readonly inputMode = input('', { alias: 'inputmode' });
 
   // Signal Forms state (kept in sync by the `[formField]` directive).
   readonly disabled = input(false, { transform: booleanAttribute });

@@ -77,7 +77,7 @@ export class FuiTag {
   readonly disabled = input(false, { transform: booleanAttribute });
 
   /** Accessible suffix or title for dismissible tags. */
-  readonly dismissLabel = input<string>('Remove');
+  readonly dismissLabel = input('Remove');
 
   /** Emitted with the tag's `value` when dismissed. */
   readonly dismiss = output<string>();

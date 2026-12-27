@@ -64,7 +64,7 @@ export class FuiSkeleton {
   readonly appearance = input<FuiSkeletonAppearance>('opaque');
 
   /** Accessible label. Defaults to `'Loading Content'`. */
-  readonly ariaLabel = input<string>('Loading Content', { alias: 'aria-label' });
+  readonly ariaLabel = input('Loading Content', { alias: 'aria-label' });
 }
 
 /** Placeholder shape inside {@link FuiSkeleton}. */

@@ -60,7 +60,7 @@ export abstract class FuiListboxControlBase<T extends FuiListboxValue> extends F
   readonly size = input<FuiDropdownSize | undefined>(undefined);
 
   /** Text shown while no option is selected. */
-  readonly placeholder = input<string>('');
+  readonly placeholder = input('');
 
   /**
    * Shows a button in place of the expand icon that clears the selection, while there is one. Unlike

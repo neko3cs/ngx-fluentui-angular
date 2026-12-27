@@ -50,7 +50,7 @@ export class FuiInteractionTagPrimary {
   private readonly secondaryTextSlot = contentChild(FuiTagSecondaryText);
 
   /** Button type attribute. Defaults to `'button'`. */
-  readonly type = input<string>('button');
+  readonly type = input('button');
 
   protected readonly primaryId = this.ctx.primaryId;
   protected readonly appearance = this.ctx.appearance;

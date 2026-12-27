@@ -52,7 +52,7 @@ export class FuiTextarea extends FuiFormControlBase implements FormValueControl<
     viewChild.required<ElementRef<HTMLTextAreaElement>>('nativeTextarea');
 
   /** Current text value (two-way bindable; synced by `[formField]`). */
-  readonly value = model<string>('');
+  readonly value = model('');
 
   /** Visual appearance. Defaults to `'outline'`. */
   readonly appearance = input<FuiTextareaAppearance>('outline');
@@ -63,7 +63,7 @@ export class FuiTextarea extends FuiFormControlBase implements FormValueControl<
   /** Directions in which the user can resize the control. Defaults to `'none'`. */
   readonly resize = input<FuiTextareaResize>('none');
 
-  readonly placeholder = input<string>('');
+  readonly placeholder = input('');
 
   /** Number of visible text lines. */
   readonly rows = input<number | undefined, unknown>(undefined, { transform: optionalNumber });

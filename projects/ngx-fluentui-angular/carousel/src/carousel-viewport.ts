@@ -79,7 +79,7 @@ export class FuiCarouselViewport {
   }
 
   private isRtl(): boolean {
-    const dirAttr = this.hostElement.closest?.('[dir]')?.getAttribute('dir');
+    const dirAttr = this.hostElement.closest('[dir]')?.getAttribute('dir');
     if (dirAttr === 'rtl' || dirAttr === 'ltr') {
       return dirAttr === 'rtl';
     }

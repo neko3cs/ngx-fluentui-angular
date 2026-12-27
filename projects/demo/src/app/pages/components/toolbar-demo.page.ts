@@ -31,7 +31,7 @@ export class ToolbarDemoPage {
     textOptions: ['bold'],
     align: ['left'],
   });
-  protected readonly lastAction = signal<string>('');
+  protected readonly lastAction = signal('');
 
   protected formatState(): string {
     const state = this.checkedValues();

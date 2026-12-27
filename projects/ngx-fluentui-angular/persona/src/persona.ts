@@ -58,13 +58,13 @@ const PRESENCE_SIZES: Record<FuiPersonaSize, FuiBadgeSize> = {
 })
 export class FuiPersona {
   /** Name, shown as the first line and used for the initials. */
-  readonly name = input<string>('');
+  readonly name = input('');
 
   /** First line of text. Defaults to `name`. */
   readonly primaryText = input<string | undefined>(undefined);
-  readonly secondaryText = input<string>('');
-  readonly tertiaryText = input<string>('');
-  readonly quaternaryText = input<string>('');
+  readonly secondaryText = input('');
+  readonly tertiaryText = input('');
+  readonly quaternaryText = input('');
 
   /** Size. Defaults to `'medium'`. */
   readonly size = input<FuiPersonaSize>('medium');

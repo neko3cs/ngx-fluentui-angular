@@ -49,7 +49,7 @@ export class FuiInteractionTagSecondary {
   protected readonly ariaLabelledBy = `${this.ctx.primaryId} ${this.secondaryId}`;
 
   /** Button type attribute. Defaults to `'button'`. */
-  readonly type = input<string>('button');
+  readonly type = input('button');
 
   /** Accessible label for the secondary action. Defaults to `'Remove'`. */
   readonly ariaLabelInput = input<string | null | undefined>(undefined, { alias: 'aria-label' });

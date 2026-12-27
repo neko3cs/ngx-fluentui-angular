@@ -63,7 +63,7 @@ export class FuiSearchBox extends FuiFormControlBase implements FormValueControl
   private readonly customBefore = contentChild(FuiSearchBoxContentBefore);
 
   /** Current search query (two-way bindable; synced by `[formField]`). */
-  readonly value = model<string>('');
+  readonly value = model('');
 
   /** Visual appearance. Defaults to `'outline'`. */
   readonly appearance = input<FuiSearchBoxAppearance>('outline');
@@ -71,12 +71,12 @@ export class FuiSearchBox extends FuiFormControlBase implements FormValueControl
   /** Size. Falls back to the enclosing `<fui-field>` size, then `'medium'`. */
   readonly size = input<FuiSearchBoxSize | undefined>(undefined);
 
-  readonly placeholder = input<string>('');
-  readonly autocomplete = input<string>('');
-  readonly inputMode = input<string>('', { alias: 'inputmode' });
+  readonly placeholder = input('');
+  readonly autocomplete = input('');
+  readonly inputMode = input('', { alias: 'inputmode' });
 
   /** Accessible label for the dismiss (clear) button. Defaults to `'Clear'`. */
-  readonly clearLabel = input<string>('Clear');
+  readonly clearLabel = input('Clear');
 
   readonly minLength = input<number | undefined, unknown>(undefined, { transform: optionalNumber });
   readonly maxLength = input<number | undefined, unknown>(undefined, { transform: optionalNumber });

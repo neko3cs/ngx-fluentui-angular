@@ -180,10 +180,10 @@ export abstract class FuiMenuItemBase {
   readonly disabled = input(false, { transform: booleanAttribute });
 
   /** Description below the text. */
-  readonly subText = input<string>('');
+  readonly subText = input('');
 
   /** Text at the end of the item, e.g. a keyboard shortcut. */
-  readonly secondaryContent = input<string>('');
+  readonly secondaryContent = input('');
 
   /**
    * Keeps the menu open when the item is clicked. Defaults to `persistOnItemClick` of the menu, and

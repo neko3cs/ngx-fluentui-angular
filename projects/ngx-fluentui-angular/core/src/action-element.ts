@@ -31,7 +31,7 @@ import { DomSanitizer, type SafeUrl } from '@angular/platform-browser';
 export abstract class FuiActionElement implements AfterViewChecked {
   protected readonly hostElement = inject<ElementRef<HTMLElement>>(ElementRef).nativeElement;
   private readonly sanitizer = inject(DomSanitizer);
-  private readonly isAnchor = this.hostElement.tagName?.toLowerCase() === 'a';
+  private readonly isAnchor = this.hostElement.tagName.toLowerCase() === 'a';
   private readonly isBrowser = isPlatformBrowser(inject(PLATFORM_ID));
 
   // Read static template attributes via HostAttributeToken (never from live DOM, so SSR-emitted

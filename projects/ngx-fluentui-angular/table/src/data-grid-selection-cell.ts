@@ -69,8 +69,9 @@ export class FuiDataGridSelectionCell {
 
   /** @internal */
   protected readonly resolvedAriaLabel = computed(() => {
-    if (this.ariaLabel()) {
-      return this.ariaLabel()!;
+    const label = this.ariaLabel();
+    if (label) {
+      return label;
     }
     if (this.isHeader()) {
       return 'Select all rows';

@@ -74,7 +74,7 @@ export class FuiSwatchPicker extends FuiFormControlBase implements FormValueCont
   protected override readonly labelable = false;
 
   /** Selected swatch value (two-way bindable; synced by `[formField]`). */
-  readonly value = model<string>('');
+  readonly value = model('');
 
   /** Layout mode: `'row'` (`radiogroup`) or `'grid'` (`grid`). Defaults to `'row'`. */
   readonly layout = input<FuiSwatchPickerLayout>('row');
