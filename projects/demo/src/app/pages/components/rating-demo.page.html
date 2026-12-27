@@ -1,0 +1,71 @@
+<section class="demo-card" aria-label="Rating showcase">
+  <h3>Rating (step=1 / step=0.5)</h3>
+  <div class="demo-field-grid">
+    <div class="demo-row">
+      <fui-rating
+        [(value)]="basicScore"
+        [itemLabel]="starLabel"
+        [aria-label]="demoLocale.isJa() ? '評価' : 'Rating'"
+      />
+      <span class="demo-meta">Value: {{ basicScore() }}</span>
+    </div>
+    <div class="demo-row">
+      <fui-rating
+        [(value)]="halfScore"
+        [step]="0.5"
+        color="marigold"
+        [itemLabel]="starLabel"
+        [aria-label]="demoLocale.isJa() ? '0.5 刻みの評価' : 'Half-step rating'"
+      />
+      <span class="demo-meta">Value: {{ halfScore() }} (step=0.5)</span>
+    </div>
+  </div>
+
+  <h3>Color &amp; Size</h3>
+  <div class="demo-row">
+    <fui-rating [value]="4" color="neutral" size="small" aria-label="Neutral small" />
+    <fui-rating [value]="4" color="brand" size="medium" aria-label="Brand medium" />
+    <fui-rating [value]="4" color="marigold" size="large" aria-label="Marigold large" />
+    <fui-rating [value]="4" color="marigold" size="extra-large" aria-label="Marigold extra-large" />
+  </div>
+
+  <h3>Custom Icons</h3>
+  <div class="demo-row">
+    <fui-rating [value]="3" color="brand" aria-label="Heart rating">
+      <ng-template fuiRatingIconFilled><span aria-hidden="true">♥</span></ng-template>
+      <ng-template fuiRatingIconOutline><span aria-hidden="true">♡</span></ng-template>
+    </fui-rating>
+  </div>
+
+  <h3>RatingDisplay (default &amp; compact)</h3>
+  <div class="demo-field-grid">
+    <fui-rating-display [value]="4.5" [count]="1240" color="marigold" />
+    <fui-rating-display [value]="3.5" [count]="82" color="brand" size="large" />
+    <fui-rating-display [value]="4.8" [count]="512" color="marigold" compact />
+  </div>
+</section>
+
+<section class="demo-card" aria-label="Rating Signal Forms">
+  <h3>Signal Forms + &lt;fui-field&gt; validation</h3>
+  <form class="demo-field-grid" novalidate (submit)="$event.preventDefault(); submit()">
+    <fui-field
+      [label]="demoLocale.isJa() ? '満足度' : 'Satisfaction'"
+      required
+      [hint]="
+        demoLocale.isJa()
+          ? '矢印キーで 0.5 刻みに調整できます。'
+          : 'Use arrow keys to adjust in 0.5 steps.'
+      "
+      [validationState]="showError(f.rating()) ? 'error' : 'none'"
+      [validationMessage]="showError(f.rating()) ? f.rating().errors()[0]?.message : undefined"
+    >
+      <fui-rating [formField]="f.rating" [step]="0.5" color="marigold" [itemLabel]="starLabel" />
+    </fui-field>
+    <div class="demo-row">
+      <button fuiButton type="submit" appearance="primary">
+        {{ demoLocale.isJa() ? '送信' : 'Submit' }}
+      </button>
+      <span class="demo-meta">Model: {{ model() | json }} · Submitted: {{ submitted() }}</span>
+    </div>
+  </form>
+</section>

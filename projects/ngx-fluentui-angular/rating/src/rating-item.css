@@ -1,0 +1,128 @@
+/* Fluent 2 RatingItem styles based on @fluentui/react-rating v9 & @fluentui/tokens */
+
+:where(.fui-rating-item) {
+  position: relative;
+  display: inline-block;
+  flex-shrink: 0;
+  font-size: 16px;
+  width: 1em;
+  height: 1em;
+  line-height: 1;
+  border-radius: var(--borderRadiusMedium);
+}
+
+:where(.fui-rating-item):has(:focus-visible) {
+  outline: 2px solid var(--colorStrokeFocus2);
+  outline-offset: 1px;
+}
+
+:where(.fui-rating-item--small) {
+  font-size: 12px;
+}
+
+:where(.fui-rating-item--medium) {
+  font-size: 16px;
+}
+
+:where(.fui-rating-item--large) {
+  font-size: 20px;
+}
+
+:where(.fui-rating-item--extra-large) {
+  font-size: 28px;
+}
+
+:where(.fui-rating-item) .fui-rating-item__input {
+  position: absolute;
+  inset: 0;
+  box-sizing: border-box;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  padding: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+
+:where(.fui-rating-item) .fui-rating-item__input--lower-half {
+  inset-inline-end: 50%;
+  width: 50%;
+}
+
+:where(.fui-rating-item) .fui-rating-item__input--upper-half {
+  inset-inline-start: 50%;
+  width: 50%;
+}
+
+:where(.fui-rating-item--disabled) .fui-rating-item__input {
+  cursor: not-allowed;
+}
+
+:where(.fui-rating-item--readonly) .fui-rating-item__input {
+  cursor: default;
+}
+
+:where(.fui-rating-item) .fui-rating-item__indicator {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  overflow: hidden;
+  color: var(--colorNeutralForeground1);
+  fill: currentColor;
+  pointer-events: none;
+}
+
+:where(.fui-rating-item) .fui-rating-item__indicator > svg {
+  flex: 0 0 auto;
+  width: 1em;
+  height: 1em;
+}
+
+:where(.fui-rating-item) .fui-rating-item__selected--half {
+  inset-inline-end: 50%;
+}
+
+:where(.fui-rating-item) .fui-rating-item__unselected--half {
+  inset-inline-start: 50%;
+}
+
+:where(.fui-rating-item) .fui-rating-item__unselected--half > * {
+  margin-inline-start: -0.5em;
+}
+
+:where(.fui-rating-item) .fui-rating-item__indicator--brand {
+  color: var(--colorBrandForeground1);
+}
+
+:where(.fui-rating-item) .fui-rating-item__indicator--marigold {
+  color: var(--colorPaletteMarigoldBorderActive);
+}
+
+:where(.fui-rating-item) .fui-rating-item__indicator--filled {
+  color: var(--colorNeutralBackground6);
+  stroke: var(--colorTransparentStroke);
+}
+
+:where(.fui-rating-item) .fui-rating-item__indicator--brand-filled {
+  color: var(--colorBrandBackground2);
+}
+
+:where(.fui-rating-item) .fui-rating-item__indicator--marigold-filled {
+  color: var(--colorPaletteMarigoldBackground2);
+}
+
+:where(.fui-rating-item--disabled) .fui-rating-item__indicator {
+  color: var(--colorNeutralForegroundDisabled);
+}
+
+@media (forced-colors: active) {
+  :where(.fui-rating-item) .fui-rating-item__indicator--filled {
+    color: Canvas;
+    stroke: CanvasText;
+  }
+
+  :where(.fui-rating-item--disabled) .fui-rating-item__indicator {
+    color: GrayText;
+  }
+}

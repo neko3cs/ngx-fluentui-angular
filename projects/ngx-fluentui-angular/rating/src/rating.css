@@ -1,0 +1,11 @@
+/* Fluent 2 Rating styles based on @fluentui/react-rating v9 */
+
+:where(.fui-rating) {
+  display: inline-flex;
+}
+
+:where(.fui-rating) .fui-rating__group {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+}

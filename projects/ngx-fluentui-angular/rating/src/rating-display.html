@@ -1,0 +1,26 @@
+@for (item of items(); track item) {
+  <fui-rating-item [value]="item" />
+}
+@if (value() !== undefined) {
+  <span
+    class="fui-rating-display__label fui-rating-display__value"
+    [class.fui-rating-display__label--large]="size() === 'large'"
+    [class.fui-rating-display__label--extra-large]="size() === 'extra-large'"
+    [attr.id]="valueTextId"
+    aria-hidden="true"
+  >
+    {{ value() }}
+  </span>
+}
+@if (formattedCount(); as countText) {
+  <span
+    class="fui-rating-display__label fui-rating-display__count"
+    [class.fui-rating-display__label--large]="size() === 'large'"
+    [class.fui-rating-display__label--extra-large]="size() === 'extra-large'"
+    [class.fui-rating-display__count--divider]="value() !== undefined"
+    [attr.id]="countTextId"
+    aria-hidden="true"
+  >
+    {{ countText }}
+  </span>
+}

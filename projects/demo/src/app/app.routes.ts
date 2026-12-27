@@ -156,6 +156,12 @@ export const routes: Routes = [
           import('./pages/components/infolabel-demo.page').then((m) => m.InfoLabelDemoPage),
       },
       {
+        path: 'rating',
+        title: 'Rating — ngx-fluentui-angular',
+        loadComponent: () =>
+          import('./pages/components/rating-demo.page').then((m) => m.RatingDemoPage),
+      },
+      {
         path: 'badge',
         title: 'Badge — ngx-fluentui-angular',
         loadComponent: () =>
