@@ -1,0 +1,62 @@
+<section class="demo-section" aria-label="List showcase">
+  <h1>List</h1>
+  @if (demoLocale.isJa()) {
+    <p class="demo-lead">
+      <code>ul[fuiList]</code> / <code>fui-list</code> と <code>li[fuiListItem]</code> /
+      <code>fui-list-item</code> により、選択モードや <code>navigationMode</code>（<code
+        >items</code
+      >
+      / <code>composite</code>）に応じた ARIA ロールとキーボード操作を提供します。
+    </p>
+  } @else {
+    <p class="demo-lead">
+      <code>ul[fuiList]</code> / <code>fui-list</code> and <code>li[fuiListItem]</code> /
+      <code>fui-list-item</code> automatically adapt ARIA roles and keyboard navigation for static,
+      selectable, and composite lists.
+    </p>
+  }
+
+  <div class="demo-subsection">
+    <h2>{{ demoLocale.isJa() ? '複数選択リスト' : 'Multiselect List' }}</h2>
+    <ul
+      fuiList
+      selectionMode="multiselect"
+      [(selectedItems)]="selectedItems"
+      aria-label="Tasks list"
+    >
+      @for (item of items; track item.value) {
+        <li
+          fuiListItem
+          [value]="item.value"
+          [disabledSelection]="item.disabled"
+          (itemAction)="onItemAction($event)"
+        >
+          <span>{{ item.label }}</span>
+        </li>
+      }
+    </ul>
+    <p class="demo-note">
+      {{ demoLocale.isJa() ? '選択中:' : 'Selected:' }}
+      {{ selectedItems().join(', ') || '—' }}
+      @if (lastAction(); as act) {
+        · {{ demoLocale.isJa() ? '最後の操作:' : 'Last action:' }} {{ act }}
+      }
+    </p>
+  </div>
+
+  <div class="demo-subsection">
+    <h2>{{ demoLocale.isJa() ? 'Composite ナビゲーション' : 'Composite Navigation' }}</h2>
+    <ul fuiList navigationMode="composite" aria-label="Composite actions list">
+      @for (item of items; track item.value) {
+        <li fuiListItem [value]="item.value" (itemAction)="onItemAction($event)">
+          <span role="gridcell" style="flex: 1">{{ item.label }}</span>
+          <span role="gridcell">
+            <button fuiButton size="small" appearance="subtle" type="button">
+              {{ demoLocale.isJa() ? '詳細' : 'Details' }}
+            </button>
+          </span>
+        </li>
+      }
+    </ul>
+  </div>
+</section>

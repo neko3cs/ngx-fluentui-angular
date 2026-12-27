@@ -23,6 +23,7 @@ export * from '@neko3cs/ngx-fluentui-angular/infolabel';
 export * from '@neko3cs/ngx-fluentui-angular/input';
 export * from '@neko3cs/ngx-fluentui-angular/label';
 export * from '@neko3cs/ngx-fluentui-angular/link';
+export * from '@neko3cs/ngx-fluentui-angular/list';
 export * from '@neko3cs/ngx-fluentui-angular/menu';
 export * from '@neko3cs/ngx-fluentui-angular/message-bar';
 export * from '@neko3cs/ngx-fluentui-angular/nav';

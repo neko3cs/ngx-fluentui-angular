@@ -1,0 +1,14 @@
+@if (showCheckmark()) {
+  <span class="fui-list-item__checkmark" data-fui-list-checkmark>
+    <input
+      class="fui-list-item__checkbox"
+      type="checkbox"
+      [checked]="isSelected()"
+      [disabled]="disabledSelection()"
+      tabindex="-1"
+      aria-hidden="true"
+      (click)="onCheckmarkClick($event)"
+    />
+  </span>
+}
+<ng-content />

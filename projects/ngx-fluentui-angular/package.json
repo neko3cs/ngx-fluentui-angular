@@ -69,6 +69,7 @@
     "./input": "./input/public-api.ts",
     "./label": "./label/public-api.ts",
     "./link": "./link/public-api.ts",
+    "./list": "./list/public-api.ts",
     "./menu": "./menu/public-api.ts",
     "./message-bar": "./message-bar/public-api.ts",
     "./nav": "./nav/public-api.ts",
