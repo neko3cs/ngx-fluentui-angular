@@ -1,0 +1,13 @@
+<div
+  class="fui-color-picker__group"
+  role="group"
+  [attr.id]="resolvedId()"
+  [attr.aria-label]="ariaLabel()"
+  [attr.aria-labelledby]="resolvedAriaLabelledBy()"
+  [attr.aria-describedby]="resolvedAriaDescribedBy()"
+  [attr.aria-invalid]="resolvedInvalid() ? 'true' : null"
+  [attr.aria-disabled]="disabled() ? 'true' : null"
+  (focusout)="onFocusOut($event)"
+>
+  <ng-content />
+</div>

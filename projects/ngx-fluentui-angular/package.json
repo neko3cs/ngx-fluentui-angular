@@ -54,6 +54,7 @@
     "./button": "./button/public-api.ts",
     "./card": "./card/public-api.ts",
     "./checkbox": "./checkbox/public-api.ts",
+    "./color-picker": "./color-picker/public-api.ts",
     "./combobox": "./combobox/public-api.ts",
     "./core": "./core/public-api.ts",
     "./dialog": "./dialog/public-api.ts",

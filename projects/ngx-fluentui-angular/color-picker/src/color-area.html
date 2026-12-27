@@ -1,0 +1,31 @@
+<div class="fui-color-area__thumb">
+  <input
+    #inputX
+    class="fui-color-area__input fui-color-area__input--x"
+    type="range"
+    min="0"
+    max="100"
+    [attr.id]="inputXId"
+    [attr.aria-label]="saturationLabel()"
+    [attr.tabindex]="activeAxis() === 'y' ? -1 : 0"
+    [disabled]="resolvedDisabled()"
+    [value]="saturationPercent()"
+    (input)="onInputChange('x', $event)"
+    (change)="onInputChange('x', $event)"
+  />
+  <input
+    #inputY
+    class="fui-color-area__input fui-color-area__input--y"
+    type="range"
+    min="0"
+    max="100"
+    aria-orientation="vertical"
+    [attr.id]="inputYId"
+    [attr.aria-label]="brightnessLabel()"
+    [attr.tabindex]="activeAxis() === 'y' ? 0 : -1"
+    [disabled]="resolvedDisabled()"
+    [value]="valuePercent()"
+    (input)="onInputChange('y', $event)"
+    (change)="onInputChange('y', $event)"
+  />
+</div>
