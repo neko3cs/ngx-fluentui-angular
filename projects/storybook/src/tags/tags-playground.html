@@ -1,0 +1,24 @@
+<fui-tag-group>
+  <fui-tag
+    [appearance]="appearance()"
+    [size]="size()"
+    [shape]="shape()"
+    [dismissible]="dismissible()"
+    [selected]="selected()"
+    [disabled]="disabled()"
+  >
+    {{ label() }}
+  </fui-tag>
+  <fui-interaction-tag
+    [appearance]="appearance()"
+    [size]="size()"
+    [shape]="shape()"
+    [selected]="selected()"
+    [disabled]="disabled()"
+  >
+    <button fuiInteractionTagPrimary>{{ label() }}</button>
+    @if (dismissible()) {
+      <button fuiInteractionTagSecondary aria-label="Remove"></button>
+    }
+  </fui-interaction-tag>
+</fui-tag-group>

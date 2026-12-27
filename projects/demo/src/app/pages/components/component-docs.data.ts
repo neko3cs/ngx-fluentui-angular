@@ -588,6 +588,38 @@ export const COMPONENT_CATEGORIES: readonly ComponentCategory[] = [
         importCode: `import { FuiSkeleton, FuiSkeletonItem } from '@neko3cs/ngx-fluentui-angular/skeleton';`,
         templateCode: `<fui-skeleton animation="wave">\n  <fui-skeleton-item shape="circle" [size]="40" />\n  <fui-skeleton-item [size]="16" />\n</fui-skeleton>`,
       },
+      {
+        path: 'tags',
+        label: 'Tag',
+        keywordsJa: ['タグ', 'タググループ', 'チップ', '削除', 'インタラクションタグ'],
+        entryPoint: '@neko3cs/ngx-fluentui-angular/tags',
+        summaryEn:
+          'Tag, TagGroup, and InteractionTag supporting appearances, sizes, shapes, dismissible focus restoration, and multi-selection.',
+        summaryJa:
+          '外観・サイズ・形状・アイコン/メディアスロット・削除時の隣タグへのフォーカス移動・複数選択に対応した Tag / TagGroup / InteractionTag です。',
+        selectors: [
+          'fui-tag',
+          'fui-tag-group',
+          'fui-interaction-tag',
+          'button[fuiInteractionTagPrimary]',
+          'button[fuiInteractionTagSecondary]',
+          '[fuiTagIcon]',
+          '[fuiTagMedia]',
+          '[fuiTagSecondaryText]',
+        ],
+        keyInputs: [
+          'appearance',
+          'size',
+          'shape',
+          'dismissible',
+          'selectable',
+          'selectedValues',
+          'selected',
+          'disabled',
+        ],
+        importCode: `import { FuiTag, FuiTagGroup } from '@neko3cs/ngx-fluentui-angular/tags';`,
+        templateCode: `<fui-tag-group dismissible (dismiss)="remove($event)" aria-label="Skills">\n  <fui-tag value="angular">Angular</fui-tag>\n  <fui-tag value="fluent">Fluent 2</fui-tag>\n</fui-tag-group>`,
+      },
     ],
   },
   {

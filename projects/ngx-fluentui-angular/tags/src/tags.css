@@ -1,0 +1,283 @@
+/* Fluent 2 Tag, TagGroup, InteractionTag styles based on @fluentui/react-tags v9 & @fluentui/tokens */
+
+:where(.fui-tag-group) {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--spacingHorizontalS);
+}
+
+:where(.fui-tag-group--small) {
+  gap: var(--spacingHorizontalSNudge);
+}
+
+:where(.fui-tag-group--extra-small) {
+  gap: var(--spacingHorizontalXS);
+}
+
+:where(.fui-tag),
+:where(.fui-interaction-tag) {
+  display: inline-flex;
+  align-items: center;
+  vertical-align: middle;
+}
+
+/* Tag surface (shared by FuiTag and FuiInteractionTagPrimary) */
+
+:where(.fui-tag__surface) {
+  position: relative;
+  box-sizing: border-box;
+  display: inline-grid;
+  align-items: center;
+  grid-template-areas:
+    'media primary dismiss'
+    'media secondary dismiss';
+  width: fit-content;
+  height: 32px;
+  margin: 0;
+  padding: 0 7px;
+  border: var(--strokeWidthThin) solid var(--colorTransparentStroke);
+  border-radius: var(--borderRadiusMedium);
+  background-color: var(--colorNeutralBackground3);
+  color: var(--colorNeutralForeground2);
+  font-family: var(--fontFamilyBase);
+  font-size: var(--fontSizeBase300);
+  font-weight: var(--fontWeightRegular);
+  line-height: var(--lineHeightBase300);
+  text-align: start;
+}
+
+:where(button.fui-tag__surface) {
+  cursor: pointer;
+}
+
+:where(button.fui-tag__surface:not(:disabled)):hover {
+  background-color: var(--colorNeutralBackground3Hover);
+  color: var(--colorNeutralForeground2Hover);
+}
+
+:where(button.fui-tag__surface:not(:disabled)):active {
+  background-color: var(--colorNeutralBackground3Pressed);
+  color: var(--colorNeutralForeground2Pressed);
+}
+
+:where(.fui-tag__surface):focus-visible,
+:where(.fui-interaction-tag-secondary):focus-visible {
+  outline: var(--strokeWidthThick) solid var(--colorStrokeFocus2);
+  outline-offset: 1px;
+  z-index: 1;
+}
+
+:where(.fui-tag__surface--circular) {
+  border-radius: var(--borderRadiusCircular);
+}
+
+:where(.fui-tag__surface--small) {
+  height: 24px;
+  padding: 0 5px;
+  font-size: var(--fontSizeBase200);
+  line-height: var(--lineHeightBase200);
+}
+
+:where(.fui-tag__surface--extra-small) {
+  height: 20px;
+  padding: 0 5px;
+  font-size: var(--fontSizeBase200);
+  line-height: var(--lineHeightBase200);
+}
+
+:where(.fui-tag__surface--has-media) {
+  padding-inline-start: 2px;
+}
+
+:where(.fui-tag__surface--dismissible) {
+  padding-inline-end: 6px;
+}
+
+/* Appearances */
+
+:where(.fui-tag__surface--outline),
+:where(.fui-interaction-tag-secondary--outline) {
+  background-color: var(--colorSubtleBackground);
+  color: var(--colorNeutralForeground2);
+  border-color: var(--colorNeutralStroke1);
+}
+
+:where(button.fui-tag__surface--outline:not(:disabled)):hover,
+:where(.fui-interaction-tag-secondary--outline:not(:disabled)):hover {
+  background-color: var(--colorSubtleBackgroundHover);
+  border-color: var(--colorNeutralStroke1Hover);
+}
+
+:where(.fui-tag__surface--brand),
+:where(.fui-interaction-tag-secondary--brand) {
+  background-color: var(--colorBrandBackground2);
+  color: var(--colorBrandForeground2);
+}
+
+:where(button.fui-tag__surface--brand:not(:disabled)):hover,
+:where(.fui-interaction-tag-secondary--brand:not(:disabled)):hover {
+  background-color: var(--colorBrandBackground2Hover);
+  color: var(--colorBrandForeground2Hover);
+}
+
+/* Selected */
+
+:where(.fui-tag__surface--selected),
+:where(.fui-interaction-tag-secondary--selected) {
+  background-color: var(--colorBrandBackground);
+  color: var(--colorNeutralForegroundOnBrand);
+  border-color: var(--colorBrandStroke1);
+}
+
+:where(button.fui-tag__surface--selected:not(:disabled)):hover,
+:where(.fui-interaction-tag-secondary--selected:not(:disabled)):hover {
+  background-color: var(--colorBrandBackgroundHover);
+  color: var(--colorNeutralForegroundOnBrand);
+}
+
+/* Disabled */
+
+:where(.fui-tag__surface--disabled),
+:where(.fui-interaction-tag-secondary--disabled) {
+  cursor: not-allowed;
+  background-color: var(--colorNeutralBackgroundDisabled);
+  color: var(--colorNeutralForegroundDisabled);
+  border-color: var(--colorTransparentStrokeDisabled);
+}
+
+:where(.fui-tag__surface--outline.fui-tag__surface--disabled),
+:where(.fui-interaction-tag-secondary--outline.fui-interaction-tag-secondary--disabled) {
+  background-color: var(--colorSubtleBackground);
+  border-color: var(--colorNeutralStrokeDisabled);
+}
+
+/* Slots */
+
+:where(.fui-tag__surface) .fui-tag__media,
+:where(.fui-tag__surface) .fui-tag__icon {
+  grid-area: media;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  margin-inline-end: var(--spacingHorizontalSNudge);
+}
+
+:where(.fui-tag__surface) .fui-tag__icon {
+  font-size: 20px;
+}
+
+:where(.fui-tag__surface--small) .fui-tag__icon {
+  font-size: 16px;
+}
+
+:where(.fui-tag__surface--extra-small) .fui-tag__icon {
+  font-size: 12px;
+}
+
+:where(.fui-tag__surface) .fui-tag__media:empty,
+:where(.fui-tag__surface) .fui-tag__icon:empty,
+:where(.fui-tag__surface) .fui-tag__secondary-text:empty {
+  display: none;
+}
+
+:where(.fui-tag__surface) .fui-tag__primary-text {
+  grid-area: primary;
+  padding-inline: var(--spacingHorizontalXXS);
+  white-space: nowrap;
+}
+
+:where(.fui-tag__surface--has-secondary) .fui-tag__primary-text {
+  grid-row: 1;
+  font-size: var(--fontSizeBase200);
+  line-height: 14px;
+}
+
+:where(.fui-tag__surface) .fui-tag__secondary-text {
+  grid-area: secondary;
+  padding-inline: var(--spacingHorizontalXXS);
+  font-size: var(--fontSizeBase100);
+  line-height: 12px;
+  white-space: nowrap;
+}
+
+:where(.fui-tag__surface) .fui-tag__dismiss-icon {
+  grid-area: dismiss;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  margin-inline-start: var(--spacingHorizontalXXS);
+  font-size: 20px;
+}
+
+:where(.fui-tag__surface--small) .fui-tag__dismiss-icon {
+  font-size: 16px;
+}
+
+:where(.fui-tag__surface--extra-small) .fui-tag__dismiss-icon {
+  font-size: 12px;
+}
+
+/* InteractionTag split primary + secondary buttons */
+
+:where(.fui-interaction-tag-primary--has-secondary-action) {
+  border-start-end-radius: 0;
+  border-end-end-radius: 0;
+  border-inline-end-width: 0;
+}
+
+:where(.fui-interaction-tag-secondary) {
+  position: relative;
+  box-sizing: border-box;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 32px;
+  min-width: 28px;
+  margin: 0;
+  padding: 0 6px;
+  border: var(--strokeWidthThin) solid var(--colorTransparentStroke);
+  border-inline-start: var(--strokeWidthThin) solid var(--colorNeutralStroke1);
+  border-radius: 0 var(--borderRadiusMedium) var(--borderRadiusMedium) 0;
+  background-color: var(--colorNeutralBackground3);
+  color: var(--colorNeutralForeground2);
+  font-size: 16px;
+  cursor: pointer;
+}
+
+:where(.fui-interaction-tag-secondary--circular) {
+  border-radius: 0 var(--borderRadiusCircular) var(--borderRadiusCircular) 0;
+}
+
+:where(.fui-interaction-tag-secondary--small) {
+  height: 24px;
+  min-width: 22px;
+  padding: 0 4px;
+  font-size: 14px;
+}
+
+:where(.fui-interaction-tag-secondary--extra-small) {
+  height: 20px;
+  min-width: 18px;
+  padding: 0 3px;
+  font-size: 12px;
+}
+
+:where(.fui-interaction-tag-secondary:not(:disabled)):hover {
+  background-color: var(--colorNeutralBackground3Hover);
+  color: var(--colorNeutralForeground2Hover);
+}
+
+:where(.fui-interaction-tag-secondary:not(:disabled)):active {
+  background-color: var(--colorNeutralBackground3Pressed);
+  color: var(--colorNeutralForeground2Pressed);
+}
+
+@media (forced-colors: active) {
+  :where(.fui-tag__surface--selected),
+  :where(.fui-interaction-tag-secondary--selected) {
+    forced-color-adjust: none;
+    background-color: Highlight;
+    color: HighlightText;
+  }
+}
