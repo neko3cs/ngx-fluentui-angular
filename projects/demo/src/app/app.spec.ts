@@ -280,6 +280,7 @@ describe('App', () => {
       ['rating', 'Rating'],
       ['color-picker', 'ColorPicker'],
       ['swatch-picker', 'SwatchPicker'],
+      ['tag-picker', 'TagPicker'],
       ['badge', 'Badge'],
       ['avatar', 'Avatar'],
       ['persona', 'Persona'],

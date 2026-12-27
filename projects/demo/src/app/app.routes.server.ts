@@ -30,6 +30,7 @@ export const serverRoutes: ServerRoute[] = [
   { path: 'components/rating', renderMode: RenderMode.Prerender },
   { path: 'components/color-picker', renderMode: RenderMode.Prerender },
   { path: 'components/swatch-picker', renderMode: RenderMode.Prerender },
+  { path: 'components/tag-picker', renderMode: RenderMode.Prerender },
   { path: 'components/badge', renderMode: RenderMode.Prerender },
   { path: 'components/avatar', renderMode: RenderMode.Prerender },
   { path: 'components/persona', renderMode: RenderMode.Prerender },

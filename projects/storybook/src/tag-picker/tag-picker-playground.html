@@ -1,0 +1,22 @@
+<fui-tag-picker
+  [(value)]="selected"
+  [appearance]="appearance()"
+  [size]="size()"
+  [disabled]="disabled()"
+  [noPopover]="noPopover()"
+  aria-label="Select tags"
+>
+  <fui-tag-picker-control>
+    <fui-tag-picker-group>
+      @for (opt of selected(); track opt) {
+        <fui-tag [value]="opt">{{ opt }}</fui-tag>
+      }
+    </fui-tag-picker-group>
+    <input fuiTagPickerInput [(value)]="query" placeholder="Select..." />
+  </fui-tag-picker-control>
+  <fui-tag-picker-list>
+    @for (opt of options(); track opt) {
+      <fui-tag-picker-option [value]="opt">{{ opt }}</fui-tag-picker-option>
+    }
+  </fui-tag-picker-list>
+</fui-tag-picker>

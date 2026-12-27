@@ -1,0 +1,32 @@
+@if (ctx.controlOrigin(); as origin) {
+  <ng-template
+    cdkConnectedOverlay
+    fuiOverlayTheme
+    [cdkConnectedOverlayOrigin]="origin"
+    [cdkConnectedOverlayOpen]="isOpen()"
+    [cdkConnectedOverlayPositions]="positions"
+    [cdkConnectedOverlayMatchWidth]="true"
+    [cdkConnectedOverlayPush]="true"
+    [cdkConnectedOverlayFlexibleDimensions]="true"
+    [cdkConnectedOverlayMinHeight]="popupMinHeight"
+    [cdkConnectedOverlayViewportMargin]="popupMargin"
+    [cdkConnectedOverlayUsePopover]="popupLocation()"
+    (positionChange)="onPositionChange()"
+    (overlayOutsideClick)="onOutsideClick($event)"
+    (detach)="onDetach()"
+  >
+    <div
+      #listbox
+      class="fui-tag-picker-list"
+      role="listbox"
+      aria-multiselectable="true"
+      tabindex="-1"
+      [attr.id]="ctx.listboxId"
+      [attr.aria-label]="ctx.ariaLabel()"
+      [attr.aria-labelledby]="ctx.ariaLabelledBy()"
+      (mousedown)="$event.preventDefault()"
+    >
+      <ng-content />
+    </div>
+  </ng-template>
+}

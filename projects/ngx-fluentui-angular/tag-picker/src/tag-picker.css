@@ -1,0 +1,252 @@
+/* Fluent 2 TagPicker styles based on @fluentui/react-tag-picker v9 & @fluentui/tokens */
+
+:where(.fui-tag-picker) {
+  display: inline-block;
+}
+
+:where(.fui-tag-picker-control) {
+  position: relative;
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  min-width: 250px;
+  min-height: 32px;
+  padding: 2px var(--spacingHorizontalMNudge);
+  border: var(--strokeWidthThin) solid var(--colorNeutralStroke1);
+  border-bottom-color: var(--colorNeutralStrokeAccessible);
+  border-radius: var(--borderRadiusMedium);
+  background-color: var(--colorNeutralBackground1);
+  color: var(--colorNeutralForeground1);
+  font-family: var(--fontFamilyBase);
+  font-size: var(--fontSizeBase300);
+  line-height: var(--lineHeightBase300);
+  cursor: text;
+}
+
+:where(.fui-tag-picker-control)::after {
+  content: '';
+  position: absolute;
+  inset: auto -1px -1px -1px;
+  height: max(2px, var(--borderRadiusMedium));
+  border-bottom: 2px solid var(--colorCompoundBrandStroke);
+  border-bottom-left-radius: var(--borderRadiusMedium);
+  border-bottom-right-radius: var(--borderRadiusMedium);
+  clip-path: inset(calc(100% - 2px) 0 0 0);
+  transform: scaleX(0);
+  transition: transform var(--durationUltraFast) var(--curveAccelerateMid);
+  pointer-events: none;
+}
+
+:where(.fui-tag-picker-control:not(.fui-tag-picker-control--disabled)):focus-within::after {
+  transform: scaleX(1);
+  transition: transform var(--durationNormal) var(--curveDecelerateMid);
+}
+
+:where(
+    .fui-tag-picker-control:not(.fui-tag-picker-control--disabled, .fui-tag-picker-control--invalid)
+  ):hover:not(:focus-within) {
+  border-color: var(--colorNeutralStroke1Hover);
+  border-bottom-color: var(--colorNeutralStrokeAccessibleHover);
+}
+
+:where(.fui-tag-picker-control--large) {
+  min-height: 40px;
+}
+
+:where(.fui-tag-picker-control--extra-large) {
+  min-height: 44px;
+}
+
+:where(.fui-tag-picker-control--underline) {
+  background-color: transparent;
+  border-color: transparent;
+  border-bottom-color: var(--colorNeutralStrokeAccessible);
+  border-radius: 0;
+}
+
+:where(.fui-tag-picker-control--underline)::after {
+  border-radius: 0;
+}
+
+:where(.fui-tag-picker-control--filled-darker) {
+  background-color: var(--colorNeutralBackground3);
+  border-color: transparent;
+}
+
+:where(.fui-tag-picker-control--filled-lighter) {
+  background-color: var(--colorNeutralBackground1);
+  border-color: transparent;
+}
+
+:where(.fui-tag-picker-control--invalid):not(:focus-within) {
+  border-color: var(--colorPaletteRedBorder2);
+}
+
+:where(.fui-tag-picker-control--underline.fui-tag-picker-control--invalid):not(:focus-within) {
+  border-color: transparent;
+  border-bottom-color: var(--colorPaletteRedBorder2);
+}
+
+:where(.fui-tag-picker-control--disabled) {
+  background-color: var(--colorTransparentBackground);
+  border-color: var(--colorNeutralStrokeDisabled);
+  color: var(--colorNeutralForegroundDisabled);
+  cursor: not-allowed;
+}
+
+:where(.fui-tag-picker-control) .fui-tag-picker-control__content {
+  display: flex;
+  flex: 1 1 auto;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--spacingHorizontalXXS);
+  min-width: 0;
+}
+
+:where(.fui-tag-picker-control) .fui-tag-picker-control__aside {
+  display: inline-flex;
+  align-items: center;
+  flex-shrink: 0;
+  gap: var(--spacingHorizontalXXS);
+  margin-inline-start: var(--spacingHorizontalXS);
+}
+
+:where(.fui-tag-picker-control) .fui-tag-picker-control__secondary-action:empty {
+  display: none;
+}
+
+:where(.fui-tag-picker-control) .fui-tag-picker-control__expand-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 20px;
+  color: var(--colorNeutralStrokeAccessible);
+  cursor: pointer;
+}
+
+:where(.fui-tag-picker-control--disabled) .fui-tag-picker-control__expand-icon {
+  color: var(--colorNeutralForegroundDisabled);
+  cursor: not-allowed;
+}
+
+:where(.fui-tag-picker-group) {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--spacingHorizontalXXS);
+}
+
+:where(.fui-tag-picker-input),
+:where(.fui-tag-picker-button) {
+  flex: 1 1 60px;
+  min-width: 60px;
+  box-sizing: border-box;
+  margin: 0;
+  padding: 2px var(--spacingHorizontalXXS);
+  border: none;
+  outline: none;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  text-align: start;
+}
+
+:where(.fui-tag-picker-button) {
+  cursor: pointer;
+}
+
+:where(.fui-tag-picker-input)::placeholder {
+  color: var(--colorNeutralForeground4);
+  opacity: 1;
+}
+
+:where(.fui-tag-picker-input):disabled,
+:where(.fui-tag-picker-button):disabled {
+  color: var(--colorNeutralForegroundDisabled);
+  cursor: not-allowed;
+}
+
+/* Popup Listbox */
+
+:where(.fui-tag-picker-list) {
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacingVerticalXXS);
+  width: 100%;
+  max-height: 80vh;
+  overflow-y: auto;
+  padding: var(--spacingVerticalXS);
+  border: 1px solid var(--colorTransparentStroke);
+  border-radius: var(--borderRadiusMedium);
+  background-color: var(--colorNeutralBackground1);
+  color: var(--colorNeutralForeground1);
+  box-shadow: var(--shadow16);
+  font-family: var(--fontFamilyBase);
+  font-size: var(--fontSizeBase300);
+  line-height: var(--lineHeightBase300);
+}
+
+:where(.fui-tag-picker-option) {
+  display: grid;
+  grid-template-areas:
+    'media text'
+    'media secondary';
+  grid-template-columns: auto 1fr;
+  align-items: center;
+  column-gap: var(--spacingHorizontalS);
+  padding: var(--spacingVerticalSNudge) var(--spacingHorizontalS);
+  border-radius: var(--borderRadiusMedium);
+  color: var(--colorNeutralForeground1);
+  cursor: pointer;
+  user-select: none;
+}
+
+:where(.fui-tag-picker-option:not(.fui-tag-picker-option--disabled)):hover,
+:where(.fui-tag-picker-option--active) {
+  background-color: var(--colorNeutralBackground1Hover);
+}
+
+:where(.fui-tag-picker-option--active) {
+  outline: var(--strokeWidthThick) solid var(--colorStrokeFocus2);
+  outline-offset: -2px;
+}
+
+:where(.fui-tag-picker-option--selected) {
+  font-weight: var(--fontWeightSemibold);
+}
+
+:where(.fui-tag-picker-option--disabled) {
+  color: var(--colorNeutralForegroundDisabled);
+  cursor: not-allowed;
+}
+
+:where(.fui-tag-picker-option) .fui-tag-picker-option__media {
+  grid-area: media;
+  display: inline-flex;
+  align-items: center;
+}
+
+:where(.fui-tag-picker-option) .fui-tag-picker-option__media:empty,
+:where(.fui-tag-picker-option) .fui-tag-picker-option__secondary:empty {
+  display: none;
+}
+
+:where(.fui-tag-picker-option) .fui-tag-picker-option__text {
+  grid-area: text;
+}
+
+:where(.fui-tag-picker-option) .fui-tag-picker-option__secondary {
+  grid-area: secondary;
+  color: var(--colorNeutralForeground3);
+  font-size: var(--fontSizeBase200);
+  line-height: var(--lineHeightBase200);
+}
+
+:where(.fui-tag-picker-option-group__label) {
+  padding: var(--spacingVerticalXS) var(--spacingHorizontalS);
+  color: var(--colorNeutralForeground3);
+  font-size: var(--fontSizeBase200);
+  font-weight: var(--fontWeightSemibold);
+  line-height: var(--lineHeightBase200);
+}

@@ -407,6 +407,30 @@ export const COMPONENT_CATEGORIES: readonly ComponentCategory[] = [
         importCode: `import { FuiColorSwatch, FuiSwatchPicker } from '@neko3cs/ngx-fluentui-angular/swatch-picker';`,
         templateCode: `<fui-swatch-picker [(value)]="color" shape="rounded" aria-label="Colors">\n  <button fuiColorSwatch color="#c50f1f" value="red" aria-label="Red"></button>\n  <button fuiColorSwatch color="#0078d4" value="blue" aria-label="Blue"></button>\n</fui-swatch-picker>`,
       },
+      {
+        path: 'tag-picker',
+        label: 'TagPicker',
+        keywordsJa: ['タグピッカー', 'マルチセレクト', 'タグ選択', 'オートコンプリート'],
+        entryPoint: '@neko3cs/ngx-fluentui-angular/tag-picker',
+        summaryEn:
+          'Multi-select TagPicker implementing Signal Forms FormValueControl<readonly string[]> with filterable options, Backspace removal, and keyboard navigation.',
+        summaryJa:
+          'Signal Forms の FormValueControl<readonly string[]> を実装したタグピッカーです。絞り込み入力・Backspace 削除・タグと入力間のキーボード移動に対応します。',
+        selectors: [
+          'fui-tag-picker',
+          'fui-tag-picker-control',
+          'fui-tag-picker-group',
+          'input[fuiTagPickerInput]',
+          'button[fuiTagPickerButton]',
+          'fui-tag-picker-list',
+          'fui-tag-picker-option',
+          'fui-tag-picker-option-group',
+        ],
+        signalForms: 'FormValueControl<readonly string[]>',
+        keyInputs: ['value', 'open', 'appearance', 'size', 'noPopover', 'inline', 'disabled'],
+        importCode: `import { FuiTagPicker, FuiTagPickerControl, FuiTagPickerGroup, FuiTagPickerInput, FuiTagPickerList, FuiTagPickerOption } from '@neko3cs/ngx-fluentui-angular/tag-picker';\nimport { FuiTag } from '@neko3cs/ngx-fluentui-angular/tags';`,
+        templateCode: `<fui-tag-picker [(value)]="selected" aria-label="Skills">\n  <fui-tag-picker-control>\n    <fui-tag-picker-group>\n      @for (tag of selected(); track tag) {\n        <fui-tag [value]="tag">{{ tag }}</fui-tag>\n      }\n    </fui-tag-picker-group>\n    <input fuiTagPickerInput placeholder="Add..." />\n  </fui-tag-picker-control>\n  <fui-tag-picker-list>\n    <fui-tag-picker-option value="Angular">Angular</fui-tag-picker-option>\n  </fui-tag-picker-list>\n</fui-tag-picker>`,
+      },
     ],
   },
   {

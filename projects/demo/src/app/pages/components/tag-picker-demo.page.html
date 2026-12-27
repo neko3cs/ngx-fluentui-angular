@@ -1,0 +1,71 @@
+<section class="demo-card" aria-label="TagPicker showcase">
+  <h3>Filterable TagPicker (Signal Forms)</h3>
+  <div class="demo-field-grid">
+    <fui-field
+      [label]="demoLocale.isJa() ? 'スキルタグ' : 'Skills'"
+      [hint]="
+        demoLocale.isJa()
+          ? '入力して候補を絞り込めます。空欄で Backspace を押すと末尾のタグを削除できます。'
+          : 'Type to filter options. Press Backspace on empty input to remove the last tag.'
+      "
+    >
+      <fui-tag-picker [formField]="f.skills">
+        <fui-tag-picker-control>
+          <fui-tag-picker-group>
+            @for (skill of model().skills; track skill) {
+              <fui-tag [value]="skill">{{ skill }}</fui-tag>
+            }
+          </fui-tag-picker-group>
+          <input
+            fuiTagPickerInput
+            [(value)]="query"
+            [placeholder]="demoLocale.isJa() ? 'スキルを追加...' : 'Add skills...'"
+          />
+        </fui-tag-picker-control>
+        <fui-tag-picker-list>
+          @for (option of filteredOptions(); track option) {
+            <fui-tag-picker-option [value]="option">{{ option }}</fui-tag-picker-option>
+          } @empty {
+            <fui-tag-picker-option value="" disabled>
+              {{ demoLocale.isJa() ? '該当する候補がありません' : 'No matching options' }}
+            </fui-tag-picker-option>
+          }
+        </fui-tag-picker-list>
+      </fui-tag-picker>
+    </fui-field>
+    <div class="demo-row">
+      <button fuiButton size="small" type="button" (click)="clearSkills()">
+        {{ demoLocale.isJa() ? 'すべてクリア' : 'Clear all' }}
+      </button>
+      <span class="demo-meta">Model: {{ model() | json }}</span>
+    </div>
+  </div>
+
+  <h3>TagPickerButton + OptionGroup</h3>
+  <div class="demo-field-grid">
+    <fui-tag-picker
+      [(value)]="buttonSelected"
+      appearance="filled-darker"
+      size="large"
+      [aria-label]="demoLocale.isJa() ? 'カテゴリ選択' : 'Select categories'"
+    >
+      <fui-tag-picker-control>
+        <fui-tag-picker-group>
+          @for (item of buttonSelected(); track item) {
+            <fui-tag [value]="item">{{ item }}</fui-tag>
+          }
+        </fui-tag-picker-group>
+        <button fuiTagPickerButton>
+          {{ demoLocale.isJa() ? 'カテゴリを選択' : 'Select category' }}
+        </button>
+      </fui-tag-picker-control>
+      <fui-tag-picker-list>
+        <fui-tag-picker-option-group [label]="demoLocale.isJa() ? 'カテゴリ' : 'Categories'">
+          @for (option of remainingButtonOptions(); track option) {
+            <fui-tag-picker-option [value]="option">{{ option }}</fui-tag-picker-option>
+          }
+        </fui-tag-picker-option-group>
+      </fui-tag-picker-list>
+    </fui-tag-picker>
+  </div>
+</section>
