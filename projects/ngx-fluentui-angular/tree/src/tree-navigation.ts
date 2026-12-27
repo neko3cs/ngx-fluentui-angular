@@ -144,41 +144,60 @@ export function handleTreeItemKeydown(
 
   if (key === '*') {
     event.preventDefault();
-    // Expand all sibling branches at the same level within the same parent block
-    let start = currentIndex;
-    while (start > 0 && getItemLevel(items[start - 1]) >= currentLevel) {
-      start--;
-    }
-    let end = currentIndex;
-    while (end < items.length - 1 && getItemLevel(items[end + 1]) >= currentLevel) {
-      end++;
-    }
-    for (let i = start; i <= end; i++) {
-      const sibling = items[i];
-      if (
-        getItemLevel(sibling) === currentLevel &&
-        sibling.getAttribute('aria-expanded') === 'false'
-      ) {
-        const siblingVal = getItemValue(sibling);
-        if (siblingVal !== undefined) {
-          callbacks.requestOpenChange(siblingVal, true, 'Asterisk', event);
-        }
-      }
-    }
+    expandSiblingBranches(items, currentIndex, currentLevel, callbacks, event);
     return;
   }
 
-  // Type-ahead: single printable character (without ctrl/meta/alt)
   if (key.length === 1 && !event.ctrlKey && !event.metaKey && !event.altKey && key !== ' ') {
-    const needle = key.toLowerCase();
-    for (let offset = 1; offset <= items.length; offset++) {
-      const candidate = items[(currentIndex + offset) % items.length];
-      const text = (candidate.textContent ?? '').trim().toLowerCase();
-      if (text.startsWith(needle)) {
-        event.preventDefault();
-        focusItem(candidate, callbacks, 'TypeAhead', event);
-        return;
-      }
+    focusTypeAheadMatch(items, currentIndex, key, callbacks, event);
+  }
+}
+
+function expandSiblingBranches(
+  items: readonly HTMLElement[],
+  currentIndex: number,
+  currentLevel: number,
+  callbacks: TreeNavigationCallbacks,
+  event: KeyboardEvent,
+): void {
+  let start = currentIndex;
+  while (start > 0 && getItemLevel(items[start - 1]) >= currentLevel) {
+    start--;
+  }
+  let end = currentIndex;
+  while (end < items.length - 1 && getItemLevel(items[end + 1]) >= currentLevel) {
+    end++;
+  }
+  for (let i = start; i <= end; i++) {
+    const sibling = items[i];
+    if (
+      getItemLevel(sibling) !== currentLevel ||
+      sibling.getAttribute('aria-expanded') !== 'false'
+    ) {
+      continue;
+    }
+    const siblingVal = getItemValue(sibling);
+    if (siblingVal !== undefined) {
+      callbacks.requestOpenChange(siblingVal, true, 'Asterisk', event);
+    }
+  }
+}
+
+function focusTypeAheadMatch(
+  items: readonly HTMLElement[],
+  currentIndex: number,
+  key: string,
+  callbacks: TreeNavigationCallbacks,
+  event: KeyboardEvent,
+): void {
+  const needle = key.toLowerCase();
+  for (let offset = 1; offset <= items.length; offset++) {
+    const candidate = items[(currentIndex + offset) % items.length];
+    const text = (candidate.textContent ?? '').trim().toLowerCase();
+    if (text.startsWith(needle)) {
+      event.preventDefault();
+      focusItem(candidate, callbacks, 'TypeAhead', event);
+      return;
     }
   }
 }
