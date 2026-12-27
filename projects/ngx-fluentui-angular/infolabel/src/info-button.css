@@ -1,0 +1,98 @@
+/* Fluent 2 InfoButton styles based on @fluentui/react-infolabel v9 & @fluentui/tokens */
+
+:where(.fui-info-button) {
+  display: inline-flex;
+  vertical-align: middle;
+}
+
+:where(.fui-info-button) .fui-info-button__trigger {
+  position: relative;
+  box-sizing: border-box;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0;
+  padding: var(--spacingVerticalXS) var(--spacingHorizontalXS);
+  border: none;
+  border-radius: var(--borderRadiusMedium);
+  background-color: var(--colorTransparentBackground);
+  color: var(--colorNeutralForeground2);
+  text-decoration: none;
+  vertical-align: middle;
+  cursor: pointer;
+}
+
+:where(.fui-info-button) .fui-info-button__trigger--large {
+  padding: var(--spacingVerticalXXS);
+}
+
+:where(.fui-info-button) .fui-info-button__icon--filled {
+  display: none;
+}
+
+:where(.fui-info-button) .fui-info-button__icon--regular {
+  display: inline-flex;
+}
+
+:where(.fui-info-button) .fui-info-button__trigger:hover {
+  background-color: var(--colorTransparentBackgroundHover);
+  color: var(--colorNeutralForeground2BrandHover);
+}
+
+:where(.fui-info-button) .fui-info-button__trigger:hover .fui-info-button__icon--filled {
+  display: inline-flex;
+}
+
+:where(.fui-info-button) .fui-info-button__trigger:hover .fui-info-button__icon--regular {
+  display: none;
+}
+
+:where(.fui-info-button) .fui-info-button__trigger:hover:active {
+  background-color: var(--colorTransparentBackgroundPressed);
+  color: var(--colorNeutralForeground2BrandPressed);
+}
+
+:where(.fui-info-button) .fui-info-button__trigger--selected {
+  background-color: var(--colorTransparentBackgroundSelected);
+  color: var(--colorNeutralForeground2BrandSelected);
+}
+
+:where(.fui-info-button) .fui-info-button__trigger--selected .fui-info-button__icon--filled {
+  display: inline-flex;
+}
+
+:where(.fui-info-button) .fui-info-button__trigger--selected .fui-info-button__icon--regular {
+  display: none;
+}
+
+:where(.fui-info-button) .fui-info-button__trigger:focus-visible {
+  outline: 2px solid var(--colorStrokeFocus2);
+  outline-offset: 1px;
+}
+
+:where(.fui-info-button__info) {
+  max-width: 264px;
+  font-family: var(--fontFamilyBase);
+  font-size: var(--fontSizeBase200);
+  font-weight: var(--fontWeightRegular);
+  line-height: var(--lineHeightBase200);
+}
+
+:where(.fui-info-button__info--large) {
+  font-size: var(--fontSizeBase300);
+  line-height: var(--lineHeightBase300);
+}
+
+@media (forced-colors: active) {
+  :where(.fui-info-button) .fui-info-button__trigger {
+    color: CanvasText;
+  }
+
+  :where(.fui-info-button) .fui-info-button__trigger:hover,
+  :where(.fui-info-button) .fui-info-button__trigger:hover:active,
+  :where(.fui-info-button) .fui-info-button__trigger--selected {
+    forced-color-adjust: none;
+    background-color: Highlight;
+    color: Canvas;
+  }
+}

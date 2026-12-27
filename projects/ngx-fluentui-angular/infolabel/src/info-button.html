@@ -1,0 +1,120 @@
+<fui-popover
+  [(open)]="open"
+  [inline]="inline()"
+  positioning="above-start"
+  [size]="popoverSize()"
+  [withArrow]="true"
+>
+  <button
+    type="button"
+    fuiPopoverTrigger
+    class="fui-info-button__trigger"
+    [class.fui-info-button__trigger--large]="size() === 'large'"
+    [class.fui-info-button__trigger--selected]="open()"
+    [attr.id]="resolvedButtonId()"
+    [attr.aria-label]="resolvedAriaLabel()"
+    [attr.aria-labelledby]="resolvedAriaLabelledBy()"
+  >
+    @switch (size()) {
+      @case ('small') {
+        <svg
+          class="fui-info-button__icon fui-info-button__icon--regular"
+          aria-hidden="true"
+          viewBox="0 0 12 12"
+          width="12"
+          height="12"
+          fill="currentColor"
+          focusable="false"
+        >
+          <path
+            d="M5.5 6.5a.5.5 0 0 1 1 0V8a.5.5 0 0 1-1 0zM6 3.75a.75.75 0 1 0 0 1.5.75.75 0 0 0 0-1.5M1 6a5 5 0 1 1 10 0A5 5 0 0 1 1 6m5-4a4 4 0 1 0 0 8 4 4 0 0 0 0-8"
+          />
+        </svg>
+        <svg
+          class="fui-info-button__icon fui-info-button__icon--filled"
+          aria-hidden="true"
+          viewBox="0 0 12 12"
+          width="12"
+          height="12"
+          fill="currentColor"
+          focusable="false"
+        >
+          <path
+            d="M11 6A5 5 0 1 1 1 6a5 5 0 0 1 10 0m-5.5.5V8a.5.5 0 0 0 1 0V6.5a.5.5 0 0 0-1 0M6 3.75a.75.75 0 1 0 0 1.5.75.75 0 0 0 0-1.5"
+          />
+        </svg>
+      }
+      @case ('large') {
+        <svg
+          class="fui-info-button__icon fui-info-button__icon--regular"
+          aria-hidden="true"
+          viewBox="0 0 20 20"
+          width="20"
+          height="20"
+          fill="currentColor"
+          focusable="false"
+        >
+          <path
+            d="M10.5 8.91a.5.5 0 0 0-1 .09v4.6a.5.5 0 0 0 1-.1V8.91m.3-2.16a.75.75 0 1 0-1.5 0 .75.75 0 0 0 1.5 0M18 10a8 8 0 1 0-16 0 8 8 0 0 0 16 0M3 10a7 7 0 1 1 14 0 7 7 0 0 1-14 0"
+          />
+        </svg>
+        <svg
+          class="fui-info-button__icon fui-info-button__icon--filled"
+          aria-hidden="true"
+          viewBox="0 0 20 20"
+          width="20"
+          height="20"
+          fill="currentColor"
+          focusable="false"
+        >
+          <path
+            d="M18 10a8 8 0 1 0-16 0 8 8 0 0 0 16 0M9.5 8.91a.5.5 0 0 1 1 0v4.69a.5.5 0 0 1-1 0V8.9m-.25-2.16a.75.75 0 1 1 1.5 0 .75.75 0 0 1-1.5 0"
+          />
+        </svg>
+      }
+      @default {
+        <svg
+          class="fui-info-button__icon fui-info-button__icon--regular"
+          aria-hidden="true"
+          viewBox="0 0 16 16"
+          width="16"
+          height="16"
+          fill="currentColor"
+          focusable="false"
+        >
+          <path
+            d="M8.5 7.5a.5.5 0 1 0-1 0v3a.5.5 0 0 0 1 0zm.25-2a.75.75 0 1 1-1.5 0 .75.75 0 0 1 1.5 0M8 1a7 7 0 1 0 0 14A7 7 0 0 0 8 1M2 8a6 6 0 1 1 12 0A6 6 0 0 1 2 8"
+          />
+        </svg>
+        <svg
+          class="fui-info-button__icon fui-info-button__icon--filled"
+          aria-hidden="true"
+          viewBox="0 0 16 16"
+          width="16"
+          height="16"
+          fill="currentColor"
+          focusable="false"
+        >
+          <path
+            d="M8 1a7 7 0 1 1 0 14A7 7 0 0 1 8 1m0 5.25a.75.75 0 1 0 0-1.5.75.75 0 0 0 0 1.5m.5 1.25a.5.5 0 0 0-1 0v3a.5.5 0 0 0 1 0z"
+          />
+        </svg>
+      }
+    }
+  </button>
+
+  <ng-template fuiPopoverSurface [aria-labelledby]="resolvedInfoId()">
+    <div
+      class="fui-info-button__info"
+      [class.fui-info-button__info--large]="size() === 'large'"
+      role="note"
+      [attr.id]="resolvedInfoId()"
+    >
+      @if (resolvedTemplate(); as tpl) {
+        <ng-container [ngTemplateOutlet]="tpl" />
+      } @else if (info()) {
+        {{ info() }}
+      }
+    </div>
+  </ng-template>
+</fui-popover>

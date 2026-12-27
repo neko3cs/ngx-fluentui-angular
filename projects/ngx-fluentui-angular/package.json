@@ -62,6 +62,7 @@
     "./dropdown": "./dropdown/public-api.ts",
     "./field": "./field/public-api.ts",
     "./image": "./image/public-api.ts",
+    "./infolabel": "./infolabel/public-api.ts",
     "./input": "./input/public-api.ts",
     "./label": "./label/public-api.ts",
     "./link": "./link/public-api.ts",

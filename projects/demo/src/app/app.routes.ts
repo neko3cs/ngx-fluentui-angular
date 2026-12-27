@@ -150,6 +150,12 @@ export const routes: Routes = [
           import('./pages/components/search-demo.page').then((m) => m.SearchDemoPage),
       },
       {
+        path: 'infolabel',
+        title: 'InfoLabel — ngx-fluentui-angular',
+        loadComponent: () =>
+          import('./pages/components/infolabel-demo.page').then((m) => m.InfoLabelDemoPage),
+      },
+      {
         path: 'badge',
         title: 'Badge — ngx-fluentui-angular',
         loadComponent: () =>

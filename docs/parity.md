@@ -40,7 +40,7 @@
 | `react-select` | `Select` | `/select` | `FuiSelect` `fui-select` | Implemented | `FormValueControl<string>` | |
 | `react-combobox` | `Dropdown`, `Combobox`, `Option`, `OptionGroup`, `Listbox` | `/dropdown`<br>`/combobox` | `FuiDropdown` `fui-dropdown`<br>`FuiCombobox` `fui-combobox`<br>`FuiOption` `fui-option`<br>`FuiOptionGroup` `fui-option-group`<br>`FuiListbox` `fui-listbox` | Implemented | `FormValueControl<string>`<br>（`multiselect` は `string[]`） | `clearable` は `multiselect` でも使える（v9 は非対応）。`inlinePopup` は Popover API のあるブラウザーで有効。`Listbox` は v9 と同じく無効な選択肢にも移動する。Dropdown / Combobox の単一選択では Tab で確定。Dropdown は文字キーで前方一致検索し、同じ文字の連打で次の候補へ移る。Combobox の filter=true は前方一致（v9 の useComboboxFilter は部分一致） |
 | `react-search` | `SearchBox` | `/search` | `FuiSearchBox` `fui-search-box` | Implemented | `FormValueControl<string>` | 消去ボタンは値があり編集可能なときに表示（v9 はフォーカス時に表示）。`Escape` キーでも消去できる |
-| `react-infolabel` | `InfoLabel` | — | — | Planned (Phase 3) | — | |
+| `react-infolabel` | `InfoLabel`, `InfoButton` | `/infolabel` | `FuiInfoLabel` `fui-info-label`<br>`FuiInfoButton` `fui-info-button` | Implemented | — | リッチコンテンツは `ng-template[fuiInfoContent]` で指定 |
 | `react-rating` | `Rating`, `RatingDisplay` | — | — | Planned (Phase 3) | — | |
 | `react-color-picker` | `ColorPicker`, `ColorArea`, `ColorSlider`, `AlphaSlider` | — | — | Planned (Phase 3) | — | |
 | `react-swatch-picker` | `SwatchPicker`, `ColorSwatch`, `ImageSwatch` | — | — | Planned (Phase 3) | — | |

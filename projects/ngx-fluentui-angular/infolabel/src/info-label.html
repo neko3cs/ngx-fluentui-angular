@@ -1,0 +1,26 @@
+<label
+  fuiLabel
+  class="fui-info-label__label"
+  [attr.id]="labelId"
+  [attr.for]="resolvedFor()"
+  [size]="size()"
+  [weight]="weight()"
+  [required]="required()"
+  [disabled]="disabled()"
+  ><ng-content
+/></label>
+@if (hasInfo()) {
+  <fui-info-button
+    class="fui-info-label__info-button"
+    [class.fui-info-label__info-button--large]="size() === 'large'"
+    [info]="info()"
+    [infoTemplate]="infoContent()?.template ?? null"
+    [size]="size()"
+    [inline]="inline()"
+    [(open)]="open"
+    [buttonId]="buttonId"
+    [infoId]="infoId"
+    [aria-label]="infoButtonLabel()"
+    [aria-labelledby]="buttonAriaLabelledBy"
+  />
+}
