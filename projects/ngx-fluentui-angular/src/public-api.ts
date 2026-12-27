@@ -34,6 +34,7 @@ export * from '@neko3cs/ngx-fluentui-angular/skeleton';
 export * from '@neko3cs/ngx-fluentui-angular/slider';
 export * from '@neko3cs/ngx-fluentui-angular/spinbutton';
 export * from '@neko3cs/ngx-fluentui-angular/spinner';
+export * from '@neko3cs/ngx-fluentui-angular/swatch-picker';
 export * from '@neko3cs/ngx-fluentui-angular/switch';
 export * from '@neko3cs/ngx-fluentui-angular/tabs';
 export * from '@neko3cs/ngx-fluentui-angular/text';

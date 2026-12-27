@@ -386,6 +386,27 @@ export const COMPONENT_CATEGORIES: readonly ComponentCategory[] = [
         importCode: `import { FuiAlphaSlider, FuiColorArea, FuiColorPicker, FuiColorSlider } from '@neko3cs/ngx-fluentui-angular/color-picker';`,
         templateCode: `<fui-color-picker [(value)]="color" aria-label="Color">\n  <fui-color-area />\n  <fui-color-slider />\n  <fui-alpha-slider />\n</fui-color-picker>`,
       },
+      {
+        path: 'swatch-picker',
+        label: 'SwatchPicker',
+        keywordsJa: ['スウォッチピッカー', 'カラーパレット', '色見本', 'グリッド'],
+        entryPoint: '@neko3cs/ngx-fluentui-angular/swatch-picker',
+        summaryEn:
+          'Row or grid SwatchPicker implementing Signal Forms FormValueControl<string> with ColorSwatch, ImageSwatch, and EmptySwatch.',
+        summaryJa:
+          'Signal Forms の FormValueControl<string> を実装したスウォッチピッカーです。row / grid レイアウト、ColorSwatch・ImageSwatch・EmptySwatch に対応します。',
+        selectors: [
+          'fui-swatch-picker',
+          'fui-swatch-picker-row',
+          'button[fuiColorSwatch]',
+          'button[fuiImageSwatch]',
+          'button[fuiEmptySwatch]',
+        ],
+        signalForms: 'FormValueControl<string>',
+        keyInputs: ['value', 'layout', 'focusMode', 'size', 'shape', 'spacing', 'color', 'src'],
+        importCode: `import { FuiColorSwatch, FuiSwatchPicker } from '@neko3cs/ngx-fluentui-angular/swatch-picker';`,
+        templateCode: `<fui-swatch-picker [(value)]="color" shape="rounded" aria-label="Colors">\n  <button fuiColorSwatch color="#c50f1f" value="red" aria-label="Red"></button>\n  <button fuiColorSwatch color="#0078d4" value="blue" aria-label="Blue"></button>\n</fui-swatch-picker>`,
+      },
     ],
   },
   {

@@ -80,6 +80,7 @@
     "./slider": "./slider/public-api.ts",
     "./spinbutton": "./spinbutton/public-api.ts",
     "./spinner": "./spinner/public-api.ts",
+    "./swatch-picker": "./swatch-picker/public-api.ts",
     "./switch": "./switch/public-api.ts",
     "./tabs": "./tabs/public-api.ts",
     "./text": "./text/public-api.ts",

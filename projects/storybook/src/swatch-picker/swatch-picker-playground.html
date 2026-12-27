@@ -1,0 +1,16 @@
+<fui-swatch-picker
+  [(value)]="selected"
+  [size]="size()"
+  [shape]="shape()"
+  [spacing]="spacing()"
+  aria-label="SwatchPicker"
+>
+  @for (item of colors; track item.value) {
+    <button
+      fuiColorSwatch
+      [color]="item.color"
+      [value]="item.value"
+      [aria-label]="item.label"
+    ></button>
+  }
+</fui-swatch-picker>
