@@ -1,0 +1,26 @@
+<table class="sb-matrix">
+  <thead>
+    <tr>
+      <td></td>
+      @for (size of sizes; track size) {
+        <th scope="col">{{ size }}</th>
+      }
+    </tr>
+  </thead>
+  <tbody>
+    @for (appearance of appearances; track appearance) {
+      @for (shape of shapes; track shape) {
+        <tr>
+          <th scope="row">{{ appearance }} / {{ shape }}</th>
+          @for (size of sizes; track size) {
+            <td>
+              <fui-tag-group [appearance]="appearance" [size]="size">
+                <fui-tag [shape]="shape" dismissible>Tag</fui-tag>
+              </fui-tag-group>
+            </td>
+          }
+        </tr>
+      }
+    }
+  </tbody>
+</table>

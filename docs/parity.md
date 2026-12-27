@@ -60,7 +60,7 @@
 | `react-spinner` | `Spinner` | `/spinner` | `FuiSpinner` `fui-spinner` | Implemented | |
 | `react-progress` | `ProgressBar` | `/progress` | `FuiProgressBar` `fui-progress-bar` | Implemented | |
 | `react-skeleton` | `Skeleton`, `SkeletonItem` | `/skeleton` | `FuiSkeleton` `fui-skeleton`<br>`FuiSkeletonItem` `fui-skeleton-item` | Implemented | |
-| `react-tags` | `Tag`, `TagGroup`, `InteractionTag` | — | — | Planned (Phase 3) | |
+| `react-tags` | `Tag`, `TagGroup`, `InteractionTag`, `InteractionTagPrimary`, `InteractionTagSecondary` | `/tags` | `FuiTag` `fui-tag`<br>`FuiTagGroup` `fui-tag-group`<br>`FuiInteractionTag` `fui-interaction-tag`<br>`FuiInteractionTagPrimary` `button[fuiInteractionTagPrimary]`<br>`FuiInteractionTagSecondary` `button[fuiInteractionTagSecondary]` | Implemented | |
 | `react-accordion` | `Accordion` | — | — | Planned (Phase 3) | |
 | `react-carousel` | `Carousel` | — | — | Planned (Phase 3) | |
 

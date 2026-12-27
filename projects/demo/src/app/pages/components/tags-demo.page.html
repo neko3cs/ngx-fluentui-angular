@@ -1,0 +1,62 @@
+<section class="demo-card" aria-label="Tag showcase">
+  <h3>Appearance, Shape &amp; Size</h3>
+  <div class="demo-row">
+    <fui-tag appearance="filled">filled</fui-tag>
+    <fui-tag appearance="outline">outline</fui-tag>
+    <fui-tag appearance="brand">brand</fui-tag>
+    <fui-tag shape="circular">circular</fui-tag>
+    <fui-tag size="small">small</fui-tag>
+    <fui-tag size="extra-small">extra-small</fui-tag>
+    <fui-tag disabled>disabled</fui-tag>
+  </div>
+
+  <h3>Icon &amp; Secondary Text</h3>
+  <div class="demo-row">
+    <fui-tag appearance="outline">
+      <span fuiTagIcon aria-hidden="true">★</span>
+      {{ demoLocale.isJa() ? 'お気に入り' : 'Featured' }}
+      <span fuiTagSecondaryText>{{ demoLocale.isJa() ? 'サブテキスト' : 'Secondary text' }}</span>
+    </fui-tag>
+  </div>
+
+  <h3>Dismissible TagGroup (click / Delete / Backspace)</h3>
+  <div class="demo-row">
+    <fui-tag-group
+      dismissible
+      (dismiss)="dismissTag($event)"
+      [aria-label]="demoLocale.isJa() ? '削除可能なタグ一覧' : 'Dismissible tags'"
+    >
+      @for (tag of dismissibleTags(); track tag) {
+        <fui-tag [value]="tag" [dismissLabel]="demoLocale.isJa() ? '削除' : 'Remove'">
+          {{ tag }}
+        </fui-tag>
+      }
+    </fui-tag-group>
+    @if (dismissibleTags().length === 0) {
+      <button fuiButton size="small" type="button" (click)="resetDismissible()">
+        {{ demoLocale.isJa() ? 'リセット' : 'Reset' }}
+      </button>
+    }
+  </div>
+
+  <h3>InteractionTag (Selection + Dismiss)</h3>
+  <div class="demo-field-grid">
+    <fui-tag-group
+      selectable
+      [(selectedValues)]="selectedFilters"
+      (dismiss)="dismissFilter($event)"
+      [aria-label]="demoLocale.isJa() ? 'フィルタータグ' : 'Filter tags'"
+    >
+      @for (tag of filterTags(); track tag) {
+        <fui-interaction-tag [value]="tag">
+          <button fuiInteractionTagPrimary>{{ tag }}</button>
+          <button
+            fuiInteractionTagSecondary
+            [aria-label]="demoLocale.isJa() ? '削除' : 'Remove'"
+          ></button>
+        </fui-interaction-tag>
+      }
+    </fui-tag-group>
+    <span class="demo-meta">Selected: {{ selectedFilters().join(', ') || '(none)' }}</span>
+  </div>
+</section>

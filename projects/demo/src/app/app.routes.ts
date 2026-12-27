@@ -222,6 +222,12 @@ export const routes: Routes = [
           import('./pages/components/skeleton-demo.page').then((m) => m.SkeletonDemoPage),
       },
       {
+        path: 'tags',
+        title: 'Tag — ngx-fluentui-angular',
+        loadComponent: () =>
+          import('./pages/components/tags-demo.page').then((m) => m.TagsDemoPage),
+      },
+      {
         path: 'message-bar',
         title: 'MessageBar — ngx-fluentui-angular',
         loadComponent: () =>

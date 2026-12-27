@@ -83,6 +83,7 @@
     "./swatch-picker": "./swatch-picker/public-api.ts",
     "./switch": "./switch/public-api.ts",
     "./tabs": "./tabs/public-api.ts",
+    "./tags": "./tags/public-api.ts",
     "./text": "./text/public-api.ts",
     "./textarea": "./textarea/public-api.ts",
     "./theme": "./theme/public-api.ts",
