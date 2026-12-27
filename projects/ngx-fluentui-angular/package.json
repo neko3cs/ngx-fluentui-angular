@@ -71,6 +71,7 @@
     "./popover": "./popover/public-api.ts",
     "./progress": "./progress/public-api.ts",
     "./radio": "./radio/public-api.ts",
+    "./search": "./search/public-api.ts",
     "./select": "./select/public-api.ts",
     "./skeleton": "./skeleton/public-api.ts",
     "./slider": "./slider/public-api.ts",

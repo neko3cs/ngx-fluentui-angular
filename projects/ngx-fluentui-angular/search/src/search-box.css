@@ -1,0 +1,238 @@
+/* Fluent 2 SearchBox styles based on @fluentui/react-search v9 & @fluentui/tokens */
+
+:where(.fui-search-box) {
+  position: relative;
+  box-sizing: border-box;
+  display: inline-flex;
+  align-items: center;
+  flex-wrap: nowrap;
+  max-width: 468px;
+  min-height: 32px;
+  padding: 0 var(--spacingHorizontalS);
+  border: var(--strokeWidthThin) solid var(--colorNeutralStroke1);
+  border-bottom-color: var(--colorNeutralStrokeAccessible);
+  border-radius: var(--borderRadiusMedium);
+  background-color: var(--colorNeutralBackground1);
+  color: var(--colorNeutralForeground1);
+  font-family: var(--fontFamilyBase);
+  font-size: var(--fontSizeBase300);
+  font-weight: var(--fontWeightRegular);
+  line-height: var(--lineHeightBase300);
+  vertical-align: middle;
+  transition: border-color var(--durationFaster) var(--curveEasyEase);
+}
+
+:where(.fui-search-box)::after {
+  content: '';
+  position: absolute;
+  inset: auto -1px -1px -1px;
+  height: max(2px, var(--borderRadiusMedium));
+  border-bottom: 2px solid var(--colorCompoundBrandStroke);
+  border-bottom-left-radius: var(--borderRadiusMedium);
+  border-bottom-right-radius: var(--borderRadiusMedium);
+  clip-path: inset(calc(100% - 2px) 0 0 0);
+  transform: scaleX(0);
+  transition: transform var(--durationUltraFast) var(--curveAccelerateMid);
+  pointer-events: none;
+}
+
+:where(.fui-search-box:not(.fui-search-box--disabled)):focus-within::after {
+  transform: scaleX(1);
+  transition: transform var(--durationNormal) var(--curveDecelerateMid);
+}
+
+:where(.fui-search-box:not(.fui-search-box--disabled)):focus-within:active::after {
+  border-bottom-color: var(--colorCompoundBrandStrokePressed);
+}
+
+:where(.fui-search-box:not(.fui-search-box--disabled, .fui-search-box--invalid)):hover:not(
+    :focus-within
+  ) {
+  border-color: var(--colorNeutralStroke1Hover);
+  border-bottom-color: var(--colorNeutralStrokeAccessibleHover);
+}
+
+:where(.fui-search-box) .fui-search-box__input {
+  flex: 1 1 auto;
+  min-width: 0;
+  box-sizing: border-box;
+  margin: 0;
+  padding-block: 0;
+  padding-inline-start: var(--spacingHorizontalSNudge);
+  padding-inline-end: 0;
+  border: none;
+  outline: none;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  text-overflow: ellipsis;
+}
+
+:where(.fui-search-box) .fui-search-box__input::-webkit-search-decoration,
+:where(.fui-search-box) .fui-search-box__input::-webkit-search-cancel-button {
+  display: none;
+}
+
+:where(.fui-search-box) .fui-search-box__input::placeholder {
+  color: var(--colorNeutralForeground4);
+  opacity: 1;
+}
+
+:where(.fui-search-box) .fui-search-box__content {
+  display: inline-flex;
+  align-items: center;
+  flex-shrink: 0;
+  color: var(--colorNeutralForeground3);
+}
+
+:where(.fui-search-box) .fui-search-box__content--before > .fui-search-box__icon {
+  font-size: 20px;
+}
+
+:where(.fui-search-box) .fui-search-box__content--after {
+  padding-inline-start: var(--spacingHorizontalM);
+  column-gap: var(--spacingHorizontalXS);
+}
+
+:where(.fui-search-box) .fui-search-box__content:empty {
+  display: none;
+}
+
+:where(.fui-search-box) .fui-search-box__dismiss {
+  appearance: none;
+  box-sizing: border-box;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0;
+  padding: 0;
+  border: none;
+  background: transparent;
+  color: var(--colorNeutralForeground3);
+  font-size: 20px;
+  line-height: 1;
+  cursor: pointer;
+}
+
+:where(.fui-search-box) .fui-search-box__dismiss:hover {
+  color: var(--colorNeutralForeground2Hover);
+}
+
+:where(.fui-search-box) .fui-search-box__dismiss:active {
+  color: var(--colorNeutralForeground2Pressed);
+}
+
+/* Appearances */
+
+:where(.fui-search-box--underline) {
+  background-color: transparent;
+  border-color: transparent;
+  border-bottom-color: var(--colorNeutralStrokeAccessible);
+  border-radius: 0;
+}
+
+:where(
+    .fui-search-box--underline:not(.fui-search-box--disabled, .fui-search-box--invalid)
+  ):hover:not(:focus-within) {
+  border-color: transparent;
+  border-bottom-color: var(--colorNeutralStrokeAccessibleHover);
+}
+
+:where(.fui-search-box--underline)::after {
+  border-radius: 0;
+}
+
+:where(.fui-search-box--filled-darker),
+:where(.fui-search-box--filled-lighter) {
+  border-color: transparent;
+}
+
+:where(.fui-search-box--filled-darker) {
+  background-color: var(--colorNeutralBackground3);
+}
+
+:where(.fui-search-box--filled-lighter) {
+  background-color: var(--colorNeutralBackground1);
+}
+
+:where(
+    .fui-search-box--filled-darker:not(.fui-search-box--disabled, .fui-search-box--invalid)
+  ):hover:not(:focus-within),
+:where(
+    .fui-search-box--filled-lighter:not(.fui-search-box--disabled, .fui-search-box--invalid)
+  ):hover:not(:focus-within) {
+  border-color: transparent;
+}
+
+/* Sizes */
+
+:where(.fui-search-box--small) {
+  min-height: 24px;
+  padding: 0 var(--spacingHorizontalSNudge);
+  font-size: var(--fontSizeBase200);
+  line-height: var(--lineHeightBase200);
+}
+
+:where(.fui-search-box--small) .fui-search-box__content--before > .fui-search-box__icon,
+:where(.fui-search-box--small) .fui-search-box__dismiss {
+  font-size: 16px;
+}
+
+:where(.fui-search-box--large) {
+  min-height: 40px;
+  padding: 0 var(--spacingHorizontalMNudge);
+  font-size: var(--fontSizeBase400);
+  line-height: var(--lineHeightBase400);
+}
+
+:where(.fui-search-box--large) .fui-search-box__content--before > .fui-search-box__icon,
+:where(.fui-search-box--large) .fui-search-box__dismiss {
+  font-size: 24px;
+}
+
+/* States */
+
+:where(.fui-search-box--invalid):not(:focus-within) {
+  border-color: var(--colorPaletteRedBorder2);
+}
+
+:where(.fui-search-box--invalid)::after {
+  border-bottom-color: var(--colorPaletteRedBorder2);
+}
+
+:where(.fui-search-box--disabled) {
+  background-color: var(--colorTransparentBackground);
+  border-color: var(--colorNeutralStrokeDisabled);
+  color: var(--colorNeutralForegroundDisabled);
+  cursor: not-allowed;
+}
+
+:where(.fui-search-box--disabled) .fui-search-box__input,
+:where(.fui-search-box--disabled) .fui-search-box__input::placeholder,
+:where(.fui-search-box--disabled) .fui-search-box__content,
+:where(.fui-search-box--disabled) .fui-search-box__dismiss {
+  color: var(--colorNeutralForegroundDisabled);
+  cursor: not-allowed;
+}
+
+:where(.fui-search-box--readonly) .fui-search-box__input {
+  cursor: default;
+}
+
+/* Underline keeps top/left/right transparent; only the bottom border carries state color. */
+
+:where(.fui-search-box--underline.fui-search-box--invalid):not(:focus-within) {
+  border-color: transparent;
+  border-bottom-color: var(--colorPaletteRedBorder2);
+}
+
+:where(.fui-search-box--underline.fui-search-box--disabled) {
+  border-color: transparent;
+  border-bottom-color: var(--colorNeutralStrokeDisabled);
+}
+
+@media (forced-colors: active) {
+  :where(.fui-search-box)::after {
+    border-bottom-color: Highlight;
+  }
+}

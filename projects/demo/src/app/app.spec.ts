@@ -275,6 +275,7 @@ describe('App', () => {
       ['spinbutton', 'SpinButton'],
       ['select', 'Select'],
       ['combobox', 'Combobox'],
+      ['search', 'SearchBox'],
       ['badge', 'Badge'],
       ['avatar', 'Avatar'],
       ['persona', 'Persona'],

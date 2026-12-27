@@ -144,6 +144,12 @@ export const routes: Routes = [
           import('./pages/components/combobox-demo.page').then((m) => m.ComboboxDemoPage),
       },
       {
+        path: 'search',
+        title: 'SearchBox — ngx-fluentui-angular',
+        loadComponent: () =>
+          import('./pages/components/search-demo.page').then((m) => m.SearchDemoPage),
+      },
+      {
         path: 'badge',
         title: 'Badge — ngx-fluentui-angular',
         loadComponent: () =>

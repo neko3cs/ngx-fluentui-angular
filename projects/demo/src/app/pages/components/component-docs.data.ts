@@ -313,6 +313,29 @@ export const COMPONENT_CATEGORIES: readonly ComponentCategory[] = [
         importCode: `import { FuiCombobox } from '@neko3cs/ngx-fluentui-angular/combobox';\nimport { FuiOption } from '@neko3cs/ngx-fluentui-angular/dropdown';`,
         templateCode: `<fui-combobox filter clearable placeholder="Search fruit..." [(value)]="fruit">\n  <fui-option value="Apple">Apple</fui-option>\n  <fui-option value="Banana">Banana</fui-option>\n</fui-combobox>`,
       },
+      {
+        path: 'search',
+        label: 'SearchBox',
+        keywordsJa: ['検索', 'サーチボックス', '検索ボックス', 'クリア'],
+        entryPoint: '@neko3cs/ngx-fluentui-angular/search',
+        summaryEn:
+          'Search input implementing Signal Forms FormValueControl<string> with a leading search icon, before/after slots, and a dismiss button.',
+        summaryJa:
+          'Signal Forms の FormValueControl<string> を実装した検索入力です。検索アイコン・前後スロット・消去ボタン（フォーカス維持）を備えます。',
+        selectors: ['fui-search-box', '[fuiSearchBoxContentBefore]', '[fuiSearchBoxContentAfter]'],
+        signalForms: 'FormValueControl<string>',
+        keyInputs: [
+          'value',
+          'appearance',
+          'size',
+          'placeholder',
+          'clearLabel',
+          'disabled',
+          'readonly',
+        ],
+        importCode: `import { FuiSearchBox } from '@neko3cs/ngx-fluentui-angular/search';`,
+        templateCode: `<fui-search-box appearance="outline" placeholder="Search..." [(value)]="query" />`,
+      },
     ],
   },
   {
