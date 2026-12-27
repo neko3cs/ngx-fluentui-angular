@@ -969,6 +969,55 @@ export const COMPONENT_CATEGORIES: readonly ComponentCategory[] = [
       },
     ],
   },
+  {
+    title: 'App Shell & Data',
+    titleJa: 'アプリシェル・データ',
+    items: [
+      {
+        path: 'nav',
+        label: 'Nav',
+        keywordsJa: ['ナビゲーション', 'サイドバー', 'ドロワー', 'ハンバーガー'],
+        entryPoint: '@neko3cs/ngx-fluentui-angular/nav',
+        summaryEn:
+          'Application sidebar navigation and NavDrawer with collapsible categories, density modes, SplitNavItem, AppItem, Hamburger, and Angular RouterLink compatibility.',
+        summaryJa:
+          '折りたたみ可能なカテゴリ、density、SplitNavItem、AppItem、Hamburger、Angular RouterLink 併用に対応したサイドバーナビゲーション / NavDrawer です。',
+        selectors: [
+          'fui-nav',
+          'fui-nav-drawer',
+          'fui-nav-drawer-header',
+          'fui-nav-drawer-body',
+          'fui-nav-drawer-footer',
+          'button[fuiNavItem]',
+          'a[fuiNavItem]',
+          'fui-nav-category',
+          'button[fuiNavCategoryItem]',
+          'fui-nav-sub-item-group',
+          'button[fuiNavSubItem]',
+          'a[fuiNavSubItem]',
+          'fui-nav-section-header',
+          'fui-nav-divider',
+          'fui-split-nav-item',
+          'button[fuiAppItem]',
+          'a[fuiAppItem]',
+          'fui-app-item-static',
+          'button[fuiHamburger]',
+        ],
+        keyInputs: [
+          'open',
+          'type',
+          'selectedValue',
+          'selectedCategoryValue',
+          'openCategories',
+          'multiple',
+          'density',
+          'tabbable',
+        ],
+        importCode: `import { FuiNavDrawer, FuiNavDrawerBody, FuiNavItem, FuiNavCategory, FuiNavCategoryItem, FuiNavSubItemGroup, FuiNavSubItem } from '@neko3cs/ngx-fluentui-angular/nav';`,
+        templateCode: `<fui-nav-drawer [(open)]="open" [(selectedValue)]="selected">\n  <fui-nav-drawer-body>\n    <a fuiNavItem value="home" routerLink="/">Home</a>\n  </fui-nav-drawer-body>\n</fui-nav-drawer>`,
+      },
+    ],
+  },
 ];
 
 export const COMPONENT_DOCS_BY_PATH: Readonly<Record<string, ComponentDocItem>> =

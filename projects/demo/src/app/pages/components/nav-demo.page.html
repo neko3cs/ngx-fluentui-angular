@@ -1,0 +1,123 @@
+<section class="demo-card" aria-label="Nav showcase">
+  <h3>NavDrawer (Inline, Categories, Density &amp; SplitNavItem)</h3>
+  <div class="demo-row">
+    <button fuiButton type="button" (click)="open.set(!open())">
+      {{ open() ? 'Close Drawer' : 'Open Drawer' }}
+    </button>
+    <button fuiButton appearance="outline" type="button" (click)="toggleDensity()">
+      Density: {{ density() }}
+    </button>
+    <button fuiButton appearance="outline" type="button" (click)="multiple.set(!multiple())">
+      Multiple: {{ multiple() ? 'on' : 'off' }}
+    </button>
+  </div>
+
+  <div
+    style="
+      display: flex;
+      min-height: 360px;
+      border: 1px solid var(--colorNeutralStroke2);
+      border-radius: var(--borderRadiusMedium);
+      overflow: hidden;
+      margin-top: 12px;
+    "
+  >
+    <fui-nav-drawer
+      [(open)]="open"
+      [(selectedValue)]="selectedValue"
+      [(selectedCategoryValue)]="selectedCategoryValue"
+      [(openCategories)]="openCategories"
+      [density]="density()"
+      [multiple]="multiple()"
+      separator
+      [aria-label]="demoLocale.isJa() ? 'メインナビゲーション' : 'Main navigation'"
+    >
+      <fui-nav-drawer-header>
+        <button
+          fuiHamburger
+          [aria-label]="demoLocale.isJa() ? 'ナビゲーションを閉じる' : 'Close navigation'"
+          (click)="open.set(false)"
+        ></button>
+      </fui-nav-drawer-header>
+      <fui-nav-drawer-body>
+        <fui-app-item-static>
+          <span fuiNavIcon>❖</span>
+          Contoso Portal
+        </fui-app-item-static>
+
+        <button fuiNavItem value="dashboard">
+          <span fuiNavIcon>⌂</span>
+          {{ demoLocale.isJa() ? 'ダッシュボード' : 'Dashboard' }}
+        </button>
+
+        <fui-nav-section-header>
+          {{ demoLocale.isJa() ? '分析' : 'Analytics' }}
+        </fui-nav-section-header>
+
+        <fui-nav-category value="reports">
+          <button fuiNavCategoryItem>
+            <span fuiNavIcon>▤</span>
+            {{ demoLocale.isJa() ? 'レポート' : 'Reports' }}
+          </button>
+          <fui-nav-sub-item-group>
+            <button fuiNavSubItem value="sales">
+              {{ demoLocale.isJa() ? '売上' : 'Sales' }}
+            </button>
+            <button fuiNavSubItem value="usage">
+              {{ demoLocale.isJa() ? '利用状況' : 'Usage' }}
+            </button>
+          </fui-nav-sub-item-group>
+        </fui-nav-category>
+
+        <fui-nav-category value="settings">
+          <button fuiNavCategoryItem>
+            <span fuiNavIcon>⚙</span>
+            {{ demoLocale.isJa() ? '設定' : 'Settings' }}
+          </button>
+          <fui-nav-sub-item-group>
+            <button fuiNavSubItem value="profile">
+              {{ demoLocale.isJa() ? 'プロフィール' : 'Profile' }}
+            </button>
+            <button fuiNavSubItem value="security">
+              {{ demoLocale.isJa() ? 'セキュリティ' : 'Security' }}
+            </button>
+          </fui-nav-sub-item-group>
+        </fui-nav-category>
+
+        <fui-nav-divider />
+
+        <fui-split-nav-item>
+          <button fuiNavItem value="bookmarks">
+            <span fuiNavIcon>★</span>
+            {{ demoLocale.isJa() ? 'ブックマーク' : 'Bookmarks' }}
+          </button>
+          <button fuiButton appearance="subtle" size="small" type="button" fuiSplitNavItemAction>
+            ⋯
+          </button>
+        </fui-split-nav-item>
+      </fui-nav-drawer-body>
+      <fui-nav-drawer-footer>
+        <button fuiNavItem value="help">
+          <span fuiNavIcon>?</span>
+          {{ demoLocale.isJa() ? 'ヘルプ' : 'Help' }}
+        </button>
+      </fui-nav-drawer-footer>
+    </fui-nav-drawer>
+
+    <div style="flex: 1; padding: 16px">
+      @if (!open()) {
+        <button
+          fuiHamburger
+          [aria-label]="demoLocale.isJa() ? 'ナビゲーションを開く' : 'Open navigation'"
+          (click)="open.set(true)"
+        ></button>
+      }
+      <p class="demo-meta">
+        Selected: <strong>{{ selectedValue() }}</strong>
+        @if (selectedCategoryValue(); as cat) {
+          <span> (Category: {{ cat }})</span>
+        }
+      </p>
+    </div>
+  </div>
+</section>

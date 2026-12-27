@@ -1,0 +1,51 @@
+<div style="display: flex; min-height: 340px; border: 1px solid var(--colorNeutralStroke2)">
+  <fui-nav-drawer
+    [open]="open()"
+    type="inline"
+    [density]="density()"
+    [multiple]="multiple()"
+    [(selectedValue)]="selectedValue"
+    [(openCategories)]="openCategories"
+  >
+    <fui-nav-drawer-header>
+      <button fuiHamburger aria-label="Navigation"></button>
+    </fui-nav-drawer-header>
+    <fui-nav-drawer-body>
+      <fui-app-item-static>
+        <span fuiNavIcon>❖</span>
+        Contoso Portal
+      </fui-app-item-static>
+      <button fuiNavItem value="1">
+        <span fuiNavIcon>⌂</span>
+        Dashboard
+      </button>
+      <fui-nav-section-header>Analytics</fui-nav-section-header>
+      <fui-nav-category value="reports">
+        <button fuiNavCategoryItem>
+          <span fuiNavIcon>▤</span>
+          Reports
+        </button>
+        <fui-nav-sub-item-group>
+          <button fuiNavSubItem value="2">Sales</button>
+          <button fuiNavSubItem value="3">Usage</button>
+        </fui-nav-sub-item-group>
+      </fui-nav-category>
+      <fui-nav-category value="settings">
+        <button fuiNavCategoryItem>
+          <span fuiNavIcon>⚙</span>
+          Settings
+        </button>
+        <fui-nav-sub-item-group>
+          <button fuiNavSubItem value="4">Profile</button>
+        </fui-nav-sub-item-group>
+      </fui-nav-category>
+      <fui-nav-divider />
+    </fui-nav-drawer-body>
+    <fui-nav-drawer-footer>
+      <button fuiNavItem value="5">
+        <span fuiNavIcon>?</span>
+        Help
+      </button>
+    </fui-nav-drawer-footer>
+  </fui-nav-drawer>
+</div>
