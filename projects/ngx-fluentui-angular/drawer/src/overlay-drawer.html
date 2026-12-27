@@ -33,10 +33,7 @@
       [attr.aria-label]="content()?.ariaLabel() ?? null"
       [attr.aria-labelledby]="content()?.ariaLabel() ? null : titleId"
     >
-      <ng-container
-        [ngTemplateOutlet]="content()?.template ?? null"
-        [ngTemplateOutletInjector]="contentInjector"
-      />
+      <ng-container [ngTemplateOutlet]="content()?.template ?? null" />
     </div>
   }
 </ng-template>

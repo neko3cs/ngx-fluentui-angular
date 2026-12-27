@@ -16,7 +16,6 @@ import {
   Directive,
   ElementRef,
   Injector,
-  type StaticProvider,
   type TemplateRef,
   ViewContainerRef,
   afterRenderEffect,
@@ -109,11 +108,6 @@ class ModalScrollLock {
 export abstract class FuiModalBase {
   private readonly document = inject(DOCUMENT);
   private readonly injector = inject(Injector);
-  /** Provides {@link FUI_MODAL_SURFACE_OWNER} for overlays that forward their own injector. */
-  protected readonly surfaceOwnerProvider: StaticProvider = {
-    provide: FUI_MODAL_SURFACE_OWNER,
-    useValue: this,
-  };
   private readonly viewContainer = inject(ViewContainerRef);
   private readonly interactivity = inject(InteractivityChecker);
   private readonly modalTemplate = viewChild.required<TemplateRef<unknown>>('modal');

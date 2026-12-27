@@ -1,6 +1,8 @@
 import { InteractivityChecker } from '@angular/cdk/a11y';
-import { Component, signal } from '@angular/core';
+import { Directionality } from '@angular/cdk/bidi';
+import { Component, inject, signal } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
+import { FormsModule } from '@angular/forms';
 import {
   FuiDialog,
   type FuiDialogOpenChange,
@@ -298,7 +300,7 @@ describe('Drawer', () => {
       expect(drawer()).toBeNull();
     });
 
-    it('fuiDialogTrigger を持つ Drawer を inline に切り替えてもエラーを投げないこと', async () => {
+    it('fuiDialogTrigger を持つ Drawer を inline に切り替えてもエラーを投げず、overlay では閉じられること', async () => {
       @Component({
         imports: [FuiDrawer, FuiDrawerContent, FuiDialogTrigger],
         template: `
@@ -320,6 +322,56 @@ describe('Drawer', () => {
         await fixture.whenStable();
         const btn = document.getElementById('inline-trigger')!;
         expect(() => btn.click()).not.toThrow();
+        expect(host.open()).toBe(true);
+
+        host.type.set('overlay');
+        await fixture.whenStable();
+        document.getElementById('inline-trigger')!.click();
+        await fixture.whenStable();
+        expect(host.open()).toBe(false);
+      } finally {
+        fixture.nativeElement.remove();
+      }
+    });
+
+    it('親フォームの @Host() 境界を壊さず、途中の FluentProvider の dir スコープを継承すること', async () => {
+      @Component({
+        selector: 'fui-dir-probe',
+        template: `<span id="dir-value">{{ dir.value }}</span>`,
+      })
+      class DirProbe {
+        readonly dir = inject(Directionality);
+      }
+
+      @Component({
+        selector: 'fui-inner-overlay-drawer',
+        imports: [DirProbe, FormsModule, FluentProvider, FuiOverlayDrawer, FuiDrawerContent],
+        template: `
+          <fui-overlay-drawer [open]="true">
+            <fui-fluent-provider dir="rtl">
+              <ng-template fuiDrawerContent aria-label="Form">
+                <input id="drawer-input" [(ngModel)]="query" />
+                <fui-dir-probe />
+              </ng-template>
+            </fui-fluent-provider>
+          </fui-overlay-drawer>
+        `,
+      })
+      class InnerOverlayDrawer {
+        query = 'hello';
+      }
+
+      @Component({
+        imports: [FormsModule, InnerOverlayDrawer],
+        template: `<form><fui-inner-overlay-drawer /></form>`,
+      })
+      class OuterFormHost {}
+
+      const { fixture } = await render(OuterFormHost);
+      try {
+        const input = document.getElementById('drawer-input') as HTMLInputElement;
+        expect(input.value).toBe('hello');
+        expect(document.getElementById('dir-value')!.textContent).toBe('rtl');
       } finally {
         fixture.nativeElement.remove();
       }

@@ -11,7 +11,7 @@ import {
   inject,
   signal,
 } from '@angular/core';
-export const DRAWER_TITLE_ID = new InjectionToken<string>('Drawer title ID');
+export const DRAWER_TITLE_ID = new InjectionToken<() => string | null>('Drawer title ID');
 
 /** Shares the scroll state of the body with the header and footer. @internal */
 @Injectable()
