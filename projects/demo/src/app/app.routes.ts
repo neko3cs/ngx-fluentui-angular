@@ -174,6 +174,12 @@ export const routes: Routes = [
           import('./pages/components/swatch-picker-demo.page').then((m) => m.SwatchPickerDemoPage),
       },
       {
+        path: 'tag-picker',
+        title: 'TagPicker — ngx-fluentui-angular',
+        loadComponent: () =>
+          import('./pages/components/tag-picker-demo.page').then((m) => m.TagPickerDemoPage),
+      },
+      {
         path: 'badge',
         title: 'Badge — ngx-fluentui-angular',
         loadComponent: () =>

@@ -1,0 +1,37 @@
+<table class="sb-matrix">
+  <thead>
+    <tr>
+      <td></td>
+      @for (size of sizes; track size) {
+        <th scope="col">{{ size }}</th>
+      }
+    </tr>
+  </thead>
+  <tbody>
+    @for (appearance of appearances; track appearance) {
+      <tr>
+        <th scope="row">{{ appearance }}</th>
+        @for (size of sizes; track size) {
+          <td>
+            <fui-tag-picker
+              [appearance]="appearance"
+              [size]="size"
+              [value]="['Angular']"
+              [aria-label]="appearance + ' ' + size"
+            >
+              <fui-tag-picker-control>
+                <fui-tag-picker-group>
+                  <fui-tag value="Angular">Angular</fui-tag>
+                </fui-tag-picker-group>
+                <input fuiTagPickerInput placeholder="Select..." />
+              </fui-tag-picker-control>
+              <fui-tag-picker-list>
+                <fui-tag-picker-option value="Fluent 2">Fluent 2</fui-tag-picker-option>
+              </fui-tag-picker-list>
+            </fui-tag-picker>
+          </td>
+        }
+      </tr>
+    }
+  </tbody>
+</table>

@@ -37,6 +37,7 @@ export * from '@neko3cs/ngx-fluentui-angular/spinner';
 export * from '@neko3cs/ngx-fluentui-angular/swatch-picker';
 export * from '@neko3cs/ngx-fluentui-angular/switch';
 export * from '@neko3cs/ngx-fluentui-angular/tabs';
+export * from '@neko3cs/ngx-fluentui-angular/tag-picker';
 export * from '@neko3cs/ngx-fluentui-angular/tags';
 export * from '@neko3cs/ngx-fluentui-angular/text';
 export * from '@neko3cs/ngx-fluentui-angular/textarea';

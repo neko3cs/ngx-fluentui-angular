@@ -7,7 +7,9 @@ export { FuiInteractionTagPrimary } from './src/interaction-tag-primary';
 export { FuiInteractionTagSecondary } from './src/interaction-tag-secondary';
 export { FuiTag } from './src/tag';
 export {
+  FUI_TAG_GROUP_CONTEXT,
   type FuiTagAppearance,
+  type FuiTagGroupContext,
   type FuiTagGroupRole,
   FuiTagIcon,
   FuiTagMedia,
