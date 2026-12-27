@@ -1,0 +1,24 @@
+<div class="sb-stack">
+  <div class="sb-section">
+    <span class="sb-section-label">Medium vs Small Density</span>
+    <div style="display: flex; gap: 16px">
+      <fui-nav-drawer
+        [open]="true"
+        type="inline"
+        density="medium"
+        [(selectedValue)]="mediumSelected"
+      >
+        <fui-nav-drawer-body>
+          <button fuiNavItem value="1">Medium Item 1</button>
+          <button fuiNavItem value="2">Medium Item 2</button>
+        </fui-nav-drawer-body>
+      </fui-nav-drawer>
+      <fui-nav-drawer [open]="true" type="inline" density="small" [(selectedValue)]="smallSelected">
+        <fui-nav-drawer-body>
+          <button fuiNavItem value="1">Small Item 1</button>
+          <button fuiNavItem value="2">Small Item 2</button>
+        </fui-nav-drawer-body>
+      </fui-nav-drawer>
+    </div>
+  </div>
+</div>

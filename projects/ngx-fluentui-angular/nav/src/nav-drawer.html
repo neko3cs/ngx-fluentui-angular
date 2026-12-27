@@ -1,0 +1,17 @@
+<fui-drawer
+  [(open)]="open"
+  [type]="type()"
+  [position]="position()"
+  [size]="size() ?? 'small'"
+  [separator]="separator()"
+>
+  <ng-template fuiDrawerContent [aria-label]="ariaLabel()">
+    <nav
+      class="fui-nav-drawer__container"
+      [attr.aria-label]="ariaLabel()"
+      [attr.inert]="!tabbable() ? '' : null"
+    >
+      <ng-content />
+    </nav>
+  </ng-template>
+</fui-drawer>

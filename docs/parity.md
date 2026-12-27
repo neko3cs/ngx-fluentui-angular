@@ -86,14 +86,14 @@
 
 ## アプリシェル・データ
 
-| React v9 パッケージ | 主要コンポーネント | エントリーポイント（予定） | ステータス | Issue |
-| :--- | :--- | :--- | :--- | :--- |
-| `react-nav` | `Nav`, `NavDrawer` | — | Planned (Phase 3) | — |
-| `react-toolbar` | `Toolbar` | — | Planned (Phase 3) | — |
-| `react-overflow` | `Overflow` | — | Planned (Phase 3) | — |
-| `react-table` | `Table`, `DataGrid` | — | Planned (Phase 3) | — |
-| `react-tree` | `Tree`, `FlatTree` | — | Planned (Phase 3) | — |
-| `react-list` | `List`, `ListItem` | — | Planned (Phase 3) | — |
+| React v9 パッケージ | 主要コンポーネント | エントリーポイント | クラス / セレクタ | ステータス | 備考 |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| `react-nav` | `Nav`, `NavDrawer`, `NavDrawerHeader`, `NavDrawerBody`, `NavDrawerFooter`, `NavItem`, `NavCategory`, `NavCategoryItem`, `NavSubItem`, `NavSubItemGroup`, `NavSectionHeader`, `NavDivider`, `SplitNavItem`, `AppItem`, `AppItemStatic`, `Hamburger` | `/nav` | `FuiNav` `fui-nav` / `nav[fuiNav]`<br>`FuiNavDrawer` `fui-nav-drawer`<br>`FuiNavDrawerHeader` `fui-nav-drawer-header`<br>`FuiNavDrawerBody` `fui-nav-drawer-body`<br>`FuiNavDrawerFooter` `fui-nav-drawer-footer`<br>`FuiNavItem` `button[fuiNavItem]` / `a[fuiNavItem]`<br>`FuiNavCategory` `fui-nav-category`<br>`FuiNavCategoryItem` `button[fuiNavCategoryItem]`<br>`FuiNavSubItemGroup` `fui-nav-sub-item-group`<br>`FuiNavSubItem` `button[fuiNavSubItem]` / `a[fuiNavSubItem]`<br>`FuiNavSectionHeader` `fui-nav-section-header`<br>`FuiNavDivider` `fui-nav-divider`<br>`FuiSplitNavItem` `fui-split-nav-item`<br>`FuiAppItem` `button[fuiAppItem]` / `a[fuiAppItem]`<br>`FuiAppItemStatic` `fui-app-item-static`<br>`FuiHamburger` `button[fuiHamburger]` | Implemented | 既存の `/drawer` を拡張。`a[fuiNavItem]` / `a[fuiNavSubItem]` で `routerLink` と併用可能 |
+| `react-toolbar` | `Toolbar` | — | — | Planned (Phase 3) | |
+| `react-overflow` | `Overflow` | — | — | Planned (Phase 3) | |
+| `react-table` | `Table`, `DataGrid` | — | — | Planned (Phase 3) | |
+| `react-tree` | `Tree`, `FlatTree` | — | — | Planned (Phase 3) | |
+| `react-list` | `List`, `ListItem` | — | — | Planned (Phase 3) | |
 
 ## compat パッケージ
 

@@ -52,5 +52,6 @@ export const serverRoutes: ServerRoute[] = [
   { path: 'components/breadcrumb', renderMode: RenderMode.Prerender },
   { path: 'components/tabs', renderMode: RenderMode.Prerender },
   { path: 'components/menu', renderMode: RenderMode.Prerender },
+  { path: 'components/nav', renderMode: RenderMode.Prerender },
   { path: '**', renderMode: RenderMode.Client },
 ];

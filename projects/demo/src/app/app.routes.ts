@@ -307,6 +307,11 @@ export const routes: Routes = [
         loadComponent: () =>
           import('./pages/components/menu-demo.page').then((m) => m.MenuDemoPage),
       },
+      {
+        path: 'nav',
+        title: 'Nav — ngx-fluentui-angular',
+        loadComponent: () => import('./pages/components/nav-demo.page').then((m) => m.NavDemoPage),
+      },
     ],
   },
   { path: '**', redirectTo: '' },
