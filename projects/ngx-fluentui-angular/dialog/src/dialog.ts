@@ -96,7 +96,7 @@ export class FuiDialogTitle {
   protected readonly customAction = contentChild(FuiDialogTitleAction);
 
   /** Accessible label of the default close button. Defaults to `'close'`. */
-  readonly closeLabel = input<string>('close');
+  readonly closeLabel = input('close');
 }
 
 /** Scrollable content of {@link FuiDialog}. */

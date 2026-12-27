@@ -124,7 +124,7 @@ describe('FuiMenu', () => {
     document.querySelectorAll('.cdk-overlay-container').forEach((el) => el.remove());
   });
 
-  it('opens a menu named by the trigger and focuses the first item', async () => {
+  it('トリガーで命名されたメニューを開き、先頭項目にフォーカスすること', async () => {
     const { click, focused } = await setup();
     const trigger = byId('trigger');
     expect(trigger.getAttribute('aria-haspopup')).toBe('menu');
@@ -152,7 +152,7 @@ describe('FuiMenu', () => {
     expect(focused()).toBe('trigger');
   });
 
-  it('navigates with arrow keys, Home, End and first letters', async () => {
+  it('矢印キー・Home・End・頭文字入力で項目間を移動できること', async () => {
     const { key, focused } = await setup();
     byId('trigger').focus();
     expect((await key('ArrowDown')).defaultPrevented).toBe(true);
@@ -175,7 +175,7 @@ describe('FuiMenu', () => {
     ]);
   });
 
-  it('activates items with Enter and Space, closing the menu', async () => {
+  it('Enter・Space で項目を実行し、メニューを閉じること', async () => {
     const { host, click, key, focused } = await setup();
     for (const name of ['Enter', ' ']) {
       await click('trigger');
@@ -186,7 +186,7 @@ describe('FuiMenu', () => {
     expect(host.clicks).toEqual(['new', 'new']);
   });
 
-  it('suppresses clicks on disabled items and can stay open', async () => {
+  it('disabled 項目のクリックを抑止し、persistOnClick で開いたまま維持できること', async () => {
     const { fixture, host, click } = await setup();
     await click('trigger');
     await click('open');
@@ -201,7 +201,7 @@ describe('FuiMenu', () => {
     expect(surfaces().length).toBe(1);
   });
 
-  it('closes with Escape without reaching ancestors, and with outside clicks', async () => {
+  it('Escape で祖先へ伝播させずに閉じ、外側クリックでも閉じること', async () => {
     const { host, click, key, focused } = await setup();
     await click('trigger');
     press(byId('new'), 'Escape', { isComposing: true });
@@ -221,7 +221,7 @@ describe('FuiMenu', () => {
     expect(focused()).toBe('before');
   });
 
-  it('closes with Tab, continuing from the trigger', async () => {
+  it('Tab でメニューを閉じ、トリガーからフォーカス移動を継続すること', async () => {
     const { host, click, key, focused } = await setup();
     await click('trigger');
     byId('more').focus();
@@ -233,7 +233,7 @@ describe('FuiMenu', () => {
     expect(focused()).toBe('trigger');
   });
 
-  it('toggles checkbox items and selects radio items without closing', async () => {
+  it('メニューを閉じずにチェックボックス項目を切り替え、ラジオ項目を選択できること', async () => {
     const { host, click } = await setup();
     await click('trigger');
     expect(byId('small').getAttribute('aria-checked')).toBe('true');
@@ -249,7 +249,7 @@ describe('FuiMenu', () => {
     expect(surfaces().length).toBe(1);
   });
 
-  it('opens and closes submenus with the keyboard', async () => {
+  it('キーボード操作でサブメニューを開閉できること', async () => {
     const { fixture, host, click, key, focused } = await setup();
     await click('trigger');
     const more = byId('more');
@@ -281,7 +281,7 @@ describe('FuiMenu', () => {
     expect(focused()).toBe('trigger');
   });
 
-  it('opens submenus on hover and closes them when another item is hovered', async () => {
+  it('ホバーでサブメニューを開き、他項目へのホバーで閉じること', async () => {
     const { fixture, click, focused } = await setup();
     await click('trigger');
     vi.useFakeTimers({ toFake: ['setTimeout', 'clearTimeout'] });
@@ -312,7 +312,7 @@ describe('FuiMenu', () => {
     fixture.destroy();
   });
 
-  it('opens on hover or on the context menu when asked', async () => {
+  it('設定に応じてホバーまたはコンテキストメニュー操作で開くこと', async () => {
     const { fixture, host, click } = await setup();
     host.openOnContext.set(true);
     await fixture.whenStable();
@@ -343,7 +343,7 @@ describe('FuiMenu', () => {
     expect(host.open()).toBe(false);
   });
 
-  it('propagates the subtree theme and dir', async () => {
+  it('サブツリーのテーマと dir を伝播すること', async () => {
     const { fixture, host, click } = await setup();
     host.dir.set('rtl');
     await fixture.whenStable();
@@ -353,7 +353,7 @@ describe('FuiMenu', () => {
     expect(pane.getAttribute('dir')).toBe('rtl');
   });
 
-  it('keeps a normal menu independent inside a context trigger and blocks disabled links', async () => {
+  it('コンテキストトリガー内の通常メニューを独立動作させ、disabled リンクを無効化すること', async () => {
     @Component({
       imports: [FuiMenu, FuiMenuTrigger, FuiMenuPopover, FuiMenuList, FuiMenuItem],
       template: `
@@ -394,7 +394,7 @@ describe('FuiMenu', () => {
     expect(surfaces()).toHaveLength(0);
   });
 
-  it('sanitizes and updates links, removing them while the item is disabled', async () => {
+  it('リンク URL をサニタイズ・更新し、項目が disabled の間は href を除去すること', async () => {
     @Component({
       imports: [FuiMenuItem, FuiMenuList, RouterLink],
       template: `
@@ -435,7 +435,7 @@ describe('FuiMenu', () => {
     expect(await hrefs()).toEqual([null, null, '/b']);
   });
 
-  it('is named by the trigger when it is opened with [open]', async () => {
+  it('[open] で開いたときもトリガーをアクセシブル名として関連付けること', async () => {
     @Component({
       selector: 'fui-ssr-root',
       imports: [FuiMenu, FuiMenuTrigger, FuiMenuPopover, FuiMenuList],
@@ -482,7 +482,7 @@ describe('FuiMenu', () => {
     expect(await renderOnServer(OpenHost)).toContain('id="fui-menu-trigger-1"');
   });
 
-  it('returns the focus of an independent dialog to the trigger after closing', async () => {
+  it('メニューから開いた独立ダイアログを閉じた後、メニュートリガーへフォーカスを戻すこと', async () => {
     @Component({
       imports: [
         FuiDialog,
@@ -526,7 +526,7 @@ describe('FuiMenu', () => {
     expect(document.activeElement).toBe(byId('launch'));
   });
 
-  it('a list on its own is one tab stop with its own checked values', async () => {
+  it('単独の FuiMenuList が 1 つのタブストップとして機能し、独自の checked 値を管理すること', async () => {
     @Component({
       imports: [FuiMenuItem, FuiMenuItemCheckbox, FuiMenuList],
       template: `
@@ -555,7 +555,7 @@ describe('FuiMenu', () => {
     expect(fixture.componentInstance.checked()).toEqual({ style: ['b'] });
   });
 
-  it('does not open a submenu under a stationary pointer until the pointer moves', async () => {
+  it('静止したポインター下のサブメニューはポインターが動くまで開かないこと', async () => {
     const { fixture, click } = await setup();
     await click('trigger');
     vi.useFakeTimers({ toFake: ['setTimeout', 'clearTimeout'] });
@@ -571,7 +571,7 @@ describe('FuiMenu', () => {
     fixture.destroy();
   });
 
-  it('moves focus to a menu item on mousemove, not on stationary mouseenter', async () => {
+  it('静止した mouseenter ではなく mousemove でメニュー項目にフォーカスを移動すること', async () => {
     const { fixture, click } = await setup();
     await click('trigger');
     const items = [...surfaces()[0].querySelectorAll<HTMLElement>('[role="menuitem"]')];
@@ -584,7 +584,7 @@ describe('FuiMenu', () => {
     expect(document.activeElement).toBe(items[1]);
   });
 
-  it('updates overlay position when positioning changes while open', async () => {
+  it('開いた状態で positioning が変わったときオーバーレイ位置を更新すること', async () => {
     @Component({
       imports: [FuiMenu, FuiMenuItem, FuiMenuList, FuiMenuPopover, FuiMenuTrigger],
       template: `
@@ -616,7 +616,7 @@ describe('FuiMenu', () => {
     }
   });
 
-  it('resolves focus past a closed kept dialog when closing a menu opened inside it', async () => {
+  it('保持された閉じたダイアログ内のメニューを閉じたとき、その外側へフォーカスを適切に解決すること', async () => {
     @Component({
       imports: [
         FuiDialog,
@@ -674,7 +674,7 @@ describe('FuiMenu', () => {
     }
   });
 
-  it('renders the trigger on the server', async () => {
+  it('SSR 環境でトリガーを正常にレンダリングすること', async () => {
     expect(await renderOnServer(HostComponent)).toContain('aria-haspopup="menu"');
   });
 });

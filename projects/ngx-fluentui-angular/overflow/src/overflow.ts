@@ -115,7 +115,6 @@ export class FuiOverflow {
 
   constructor() {
     effect(() => {
-      // Re-run calculation when configuration inputs change
       this.overflowAxis();
       this.overflowDirection();
       this.padding();

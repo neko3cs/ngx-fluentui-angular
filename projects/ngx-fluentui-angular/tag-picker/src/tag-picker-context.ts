@@ -63,7 +63,6 @@ export interface FuiTagPickerContext {
   selectActiveOption(): boolean;
   focusTrigger(): void;
   focusLastTag(): boolean;
-  markTouched(): void;
 }
 
 /** @internal */

@@ -32,7 +32,7 @@ export class FuiTagPickerButton {
   private readonly directionality = inject(Directionality, { optional: true });
 
   /** Button type attribute. Defaults to `'button'`. */
-  readonly type = input<string>('button');
+  readonly type = input('button');
 
   protected readonly isRtl = computed(() => this.directionality?.value === 'rtl');
 

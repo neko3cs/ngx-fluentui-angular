@@ -16,11 +16,11 @@ describe('getInitials', () => {
     ['555 1234', ''],
     ['山田 太郎', ''],
     ['', ''],
-  ])('%s -> "%s"', (name, expected) => {
+  ])('%s を渡したとき "%s" を返す', (name, expected) => {
     expect(getInitials(name, false, false)).toBe(expected);
   });
 
-  it('supports RTL and a single initial', () => {
+  it('RTL 指定や単一イニシャル指定時、適切なイニシャルが生成される', () => {
     expect(getInitials('Katri Athokas', true, false)).toBe('AK');
     expect(getInitials('Katri Athokas', false, true)).toBe('K');
   });
@@ -61,7 +61,7 @@ describe('FuiAvatar', () => {
     return { fixture, host: fixture.componentInstance, el, avatar, anonymous, japanese };
   }
 
-  it('shows initials with a stable color and names the avatar', async () => {
+  it('name 指定時、安定した色のイニシャルとアクセシブル名が設定される', async () => {
     const { fixture, host, avatar } = await setup();
     expect(avatar.textContent!.trim()).toBe('KA');
     expect(avatar.getAttribute('role')).toBe('img');
@@ -82,7 +82,7 @@ describe('FuiAvatar', () => {
     );
   });
 
-  it('falls back from a broken image to the initials, and retries a new image', async () => {
+  it('画像読み込み失敗時、イニシャルへフォールバックし新しい画像 URL で再試行される', async () => {
     const { fixture, host, avatar } = await setup();
     host.image.set('broken.png');
     await fixture.whenStable();
@@ -100,7 +100,7 @@ describe('FuiAvatar', () => {
     expect(avatar.querySelector('img')!.getAttribute('src')).toBe('ok.png');
   });
 
-  it('shows an icon without initials', async () => {
+  it('icon 指定時、イニシャルの代わりにアイコンが表示される', async () => {
     const { anonymous, japanese } = await setup();
     expect(anonymous.querySelector('.fui-avatar__icon svg')).not.toBeNull();
     expect(anonymous.hasAttribute('role')).toBe(false);
@@ -109,7 +109,7 @@ describe('FuiAvatar', () => {
     expect(japanese.getAttribute('aria-label')).toBe('山田 太郎');
   });
 
-  it('groups avatars with a shared size and layout', async () => {
+  it('AvatarGroup 使用時、子 Avatar に共有の size と layout が適用される', async () => {
     const { fixture, host, el } = await setup();
     const group = el.querySelector<HTMLElement>('fui-avatar-group')!;
     expect(group.getAttribute('role')).toBe('group');
@@ -129,7 +129,7 @@ describe('FuiAvatar', () => {
     expect(group.style.getPropertyValue('--fui-avatar-group-gap')).toContain('-1 *');
   });
 
-  it('renders on the server', async () => {
+  it('SSR 実行時、エラーなく描画される', async () => {
     expect(await renderOnServer(HostComponent)).toContain('aria-label="Katri Athokas"');
   });
 });

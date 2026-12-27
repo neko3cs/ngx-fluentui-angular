@@ -73,7 +73,7 @@ describe('FuiCombobox', () => {
     return { fixture, host, input, type, key, blur, active };
   }
 
-  it('commits the replacement option without trapping Tab', async () => {
+  it('Tab 押下時、フォーカスをトラップせず置換候補のオプションを確定する', async () => {
     const { fixture, host, type, key, active } = await setup();
     await type('ap');
     host.showApple.set(false);
@@ -82,7 +82,7 @@ describe('FuiCombobox', () => {
     expect((await key('Tab')).defaultPrevented).toBe(false);
     expect(host.value()).toBe('2');
   });
-  it('clears the freeform draft on external updates', async () => {
+  it('外部から値が更新されたとき、freeform の入力途中テキストがクリアされる', async () => {
     const { fixture, host, input, type } = await setup({ freeform: true });
     input.focus();
     await type('ap');
@@ -94,7 +94,7 @@ describe('FuiCombobox', () => {
     document.querySelectorAll('.cdk-overlay-container').forEach((el) => el.remove());
   });
 
-  it('opens with a click or the keyboard and selects an option', async () => {
+  it('クリックまたはキーボード操作でポップアップを開きオプションを選択できる', async () => {
     const { fixture, host, input, key, active } = await setup();
     expect(input.getAttribute('aria-expanded')).toBe('false');
     expect(input.placeholder).toBe('Pick');
@@ -119,7 +119,7 @@ describe('FuiCombobox', () => {
     expect([host.value(), input.value]).toEqual(['1', 'Apple']);
   });
 
-  it('highlights the option matching the typed text without filtering by default', async () => {
+  it('デフォルトでは入力テキストでフィルタリングせず一致するオプションをハイライトする', async () => {
     const { host, type, key, active } = await setup();
     await type('ban');
     expect(visibleOptions().length).toBe(4);
@@ -129,7 +129,7 @@ describe('FuiCombobox', () => {
     expect(host.queries).toEqual(['ban']);
   });
 
-  it('types Space, but selects with it after navigating', async () => {
+  it('入力中は Space を文字入力し、候補移動後は Space で選択確定する', async () => {
     const { host, type, key } = await setup();
     await type('ap');
     expect((await key(' ')).defaultPrevented).toBe(false);
@@ -138,7 +138,7 @@ describe('FuiCombobox', () => {
     expect(host.value()).toBe('2');
   });
 
-  it('reverts unmatched text, selects exact matches and clears on blur', async () => {
+  it('blur 時、不一致テキストを元に戻し完全一致を選択確定し空入力でクリアする', async () => {
     const { host, input, type, blur } = await setup();
     host.value.set('1');
     await type('nothing');
@@ -154,7 +154,7 @@ describe('FuiCombobox', () => {
     expect([host.value(), input.value]).toEqual(['', '']);
   });
 
-  it('accepts free text with freeform', async () => {
+  it('freeform=true のとき、自由入力テキストを受け付ける', async () => {
     const { host, input, type, key, blur, active } = await setup({ freeform: true });
     await type('Durian');
     expect(host.value()).toBe('Durian');
@@ -169,7 +169,7 @@ describe('FuiCombobox', () => {
     expect(input.value).toBe('Apple');
   });
 
-  it('filters options and groups, and shows a message without matches', async () => {
+  it('フィルタ有効時、オプションとグループを絞り込み一致なしメッセージを表示する', async () => {
     const { fixture, input, type, host } = await setup({ filter: true });
     expect(input.getAttribute('aria-autocomplete')).toBe('list');
     await type('AP');
@@ -190,7 +190,7 @@ describe('FuiCombobox', () => {
     expect(visibleOptions().map((o) => o.textContent)).toEqual(['Banana']);
   });
 
-  it('closes with Escape without reaching ancestors', async () => {
+  it('Escape 押下時、親要素へ伝播させずポップアップを閉じる', async () => {
     const { fixture, input, key } = await setup();
     const keydown = vi.fn();
     (fixture.nativeElement as HTMLElement).addEventListener('keydown', keydown);
@@ -201,7 +201,7 @@ describe('FuiCombobox', () => {
     expect(keydown).not.toHaveBeenCalled();
   });
 
-  it('supports multiselect', async () => {
+  it('multiselect=true のとき、複数オプションを選択・解除できる', async () => {
     @Component({
       imports: [FuiCombobox, FuiOption],
       template: `
@@ -228,7 +228,7 @@ describe('FuiCombobox', () => {
     expect(visibleOptions().map((o) => o.getAttribute('aria-checked'))).toEqual(['true', 'true']);
   });
 
-  it('syncs [formField] state and associates with <fui-field>', async () => {
+  it('[formField] の状態同期と <fui-field> との ARIA 関連付けが機能する', async () => {
     @Component({
       imports: [FormField, FuiCombobox, FuiField, FuiOption],
       template: `
@@ -286,7 +286,7 @@ describe('FuiCombobox', () => {
     expect(input.disabled).toBe(true);
   });
 
-  it('uses a 1px popup min-height and scrolls the active option into view on positionChange', async () => {
+  it('ポップアップの min-height に 1px を使い、positionChange 時にアクティブオプションへスクロールする', async () => {
     const scrolled: HTMLElement[] = [];
     HTMLElement.prototype.scrollIntoView = function (this: HTMLElement) {
       scrolled.push(this);
@@ -320,7 +320,7 @@ describe('FuiCombobox', () => {
     }
   });
 
-  it('renders on the server', async () => {
+  it('SSR 実行時、エラーなく描画される', async () => {
     expect(await renderOnServer(HostComponent)).toContain('role="combobox"');
   });
 });

@@ -62,7 +62,7 @@ describe('FuiMessageBar', () => {
 
   afterEach(() => vi.unstubAllGlobals());
 
-  it('is a group named by its title, with actions in their slots', async () => {
+  it('タイトルとアクションを配置したとき、タイトルで命名された group として各スロットに描画する', async () => {
     const { bar } = await setup();
     expect(bar.getAttribute('role')).toBe('group');
     const id = bar.getAttribute('aria-labelledby');
@@ -77,7 +77,7 @@ describe('FuiMessageBar', () => {
     ).toBe('Dismiss');
   });
 
-  it('announces its text with the politeness of the intent', async () => {
+  it('intent に応じた politeness でメッセージテキストを読み上げ通知する', async () => {
     const { fixture, host, bar, announce, lastAnnouncement } = await setup();
     expect(announce).toHaveBeenCalledTimes(1);
     expect(lastAnnouncement()).toEqual(['UpdateVersion 2 is ready., Install', 'polite']);
@@ -94,7 +94,7 @@ describe('FuiMessageBar', () => {
     expect(lastAnnouncement()[1]).toBe('polite');
   });
 
-  it('switches to multiline when the content overflows, and back', async () => {
+  it('コンテンツが溢れたときに multiline へ切り替え、収まると元に戻す', async () => {
     let resize = () => {};
     vi.stubGlobal(
       'ResizeObserver',
@@ -128,7 +128,7 @@ describe('FuiMessageBar', () => {
     expect(await isMultilineAt(300, 400)).toBe(false);
   });
 
-  it('supports a custom icon and removal from a group', async () => {
+  it('カスタムアイコンの表示とグループからの削除をサポートする', async () => {
     @Component({
       imports: [FuiMessageBar, FuiMessageBarBody, FuiMessageBarGroup, FuiMessageBarIcon],
       template: `
@@ -159,7 +159,7 @@ describe('FuiMessageBar', () => {
     expect(text()).toEqual(['b']);
   });
 
-  it('renders on the server', async () => {
+  it('SSR 環境でエラーなくレンダリングする', async () => {
     expect(await renderOnServer(HostComponent)).toContain('Version 2 is ready.');
   });
 });

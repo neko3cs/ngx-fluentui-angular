@@ -31,7 +31,7 @@ export class FuiOptionGroup {
   private readonly options = contentChildren(FuiOption, { descendants: true });
 
   /** Group label. */
-  readonly label = input<string>('');
+  readonly label = input('');
 
   /** Hides the group while the combobox filter hides all of its options. */
   protected readonly isEmpty = computed(

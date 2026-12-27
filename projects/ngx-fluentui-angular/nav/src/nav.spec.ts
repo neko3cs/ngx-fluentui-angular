@@ -143,7 +143,7 @@ describe('FuiNav & FuiNavDrawer', () => {
     return { fixture, host: fixture.componentInstance, root };
   }
 
-  it('marks the active NavItem with aria-current="page" and supports routerLink anchors', () => {
+  it('アクティブな NavItem に aria-current="page" を付与し、routerLink アンカーをサポートする', () => {
     const { fixture, host, root } = setup();
     const dashboardLink = root.querySelector<HTMLAnchorElement>('a[href="/dashboard"]')!;
     expect(dashboardLink).not.toBeNull();
@@ -164,7 +164,7 @@ describe('FuiNav & FuiNavDrawer', () => {
     expect(dashboardLink.classList.contains('fui-nav-item--small')).toBe(true);
   });
 
-  it('expands/collapses categories, links aria-controls, and highlights collapsed parent category', () => {
+  it('カテゴリを開閉し、aria-controls を関連付け、折りたたまれた親カテゴリをハイライトする', () => {
     const { fixture, host, root } = setup();
     const categoryButtons = Array.from(
       root.querySelectorAll<HTMLButtonElement>('button.fui-nav-category-item'),
@@ -209,7 +209,7 @@ describe('FuiNav & FuiNavDrawer', () => {
     expect(host.openCategories()).toEqual(['reports', 'settings']);
   });
 
-  it('supports tabbable toggle and hamburger drawer open/close', () => {
+  it('タブ移動可能なトグルとハンバーガーによるドロワー開閉をサポートする', () => {
     const { fixture, host, root } = setup();
     const navContainer = root.querySelector('.fui-nav-drawer__container')!;
     expect(navContainer.hasAttribute('inert')).toBe(false);
@@ -227,7 +227,7 @@ describe('FuiNav & FuiNavDrawer', () => {
     expect(host.open()).toBe(false);
   });
 
-  it('renders cleanly under SSR', async () => {
+  it('SSR 環境でエラーなくレンダリングする', async () => {
     const html = await renderApplication(
       (context) =>
         bootstrapApplication(

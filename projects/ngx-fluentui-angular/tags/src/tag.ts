@@ -10,7 +10,7 @@ import {
   input,
   output,
 } from '@angular/core';
-import { FuiIdGenerator } from '@neko3cs/ngx-fluentui-angular/core';
+import { FuiIdGenerator, optionalBooleanAttribute } from '@neko3cs/ngx-fluentui-angular/core';
 import {
   FUI_TAG_GROUP_CONTEXT,
   type FuiTagAppearance,
@@ -20,9 +20,6 @@ import {
   type FuiTagShape,
   type FuiTagSize,
 } from './tag-context';
-
-const optionalBoolean = (value: unknown): boolean | undefined =>
-  value == null ? undefined : booleanAttribute(value);
 
 /**
  * Fluent 2 Tag following `@fluentui/react-tags` v9.
@@ -65,19 +62,19 @@ export class FuiTag {
 
   /** Whether clicking or pressing Delete/Backspace dismisses this tag. */
   readonly dismissible = input<boolean | undefined, unknown>(undefined, {
-    transform: optionalBoolean,
+    transform: optionalBooleanAttribute,
   });
 
   /** Selected state (also reflects `TagGroup.selectedValues`). */
   readonly selected = input<boolean | undefined, unknown>(undefined, {
-    transform: optionalBoolean,
+    transform: optionalBooleanAttribute,
   });
 
   /** Disables interaction on this tag. */
   readonly disabled = input(false, { transform: booleanAttribute });
 
   /** Accessible suffix or title for dismissible tags. */
-  readonly dismissLabel = input<string>('Remove');
+  readonly dismissLabel = input('Remove');
 
   /** Emitted with the tag's `value` when dismissed. */
   readonly dismiss = output<string>();

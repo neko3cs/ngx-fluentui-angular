@@ -47,7 +47,7 @@ export type FuiAriaInvalidValue = boolean | 'true' | 'false' | 'grammar' | 'spel
 export class FuiFieldControl {
   private readonly hostElement = inject<ElementRef<HTMLElement>>(ElementRef).nativeElement;
   private readonly fieldContext = inject(FUI_FIELD_CONTEXT, { optional: true });
-  private readonly tagName = this.hostElement.tagName?.toLowerCase() ?? '';
+  private readonly tagName = this.hostElement.tagName.toLowerCase() ?? '';
   private readonly supportsNativeRequired = NATIVE_REQUIRED_TAGS.has(this.tagName);
   private readonly isLabelable = LABELABLE_TAGS.has(this.tagName);
 

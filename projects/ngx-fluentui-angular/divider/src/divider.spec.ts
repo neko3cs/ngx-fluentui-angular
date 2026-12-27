@@ -16,7 +16,7 @@ describe('FuiDivider', () => {
     readonly text = signal('Section');
   }
 
-  it('exposes separator semantics and is named by its content', async () => {
+  it('separator ロールを公開し、コンテンツテキストをアクセシブル名とすること', async () => {
     const fixture = TestBed.createComponent(HostComponent);
     await fixture.whenStable();
     const [plain, labelled] = (fixture.nativeElement as HTMLElement).querySelectorAll<HTMLElement>(
@@ -39,7 +39,7 @@ describe('FuiDivider', () => {
     expect(labelled.hasAttribute('aria-labelledby')).toBe(false);
   });
 
-  it('renders on the server', async () => {
+  it('SSR 環境で正常にレンダリングすること', async () => {
     expect(await renderOnServer(HostComponent)).toContain('role="separator"');
   });
 });

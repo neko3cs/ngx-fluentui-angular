@@ -76,7 +76,7 @@ describe('FuiPopover', () => {
     document.querySelectorAll('.cdk-overlay-container').forEach((el) => el.remove());
   });
 
-  it('toggles with the trigger, moving the focus in and back', async () => {
+  it('トリガー操作で開閉し、フォーカスをサーフェス内へ移動して閉じるときに戻す', async () => {
     const { host, get, click, trigger } = await setup({});
     expect(trigger.getAttribute('aria-expanded')).toBe('false');
     expect(surface()).toBeNull();
@@ -97,7 +97,7 @@ describe('FuiPopover', () => {
     expect(document.activeElement).toBe(trigger);
   });
 
-  it('closes with Escape from the surface or trigger without reaching ancestors', async () => {
+  it('サーフェスまたはトリガー上で Escape を押したとき、祖先へ伝播させずに閉じる', async () => {
     const { fixture, get, click, trigger } = await setup({});
     const keydown = vi.fn();
     document.body.addEventListener('keydown', keydown);
@@ -112,7 +112,7 @@ describe('FuiPopover', () => {
     document.body.removeEventListener('keydown', keydown);
   });
 
-  it('leaves the keys of an IME composition alone', async () => {
+  it('IME 変換中のキー操作ではポップオーバーを閉じない', async () => {
     const { host, get, click, trigger } = await setup({});
     await click(trigger);
     press(get('one'), 'Escape', { isComposing: true });
@@ -120,7 +120,7 @@ describe('FuiPopover', () => {
     expect(host.open()).toBe(true);
   });
 
-  it('closes on outside clicks, keeping the focus the user moved', async () => {
+  it('外部クリックで閉じ、ユーザーが移動したフォーカスを維持する', async () => {
     const { host, get, click, trigger } = await setup({});
     await click(trigger);
     await click(get('one'));
@@ -131,7 +131,7 @@ describe('FuiPopover', () => {
     expect(document.activeElement).toBe(get('before'));
   });
 
-  it('continues the tab order at the trigger without trapFocus', async () => {
+  it('trapFocus が無効なとき、トリガー位置からタブ順を継続する', async () => {
     const { fixture, host, get, click, trigger } = await setup({});
     await click(trigger);
 
@@ -149,7 +149,7 @@ describe('FuiPopover', () => {
     expect(host.open()).toBe(false);
   });
 
-  it('is a modal dialog with a focus trap when trapFocus is set', async () => {
+  it('trapFocus が有効なとき、フォーカストラップ付きのモーダルダイアログとして動作する', async () => {
     const { get, click, trigger } = await setup({ trapFocus: true });
     await click(trigger);
     expect(surface()!.getAttribute('role')).toBe('dialog');
@@ -168,7 +168,7 @@ describe('FuiPopover', () => {
     expect(document.querySelector('.cdk-focus-trap-anchor')).toBeNull();
   });
 
-  it('returns the focus after trapFocus has changed while it was open', async () => {
+  it('開いている間に trapFocus が切り替わった後も、閉じるときにフォーカスを戻す', async () => {
     const { fixture, host, get, click, trigger } = await setup({});
     await click(trigger);
     expect(document.activeElement).toBe(get('one'));
@@ -180,7 +180,7 @@ describe('FuiPopover', () => {
     expect(document.activeElement).toBe(trigger);
   });
 
-  it('opens on hover without taking the focus, and closes after a delay', async () => {
+  it('ホバー時にフォーカスを奪わずに開き、遅延後に閉じる', async () => {
     const { fixture, host, get, trigger } = await setup({ openOnHover: true });
     vi.useFakeTimers({ toFake: ['setTimeout', 'clearTimeout'] });
     const mouse = (el: Element, type: 'enter' | 'leave') => {
@@ -272,7 +272,7 @@ describe('FuiPopover', () => {
       return { host, get, mouse, wait, key, listboxes };
     }
 
-    it('hovered: stays open while an overlay of its content is open', async () => {
+    it('ホバー表示中に内部コンテンツのオーバーレイが開いている間は、開いたまま維持する', async () => {
       const { host, get, mouse, wait, key, listboxes } = await setupHover();
       key('child', 'ArrowDown');
       mouse(surface()!, 'leave');
@@ -295,7 +295,7 @@ describe('FuiPopover', () => {
       expect(host.open()).toBe(true);
     });
 
-    it('hovered: closes while an unrelated overlay is open', async () => {
+    it('ホバー表示中に無関係なオーバーレイが開いたとき、ポップオーバーを閉じる', async () => {
       const { host, mouse, wait, key, listboxes } = await setupHover();
       key('unrelated', 'ArrowDown');
       mouse(surface()!, 'leave');
@@ -319,19 +319,22 @@ describe('FuiPopover', () => {
       it.each([
         ['together', false],
         ['one after the other', true],
-      ])('returns the focus to the trigger when they close %s', async (_, separately) => {
-        const { fixture, host, get } = await openBoth('modal');
-        host.open.set(false);
-        if (separately) {
+      ])(
+        '独立したダイアログと %s で閉じたとき、トリガーへフォーカスを戻す',
+        async (_, separately) => {
+          const { fixture, host, get } = await openBoth('modal');
+          host.open.set(false);
+          if (separately) {
+            await fixture.whenStable();
+            expect(document.activeElement!.closest('.fui-dialog-surface')).not.toBeNull();
+          }
+          host[dialog].set(false);
           await fixture.whenStable();
-          expect(document.activeElement!.closest('.fui-dialog-surface')).not.toBeNull();
-        }
-        host[dialog].set(false);
-        await fixture.whenStable();
-        expect(document.activeElement).toBe(get('trigger'));
-      });
+          expect(document.activeElement).toBe(get('trigger'));
+        },
+      );
 
-      it('returns the focus to the trigger when the dialog replaces it', async () => {
+      it('ダイアログがポップオーバーを置き換えた後、閉じるときにトリガーへフォーカスを戻す', async () => {
         const { fixture, host, get } = await setupOverlays();
         get('trigger').click();
         await fixture.whenStable();
@@ -345,7 +348,7 @@ describe('FuiPopover', () => {
         expect(document.activeElement).toBe(get('trigger'));
       });
 
-      it('keeps the focus that the user moved', async () => {
+      it('ユーザーが別の要素へ移動したフォーカスを維持する', async () => {
         const { fixture, host, get } = await openBoth('non-modal');
         get('other').focus();
         host.open.set(false);
@@ -356,7 +359,7 @@ describe('FuiPopover', () => {
     });
   });
 
-  it('opens on the context menu instead of clicks with openOnContext', async () => {
+  it('openOnContext が有効なとき、クリックではなくコンテキストメニュー操作で開く', async () => {
     const { fixture, host, click, trigger } = await setup({ openOnContext: true });
     await click(trigger);
     expect(host.open()).toBe(false);
@@ -367,7 +370,7 @@ describe('FuiPopover', () => {
     expect(surface()).not.toBeNull();
   });
 
-  it('can be controlled and positioned at another element without a trigger', async () => {
+  it('トリガーなしでも制御モードで別要素を基準に配置して開閉できる', async () => {
     @Component({
       imports: [FuiPopover, FuiPopoverSurface],
       template: `
@@ -389,7 +392,7 @@ describe('FuiPopover', () => {
     expect(surface()).toBeNull();
   });
 
-  it('hides the arrow with coverTarget', async () => {
+  it('coverTarget が有効なとき、矢印を非表示にする', async () => {
     const { fixture, host, click, trigger } = await setup({});
     host.coverTarget.set(true);
     await click(trigger);
@@ -410,7 +413,7 @@ describe('FuiPopover', () => {
       delete (HTMLElement.prototype as Partial<HTMLElement>).showPopover;
     });
 
-    it('renders the surface after the trigger, with the theme and dir', async () => {
+    it('inline モードのとき、theme と dir を引き継いでトリガー直後にサーフェスを描画する', async () => {
       const { get, click, trigger } = await setup({ inline: true });
       await click(trigger);
       expect(trigger.closest('fui-popover')!.contains(surface())).toBe(true);
@@ -421,7 +424,7 @@ describe('FuiPopover', () => {
       expect(document.activeElement).toBe(get('one'));
     });
 
-    it('closes with Escape and outside clicks, but not with clicks inside', async () => {
+    it('Escape や外部クリックで閉じ、内部クリックでは閉じない', async () => {
       const { fixture, host, get, click, trigger } = await setup({ inline: true });
       await click(trigger);
       await click(get('one'));
@@ -436,7 +439,7 @@ describe('FuiPopover', () => {
       expect(host.open()).toBe(false);
     });
 
-    it('leaves the tab order after the surface to the browser', async () => {
+    it('サーフェス後のタブ順をブラウザの既定動作に委ねる', async () => {
       const { fixture, host, get, click, trigger } = await setup({ inline: true });
       await click(trigger);
       get('two').focus();
@@ -449,7 +452,7 @@ describe('FuiPopover', () => {
       expect(document.activeElement).toBe(get('before'));
     });
 
-    it('keeps the focus in the surface with trapFocus', async () => {
+    it('trapFocus が有効なとき、サーフェス内にフォーカスを留める', async () => {
       const { get, click, trigger } = await setup({ inline: true, trapFocus: true });
       await click(trigger);
       expect(surface()!.getAttribute('aria-modal')).toBe('true');
@@ -463,7 +466,7 @@ describe('FuiPopover', () => {
     });
   });
 
-  it('propagates the subtree theme and dir', async () => {
+  it('サブツリーの theme と dir をオーバーレイへ伝播する', async () => {
     const { fixture, click, trigger } = await setup({});
     await click(trigger);
     const pane = surface()!.closest('.cdk-overlay-pane')!;
@@ -475,7 +478,7 @@ describe('FuiPopover', () => {
     expect(pane.getAttribute('dir')).toBe('rtl');
   });
 
-  it('closes an enclosing dialog from a fuiDialogTrigger placed inside a popover', async () => {
+  it('ポップオーバー内の fuiDialogTrigger を操作したとき、外側のダイアログを閉じる', async () => {
     vi.spyOn(TestBed.inject(InteractivityChecker), 'isVisible').mockReturnValue(true);
     @Component({
       imports: [
@@ -523,7 +526,7 @@ describe('FuiPopover', () => {
     }
   });
 
-  it('updates overlay position when positioning or coverTarget changes while open', async () => {
+  it('開いている間に positioning や coverTarget が変わったとき、オーバーレイ位置を更新する', async () => {
     vi.spyOn(TestBed.inject(InteractivityChecker), 'isVisible').mockReturnValue(true);
     @Component({
       imports: [FuiPopover, FuiPopoverSurface, FuiPopoverTrigger],
@@ -556,7 +559,7 @@ describe('FuiPopover', () => {
     }
   });
 
-  it('resolves focus past a closed kept dialog when closing a popover opened inside it', async () => {
+  it('閉じられて保持されたダイアログ内で開いたポップオーバーを閉じるとき、そのダイアログを越えてフォーカスを解決する', async () => {
     vi.spyOn(TestBed.inject(InteractivityChecker), 'isVisible').mockReturnValue(true);
     @Component({
       imports: [FuiDialog, FuiDialogSurface, FuiPopover, FuiPopoverSurface, FuiPopoverTrigger],
@@ -605,7 +608,7 @@ describe('FuiPopover', () => {
     }
   });
 
-  it('renders the trigger on the server', async () => {
+  it('SSR 環境でトリガーをエラーなくレンダリングする', async () => {
     expect(await renderOnServer(HostComponent)).toContain('aria-expanded="false"');
   });
 });

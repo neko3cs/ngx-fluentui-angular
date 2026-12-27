@@ -17,3 +17,4 @@ export {
   getPlacedSide,
   placeArrow,
 } from './src/positioning';
+export { isElementRtl, optionalBooleanAttribute, optionalNumberAttribute } from './src/dom-utils';

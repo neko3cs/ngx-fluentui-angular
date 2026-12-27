@@ -14,7 +14,7 @@ import {
 } from './theme-css-vars';
 
 describe('theme-css-vars', () => {
-  it('converts defined theme tokens to CSS custom properties and skips undefined values', () => {
+  it('定義済みのテーマトークンを CSS カスタムプロパティへ変換し、undefined 値はスキップする', () => {
     const vars = themeToCssVariables({
       colorNeutralBackground1: '#ffffff',
       colorNeutralForeground1: '#242424',
@@ -28,7 +28,7 @@ describe('theme-css-vars', () => {
     expect('--zIndexBackground' in vars).toBe(false);
   });
 
-  it('serializes a theme into sorted CSS rules preserving camelCase token names', () => {
+  it('camelCase のトークン名を保持したままテーマをソート済み CSS ルールへシリアライズする', () => {
     const css = createThemeStyleRules(
       {
         colorNeutralBackground1: '#ffffff',
@@ -40,11 +40,11 @@ describe('theme-css-vars', () => {
     expect(css).toBe(':root{--borderRadiusMedium:4px;--colorNeutralBackground1:#ffffff;}');
   });
 
-  it('returns an empty string for an empty theme', () => {
+  it('空のテーマを渡した場合は空文字列を返す', () => {
     expect(createThemeStyleRules({})).toBe('');
   });
 
-  it('generates a deterministic scope id independent of key insertion order', () => {
+  it('キーの挿入順に依存しない決定的な scope ID を生成する', () => {
     const idA = getThemeScopeId({
       colorNeutralBackground1: '#ffffff',
       borderRadiusMedium: '4px',
@@ -59,7 +59,7 @@ describe('theme-css-vars', () => {
     expect(getThemeScopeId({})).toBeNull();
   });
 
-  it('accepts every defined token across official @fluentui/tokens themes', () => {
+  it('公式 @fluentui/tokens テーマのすべての定義済みトークンを受け入れる', () => {
     for (const theme of [
       webLightTheme,
       webDarkTheme,
@@ -73,7 +73,7 @@ describe('theme-css-vars', () => {
     }
   });
 
-  it('rejects invalid token keys and unsafe CSS values to prevent CSS injection', () => {
+  it('CSS インジェクション防止のため不正なトークンキーと危険な CSS 値を拒否する', () => {
     const warnSpy = vi.spyOn(console, 'warn').mockImplementation(() => {});
     try {
       expect(isSafeCssValue('#ffffff')).toBe(true);
@@ -109,7 +109,7 @@ describe('theme-css-vars', () => {
     }
   });
 
-  it('preserves base tokens when merging overrides containing undefined values', () => {
+  it('undefined 値を含む上書きオブジェクトをマージしてもベースとなるトークンを保持する', () => {
     const merged = mergeTheme(webLightTheme, {
       colorBrandBackground: '#123456',
       colorNeutralBackground1: undefined,

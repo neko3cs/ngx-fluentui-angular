@@ -1,3 +1,4 @@
+import { optionalNumberAttribute } from '@neko3cs/ngx-fluentui-angular/core';
 import { Directionality } from '@angular/cdk/bidi';
 import {
   ChangeDetectionStrategy,
@@ -10,7 +11,6 @@ import {
   inject,
   input,
   model,
-  numberAttribute,
   viewChild,
 } from '@angular/core';
 import type { FormValueControl } from '@angular/forms/signals';
@@ -18,9 +18,6 @@ import { FuiFormControlBase } from '@neko3cs/ngx-fluentui-angular/field';
 
 /** Size variant for {@link FuiSlider}, matching `@fluentui/react-components` v9. */
 export type FuiSliderSize = 'small' | 'medium';
-
-const optionalNumber = (value: unknown): number | undefined =>
-  value == null || value === '' ? undefined : numberAttribute(value);
 
 /**
  * Fluent 2 Slider following `@fluentui/react-components` v9, implementing the Signal Forms
@@ -51,16 +48,22 @@ export class FuiSlider extends FuiFormControlBase implements FormValueControl<nu
   private readonly nativeInput = viewChild.required<ElementRef<HTMLInputElement>>('nativeInput');
 
   /** Current value (two-way bindable; synced by `[formField]`). */
-  readonly value = model<number>(0);
+  readonly value = model(0);
 
   /** Minimum value. Defaults to `0`. */
-  readonly min = input<number | undefined, unknown>(undefined, { transform: optionalNumber });
+  readonly min = input<number | undefined, unknown>(undefined, {
+    transform: optionalNumberAttribute,
+  });
 
   /** Maximum value. Defaults to `100`. */
-  readonly max = input<number | undefined, unknown>(undefined, { transform: optionalNumber });
+  readonly max = input<number | undefined, unknown>(undefined, {
+    transform: optionalNumberAttribute,
+  });
 
   /** Step between values. When set, marks are drawn on the rail. Defaults to `1` without marks. */
-  readonly step = input<number | undefined, unknown>(undefined, { transform: optionalNumber });
+  readonly step = input<number | undefined, unknown>(undefined, {
+    transform: optionalNumberAttribute,
+  });
 
   /** Renders the slider vertically, with the minimum at the bottom. */
   readonly vertical = input(false, { transform: booleanAttribute });
@@ -69,7 +72,7 @@ export class FuiSlider extends FuiFormControlBase implements FormValueControl<nu
   readonly size = input<FuiSliderSize | undefined>(undefined);
 
   /** Human-readable value for assistive technologies (`aria-valuetext`). */
-  readonly valueText = input<string>('');
+  readonly valueText = input('');
 
   protected readonly resolvedMin = computed(() => this.min() ?? 0);
   protected readonly resolvedMax = computed(() => this.max() ?? 100);
@@ -104,7 +107,7 @@ export class FuiSlider extends FuiFormControlBase implements FormValueControl<nu
   }
 
   /** Focuses the inner native `<input>`. */
-  focus(options?: FocusOptions): void {
+  override focus(options?: FocusOptions): void {
     this.nativeInput().nativeElement.focus(options);
   }
 

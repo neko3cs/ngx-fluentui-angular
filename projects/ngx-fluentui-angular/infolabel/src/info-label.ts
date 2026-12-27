@@ -75,7 +75,7 @@ export class FuiInfoLabel {
   readonly htmlForInput = input<string | null | undefined>(undefined, { alias: 'for' });
 
   /** Accessible label suffix for the info button. Defaults to `'Information'`. */
-  readonly infoButtonLabel = input<string>('Information');
+  readonly infoButtonLabel = input('Information');
 
   /** Whether the info popover is open (two-way bindable). */
   readonly open = model(false);

@@ -6,7 +6,7 @@ import { renderOnServer } from '../../testing/test-utils';
 import { FuiSwitch, type FuiSwitchLabelPosition } from './switch';
 
 describe('FuiSwitch', () => {
-  it('toggles with role="switch" and reflects label position and size', async () => {
+  it('role="switch" でトグル切替でき、labelPosition と size が反映される', async () => {
     @Component({
       imports: [FuiSwitch],
       template: `
@@ -40,7 +40,7 @@ describe('FuiSwitch', () => {
     }
   });
 
-  it('syncs [formField] state and associates with <fui-field>', async () => {
+  it('[formField] の状態と同期し、<fui-field> と関連付けられる', async () => {
     @Component({
       imports: [FormField, FuiField, FuiSwitch],
       template: `
@@ -85,7 +85,7 @@ describe('FuiSwitch', () => {
     expect([input.disabled, input.checked]).toEqual([true, false]);
   });
 
-  it('renders on the server', async () => {
+  it('SSR 環境で正常にレンダリングされる', async () => {
     @Component({
       selector: 'fui-ssr-root',
       imports: [FuiSwitch],

@@ -11,7 +11,7 @@ import {
   numberAttribute,
   signal,
 } from '@angular/core';
-import { FuiIdGenerator } from '@neko3cs/ngx-fluentui-angular/core';
+import { FuiIdGenerator, optionalNumberAttribute } from '@neko3cs/ngx-fluentui-angular/core';
 import {
   FUI_RATING_CONTEXT,
   type FuiRatingColor,
@@ -21,9 +21,6 @@ import {
   type FuiRatingStep,
 } from './rating-context';
 import { FuiRatingItem } from './rating-item';
-
-const optionalNumber = (value: unknown): number | undefined =>
-  value == null || value === '' ? undefined : numberAttribute(value);
 
 /**
  * Fluent 2 RatingDisplay following `@fluentui/react-rating` v9.
@@ -85,10 +82,14 @@ export class FuiRatingDisplay {
   protected readonly countTextId = `${this.baseId}__count`;
 
   /** Displayed rating value (rounded to the nearest 0.5 for star fill). */
-  readonly value = input<number | undefined, unknown>(undefined, { transform: optionalNumber });
+  readonly value = input<number | undefined, unknown>(undefined, {
+    transform: optionalNumberAttribute,
+  });
 
   /** Optional total number of ratings shown alongside the value. */
-  readonly count = input<number | undefined, unknown>(undefined, { transform: optionalNumber });
+  readonly count = input<number | undefined, unknown>(undefined, {
+    transform: optionalNumberAttribute,
+  });
 
   /** Maximum number of stars. Defaults to `5`. */
   readonly max = input<number, unknown>(5, {

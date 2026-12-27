@@ -44,6 +44,11 @@ const FOCUSABLE_DESCENDANT_SELECTOR =
     '[attr.aria-multiselectable]': 'selectionMode() === "multiselect" ? "true" : null',
   },
 })
+/**
+ * Fluent 2 List container (`ul[fuiList]` / `fui-list`).
+ * Automatically switches ARIA roles (`list` / `listbox` / `grid`) and roving keyboard navigation
+ * based on `selectionMode` and `navigationMode`.
+ */
 export class FuiList {
   readonly items = contentChildren(FuiListItem);
 
@@ -73,8 +78,7 @@ export class FuiList {
     toggleItem: (value, event) => this.toggleItem(value, event),
     setActiveValue: (value) => this.activeValueState.set(value),
     isFirstItem: (value) => this.items()[0]?.resolvedValue() === value,
-    handleItemKeydown: (value, itemElement, event) =>
-      this.handleItemKeydown(value, itemElement, event),
+    handleItemKeydown: (itemElement, event) => this.handleItemKeydown(itemElement, event),
   };
 
   private toggleItem(value: FuiListSelectionItemId, event: Event): void {
@@ -94,11 +98,12 @@ export class FuiList {
     this.selectionChange.emit({ event, selectedItems: next });
   }
 
-  private handleItemKeydown(
-    _value: FuiListSelectionItemId,
-    itemElement: HTMLElement,
-    event: KeyboardEvent,
-  ): void {
+  private focusItem(item: FuiListItem): void {
+    this.activeValueState.set(item.resolvedValue());
+    item.elementRef.nativeElement.focus();
+  }
+
+  private handleItemKeydown(itemElement: HTMLElement, event: KeyboardEvent): void {
     const allItems = this.items();
     const currentIndex = allItems.findIndex(
       (item) => item.elementRef.nativeElement === itemElement,
@@ -109,14 +114,12 @@ export class FuiList {
 
     const target = event.target as HTMLElement | null;
     const isDirectTarget = target === itemElement;
-    const mode = this.navigationMode();
 
     if (event.key === 'ArrowDown') {
       event.preventDefault();
       const next = allItems[currentIndex + 1];
       if (next) {
-        this.activeValueState.set(next.resolvedValue());
-        next.elementRef.nativeElement.focus();
+        this.focusItem(next);
       }
       return;
     }
@@ -125,66 +128,66 @@ export class FuiList {
       event.preventDefault();
       const prev = allItems[currentIndex - 1];
       if (prev) {
-        this.activeValueState.set(prev.resolvedValue());
-        prev.elementRef.nativeElement.focus();
+        this.focusItem(prev);
       }
       return;
     }
 
     if (event.key === 'Home' && isDirectTarget) {
       event.preventDefault();
-      const first = allItems[0];
-      if (first) {
-        this.activeValueState.set(first.resolvedValue());
-        first.elementRef.nativeElement.focus();
-      }
+      this.focusItem(allItems[0]);
       return;
     }
 
     if (event.key === 'End' && isDirectTarget) {
       event.preventDefault();
-      const last = allItems[allItems.length - 1];
-      if (last) {
-        this.activeValueState.set(last.resolvedValue());
-        last.elementRef.nativeElement.focus();
+      this.focusItem(allItems[allItems.length - 1]);
+      return;
+    }
+
+    if (this.navigationMode() === 'composite') {
+      this.handleCompositeKeydown(itemElement, target, isDirectTarget, event);
+    }
+  }
+
+  private handleCompositeKeydown(
+    itemElement: HTMLElement,
+    target: HTMLElement | null,
+    isDirectTarget: boolean,
+    event: KeyboardEvent,
+  ): void {
+    const innerFocusables = Array.from(
+      itemElement.querySelectorAll<HTMLElement>(FOCUSABLE_DESCENDANT_SELECTOR),
+    );
+
+    if (event.key === 'ArrowRight') {
+      if (isDirectTarget && innerFocusables.length > 0) {
+        event.preventDefault();
+        innerFocusables[0].focus();
+      } else if (!isDirectTarget && target) {
+        const innerIdx = innerFocusables.indexOf(target);
+        if (innerIdx >= 0 && innerIdx < innerFocusables.length - 1) {
+          event.preventDefault();
+          innerFocusables[innerIdx + 1].focus();
+        }
       }
       return;
     }
 
-    if (mode === 'composite') {
-      const innerFocusables = Array.from(
-        itemElement.querySelectorAll<HTMLElement>(FOCUSABLE_DESCENDANT_SELECTOR),
-      );
-
-      if (event.key === 'ArrowRight') {
-        if (isDirectTarget && innerFocusables.length > 0) {
-          event.preventDefault();
-          innerFocusables[0].focus();
-        } else if (!isDirectTarget && target) {
-          const innerIdx = innerFocusables.indexOf(target);
-          if (innerIdx >= 0 && innerIdx < innerFocusables.length - 1) {
-            event.preventDefault();
-            innerFocusables[innerIdx + 1].focus();
-          }
-        }
-        return;
-      }
-
-      if (event.key === 'ArrowLeft' && !isDirectTarget && target) {
-        event.preventDefault();
-        const innerIdx = innerFocusables.indexOf(target);
-        if (innerIdx > 0) {
-          innerFocusables[innerIdx - 1].focus();
-        } else {
-          itemElement.focus();
-        }
-        return;
-      }
-
-      if (event.key === 'Escape' && !isDirectTarget) {
-        event.preventDefault();
+    if (event.key === 'ArrowLeft' && !isDirectTarget && target) {
+      event.preventDefault();
+      const innerIdx = innerFocusables.indexOf(target);
+      if (innerIdx > 0) {
+        innerFocusables[innerIdx - 1].focus();
+      } else {
         itemElement.focus();
       }
+      return;
+    }
+
+    if (event.key === 'Escape' && !isDirectTarget) {
+      event.preventDefault();
+      itemElement.focus();
     }
   }
 }

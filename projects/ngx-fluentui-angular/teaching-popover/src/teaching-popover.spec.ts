@@ -146,7 +146,7 @@ describe('FuiTeachingPopover', () => {
     });
   });
 
-  it('opens on trigger click, applies mediaLength and brand classes, and closes on dismiss or primary', () => {
+  it('トリガークリックで開き、mediaLength と brand クラスが適用され、dismiss/primary 操作で閉じる', () => {
     TestBed.configureTestingModule({
       providers: [provideZonelessChangeDetection()],
     });
@@ -199,7 +199,7 @@ describe('FuiTeachingPopover', () => {
     expect(host.open()).toBe(false);
   });
 
-  it('switches initialStepText / finalStepText across carousel steps and closes on finish', () => {
+  it('カルーセルのステップ遷移に応じて initialStepText / finalStepText が切り替わり、完了時に閉じる', () => {
     TestBed.configureTestingModule({
       providers: [provideZonelessChangeDetection()],
     });
@@ -263,7 +263,7 @@ describe('FuiTeachingPopover', () => {
     expect(host.open()).toBe(false);
   });
 
-  it('supports keyboard arrow navigation on FuiTeachingPopoverCarouselNav', () => {
+  it('FuiTeachingPopoverCarouselNav で矢印キーによるナビゲーションができる', () => {
     TestBed.configureTestingModule({
       providers: [provideZonelessChangeDetection()],
     });
@@ -295,7 +295,7 @@ describe('FuiTeachingPopover', () => {
     expect(tabs[2].getAttribute('aria-selected')).toBe('true');
   });
 
-  it('renders cleanly under SSR', async () => {
+  it('SSR 環境でエラーなくレンダリングされる', async () => {
     const html = await renderApplication(
       (context) =>
         bootstrapApplication(

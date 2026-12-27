@@ -1,3 +1,4 @@
+import { optionalNumberAttribute } from '@neko3cs/ngx-fluentui-angular/core';
 import {
   ChangeDetectionStrategy,
   Component,
@@ -11,7 +12,6 @@ import {
   input,
   linkedSignal,
   model,
-  numberAttribute,
   viewChild,
 } from '@angular/core';
 import type { FormValueControl } from '@angular/forms/signals';
@@ -27,9 +27,6 @@ export type FuiSpinButtonSize = 'small' | 'medium';
 const SPIN_DELAY_MS = 300;
 const MIN_SPIN_DELAY_MS = 80;
 const SPIN_ACCELERATION_MS = 1000;
-
-const optionalNumber = (value: unknown): number | undefined =>
-  value == null || value === '' ? undefined : numberAttribute(value);
 
 /** Number of decimal places in `value`, so that e.g. 0.1 + 0.2 is displayed as 0.3. */
 function decimalPlaces(value: number): number {
@@ -67,17 +64,25 @@ export class FuiSpinButton extends FuiFormControlBase implements FormValueContro
   /** Current value, or `null` when empty (two-way bindable; synced by `[formField]`). */
   readonly value = model<number | null>(null);
 
-  readonly min = input<number | undefined, unknown>(undefined, { transform: optionalNumber });
-  readonly max = input<number | undefined, unknown>(undefined, { transform: optionalNumber });
+  readonly min = input<number | undefined, unknown>(undefined, {
+    transform: optionalNumberAttribute,
+  });
+  readonly max = input<number | undefined, unknown>(undefined, {
+    transform: optionalNumberAttribute,
+  });
 
   /** Amount changed by the buttons and ArrowUp / ArrowDown. Defaults to `1`. */
-  readonly step = input(1, { transform: (value: unknown) => optionalNumber(value) ?? 1 });
+  readonly step = input(1, { transform: (value: unknown) => optionalNumberAttribute(value) ?? 1 });
 
   /** Amount changed by PageUp / PageDown. Defaults to `1`. */
-  readonly stepPage = input(1, { transform: (value: unknown) => optionalNumber(value) ?? 1 });
+  readonly stepPage = input(1, {
+    transform: (value: unknown) => optionalNumberAttribute(value) ?? 1,
+  });
 
   /** Decimal places the value is rounded to. Defaults to the precision of `step`. */
-  readonly precision = input<number | undefined, unknown>(undefined, { transform: optionalNumber });
+  readonly precision = input<number | undefined, unknown>(undefined, {
+    transform: optionalNumberAttribute,
+  });
 
   /** Formats the displayed value, e.g. to add a unit. Typed text is parsed with `parseFloat`. */
   readonly displayWith = input<(value: number) => string>(String);
@@ -88,7 +93,7 @@ export class FuiSpinButton extends FuiFormControlBase implements FormValueContro
   /** Size. Falls back to `'small'` when the enclosing `<fui-field>` is `'small'`, else `'medium'`. */
   readonly size = input<FuiSpinButtonSize | undefined>(undefined);
 
-  readonly placeholder = input<string>('');
+  readonly placeholder = input('');
 
   protected readonly resolvedSize = computed<FuiSpinButtonSize>(
     () => this.size() ?? (this.fieldContext?.size() === 'small' ? 'small' : 'medium'),
@@ -121,7 +126,7 @@ export class FuiSpinButton extends FuiFormControlBase implements FormValueContro
   }
 
   /** Focuses the inner native `<input>`. */
-  focus(options?: FocusOptions): void {
+  override focus(options?: FocusOptions): void {
     this.nativeInput().nativeElement.focus(options);
   }
 
@@ -158,18 +163,22 @@ export class FuiSpinButton extends FuiFormControlBase implements FormValueContro
       case 'PageDown':
         this.stepBy(-this.stepPage());
         break;
-      case 'Home':
-        if (event.shiftKey || this.min() === undefined) {
+      case 'Home': {
+        const min = this.min();
+        if (event.shiftKey || min === undefined) {
           return;
         }
-        this.setValue(this.min()!);
+        this.setValue(min);
         break;
-      case 'End':
-        if (event.shiftKey || this.max() === undefined) {
+      }
+      case 'End': {
+        const max = this.max();
+        if (event.shiftKey || max === undefined) {
           return;
         }
-        this.setValue(this.max()!);
+        this.setValue(max);
         break;
+      }
       case 'Escape':
         if (this.text() === this.formattedValue()) return;
         this.reset();

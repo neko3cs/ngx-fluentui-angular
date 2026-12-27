@@ -46,7 +46,7 @@ describe('FuiAvatarGroupPopover', () => {
     document.querySelectorAll('.cdk-overlay-container').forEach((el) => el.remove());
   });
 
-  it('shows the number of items, a given count or an icon', async () => {
+  it('count や icon の指定に応じて、項目数・指定カウント・アイコンがトリガーに表示される', async () => {
     const { fixture, host, trigger } = await setup();
     const content = async () => {
       await fixture.whenStable();
@@ -73,7 +73,7 @@ describe('FuiAvatarGroupPopover', () => {
     expect(await content()).toBe('');
   });
 
-  it('lists the items with their names in a modal popover', async () => {
+  it('ポップオーバー展開時、項目一覧と名前がモーダルポップオーバー内に表示される', async () => {
     const { fixture, host, trigger, list } = await setup();
     expect(trigger.getAttribute('aria-label')).toBe('View more people.');
     expect(trigger.getAttribute('aria-expanded')).toBe('false');
@@ -105,7 +105,7 @@ describe('FuiAvatarGroupPopover', () => {
     expect(document.activeElement).toBe(trigger);
   });
 
-  it('creates the avatars, which load images, only while it is open', async () => {
+  it('ポップオーバーが開いている間のみ、画像を読み込む Avatar が生成される', async () => {
     const srcDescriptor = Object.getOwnPropertyDescriptor(HTMLImageElement.prototype, 'src')!;
     const loadedSrcs: string[] = [];
     Object.defineProperty(HTMLImageElement.prototype, 'src', {
@@ -155,14 +155,14 @@ describe('FuiAvatarGroupPopover', () => {
     }
   });
 
-  it('leaves the items next to it alone', async () => {
+  it('隣接する AvatarGroupItem がある場合、ポップオーバー側がそれらに影響を与えない', async () => {
     const { fixture } = await setup();
     const item = (fixture.nativeElement as HTMLElement).querySelector('fui-avatar-group-item')!;
     expect(item.hasAttribute('role')).toBe(false);
     expect(item.querySelector('.fui-avatar-group-item__label')).toBeNull();
   });
 
-  it('renders the button on the server', async () => {
+  it('SSR 実行時、トリガーボタンが描画される', async () => {
     const html = await renderOnServer(HostComponent);
     expect(html).toContain('+2');
     expect(html).not.toContain('role="list"');

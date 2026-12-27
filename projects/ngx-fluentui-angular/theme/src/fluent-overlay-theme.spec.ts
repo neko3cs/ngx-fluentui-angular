@@ -77,7 +77,7 @@ function styleFor(doc: Document, scope: string | null): string {
 }
 
 describe('FluentProvider Directionality', () => {
-  it('uses dir input, inherits the parent value, and propagates parent changes', async () => {
+  it('dir 入力を適用し、親の値を継承して親の変更も伝播する', async () => {
     const { fixture } = setup();
     await fixture.whenStable();
     const opener = fixture.componentInstance.opener();
@@ -106,7 +106,7 @@ describe('FluentProvider Directionality', () => {
     expect(emitted).toEqual(['rtl', 'ltr', 'rtl']);
   });
 
-  it('completes change on destroy', async () => {
+  it('破棄時に change Observable が完了する', async () => {
     const { fixture } = setup();
     await fixture.whenStable();
     let completed = false;
@@ -119,7 +119,7 @@ describe('FluentProvider Directionality', () => {
 });
 
 describe('bindFluentOverlayTheme', () => {
-  it('tells an enclosing overlay when the overlay is attached and detached', async () => {
+  it('オーバーレイの attach / detach を包含するオーバーレイへ通知する', async () => {
     const remove = vi.fn();
     const addChildOverlay = vi.fn(() => remove);
     TestBed.configureTestingModule({
@@ -136,7 +136,7 @@ describe('bindFluentOverlayTheme', () => {
     ref.dispose();
   });
 
-  it('applies the accumulated theme scope and dir to an Overlay.create overlay', async () => {
+  it('Overlay.create のオーバーレイに累積されたテーマスコープと dir が適用される', async () => {
     const { fixture, doc } = setup();
     fixture.componentInstance.outerDir.set('rtl');
     await fixture.whenStable();
@@ -155,7 +155,7 @@ describe('bindFluentOverlayTheme', () => {
     ref.dispose();
   });
 
-  it('inherits the parent scope when the nested provider only sets dir', async () => {
+  it('ネストされたプロバイダーが dir のみ指定した場合は親のスコープを継承する', async () => {
     const { fixture } = setup();
     fixture.componentInstance.innerTheme.set(undefined);
     fixture.componentInstance.innerDir.set('rtl');
@@ -170,7 +170,7 @@ describe('bindFluentOverlayTheme', () => {
     ref.dispose();
   });
 
-  it('follows theme and dir changes while open, then stops after detach', async () => {
+  it('表示中は theme と dir の変更に追従し、detach 後は追従を停止する', async () => {
     const { fixture, doc } = setup();
     await fixture.whenStable();
     const ref = fixture.componentInstance.opener().open();
@@ -194,7 +194,7 @@ describe('bindFluentOverlayTheme', () => {
     ref.dispose();
   });
 
-  it('removes the scope attribute when no provider declares a theme anymore', async () => {
+  it('テーマを宣言するプロバイダーがなくなると scope 属性を削除する', async () => {
     const { fixture } = setup();
     await fixture.whenStable();
     const ref = fixture.componentInstance.opener().open();
@@ -207,7 +207,7 @@ describe('bindFluentOverlayTheme', () => {
     ref.dispose();
   });
 
-  it('cleanup function is idempotent and stops synchronization', async () => {
+  it('クリーンアップ関数は冪等で同期を停止する', async () => {
     const { fixture } = setup();
     await fixture.whenStable();
     const opener = fixture.componentInstance.opener();
@@ -220,7 +220,7 @@ describe('bindFluentOverlayTheme', () => {
     ref.dispose();
   });
 
-  it('preserves parent overrides when a nested provider passes undefined token entries', async () => {
+  it('ネストされたプロバイダーが undefined トークンを渡しても親の上書き値を保持する', async () => {
     const { fixture, doc } = setup();
     fixture.componentInstance.innerTheme.set({
       colorNeutralBackground1: undefined,
@@ -238,7 +238,7 @@ describe('bindFluentOverlayTheme', () => {
     ref.dispose();
   });
 
-  it('releases effects when the owning injector is destroyed', async () => {
+  it('所有する injector の破棄時に effect を解放する', async () => {
     TestBed.configureTestingModule({ providers: [provideFluentTheme(webLightTheme)] });
     const scope = signal<string | null>('fui-theme-initial');
     const parentEnv = TestBed.inject(EnvironmentInjector);
@@ -260,7 +260,7 @@ describe('bindFluentOverlayTheme', () => {
     ref.dispose();
   });
 
-  it('is a no-op on the server', async () => {
+  it('SSR 環境では何も処理を行わない', async () => {
     TestBed.configureTestingModule({
       providers: [provideFluentTheme(webLightTheme), { provide: PLATFORM_ID, useValue: 'server' }],
     });
@@ -301,7 +301,7 @@ describe('fuiOverlayTheme', () => {
     readonly overlay = viewChild.required(CdkConnectedOverlay);
   }
 
-  it('syncs scope and dir with attach / detach of cdkConnectedOverlay', async () => {
+  it('cdkConnectedOverlay の attach / detach に合わせて scope と dir を同期する', async () => {
     TestBed.configureTestingModule({ providers: [provideFluentTheme(webLightTheme)] });
     const doc = TestBed.inject(DOCUMENT);
     const fixture = TestBed.createComponent(ConnectedHost);

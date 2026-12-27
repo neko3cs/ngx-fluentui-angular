@@ -16,7 +16,7 @@ class TestThemeConsumer {
 }
 
 describe('FluentProvider', () => {
-  it('applies scoped style rules, cleans up old rules on theme change, and removes on destroy', async () => {
+  it('スコープ付きスタイルルールを適用し、テーマ変更時に旧ルールを破棄して destroy 時に削除する', async () => {
     @Component({
       imports: [FluentProvider],
       template: `
@@ -71,7 +71,7 @@ describe('FluentProvider', () => {
     expect(doc.head.querySelector(`style[data-fui-theme-scope="${updatedScope}"]`)).toBeNull();
   });
 
-  it('reference-counts shared scoped styles across multiple providers', async () => {
+  it('複数プロバイダー間で共有されるスコープ付きスタイルを参照カウントで管理する', async () => {
     @Component({
       imports: [FluentProvider],
       template: `
@@ -109,7 +109,7 @@ describe('FluentProvider', () => {
     expect(doc.head.querySelectorAll(`style[data-fui-theme-scope="${scopeId}"]`).length).toBe(0);
   });
 
-  it('adopts an existing SSR-rendered scoped style without duplicating and releases it on destroy', async () => {
+  it('既存の SSR レンダリング済みスコープスタイルを重複作成せず再利用し、destroy 時に解放する', async () => {
     const theme: PartialTheme = { colorBrandBackground: '#335577' };
     const scopeId = getThemeScopeId(theme)!;
 
@@ -147,7 +147,7 @@ describe('FluentProvider', () => {
     }
   });
 
-  it('supports attribute selector [fuiFluentProvider], nested overrides, and undefined preservation', async () => {
+  it('属性セレクター [fuiFluentProvider]・ネスト上書き・undefined 値の親保持に対応する', async () => {
     @Component({
       imports: [FluentProvider, TestThemeConsumer],
       template: `
@@ -195,7 +195,7 @@ describe('FluentProvider', () => {
     expect(consumerEl.textContent?.trim()).toBe(webDarkTheme.colorNeutralBackground1);
   });
 
-  it('inherits root theme when theme input is omitted and when FLUENT_SUBTREE_THEME is injected outside FluentProvider', async () => {
+  it('theme 入力省略時および FluentProvider 外で FLUENT_SUBTREE_THEME を注入した場合はルートテーマを継承する', async () => {
     @Component({
       imports: [FluentProvider, TestThemeConsumer],
       template: `
@@ -229,7 +229,7 @@ describe('FluentProvider', () => {
     expect(passthru.textContent?.trim()).toBe(webDarkTheme.colorNeutralBackground1);
   });
 
-  it('does not recreate the scoped style element when given a new object with identical tokens', async () => {
+  it('同一トークンを持つ新しいオブジェクトを渡してもスコープ付き style 要素を再作成しない', async () => {
     @Component({
       imports: [FluentProvider],
       template: `<fui-fluent-provider [theme]="theme()">Same</fui-fluent-provider>`,
@@ -257,7 +257,7 @@ describe('FluentProvider', () => {
     expect(afterEl).toBe(initialEl);
   });
 
-  it('preserves an adopted SSR scoped style if another element in the document still uses the scope', async () => {
+  it('ドキュメント内の他要素が同じスコープを使用中なら採用済み SSR スコープスタイルを保持する', async () => {
     const theme: PartialTheme = { colorBrandBackground: '#557799' };
     const scopeId = getThemeScopeId(theme)!;
 

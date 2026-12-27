@@ -36,7 +36,7 @@ describe('FuiRadioGroup', () => {
     return { fixture, host: fixture.componentInstance, group: groups[0], other: groups[1] };
   }
 
-  it('shares one native name per group so the browser provides arrow key navigation', async () => {
+  it('グループ単位で単一の name 属性を共有し、ブラウザの矢印キー移動を有効にする', async () => {
     const { group, other } = await setup();
     const names = new Set(inputs(group).map((input) => input.name));
     expect(names.size).toBe(1);
@@ -45,7 +45,7 @@ describe('FuiRadioGroup', () => {
     expect(group.getAttribute('aria-label')).toBe('Fruit');
   });
 
-  it('selects radios and follows the bound value', async () => {
+  it('ラジオボタン選択時に値を更新し、バインド値の変化に追従する', async () => {
     const { fixture, host, group } = await setup();
     const [apple, banana, cherry] = inputs(group);
     expect(apple.checked).toBe(true);
@@ -61,7 +61,7 @@ describe('FuiRadioGroup', () => {
     expect([apple.checked, cherry.checked]).toEqual([true, false]);
   });
 
-  it('supports radios added and removed dynamically', async () => {
+  it('動的に追加・削除されたラジオボタンをサポートする', async () => {
     const { fixture, host, group } = await setup();
     host.value.set('date');
     await fixture.whenStable();
@@ -72,7 +72,7 @@ describe('FuiRadioGroup', () => {
     expect(inputs(group).map((input) => input.checked)).toEqual([false, true]);
   });
 
-  it('focuses the selected radio, or the first enabled one', async () => {
+  it('選択中のラジオボタン、未選択時は最初の有効なラジオボタンへフォーカスする', async () => {
     const { fixture, host, group } = await setup();
     host.value.set('cherry');
     await fixture.whenStable();
@@ -85,7 +85,7 @@ describe('FuiRadioGroup', () => {
     expect(document.activeElement).toBe(inputs(group)[0]);
   });
 
-  it('stacks labels in the horizontal-stacked layout', async () => {
+  it('horizontal-stacked レイアウト時にラベルを縦積み表示する', async () => {
     const { fixture, host, group } = await setup();
     expect(group.querySelector('.fui-radio--label-below')).toBeNull();
     host.layout.set('horizontal-stacked');
@@ -94,7 +94,7 @@ describe('FuiRadioGroup', () => {
     expect(group.querySelectorAll('.fui-radio--label-below').length).toBe(3);
   });
 
-  it('syncs [formField] state and associates with <fui-field>', async () => {
+  it('[formField] の状態を同期し、<fui-field> と関連付ける', async () => {
     @Component({
       imports: [FormField, FuiField, FuiRadio, FuiRadioGroup],
       template: `
@@ -149,7 +149,7 @@ describe('FuiRadioGroup', () => {
     expect([small.disabled, medium.disabled]).toEqual([true, true]);
   });
 
-  it('renders on the server', async () => {
+  it('SSR 環境でエラーなくレンダリングする', async () => {
     expect(await renderOnServer(HostComponent)).toContain('role="radiogroup"');
   });
 });

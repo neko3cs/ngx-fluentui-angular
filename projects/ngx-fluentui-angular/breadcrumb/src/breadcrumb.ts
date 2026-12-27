@@ -43,7 +43,7 @@ export class FuiBreadcrumb {
   readonly focusMode = input<FuiBreadcrumbFocusMode>('tab');
 
   /** Accessible name of the landmark. Defaults to `'breadcrumb'`. */
-  readonly ariaLabel = input<string>('breadcrumb', { alias: 'aria-label' });
+  readonly ariaLabel = input('breadcrumb', { alias: 'aria-label' });
 
   /** @internal */
   register(button: HTMLElement): () => void {

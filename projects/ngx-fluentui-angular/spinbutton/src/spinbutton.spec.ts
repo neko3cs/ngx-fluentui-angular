@@ -54,7 +54,7 @@ describe('FuiSpinButton', () => {
     vi.useRealTimers();
   });
 
-  it('exposes spinbutton semantics and variants', async () => {
+  it('spinbutton のセマンティクスと appearance / size バリアントを公開する', async () => {
     const { el, input, increment } = await setup();
     expect(input.getAttribute('role')).toBe('spinbutton');
     for (const [name, value] of [
@@ -77,7 +77,7 @@ describe('FuiSpinButton', () => {
     ['PageDown', 0],
     ['Home', 0],
     ['End', 10],
-  ])('%s changes the value to %i', async (key, expected) => {
+  ])('%s キー押下時に値を %i へ変更する', async (key, expected) => {
     const { fixture, host, input } = await setup();
     const event = press(input, key);
     await fixture.whenStable();
@@ -86,7 +86,7 @@ describe('FuiSpinButton', () => {
     expect(input.value).toBe(String(expected));
   });
 
-  it('leaves Home / End to the text field without min / max', async () => {
+  it('min / max が未指定のとき、Home / End キーをテキスト入力の既定動作に委ねる', async () => {
     const { fixture, host, input } = await setup();
     host.min.set(undefined);
     host.max.set(undefined);
@@ -96,7 +96,7 @@ describe('FuiSpinButton', () => {
     expect(host.value()).toBe(3);
   });
 
-  it('commits typed text on blur and Enter, clamping and rejecting invalid text', async () => {
+  it('blur と Enter で入力テキストを確定し、範囲クランプと不正値拒否を行う', async () => {
     const { host, input, type } = await setup();
     await type('7');
     expect(host.value()).toBe(7);
@@ -111,7 +111,7 @@ describe('FuiSpinButton', () => {
     expect(input.hasAttribute('aria-valuenow')).toBe(false);
   });
 
-  it('steps from the typed text and avoids floating point noise', async () => {
+  it('入力中のテキストを基準にステップ増減し、浮動小数点誤差を防ぐ', async () => {
     const { fixture, host, input } = await setup();
     host.step.set(0.1);
     host.value.set(0.2);
@@ -125,7 +125,7 @@ describe('FuiSpinButton', () => {
     expect(host.value()).toBe(5.1);
   });
 
-  it('formats the value for display and aria-valuetext', async () => {
+  it('表示テキストと aria-valuetext にフォーマット済みの値を反映する', async () => {
     const { fixture, host, input, type } = await setup();
     host.format.set((value) => `${value} pt`);
     await fixture.whenStable();
@@ -135,7 +135,7 @@ describe('FuiSpinButton', () => {
     expect([host.value(), input.value]).toEqual([6, '6 pt']);
   });
 
-  it('ignores IME navigation and cancels a draft on Escape', async () => {
+  it('IME 変換中のナビゲーションを無視し、Escape で入力中の下書きを破棄する', async () => {
     const { fixture, host, input } = await setup();
     input.value = '9';
     input.dispatchEvent(new Event('input'));
@@ -145,7 +145,7 @@ describe('FuiSpinButton', () => {
     await fixture.whenStable();
     expect(input.value).toBe('3');
   });
-  it('spins while a stepper is held and stops at the bounds', async () => {
+  it('ステッパーを押し続ける間は連続増減し、境界値で停止する', async () => {
     const { fixture, host, increment, decrement } = await setup();
     vi.useFakeTimers();
     increment.dispatchEvent(new MouseEvent('mousedown', { button: 0 }));
@@ -176,7 +176,7 @@ describe('FuiSpinButton', () => {
     expect([increment.disabled, decrement.disabled]).toEqual([true, false]);
   });
 
-  it('syncs [formField] state and associates with <fui-field>', async () => {
+  it('[formField] の状態を同期し、<fui-field> と関連付ける', async () => {
     @Component({
       imports: [FormField, FuiField, FuiSpinButton],
       template: `<fui-field label="Qty"><fui-spin-button [formField]="f.qty" /></fui-field>`,
@@ -231,7 +231,7 @@ describe('FuiSpinButton', () => {
     expect(input.disabled).toBe(true);
   });
 
-  it('renders on the server', async () => {
+  it('SSR 環境でエラーなくレンダリングする', async () => {
     expect(await renderOnServer(HostComponent)).toContain('role="spinbutton"');
   });
 });

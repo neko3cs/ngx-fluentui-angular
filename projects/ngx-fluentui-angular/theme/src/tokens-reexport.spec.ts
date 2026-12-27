@@ -13,11 +13,11 @@ describe('@fluentui/tokens re-exports', () => {
     'createDarkTheme',
     'createTeamsDarkTheme',
     'createHighContrastTheme',
-  ] as const)('re-exports %s unchanged', (name) => {
+  ] as const)('%s をそのまま再エクスポートする', (name) => {
     expect(theme[name]).toBe(fluentTokens[name]);
   });
 
-  it('re-exports types usable with the theme API', () => {
+  it('テーマ API で利用可能な型を再エクスポートする', () => {
     const partial: theme.PartialTheme = { colorNeutralBackground1: '#fff' };
     const full: theme.Theme = { ...theme.webLightTheme, ...partial };
 

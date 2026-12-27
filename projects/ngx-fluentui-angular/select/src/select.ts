@@ -54,7 +54,7 @@ export class FuiSelect
   private readonly nativeSelect = viewChild.required<ElementRef<HTMLSelectElement>>('nativeSelect');
 
   /** Value of the selected option (two-way bindable; synced by `[formField]`). */
-  readonly value = model<string>('');
+  readonly value = model('');
 
   /** Visual appearance. Defaults to `'outline'`. */
   readonly appearance = input<FuiSelectAppearance>('outline');
@@ -87,7 +87,7 @@ export class FuiSelect
   }
 
   /** Focuses the inner native `<select>`. */
-  focus(options?: FocusOptions): void {
+  override focus(options?: FocusOptions): void {
     this.nativeSelect().nativeElement.focus(options);
   }
 

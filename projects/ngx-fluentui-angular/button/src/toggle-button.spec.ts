@@ -32,7 +32,7 @@ describe('FuiToggleButton', () => {
     return { fixture, button, host: fixture.componentInstance };
   }
 
-  it('toggles checked and aria-pressed on click', async () => {
+  it('クリック時、checked 状態と aria-pressed がトグルされる', async () => {
     const { fixture, button, host } = await setup();
     expect(button.getAttribute('aria-pressed')).toBe('false');
 
@@ -47,21 +47,24 @@ describe('FuiToggleButton', () => {
     expect(button.getAttribute('aria-pressed')).toBe('false');
   });
 
-  it.each(['disabled', 'disabledFocusable'] as const)('does not toggle when %s', async (state) => {
-    const { fixture, button, host } = await setup();
-    host[state].set(true);
-    await fixture.whenStable();
+  it.each(['disabled', 'disabledFocusable'] as const)(
+    '%s のとき、クリックしてもトグルされない',
+    async (state) => {
+      const { fixture, button, host } = await setup();
+      host[state].set(true);
+      await fixture.whenStable();
 
-    button.click();
-    button.dispatchEvent(new MouseEvent('click', { bubbles: true, cancelable: true }));
-    await fixture.whenStable();
+      button.click();
+      button.dispatchEvent(new MouseEvent('click', { bubbles: true, cancelable: true }));
+      await fixture.whenStable();
 
-    expect(host.on()).toBe(false);
-    expect(button.getAttribute('aria-pressed')).toBe('false');
-    expect(button.disabled).toBe(state === 'disabled');
-  });
+      expect(host.on()).toBe(false);
+      expect(button.getAttribute('aria-pressed')).toBe('false');
+      expect(button.disabled).toBe(state === 'disabled');
+    },
+  );
 
-  it('renders on the server', async () => {
+  it('SSR 実行時、エラーなく描画される', async () => {
     expect(await renderOnServer(HostComponent)).toContain('aria-pressed="false"');
   });
 });

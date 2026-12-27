@@ -1,3 +1,4 @@
+import { optionalNumberAttribute } from '@neko3cs/ngx-fluentui-angular/core';
 import {
   ChangeDetectionStrategy,
   Component,
@@ -6,7 +7,6 @@ import {
   computed,
   input,
   model,
-  numberAttribute,
   viewChild,
 } from '@angular/core';
 import type { FormValueControl } from '@angular/forms/signals';
@@ -20,9 +20,6 @@ export type FuiTextareaSize = 'small' | 'medium' | 'large';
 
 /** Directions in which the user can resize {@link FuiTextarea}. */
 export type FuiTextareaResize = 'none' | 'horizontal' | 'vertical' | 'both';
-
-const optionalNumber = (value: unknown): number | undefined =>
-  value == null || value === '' ? undefined : numberAttribute(value);
 
 /**
  * Fluent 2 Textarea following `@fluentui/react-components` v9, implementing the Signal Forms
@@ -52,7 +49,7 @@ export class FuiTextarea extends FuiFormControlBase implements FormValueControl<
     viewChild.required<ElementRef<HTMLTextAreaElement>>('nativeTextarea');
 
   /** Current text value (two-way bindable; synced by `[formField]`). */
-  readonly value = model<string>('');
+  readonly value = model('');
 
   /** Visual appearance. Defaults to `'outline'`. */
   readonly appearance = input<FuiTextareaAppearance>('outline');
@@ -63,19 +60,25 @@ export class FuiTextarea extends FuiFormControlBase implements FormValueControl<
   /** Directions in which the user can resize the control. Defaults to `'none'`. */
   readonly resize = input<FuiTextareaResize>('none');
 
-  readonly placeholder = input<string>('');
+  readonly placeholder = input('');
 
   /** Number of visible text lines. */
-  readonly rows = input<number | undefined, unknown>(undefined, { transform: optionalNumber });
-  readonly minLength = input<number | undefined, unknown>(undefined, { transform: optionalNumber });
-  readonly maxLength = input<number | undefined, unknown>(undefined, { transform: optionalNumber });
+  readonly rows = input<number | undefined, unknown>(undefined, {
+    transform: optionalNumberAttribute,
+  });
+  readonly minLength = input<number | undefined, unknown>(undefined, {
+    transform: optionalNumberAttribute,
+  });
+  readonly maxLength = input<number | undefined, unknown>(undefined, {
+    transform: optionalNumberAttribute,
+  });
 
   protected readonly resolvedSize = computed<FuiTextareaSize>(
     () => this.size() ?? this.fieldContext?.size() ?? 'medium',
   );
 
   /** Focuses the inner native `<textarea>`. */
-  focus(options?: FocusOptions): void {
+  override focus(options?: FocusOptions): void {
     this.nativeTextarea().nativeElement.focus(options);
   }
 

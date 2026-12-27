@@ -18,7 +18,7 @@ function typeInto(input: HTMLInputElement, text: string): void {
 }
 
 describe('FuiInput', () => {
-  it('renders defaults and supports standalone two-way [(value)] binding', async () => {
+  it('デフォルト状態で描画し、単体の双方向 [(value)] バインディングが動作すること', async () => {
     @Component({
       imports: [FuiInput],
       template: `<fui-input [(value)]="text" placeholder="Name" name="n" autocomplete="name" />`,
@@ -50,7 +50,7 @@ describe('FuiInput', () => {
     expect(input.value).toBe('programmatic');
   });
 
-  it('applies appearance and size classes', async () => {
+  it('appearance と size のクラスを適用すること', async () => {
     @Component({
       imports: [FuiInput],
       template: `<fui-input [appearance]="appearance()" [size]="size()" />`,
@@ -79,7 +79,7 @@ describe('FuiInput', () => {
     expect(host.classList.contains('fui-input--filled-lighter')).toBe(true);
   });
 
-  it('projects contentBefore / contentAfter slots around the input', async () => {
+  it('入力欄の前後に contentBefore / contentAfter スロットを投影すること', async () => {
     @Component({
       imports: [FuiInput, FuiInputContentBefore, FuiInputContentAfter],
       template: `
@@ -105,7 +105,7 @@ describe('FuiInput', () => {
     expect(children.indexOf(after!.parentElement!)).toBeGreaterThan(children.indexOf(input));
   });
 
-  it('forwards id and aria attributes to the inner input without duplicating them on the host', async () => {
+  it('id と ARIA 属性をホストに重複させず内部 input へ転送すること', async () => {
     @Component({
       imports: [FuiInput],
       template: `<fui-input
@@ -130,7 +130,7 @@ describe('FuiInput', () => {
     expect(input.type).toBe('search');
   });
 
-  it('syncs with Signal Forms ([formField]): value, disabled, readonly, required, invalid, touched', async () => {
+  it('Signal Forms ([formField]) と value・disabled・readonly・required・invalid・touched を同期すること', async () => {
     @Component({
       imports: [FuiInput, FormField],
       template: `
@@ -195,7 +195,7 @@ describe('FuiInput', () => {
     expect(fixture.componentInstance.f.name().touched()).toBe(true);
   });
 
-  it('exposes focus() that focuses the inner input', async () => {
+  it('focus() メソッドで内部 input にフォーカスできること', async () => {
     @Component({ imports: [FuiInput], template: `<fui-input />` })
     class HostComponent {
       readonly input = viewChild.required(FuiInput);
@@ -213,7 +213,7 @@ describe('FuiInput', () => {
   });
 
   describe('inside <fui-field>', () => {
-    it('wires id, label[for], aria-describedby, aria-invalid, aria-required and size', async () => {
+    it('<fui-field> 内で id・label[for]・aria-describedby・aria-invalid・aria-required・size を連携すること', async () => {
       @Component({
         imports: [FuiField, FuiInput],
         template: `
@@ -253,7 +253,7 @@ describe('FuiInput', () => {
       expect(host.classList.contains('fui-input--large')).toBe(true);
     });
 
-    it('lets explicit size override the field size and registers a user id for label[for]', async () => {
+    it('明示的な size でフィールドの size を上書きし、ユーザー指定 id を label[for] に登録すること', async () => {
       @Component({
         imports: [FuiField, FuiInput],
         template: `
@@ -272,7 +272,7 @@ describe('FuiInput', () => {
       expect(el.querySelector('fui-input')!.classList.contains('fui-input--small')).toBe(true);
     });
 
-    it('shows Signal Forms validation errors through <fui-field>', async () => {
+    it('Signal Forms のバリデーションエラーを <fui-field> 経由で表示すること', async () => {
       @Component({
         imports: [FuiField, FuiInput, FormField],
         template: `
@@ -310,7 +310,7 @@ describe('FuiInput', () => {
     });
   });
 
-  it('reflects minLength, standalone invalid and emits (touch) on blur', async () => {
+  it('minLength と単体 invalid を反映し、blur 時に (touch) を発火すること', async () => {
     @Component({
       imports: [FuiInput],
       template: `<fui-input
@@ -341,7 +341,7 @@ describe('FuiInput', () => {
   });
 
   describe('<fui-field> id / aria wiring edge cases', () => {
-    it('merges field hint/validationMessage ids with explicit aria-describedby without duplicates', async () => {
+    it('フィールドの hint/validationMessage の id と明示的な aria-describedby を重複なくマージすること', async () => {
       @Component({
         imports: [FuiField, FuiInput],
         template: `
@@ -370,7 +370,7 @@ describe('FuiInput', () => {
       expect(new Set(merged).size).toBe(3);
     });
 
-    it('falls back to aria-labelledby when label[for] does not match the input id', async () => {
+    it('label[for] が input の id と一致しないとき aria-labelledby にフォールバックすること', async () => {
       @Component({
         imports: [FuiField, FuiInput],
         template: `
@@ -390,7 +390,7 @@ describe('FuiInput', () => {
       expect(input.getAttribute('aria-labelledby')).toBe(label.id);
     });
 
-    it('unregisters a destroyed fui-input id from <fui-field>', async () => {
+    it('破棄された fui-input の id を <fui-field> から登録解除すること', async () => {
       @Component({
         imports: [FuiField, FuiInput],
         template: `
@@ -416,7 +416,7 @@ describe('FuiInput', () => {
     });
   });
 
-  it('renders on the server without touching browser globals', async () => {
+  it('SSR 環境でブラウザグローバルを参照せず正常にレンダリングすること', async () => {
     @Component({
       selector: 'fui-ssr-root',
       imports: [FuiField, FuiInput],

@@ -83,7 +83,7 @@ export class FuiAvatar {
   protected readonly customIcon = contentChild(FuiAvatarIcon);
 
   /** Name of the person or entity. Provides the initials and the accessible label. */
-  readonly name = input<string>('');
+  readonly name = input('');
 
   /** Image URL. Falls back to the initials when it cannot be loaded. */
   readonly image = input<string | null | undefined>(undefined);

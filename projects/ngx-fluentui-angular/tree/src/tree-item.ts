@@ -52,6 +52,10 @@ let nextTreeItemId = 0;
     '(keydown)': 'onKeydown($event)',
   },
 })
+/**
+ * Tree item (`fui-tree-item`) participating in `FuiTree` ARIA hierarchy, expansion, selection,
+ * and roving keyboard navigation.
+ */
 export class FuiTreeItem {
   private readonly elementRef = inject<ElementRef<HTMLElement>>(ElementRef);
   private readonly rootContext = inject(FUI_TREE_ROOT_CONTEXT, { optional: true });
@@ -138,11 +142,10 @@ export class FuiTreeItem {
 
   protected onClick(event: MouseEvent): void {
     const target = event.target as HTMLElement | null;
-    const closestItem = target?.closest('[role="treeitem"]');
-    if (closestItem !== this.elementRef.nativeElement) {
+    if (!target || target.closest('[role="treeitem"]') !== this.elementRef.nativeElement) {
       return;
     }
-    if (target?.closest('[data-fui-tree-stop-click]')) {
+    if (target.closest('[data-fui-tree-stop-click]')) {
       return;
     }
     this.rootContext?.setActiveValue(this.resolvedValue());

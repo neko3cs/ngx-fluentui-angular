@@ -29,7 +29,7 @@ import { FuiButton } from './button';
 })
 export class FuiToggleButton extends FuiButton {
   /** Whether the button is pressed (two-way bindable). */
-  readonly checked = model<boolean>(false);
+  readonly checked = model(false);
 
   /** Uses the brand color for the checked state to increase contrast with the unchecked state. */
   readonly isAccessible = input(false, { transform: booleanAttribute });

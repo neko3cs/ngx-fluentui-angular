@@ -191,31 +191,7 @@ export function createFuiHeadlessFlatTree<T extends FuiHeadlessFlatTreeItemProps
       };
 
       setSubtree(value, nextState);
-
-      // Update ancestor indeterminate/checked states
-      let parentVal = byValue.get(value)?.parentValue;
-      while (parentVal !== undefined) {
-        const siblings = childrenByValue.get(parentVal) ?? [];
-        let checkedCount = 0;
-        let mixedCount = 0;
-        for (const s of siblings) {
-          const state = next.get(s.value);
-          if (state === true) {
-            checkedCount++;
-          } else if (state === 'mixed') {
-            mixedCount++;
-          }
-        }
-        if (checkedCount === siblings.length && siblings.length > 0) {
-          next.set(parentVal, true);
-        } else if (checkedCount > 0 || mixedCount > 0) {
-          next.set(parentVal, 'mixed');
-        } else {
-          next.delete(parentVal);
-        }
-        parentVal = byValue.get(parentVal)?.parentValue;
-      }
-
+      updateAncestorCheckedStates(value, next, byValue, childrenByValue);
       return next;
     });
   };
@@ -234,4 +210,34 @@ export function createFuiHeadlessFlatTree<T extends FuiHeadlessFlatTreeItemProps
     },
     getChildren: (value) => treeGraph().childrenByValue.get(value) ?? [],
   };
+}
+
+function updateAncestorCheckedStates<T extends FuiHeadlessFlatTreeItemProps>(
+  startValue: FuiTreeItemValue,
+  checkedMap: Map<FuiTreeItemValue, FuiTreeCheckedValue>,
+  byValue: ReadonlyMap<FuiTreeItemValue, FuiHeadlessFlatTreeItem<T>>,
+  childrenByValue: ReadonlyMap<FuiTreeItemValue, readonly FuiHeadlessFlatTreeItem<T>[]>,
+): void {
+  let parentVal = byValue.get(startValue)?.parentValue;
+  while (parentVal !== undefined) {
+    const siblings = childrenByValue.get(parentVal) ?? [];
+    let checkedCount = 0;
+    let mixedCount = 0;
+    for (const s of siblings) {
+      const state = checkedMap.get(s.value);
+      if (state === true) {
+        checkedCount++;
+      } else if (state === 'mixed') {
+        mixedCount++;
+      }
+    }
+    if (checkedCount === siblings.length && siblings.length > 0) {
+      checkedMap.set(parentVal, true);
+    } else if (checkedCount > 0 || mixedCount > 0) {
+      checkedMap.set(parentVal, 'mixed');
+    } else {
+      checkedMap.delete(parentVal);
+    }
+    parentVal = byValue.get(parentVal)?.parentValue;
+  }
 }

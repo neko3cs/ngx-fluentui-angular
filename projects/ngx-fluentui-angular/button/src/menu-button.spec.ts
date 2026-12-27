@@ -34,7 +34,7 @@ describe('FuiMenuButton and FuiSplitButton', () => {
     return { fixture, el: fixture.nativeElement as HTMLElement };
   }
 
-  it('MenuButton adds a replaceable chevron to a button', async () => {
+  it('MenuButton 描画時、差し替え可能なシェブロンアイコンがボタンに追加される', async () => {
     const { el } = await setup();
     const plain = el.querySelector('#plain')!;
     expect(plain.classList).toContain('fui-button--outline');
@@ -45,7 +45,7 @@ describe('FuiMenuButton and FuiSplitButton', () => {
     expect(custom.querySelector('.fui-menu-button__icon svg')).toBeNull();
   });
 
-  it('SplitButton shares its variants and names the menu button', async () => {
+  it('SplitButton 描画時、バリエーションが共有されメニューボタンにアクセシブル名が設定される', async () => {
     const { fixture, el } = await setup();
     const [first, second] = el.querySelectorAll('fui-split-button');
     const [primary, menu] = first.querySelectorAll('button');
@@ -64,7 +64,7 @@ describe('FuiMenuButton and FuiSplitButton', () => {
     expect(menu.classList).not.toContain('fui-button--primary');
   });
 
-  it('renders on the server', async () => {
+  it('SSR 実行時、エラーなく描画される', async () => {
     expect(await renderOnServer(HostComponent)).toContain('fui-menu-button__icon');
   });
 });

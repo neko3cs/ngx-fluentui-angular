@@ -181,7 +181,7 @@ describe('FuiCarousel', () => {
     };
   }
 
-  it('renders initial slide visible, links aria-controls, and disables prev at start', () => {
+  it('初期描画時、最初のスライドが表示され aria-controls が関連付けられ先頭で prev ボタンが無効化される', () => {
     const { root, prevBtn, nextBtn, navButtons, cards } = setup();
     const carouselEl = root.querySelector('fui-carousel')!;
 
@@ -205,7 +205,7 @@ describe('FuiCarousel', () => {
     expect(cardEls[1].hasAttribute('inert')).toBe(true);
   });
 
-  it('navigates with prev/next buttons, transfers focus at boundary, and supports circular mode', () => {
+  it('prev / next ボタン操作時、スライド移動・境界でのフォーカス移譲・circular モードが機能する', () => {
     const { fixture, host, prevBtn, nextBtn } = setup();
 
     nextBtn().click();
@@ -237,7 +237,7 @@ describe('FuiCarousel', () => {
     expect(host.activeIndex()).toBe(3);
   });
 
-  it('supports keyboard arrow navigation on FuiCarouselNav tabs and click selection', () => {
+  it('FuiCarouselNav タブで Arrow キー移動とクリック選択ができる', () => {
     const { fixture, host, navButtons } = setup();
     const tabs = navButtons();
 
@@ -257,7 +257,7 @@ describe('FuiCarousel', () => {
     expect(tabs[2].getAttribute('aria-selected')).toBe('true');
   });
 
-  it('supports groupSize pagination and multiple visible cards per page', () => {
+  it('groupSize 指定時、ページネーションと 1 ページあたり複数カード表示が機能する', () => {
     const { fixture, host, navButtons, cards } = setup();
     host.groupSize.set(2);
     fixture.detectChanges();
@@ -275,7 +275,7 @@ describe('FuiCarousel', () => {
     expect(cards()[3].getAttribute('aria-hidden')).toBeNull();
   });
 
-  it('supports autoplay and pauses on hover and focus', () => {
+  it('autoplay 有効時、自動再生され hover および focus で一時停止する', () => {
     vi.useFakeTimers();
     const { fixture, host, root, autoplayBtn } = setup();
     const carouselEl = root.querySelector('fui-carousel')!;
@@ -311,7 +311,7 @@ describe('FuiCarousel', () => {
     expect(host.activeIndex()).toBe(2);
   });
 
-  it('suppresses autoplay and marks reduced motion when prefers-reduced-motion matches', () => {
+  it('prefers-reduced-motion 一致時、autoplay が抑止されモーション低減状態が設定される', () => {
     vi.useFakeTimers();
     vi.spyOn(window, 'matchMedia').mockReturnValue({
       matches: true,
@@ -335,7 +335,7 @@ describe('FuiCarousel', () => {
     expect(host.activeIndex()).toBe(0);
   });
 
-  it('announces slide changes politely via FuiAnnouncer', () => {
+  it('スライド変更時、FuiAnnouncer 経由で polite アナウンスが行われる', () => {
     const { fixture, host, nextBtn } = setup();
     const announcer = TestBed.inject(FuiAnnouncer);
     const spy = vi.spyOn(announcer, 'announce');
@@ -350,7 +350,7 @@ describe('FuiCarousel', () => {
     expect(spy).toHaveBeenCalledWith('Slide 2 of 4', 'polite');
   });
 
-  it('supports FuiCarouselNavImageButton and layout classes', () => {
+  it('FuiCarouselNavImageButton とレイアウトクラス指定時、対応する要素とクラスが描画される', () => {
     TestBed.configureTestingModule({
       providers: [provideZonelessChangeDetection()],
     });
@@ -369,7 +369,7 @@ describe('FuiCarousel', () => {
     expect(imgBtns[1].getAttribute('aria-selected')).toBe('true');
   });
 
-  it('renders initial slide cleanly under SSR', async () => {
+  it('SSR 実行時、初期スライドがエラーなく描画される', async () => {
     const html = await renderApplication(
       (context) =>
         bootstrapApplication(

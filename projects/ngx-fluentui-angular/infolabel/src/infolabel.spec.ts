@@ -8,7 +8,7 @@ import { FuiInfoContent } from './info-content';
 import { FuiInfoLabel } from './info-label';
 
 describe('FuiInfoLabel & FuiInfoButton', () => {
-  it('renders label + info button with accessible name linkage and forwards `for`', async () => {
+  it('ラベルと情報ボタンをアクセシブル名で関連付けて描画し、for 属性を転送すること', async () => {
     @Component({
       imports: [FuiInfoLabel],
       template: `
@@ -54,7 +54,7 @@ describe('FuiInfoLabel & FuiInfoButton', () => {
     expect(label.classList.contains('fui-label--disabled')).toBe(true);
   });
 
-  it('omits the info button when neither `info` nor `fuiInfoContent` is provided', async () => {
+  it('info と fuiInfoContent がいずれも未指定のとき情報ボタンを描画しないこと', async () => {
     @Component({
       imports: [FuiInfoLabel],
       template: `<fui-info-label [info]="info()">Plain label</fui-info-label>`,
@@ -73,7 +73,7 @@ describe('FuiInfoLabel & FuiInfoButton', () => {
     expect(fixture.nativeElement.querySelector('fui-info-button')).not.toBeNull();
   });
 
-  it('opens and closes via keyboard, sets aria-owns while open, and restores focus on Escape', async () => {
+  it('キーボードで開閉し、表示中に aria-owns を設定し、Escape で閉じた際にフォーカスを復元すること', async () => {
     @Component({
       imports: [FuiInfoLabel],
       template: `
@@ -120,7 +120,7 @@ describe('FuiInfoLabel & FuiInfoButton', () => {
     expect(document.activeElement).toBe(button);
   });
 
-  it('supports rich content via <ng-template fuiInfoContent> and size variants', async () => {
+  it('<ng-template fuiInfoContent> によるリッチコンテンツとサイズバリアントに対応すること', async () => {
     @Component({
       imports: [FuiInfoLabel, FuiInfoContent],
       template: `
@@ -159,7 +159,7 @@ describe('FuiInfoLabel & FuiInfoButton', () => {
     expect(note.querySelector('#quota-link')?.textContent).toBe('docs');
   });
 
-  it('works standalone as FuiInfoButton with default aria-label and projected template', async () => {
+  it('FuiInfoButton 単体でデフォルト aria-label と投影テンプレートが動作すること', async () => {
     @Component({
       imports: [FuiInfoButton, FuiInfoContent],
       template: `
@@ -189,7 +189,7 @@ describe('FuiInfoLabel & FuiInfoButton', () => {
     );
   });
 
-  it('renders safely on the server (SSR)', async () => {
+  it('SSR 環境で安全にレンダリングすること', async () => {
     @Component({
       selector: 'app-ssr-infolabel',
       imports: [FuiInfoLabel],

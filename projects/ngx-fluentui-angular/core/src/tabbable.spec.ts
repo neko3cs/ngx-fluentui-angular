@@ -17,7 +17,7 @@ describe('getTabbableElements', () => {
     container.remove();
   });
 
-  it('includes summary, audio[controls], and video[controls] unless inert or tabindex=-1', () => {
+  it('inert や tabindex=-1 でない限り summary・audio[controls]・video[controls] を含むこと', () => {
     container.innerHTML = `
       <details><summary id="sum">Toggle</summary><summary id="sum2">Second</summary></details>
       <audio id="aud" controls></audio>
@@ -29,7 +29,7 @@ describe('getTabbableElements', () => {
     expect(ids).toEqual(['sum', 'aud', 'vid']);
   });
 
-  it('excludes controls inside a disabled fieldset', () => {
+  it('disabled な fieldset 内のコントロールを除外すること', () => {
     container.innerHTML = `
       <fieldset disabled>
         <button id="in-disabled" type="button">Disabled</button>
@@ -41,7 +41,7 @@ describe('getTabbableElements', () => {
     expect(ids).toEqual(['enabled']);
   });
 
-  it('keeps only the tab stop of each named radio group', () => {
+  it('名前付きラジオグループごとにタブストップとなる 1 要素のみを保持すること', () => {
     container.innerHTML = `
       <input id="u1" type="radio" name="unchecked" />
       <input id="u2" type="radio" name="unchecked" />

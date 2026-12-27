@@ -138,7 +138,7 @@ class FlatTreeHost {
 class TreeSsrRoot {}
 
 describe('FuiTree', () => {
-  it('renders ARIA roles, levels, setsize, and posinset for nested trees', () => {
+  it('ネストされたツリーに ARIA role・aria-level・aria-setsize・aria-posinset が設定される', () => {
     const fixture = TestBed.createComponent(NestedTreeHost);
     fixture.detectChanges();
 
@@ -171,7 +171,7 @@ describe('FuiTree', () => {
     expect(children[1].getAttribute('aria-posinset')).toBe('2');
   });
 
-  it('supports keyboard navigation: ArrowDown/Up, ArrowRight/Left, Home/End, *, and type-ahead', () => {
+  it('ArrowDown/Up・ArrowRight/Left・Home/End・*・type-ahead のキーボードナビゲーションが動作する', () => {
     const fixture = TestBed.createComponent(NestedTreeHost);
     fixture.detectChanges();
 
@@ -230,7 +230,7 @@ describe('FuiTree', () => {
     expect(fixture.componentInstance.openItems()).toEqual(['src', 'docs']);
   });
 
-  it('supports treegrid navigationMode', () => {
+  it('navigationMode="treegrid" が正しく動作する', () => {
     const fixture = TestBed.createComponent(NestedTreeHost);
     fixture.componentInstance.navigationMode.set('treegrid');
     fixture.detectChanges();
@@ -239,7 +239,7 @@ describe('FuiTree', () => {
     expect(rootTree.getAttribute('role')).toBe('treegrid');
   });
 
-  it('supports FlatTree with createFuiHeadlessFlatTree, mixed selection, and PersonaLayout', () => {
+  it('createFuiHeadlessFlatTree を用いた FlatTree・混合選択・PersonaLayout が動作する', () => {
     const fixture = TestBed.createComponent(FlatTreeHost);
     fixture.detectChanges();
 
@@ -282,7 +282,7 @@ describe('FuiTree', () => {
     expect(afterCollapse.length).toBe(2);
   });
 
-  it('renders cleanly during SSR', async () => {
+  it('SSR 環境でエラーなくレンダリングされる', async () => {
     const html = await renderApplication(
       (context) =>
         bootstrapApplication(TreeSsrRoot, { providers: [provideServerRendering()] }, context),

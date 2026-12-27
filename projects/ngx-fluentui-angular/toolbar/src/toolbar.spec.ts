@@ -96,7 +96,7 @@ describe('FuiToolbar', () => {
     return { fixture, host: fixture.componentInstance, root, toolbar, focusableButtons };
   }
 
-  it('sets role="toolbar", aria-orientation, and roving tabindex across focusable items', () => {
+  it('role="toolbar"・aria-orientation とフォーカス可能項目間の roving tabindex が設定される', () => {
     const { fixture, toolbar, focusableButtons } = setup();
     expect(toolbar.getAttribute('role')).toBe('toolbar');
     expect(toolbar.getAttribute('aria-orientation')).toBe('horizontal');
@@ -126,7 +126,7 @@ describe('FuiToolbar', () => {
     expect(document.activeElement).toBe(btns[6]);
   });
 
-  it('supports vertical orientation arrow keys and divider orientation', () => {
+  it('vertical 指定時に上下矢印キー移動と divider の向きが切り替わる', () => {
     const { fixture, host, root, toolbar, focusableButtons } = setup();
     host.vertical.set(true);
     fixture.detectChanges();
@@ -143,7 +143,7 @@ describe('FuiToolbar', () => {
     expect(document.activeElement).toBe(btns[0]);
   });
 
-  it('toggles checkedValues for toggle buttons and selects exclusively for radio buttons', () => {
+  it('トグルボタンで checkedValues を切り替え、ラジオボタンで排他選択できる', () => {
     const { fixture, host, root } = setup();
     const boldBtn = Array.from(
       root.querySelectorAll<HTMLButtonElement>('button.fui-toolbar-toggle-button'),
@@ -178,7 +178,7 @@ describe('FuiToolbar', () => {
     expect(host.checkedValues()['align']).toEqual(['center']);
   });
 
-  it('renders cleanly under SSR', async () => {
+  it('SSR 環境でエラーなくレンダリングされる', async () => {
     const html = await renderApplication(
       (context) =>
         bootstrapApplication(

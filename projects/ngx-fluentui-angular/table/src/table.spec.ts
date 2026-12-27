@@ -184,7 +184,7 @@ class SsrTableApp {
 }
 
 describe('FuiTable & FuiDataGrid', () => {
-  it('renders presentational FuiTable with size, appearance, aria-sort, and cell layout', () => {
+  it('FuiTable に size・appearance・aria-sort・セルレイアウトが反映されてレンダリングされる', () => {
     TestBed.configureTestingModule({
       providers: [provideZonelessChangeDetection()],
     });
@@ -203,7 +203,7 @@ describe('FuiTable & FuiDataGrid', () => {
     expect(root.querySelector('table')?.classList.contains('fui-table--extra-small')).toBe(true);
   });
 
-  it('supports controlled sorting, aria-sort, and reorders DataGrid rows', () => {
+  it('制御ソート時に aria-sort が更新され、DataGrid の行が並び替えられる', () => {
     TestBed.configureTestingModule({
       providers: [provideZonelessChangeDetection()],
     });
@@ -241,7 +241,7 @@ describe('FuiTable & FuiDataGrid', () => {
     expect(getNames()).toEqual(['Charlie', 'Bob', 'Alice']);
   });
 
-  it('supports multiselect with indeterminate header checkbox and single selection mode', () => {
+  it('複数選択時のヘッダーチェックボックスの indeterminate 状態と単一選択モードが動作する', () => {
     TestBed.configureTestingModule({
       providers: [provideZonelessChangeDetection()],
     });
@@ -289,7 +289,7 @@ describe('FuiTable & FuiDataGrid', () => {
     expect(host.selectedItems()).toEqual(['r2']);
   });
 
-  it('supports 2D keyboard cell navigation and keyboard column resizing', () => {
+  it('キーボード操作で 2 次元セル移動と列幅リサイズができる', () => {
     TestBed.configureTestingModule({
       providers: [provideZonelessChangeDetection()],
     });
@@ -329,7 +329,7 @@ describe('FuiTable & FuiDataGrid', () => {
     expect(nameHeader.style.width).toBe('170px');
   });
 
-  it('renders cleanly under SSR', async () => {
+  it('SSR 環境でエラーなくレンダリングされる', async () => {
     const html = await renderApplication(
       (context) =>
         bootstrapApplication(

@@ -92,7 +92,7 @@ export class FuiCombobox<T extends FuiListboxValue = string>
   });
 
   /** Message shown when the filter matches no option. Set it to `''` to show nothing. */
-  readonly noOptionsMessage = input<string>("We couldn't find any matches");
+  readonly noOptionsMessage = input("We couldn't find any matches");
 
   /** Emits the typed text on every input, e.g. for server-side filtering. */
   readonly queryChange = output<string>();

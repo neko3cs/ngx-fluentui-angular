@@ -78,28 +78,30 @@ export class FluentScopedStyleRegistry {
     }
 
     entry.refCount--;
-    if (entry.refCount <= 0) {
-      let hasOtherConsumer = false;
-      if (entry.adopted && this.document?.body) {
-        const matches = this.document.body.querySelectorAll(
-          `[${SCOPED_THEME_STYLE_ATTR}="${scopeId}"]`,
-        );
-        for (let i = 0; i < matches.length; i++) {
-          // CDK overlay panes only borrow the scope for as long as they are open; they must not
-          // keep an otherwise unused SSR-adopted style alive.
-          if (
-            matches[i] !== releasingElement &&
-            !matches[i].classList.contains('cdk-overlay-pane')
-          ) {
-            hasOtherConsumer = true;
-            break;
-          }
-        }
-      }
-      if (!hasOtherConsumer) {
-        entry.element.remove();
-      }
-      this.entries.delete(scopeId);
+    if (entry.refCount > 0) {
+      return;
     }
+
+    if (!entry.adopted || !this.hasOtherConsumer(scopeId, releasingElement)) {
+      entry.element.remove();
+    }
+    this.entries.delete(scopeId);
+  }
+
+  private hasOtherConsumer(scopeId: string, releasingElement?: Element): boolean {
+    if (!this.document.body) {
+      return false;
+    }
+    const matches = this.document.body.querySelectorAll(
+      `[${SCOPED_THEME_STYLE_ATTR}="${scopeId}"]`,
+    );
+    for (let i = 0; i < matches.length; i++) {
+      // CDK overlay panes only borrow the scope for as long as they are open; they must not
+      // keep an otherwise unused SSR-adopted style alive.
+      if (matches[i] !== releasingElement && !matches[i].classList.contains('cdk-overlay-pane')) {
+        return true;
+      }
+    }
+    return false;
   }
 }

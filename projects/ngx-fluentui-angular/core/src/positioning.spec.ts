@@ -6,7 +6,7 @@ import {
 } from './positioning';
 
 describe('getConnectedPositions', () => {
-  it('returns the preferred position first and flips to the opposite side', () => {
+  it('優先位置を先頭に返し、収まらない場合は反対側へ反転すること', () => {
     expect(getConnectedPositions('above-start', 4, false)).toEqual([
       { originX: 'start', originY: 'top', overlayX: 'start', overlayY: 'bottom', offsetY: -4 },
       { originX: 'start', originY: 'bottom', overlayX: 'start', overlayY: 'top', offsetY: 4 },
@@ -21,7 +21,7 @@ describe('getConnectedPositions', () => {
     );
   });
 
-  it('mirrors horizontal offsets in RTL', () => {
+  it('RTL 環境で水平オフセットを左右反転すること', () => {
     const offsets = (isRtl: boolean) =>
       (['before', 'after'] as const).map((p) => getConnectedPositions(p, 4, isRtl)[0].offsetX);
     expect(offsets(false)).toEqual([-4, 4]);
@@ -30,7 +30,7 @@ describe('getConnectedPositions', () => {
 });
 
 describe('getConnectedPositions with coverTarget', () => {
-  it('aligns the far edges without an offset', () => {
+  it('coverTarget 指定時はオフセットなしで遠端を揃えること', () => {
     const edges = (positioning: FuiPositioning) =>
       getConnectedPositions(positioning, 8, false, true).map(
         (p) =>
@@ -53,7 +53,7 @@ describe('getConnectedPositions with coverTarget', () => {
 });
 
 describe('getPlacedSide', () => {
-  it.each([false, true])('returns the preferred or flipped side, coverTarget: %s', (cover) => {
+  it.each([false, true])('coverTarget: %s の場合に優先側または反転側を返すこと', (cover) => {
     const sides = (positioning: FuiPositioning) => {
       const positions = getConnectedPositions(positioning, 4, false, cover);
       return positions.map((position) => getPlacedSide(positioning, positions, position));
@@ -66,7 +66,7 @@ describe('getPlacedSide', () => {
 });
 
 describe('placeArrow', () => {
-  it('points at the center of the target within the surface', () => {
+  it('矢印がサーフェス内でターゲットの中央を指すこと', () => {
     const surface = document.createElement('div');
     surface.getBoundingClientRect = () => new DOMRect(100, 100, 200, 50);
     const arrow = () => [surface.dataset['fuiSide'], surface.style.cssText];

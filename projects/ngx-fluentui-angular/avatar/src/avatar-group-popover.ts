@@ -60,10 +60,10 @@ export class FuiAvatarGroupPopover {
   readonly count = input<number | undefined>(undefined);
 
   /** Tooltip and accessible name of the button. Defaults to `'View more people.'`. */
-  readonly triggerLabel = input<string>('View more people.');
+  readonly triggerLabel = input('View more people.');
 
   /** Accessible name of the popover. Defaults to `'Overflow'`. */
-  readonly surfaceLabel = input<string>('Overflow');
+  readonly surfaceLabel = input('Overflow');
 
   protected readonly resolvedIndicator = computed(() =>
     this.group.layout() === 'pie'

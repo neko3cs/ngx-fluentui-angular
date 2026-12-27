@@ -18,7 +18,7 @@ function typeInto(input: HTMLInputElement, text: string): void {
 }
 
 describe('FuiSearchBox', () => {
-  it('renders defaults with leading search icon and supports standalone [(value)] binding', async () => {
+  it('デフォルトで先頭に検索アイコンを描画し、スタンドアロン [(value)] バインディングをサポートする', async () => {
     @Component({
       imports: [FuiSearchBox],
       template: `<fui-search-box
@@ -60,7 +60,7 @@ describe('FuiSearchBox', () => {
     expect(input.value).toBe('angular');
   });
 
-  it('applies appearance and size classes', async () => {
+  it('appearance と size に応じたクラスを適用する', async () => {
     @Component({
       imports: [FuiSearchBox],
       template: `<fui-search-box [appearance]="appearance()" [size]="size()" />`,
@@ -89,7 +89,7 @@ describe('FuiSearchBox', () => {
     expect(host.classList.contains('fui-search-box--filled-lighter')).toBe(true);
   });
 
-  it('replaces default icon with contentBefore and projects contentAfter before dismiss', async () => {
+  it('contentBefore で既定アイコンを置き換え、contentAfter を dismiss の前に投影する', async () => {
     @Component({
       imports: [FuiSearchBox, FuiSearchBoxContentBefore, FuiSearchBoxContentAfter],
       template: `
@@ -119,7 +119,7 @@ describe('FuiSearchBox', () => {
     expect(afterChildren.indexOf(customAfter)).toBeLessThan(afterChildren.indexOf(dismiss));
   });
 
-  it('clears the value and keeps focus on the inner input when dismiss is clicked', async () => {
+  it('dismiss クリック時に値をクリアし、内部 input にフォーカスを維持する', async () => {
     @Component({
       imports: [FuiSearchBox],
       template: `<fui-search-box
@@ -168,7 +168,7 @@ describe('FuiSearchBox', () => {
     expect(host.querySelector('.fui-search-box__dismiss')).toBeNull();
   });
 
-  it('clears the value on Escape when non-empty and editable, and bubbles Escape when empty', async () => {
+  it('編集可能かつ値があるときに Escape で値をクリアし、空のときは Escape をバブリングする', async () => {
     @Component({
       imports: [FuiSearchBox],
       template: `<fui-search-box [(value)]="query" [readonly]="isReadonly()" />`,
@@ -215,7 +215,7 @@ describe('FuiSearchBox', () => {
     expect(fixture.componentInstance.query()).toBe('fixed');
   });
 
-  it('forwards id and aria attributes to the inner input without duplicating them on the host', async () => {
+  it('id と ARIA 属性をホストへ重複させずに内部 input へ転送する', async () => {
     @Component({
       imports: [FuiSearchBox],
       template: `<fui-search-box
@@ -239,7 +239,7 @@ describe('FuiSearchBox', () => {
     expect(input.getAttribute('aria-describedby')).toBe('hint');
   });
 
-  it('syncs with Signal Forms ([formField]) including dismiss and Escape clear', async () => {
+  it('dismiss や Escape クリアを含め Signal Forms ([formField]) と同期する', async () => {
     @Component({
       imports: [FuiSearchBox, FormField],
       template: `
@@ -304,7 +304,7 @@ describe('FuiSearchBox', () => {
     expect(fixture.componentInstance.model().query).toBe('');
   });
 
-  it('integrates with <fui-field> for label, hint, validation, size, and focus()', async () => {
+  it('<fui-field> と連携し、label・hint・validation・size・focus() を統合する', async () => {
     @Component({
       imports: [FuiField, FuiSearchBox],
       template: `
@@ -342,7 +342,7 @@ describe('FuiSearchBox', () => {
     expect(document.activeElement).toBe(input);
   });
 
-  it('renders safely on the server (SSR)', async () => {
+  it('SSR 環境でエラーなくレンダリングする', async () => {
     @Component({
       selector: 'app-ssr-search-box',
       imports: [FuiSearchBox],

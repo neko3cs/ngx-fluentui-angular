@@ -26,5 +26,5 @@ export class FuiButtonSecondaryContent {}
 })
 export class FuiCompoundButton extends FuiButton {
   /** Secondary text displayed below the button label. */
-  readonly secondaryContent = input<string>('');
+  readonly secondaryContent = input('');
 }

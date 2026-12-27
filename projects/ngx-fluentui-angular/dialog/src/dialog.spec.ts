@@ -110,7 +110,7 @@ describe('FuiDialog', () => {
     document.querySelectorAll('.cdk-overlay-container').forEach((el) => el.remove());
   });
 
-  it('handles Escape on body but leaves IME cancellation alone', async () => {
+  it('body 上の Escape で閉じる一方、IME 変換キャンセル時は閉じないこと', async () => {
     const { fixture, host, click } = await setup();
     await click('trigger');
     document.body.dispatchEvent(
@@ -198,7 +198,7 @@ describe('FuiDialog', () => {
     };
   }
   it.each(['before', 'after', 'direct'])(
-    'returns focus to the menu launcher for %s',
+    '%s から開いたダイアログを閉じたとき、メニュー起動元にフォーカスを戻すこと',
     async (id) => {
       const click = await overlays();
       await click('#launch');
@@ -210,7 +210,7 @@ describe('FuiDialog', () => {
   it.each([
     ['#launch', '#persistent'],
     ['#pop', '#edit'],
-  ])('keeps %s open on clicks inside its dialog', async (trigger, edit) => {
+  ])('ダイアログ内クリック時に %s を開いたまま維持すること', async (trigger, edit) => {
     const click = await overlays();
     await click(trigger);
     await click(edit);
@@ -218,7 +218,7 @@ describe('FuiDialog', () => {
     expect(document.querySelector(edit)).not.toBeNull();
     expect(surfaces()).toHaveLength(1);
   });
-  it('opens as a named modal, focuses the first control and restores the focus', async () => {
+  it('名前付きモーダルとして開き、先頭コントロールへフォーカスし、閉じた際にフォーカスを復元すること', async () => {
     const { host, get, click } = await setup();
     expect(surfaces()).toEqual([]);
     await click('trigger');
@@ -243,7 +243,7 @@ describe('FuiDialog', () => {
     expect(document.activeElement).toBe(get('trigger'));
   });
 
-  it('traps the focus', async () => {
+  it('モーダル表示中にフォーカスをダイアログ内へトラップすること', async () => {
     const { get, click } = await setup();
     await click('trigger');
     const [start, end] = document.querySelectorAll<HTMLElement>('.cdk-focus-trap-anchor');
@@ -256,19 +256,22 @@ describe('FuiDialog', () => {
   it.each([
     ['modal', 'dialog', false],
     ['alert', 'alertdialog', true],
-  ] as const)('%s: role %s, stays open on backdrop click: %s', async (type, role, staysOpen) => {
-    const { host, click } = await setup(type);
-    await click('trigger');
-    expect(surfaces()[0].getAttribute('role')).toBe(role);
-    // Pressing the backdrop must not take the focus out of the dialog.
-    const mousedown = new MouseEvent('mousedown', { bubbles: true, cancelable: true });
-    backdrops()[0].dispatchEvent(mousedown);
-    expect(mousedown.defaultPrevented).toBe(true);
-    backdrops()[0].click();
-    expect(host.open()).toBe(staysOpen);
-  });
+  ] as const)(
+    '%s のとき role が %s となり、バックドロップクリックで開いたまま維持されるか (%s) が一致すること',
+    async (type, role, staysOpen) => {
+      const { host, click } = await setup(type);
+      await click('trigger');
+      expect(surfaces()[0].getAttribute('role')).toBe(role);
+      // Pressing the backdrop must not take the focus out of the dialog.
+      const mousedown = new MouseEvent('mousedown', { bubbles: true, cancelable: true });
+      backdrops()[0].dispatchEvent(mousedown);
+      expect(mousedown.defaultPrevented).toBe(true);
+      backdrops()[0].click();
+      expect(host.open()).toBe(staysOpen);
+    },
+  );
 
-  it('non-modal: leaves the page usable and has a close button', async () => {
+  it('non-modal ではページ操作を維持し、閉じるボタンを表示すること', async () => {
     const { fixture, host, get, click } = await setup('non-modal');
     await click('trigger');
     const [surface] = surfaces();
@@ -294,19 +297,22 @@ describe('FuiDialog', () => {
     expect(host.open()).toBe(false);
   });
 
-  it.each(['modal', 'alert', 'non-modal'] as const)('%s closes with Escape', async (type) => {
-    const { fixture, host, get, click } = await setup(type);
-    await click('trigger');
-    const keydown = vi.fn();
-    document.body.addEventListener('keydown', keydown);
-    expect(press(get('close'), 'Escape').defaultPrevented).toBe(true);
-    document.body.removeEventListener('keydown', keydown);
-    await fixture.whenStable();
-    expect(host.open()).toBe(false);
-    expect(keydown).not.toHaveBeenCalled();
-  });
+  it.each(['modal', 'alert', 'non-modal'] as const)(
+    '%s は Escape キーで閉じること',
+    async (type) => {
+      const { fixture, host, get, click } = await setup(type);
+      await click('trigger');
+      const keydown = vi.fn();
+      document.body.addEventListener('keydown', keydown);
+      expect(press(get('close'), 'Escape').defaultPrevented).toBe(true);
+      document.body.removeEventListener('keydown', keydown);
+      await fixture.whenStable();
+      expect(host.open()).toBe(false);
+      expect(keydown).not.toHaveBeenCalled();
+    },
+  );
 
-  it('closes nested dialogs one at a time', async () => {
+  it('ネストされたダイアログを 1 つずつ閉じること', async () => {
     const { fixture, host, get, click } = await setup();
     await click('trigger');
     await click('nested-trigger');
@@ -325,7 +331,7 @@ describe('FuiDialog', () => {
     expect(surfaces().length).toBe(1);
   });
 
-  it('non-modal: leaves Escape in the page alone', async () => {
+  it('non-modal でページ側にフォーカスがあるときは Escape を横取りしないこと', async () => {
     const { fixture, host, get, click } = await setup('non-modal');
     await click('trigger');
     get('other').focus();
@@ -375,7 +381,7 @@ describe('FuiDialog', () => {
       return { fixture, host: fixture.componentInstance, set, focused };
     }
 
-    it('reopens above a dialog that was opened during its exit animation', async () => {
+    it('終了アニメーション中に別のダイアログが開かれた後、再度開くとその前面に表示されること', async () => {
       const { fixture, host, set, focused } = await setupStack();
       await set({ first: true });
       await set({ first: false, second: true });
@@ -393,20 +399,23 @@ describe('FuiDialog', () => {
       ['together', [{ first: false, second: false }]],
       ['from the bottom', [{ first: false }, { second: false }]],
       ['from the top', [{ second: false }, { first: false }]],
-    ])('returns the focus to the opener when they close %s', async (_, steps) => {
-      const { set, focused } = await setupStack();
-      await set({ first: true });
-      await set({ second: true });
-      expect(focused()).toBe('in-second');
-      for (const step of steps) {
-        await set(step);
-      }
-      expect(surfaces()).toEqual([]);
-      expect(focused()).toBe('opener');
-    });
+    ])(
+      'スタックされたダイアログを %s 閉じたとき、起動元へフォーカスを戻すこと',
+      async (_, steps) => {
+        const { set, focused } = await setupStack();
+        await set({ first: true });
+        await set({ second: true });
+        expect(focused()).toBe('in-second');
+        for (const step of steps) {
+          await set(step);
+        }
+        expect(surfaces()).toEqual([]);
+        expect(focused()).toBe('opener');
+      },
+    );
 
     it.each(['first', 'second'] as const)(
-      'returns the focus to the opener after replacing the %s dialog',
+      '%s ダイアログを別ダイアログに置き換えて閉じた後、起動元へフォーカスを戻すこと',
       async (from) => {
         const { set, focused } = await setupStack();
         const to = from === 'first' ? 'second' : 'first';
@@ -418,7 +427,7 @@ describe('FuiDialog', () => {
       },
     );
 
-    it('does not move the focus when the modalType changes', async () => {
+    it('modalType が変更されてもフォーカスを移動しないこと', async () => {
       const { fixture, host, set, focused } = await setupStack();
       const traps = () => document.querySelectorAll('.cdk-focus-trap-anchor').length;
       await set({ second: true });
@@ -433,7 +442,7 @@ describe('FuiDialog', () => {
       expect(focused()).toBe('opener');
     });
 
-    it('closes the dialog with the focus below a non-modal one with Escape', async () => {
+    it('non-modal の背面にあるフォーカス中ダイアログを Escape で閉じること', async () => {
       const { fixture, host, set } = await setupStack();
       host.secondType.set('non-modal');
       await set({ first: true });
@@ -445,7 +454,7 @@ describe('FuiDialog', () => {
     });
   });
 
-  it('focuses the surface without focusable content', async () => {
+  it('フォーカス可能な要素がない場合はサーフェス自体にフォーカスすること', async () => {
     @Component({
       imports: [FuiDialog, FuiDialogSurface],
       template: `
@@ -461,7 +470,7 @@ describe('FuiDialog', () => {
     expect(document.activeElement).toBe(surfaces()[0]);
   });
 
-  it('blocks scrolling only while a modal dialog is open', async () => {
+  it('モーダルダイアログが開いている間だけページのスクロールを抑止すること', async () => {
     const root = document.documentElement;
     // The CDK only blocks scrolling when the page is taller than the viewport.
     vi.spyOn(root, 'scrollHeight', 'get').mockReturnValue(10_000);
@@ -477,7 +486,7 @@ describe('FuiDialog', () => {
     expect(root.classList).not.toContain('cdk-global-scrollblock');
   });
 
-  it('propagates the subtree theme and dir, and detaches the closed overlay', async () => {
+  it('サブツリーのテーマと dir を伝播し、閉じた際にオーバーレイを切り離すこと', async () => {
     const { fixture, click, host } = await setup();
     await click('trigger');
     const pane = document.querySelector('.fui-modal-pane')!;
@@ -541,26 +550,29 @@ describe('FuiDialog', () => {
       ['modal', true, '.fui-modal-backdrop', [false, 'backdropClick', 'click']],
       ['modal', true, 'Escape', [false, 'escapeKeyDown', 'keydown']],
       ['non-modal', true, '.fui-dialog-title__close', [false, 'triggerClick', 'click']],
-    ] as const)('%s, open: %s: can cancel %s', async (modalType, open, target, expected) => {
-      const { fixture, host } = await setupGuard(modalType, open);
-      const act = async () => {
-        if (target === 'Escape') {
-          // Canceled or not, it does not reach an enclosing dialog.
-          expect(press(document.getElementById('close')!, target).defaultPrevented).toBe(true);
-        } else {
-          document.querySelector<HTMLElement>(target)!.click();
-        }
-        await fixture.whenStable();
-      };
-      await act();
-      expect([host.open(), surfaces().length]).toEqual([open, open ? 1 : 0]);
-      host.isPrevented = false;
-      await act();
-      expect([host.open(), surfaces().length]).toEqual([!open, open ? 0 : 1]);
-      expect(host.changes).toEqual([expected, expected]);
-    });
+    ] as const)(
+      '%s (open: %s) で %s による開閉を beforeOpenChange でキャンセルできること',
+      async (modalType, open, target, expected) => {
+        const { fixture, host } = await setupGuard(modalType, open);
+        const act = async () => {
+          if (target === 'Escape') {
+            // Canceled or not, it does not reach an enclosing dialog.
+            expect(press(document.getElementById('close')!, target).defaultPrevented).toBe(true);
+          } else {
+            document.querySelector<HTMLElement>(target)!.click();
+          }
+          await fixture.whenStable();
+        };
+        await act();
+        expect([host.open(), surfaces().length]).toEqual([open, open ? 1 : 0]);
+        host.isPrevented = false;
+        await act();
+        expect([host.open(), surfaces().length]).toEqual([!open, open ? 0 : 1]);
+        expect(host.changes).toEqual([expected, expected]);
+      },
+    );
 
-    it('does not emit when open is set or an alert backdrop is clicked', async () => {
+    it('open の直接変更や alert バックドロップクリック時には beforeOpenChange を発火しないこと', async () => {
       const { fixture, host } = await setupGuard('alert', true);
       backdrops()[0].click();
       host.open.set(false);
@@ -638,7 +650,7 @@ describe('FuiDialog', () => {
       return { fixture, host: fixture.componentInstance, get, set, click };
     }
 
-    it('keeps the content and its state, hidden while it is closed', async () => {
+    it('閉じている間は非表示のままコンテンツと状態を保持すること', async () => {
       const { get, set, click } = await setupKept();
       const [surface] = surfaces();
       const [backdrop] = backdrops();
@@ -672,7 +684,7 @@ describe('FuiDialog', () => {
       expect(document.activeElement).toBe(get('kept'));
     });
 
-    it('leaves Escape and scrolling alone while it is closed', async () => {
+    it('閉じている間は Escape キーとスクロールを妨げないこと', async () => {
       vi.spyOn(document.documentElement, 'scrollHeight', 'get').mockReturnValue(10_000);
       const { set } = await setupKept();
       const isBlocked = () => document.documentElement.classList.contains('cdk-global-scrollblock');
@@ -685,7 +697,7 @@ describe('FuiDialog', () => {
       expect(press(document.body, 'Escape').defaultPrevented).toBe(false);
     });
 
-    it('reopens above a dialog that was opened since', async () => {
+    it('閉じている間に別ダイアログが開かれても、再オープン時はその前面に表示されること', async () => {
       const { fixture, host, get, set } = await setupKept();
       get('opener').focus();
       await set({ other: true });
@@ -700,7 +712,7 @@ describe('FuiDialog', () => {
       expect(document.activeElement).toBe(get('other'));
     });
 
-    it('returns the focus into the dialog when it is open again', async () => {
+    it('再度開いたときにダイアログ内へフォーカスを移動すること', async () => {
       const { get, set, click } = await setupKept();
       await set({ open: true });
       await set({ open: false });
@@ -710,7 +722,7 @@ describe('FuiDialog', () => {
       expect(document.activeElement).toBe(get('nested-trigger'));
     });
 
-    it('switches while it is open without rendering the content again', async () => {
+    it('開いたまま状態を切り替えてもコンテンツを再描画しないこと', async () => {
       const { get, set } = await setupKept();
       await set({ unmount: true });
       await set({ open: true });
@@ -723,7 +735,7 @@ describe('FuiDialog', () => {
       expect(get('kept')).toBeNull();
     });
 
-    it('does not keep an enclosing popover open while it is closed', async () => {
+    it('閉じている間は外側のポップオーバーを開いたまま維持しないこと', async () => {
       const { fixture, get, click } = await setupKept();
       await click('pop');
       expect(get('in-pop')).not.toBeNull();
@@ -738,7 +750,7 @@ describe('FuiDialog', () => {
       expect(get('in-pop')).toBeNull();
     });
 
-    it('is only exposed as a modal while it is open', async () => {
+    it('開いている間だけモーダルとして公開されること', async () => {
       const { set } = await setupKept();
       const isModal = () => surfaces()[0].getAttribute('aria-modal');
       expect(isModal()).toBeNull();
@@ -748,7 +760,7 @@ describe('FuiDialog', () => {
       expect(isModal()).toBeNull();
     });
 
-    it('returns the focus to the opener after dialogs were opened from each other', async () => {
+    it('ダイアログ同士を連続で開いて閉じた後、最初の起動元へフォーカスを戻すこと', async () => {
       const { get, set } = await setupKept();
       get('opener').focus();
       await set({ open: true });
@@ -762,7 +774,7 @@ describe('FuiDialog', () => {
       expect(document.activeElement).toBe(get('opener'));
     });
 
-    it('can be opened again when nothing had the focus', async () => {
+    it('どこにもフォーカスがない状態からでも再度開けること', async () => {
       const { set } = await setupKept();
       for (const open of [true, false, true, false]) {
         await set({ open });
@@ -770,20 +782,20 @@ describe('FuiDialog', () => {
       expect(surfaces()[0].hasAttribute('inert')).toBe(true);
     });
 
-    it('is removed with its host', async () => {
+    it('ホストの破棄とともに DOM から削除されること', async () => {
       const { fixture } = await setupKept();
       fixture.destroy();
       expect(document.querySelector('.fui-modal-pane')).toBeNull();
     });
 
-    it('is not rendered on the server', async () => {
+    it('SSR 環境ではダイアログ本体をレンダリングしないこと', async () => {
       const html = await renderOnServer(KeptHost);
       expect(html).toContain('id="trigger"');
       expect(html).not.toContain('role="dialog"');
     });
   });
 
-  it('does not leak parent form or skip nested FluentProvider dir into dialog content', async () => {
+  it('ダイアログ内容で親フォーム連携を壊さず、ネストされた FluentProvider の dir も維持すること', async () => {
     vi.spyOn(TestBed.inject(InteractivityChecker), 'isVisible').mockReturnValue(true);
     @Component({
       selector: 'fui-dir-probe',
@@ -829,7 +841,7 @@ describe('FuiDialog', () => {
     }
   });
 
-  it('closes when a fuiDialogTrigger from an external ng-template is rendered inside the surface', async () => {
+  it('外部 ng-template の fuiDialogTrigger がサーフェス内に描画されてもクリックで閉じること', async () => {
     vi.spyOn(TestBed.inject(InteractivityChecker), 'isVisible').mockReturnValue(true);
     @Component({
       imports: [FuiDialog, FuiDialogSurface, FuiDialogTrigger, NgTemplateOutlet],
@@ -860,7 +872,7 @@ describe('FuiDialog', () => {
     }
   });
 
-  it('renders the trigger on the server', async () => {
+  it('SSR 環境でトリガーを正常にレンダリングすること', async () => {
     const html = await renderOnServer(HostComponent);
     expect(html).toContain('id="trigger"');
     expect(html).not.toContain('role="dialog"');

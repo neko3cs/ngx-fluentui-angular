@@ -61,7 +61,7 @@ describe('clearable', () => {
     document.querySelectorAll('.cdk-overlay-container').forEach((el) => el.remove());
   });
 
-  it('clears the value to an empty string, or an empty array with multiselect', async () => {
+  it('クリア操作時、単一選択では空文字に、multiselect では空配列に値がクリアされる', async () => {
     const { fixture, host, el, control } = await setup();
     const labels = ['Dropdown', 'Dropdown many', 'Combobox', 'Combobox many', 'Freeform'];
     labels.forEach((label) => control(label).clear()!.click());
@@ -77,7 +77,7 @@ describe('clearable', () => {
     expect((control('Freeform').trigger as HTMLInputElement).value).toBe('');
   });
 
-  it('replaces the expand icon only while there is a value that can be cleared', async () => {
+  it('クリア可能な値がある間のみ、展開アイコンがクリアボタンに置き換わる', async () => {
     const { fixture, host, control } = await setup();
     const { host: dropdown, clear } = control('Dropdown');
     const chevron = () => dropdown.querySelector('.fui-dropdown__chevron');
@@ -100,7 +100,7 @@ describe('clearable', () => {
     expect(chevron()).not.toBeNull();
   });
 
-  it('moves the focus of a Dropdown to its trigger without marking it as touched', async () => {
+  it('Dropdown のクリア時、touched にせずトリガーへフォーカスを戻す', async () => {
     const { fixture, host, control } = await setup();
     const { trigger, clear } = control('Dropdown');
     trigger.focus();
@@ -122,7 +122,7 @@ describe('clearable', () => {
     expect(host.f.dropdown().touched()).toBe(true);
   });
 
-  it('marks a Dropdown as touched when the focus leaves from the clear button', async () => {
+  it('Dropdown のクリアボタンからフォーカスが外れたとき、touched としてマークされる', async () => {
     const { host, control } = await setup();
     const button = control('Dropdown').clear()!;
     button.focus();
@@ -130,7 +130,7 @@ describe('clearable', () => {
     expect(host.f.dropdown().touched()).toBe(true);
   });
 
-  it('keeps the focus when the clear icon of a Combobox is pressed', async () => {
+  it('Combobox のクリアアイコン押下時、入力欄にフォーカスが維持される', async () => {
     const { control } = await setup();
     const icon = control('Combobox').clear()!;
     expect(icon.getAttribute('aria-hidden')).toBe('true');
@@ -139,7 +139,7 @@ describe('clearable', () => {
     expect(event.defaultPrevented).toBe(true);
   });
 
-  it('renders on the server', async () => {
+  it('SSR 実行時、エラーなく描画される', async () => {
     const html = await renderOnServer(ClearableHost);
     expect(html).toContain('aria-label="Clear selection"');
     expect(html).toContain('fui-combobox__clear');

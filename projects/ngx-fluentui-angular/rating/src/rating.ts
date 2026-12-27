@@ -85,7 +85,7 @@ export class FuiRating extends FuiFormControlBase implements FormValueControl<nu
   protected override readonly labelable = false;
 
   /** Current rating value (two-way bindable; synced by `[formField]`). Defaults to `0`. */
-  readonly value = model<number>(0);
+  readonly value = model(0);
 
   /** Maximum number of rating items. Defaults to `5`. */
   readonly max = input<number | undefined, unknown>(undefined, {

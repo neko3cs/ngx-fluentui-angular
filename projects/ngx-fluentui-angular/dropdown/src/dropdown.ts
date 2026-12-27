@@ -63,7 +63,7 @@ export class FuiDropdown<T extends FuiListboxValue = string>
 {
   protected readonly origin = inject(CdkOverlayOrigin);
   /** Accessible name of the button shown with `clearable`. */
-  readonly clearLabel = input<string>('Clear selection');
+  readonly clearLabel = input('Clear selection');
 
   private search = '';
   private lastKey = 0;

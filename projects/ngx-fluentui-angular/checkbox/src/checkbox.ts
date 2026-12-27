@@ -79,10 +79,10 @@ export class FuiCheckbox implements FormCheckboxControl {
   });
 
   /** Checked state (two-way bindable; synced by `[formField]`). */
-  readonly checked = model<boolean>(false);
+  readonly checked = model(false);
 
   /** Mixed state (two-way bindable). Cleared when the user toggles the checkbox. */
-  readonly indeterminate = model<boolean>(false);
+  readonly indeterminate = model(false);
 
   /** Size. Falls back to `'large'` when the enclosing `<fui-field>` is `'large'`, else `'medium'`. */
   readonly size = input<FuiCheckboxSize | undefined>(undefined);
@@ -94,9 +94,9 @@ export class FuiCheckbox implements FormCheckboxControl {
   readonly labelPosition = input<FuiCheckboxLabelPosition>('after');
 
   /** Label text. Can be combined with projected content. */
-  readonly label = input<string>('');
+  readonly label = input('');
 
-  readonly name = input<string>('');
+  readonly name = input('');
 
   // Signal Forms state (kept in sync by the `[formField]` directive).
   readonly disabled = input(false, { transform: booleanAttribute });

@@ -119,7 +119,7 @@ describe('FuiMenu', () => {
   });
 
   describe('FuiMenuItemSwitch', () => {
-    it('toggles its checked value without closing the menu', async () => {
+    it('メニューを閉じずに checked 値を切り替えること', async () => {
       const { host, click, key } = await setup();
       const item = byId('wifi');
       expect(item.className).toContain('fui-menu-item');
@@ -137,7 +137,7 @@ describe('FuiMenu', () => {
       expect(host.checked()).toEqual({ network: [] });
     });
 
-    it('shows a switch instead of a checkmark', async () => {
+    it('チェックマークの代わりにスイッチを表示すること', async () => {
       const { click } = await setup();
       const item = byId('wifi');
       const switchElement = item.querySelector('.fui-menu-item__switch')!;
@@ -152,7 +152,7 @@ describe('FuiMenu', () => {
   });
 
   describe('FuiMenuSplitGroup', () => {
-    it('moves between the action and the submenu, which opens from its trigger', async () => {
+    it('アクションとサブメニュートリガー間を移動でき、トリガーからサブメニューを開けること', async () => {
       const { key, focused } = await setup();
       expect(byId('split').getAttribute('role')).toBe('group');
       expect(focused()).toBe('main');
@@ -175,7 +175,7 @@ describe('FuiMenu', () => {
       expect(focused()).toBe('sub1');
     });
 
-    it('does not close the submenu that contains it before its first item', async () => {
+    it('先頭項目の手前で親サブメニューを閉じないこと', async () => {
       const { key, focused } = await setup();
       byId('more').focus();
       await key('ArrowRight');
@@ -189,7 +189,7 @@ describe('FuiMenu', () => {
       expect(surfaces()).toHaveLength(1);
     });
 
-    it('mirrors the arrow keys in RTL and runs the action', async () => {
+    it('RTL 環境で矢印キーを反転させ、アクションを実行できること', async () => {
       const { host, click, key, focused } = await setup((h) => h.dir.set('rtl'));
       await key('ArrowLeft');
       expect(focused()).toBe('more');
@@ -210,7 +210,7 @@ describe('FuiMenu', () => {
       delete (HTMLElement.prototype as Partial<HTMLElement>).showPopover;
     });
 
-    it('renders the root menu after its trigger, but submenus under the body', async () => {
+    it('inline 指定時はルートメニューをトリガー直後に描画し、サブメニューは body 直下に描画すること', async () => {
       const { host, click, key, focused } = await setup((h) => h.inline.set(true));
       const trigger = byId('trigger');
       const [root] = surfaces();
@@ -270,13 +270,13 @@ describe('FuiMenu', () => {
       delete (document as Partial<Document>).elementsFromPoint;
     });
 
-    it('is not rendered by default', async () => {
+    it('デフォルトでは safeZone を描画しないこと', async () => {
       const context = await hoverSubmenu(false);
       expect(showArea(context)).toBeNull();
       expect(document.querySelector('fui-menu-safe-zone')).toBeNull();
     });
 
-    it('covers the way to the submenu once it is positioned, without another movement', async () => {
+    it('サブメニュー配置直後に追加の移動なしでサブメニューへの経路を safeZone で覆うこと', async () => {
       const { fixture, surface } = await hoverSubmenu(true);
       const path = area()!.getAttribute('d');
       surface.getBoundingClientRect = () => new DOMRect(10, 0, 100, 100);
@@ -294,7 +294,7 @@ describe('FuiMenu', () => {
       expect(updated).toContain('10,100');
     });
 
-    it('keeps the submenu open while the pointer moves across it', async () => {
+    it('ポインターが safeZone 上を移動している間、サブメニューを開いたまま維持すること', async () => {
       const context = await hoverSubmenu(true);
       const { more, surface, mouse, wait } = context;
       const zone = showArea(context);
@@ -311,7 +311,7 @@ describe('FuiMenu', () => {
       expect(surfaces()).toHaveLength(2);
     });
 
-    it('closes the submenu when the pointer rests, and opens the one below it', async () => {
+    it('safeZone 上でポインターが静止したときサブメニューを閉じ、下にある項目を開くこと', async () => {
       const context = await hoverSubmenu({ timeout: 100 });
       const { more, mouse } = context;
       const zone = showArea(context);
@@ -325,7 +325,7 @@ describe('FuiMenu', () => {
       expect(context.focused()).toBe('other');
     });
 
-    it('closes the submenu after the pointer has left the area for another place', async () => {
+    it('ポインターが safeZone 外の別領域へ移動したときサブメニューを閉じること', async () => {
       const context = await hoverSubmenu(true);
       const { more, mouse, wait } = context;
       const zone = showArea(context);
@@ -339,7 +339,7 @@ describe('FuiMenu', () => {
       expect(elementsFromPoint).not.toHaveBeenCalled();
     });
 
-    it('is removed when the pointer rests on the trigger', async () => {
+    it('トリガー上でポインターが静止したとき safeZone を除去すること', async () => {
       const context = await hoverSubmenu(true);
       showArea(context);
       context.wait(1999);
@@ -351,7 +351,7 @@ describe('FuiMenu', () => {
   });
 
   // Last, because the server rendering replaces the global DOM classes.
-  it('renders an open list on the server', async () => {
+  it('SSR 環境で開いたメニューリストを正常にレンダリングすること', async () => {
     @Component({
       selector: 'fui-ssr-root',
       imports: [

@@ -25,7 +25,7 @@ describe('FuiProgressBar', () => {
     readonly value = signal<number | undefined>(50);
   }
 
-  it('exposes determinate and indeterminate progress', async () => {
+  it('determinate と indeterminate の進捗状態を ARIA 属性とスタイルで公開する', async () => {
     const fixture = TestBed.createComponent(HostComponent);
     await fixture.whenStable();
     const progress = (fixture.nativeElement as HTMLElement).querySelector('fui-progress-bar')!;
@@ -49,7 +49,7 @@ describe('FuiProgressBar', () => {
     expect(bar.style.width).toBe('');
   });
 
-  it('takes its name, description and color from <fui-field>', async () => {
+  it('<fui-field> から名前・説明・カラーを引き継ぐ', async () => {
     const fixture = TestBed.createComponent(HostComponent);
     await fixture.whenStable();
     const field = (fixture.nativeElement as HTMLElement).querySelector('fui-field')!;
@@ -61,7 +61,7 @@ describe('FuiProgressBar', () => {
     expect(progress.classList).toContain('fui-progress-bar--success');
   });
 
-  it('renders on the server', async () => {
+  it('SSR 環境でエラーなくレンダリングする', async () => {
     expect(await renderOnServer(HostComponent)).toContain('width: 25%');
   });
 });

@@ -45,7 +45,7 @@ describe('FuiDropdown multiselect, groups and overlay theme', () => {
     document.querySelectorAll('.cdk-overlay-container').forEach((el) => el.remove());
   });
 
-  it('toggles options without closing and syncs the array with [formField]', async () => {
+  it('multiselect でポップアップを閉じずに選択を切り替え、[formField] と配列を同期すること', async () => {
     const { fixture, el, host, trigger } = await setup();
     expect(trigger.textContent).toContain('Pets');
     trigger.click();
@@ -85,7 +85,7 @@ describe('FuiDropdown multiselect, groups and overlay theme', () => {
     expect(trigger.getAttribute('aria-expanded')).toBe('false');
   });
 
-  it('labels option groups and navigates across them', async () => {
+  it('オプショングループにラベルを付与し、グループをまたいでキーボード移動できること', async () => {
     const { fixture, trigger } = await setup();
     trigger.click();
     await fixture.whenStable();
@@ -105,7 +105,7 @@ describe('FuiDropdown multiselect, groups and overlay theme', () => {
     expect(trigger.getAttribute('aria-activedescendant')).toBe(cat.id);
   });
 
-  it('propagates the subtree theme and dir to the popup', async () => {
+  it('サブツリーのテーマと dir をポップアップへ伝播すること', async () => {
     const { fixture, el, trigger } = await setup();
     trigger.click();
     await fixture.whenStable();

@@ -59,7 +59,7 @@ export class FuiColorSwatch {
   readonly borderColor = input<string | undefined>(undefined);
 
   /** Button type attribute. Defaults to `'button'`. */
-  readonly type = input<string>('button');
+  readonly type = input('button');
 
   /** Overrides enclosing {@link FuiSwatchPicker} size. */
   readonly size = input<FuiSwatchSize | undefined>(undefined);

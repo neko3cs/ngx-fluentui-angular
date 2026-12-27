@@ -19,7 +19,7 @@ import {
 import { FuiFieldControl } from './field-control';
 
 describe('FuiField', () => {
-  it('renders label, required indicator, validation message, hint, and associates ARIA attributes with [fuiFieldControl]', async () => {
+  it('label・必須マーク・バリデーションメッセージ・hint を描画し、[fuiFieldControl] に ARIA 属性を関連付けること', async () => {
     @Component({
       imports: [FuiField, FuiFieldControl],
       template: `
@@ -96,7 +96,7 @@ describe('FuiField', () => {
     expect(input.getAttribute('aria-describedby')).toBe(hintEl.id);
   });
 
-  it('reactively updates size and orientation classes in zoneless mode', async () => {
+  it('Zoneless 環境で size と orientation のクラスをリアクティブに更新すること', async () => {
     @Component({
       imports: [FuiField, FuiFieldControl],
       template: `
@@ -130,7 +130,7 @@ describe('FuiField', () => {
     expect(field.classList.contains('fui-field--large')).toBe(true);
   });
 
-  it('preserves and merges user-specified id, aria-describedby, aria-invalid, and supports non-native controls', async () => {
+  it('ユーザー指定の id・aria-describedby・aria-invalid を保持・マージし、非ネイティブコントロールにも対応すること', async () => {
     @Component({
       imports: [FuiField, FuiFieldControl],
       template: `
@@ -169,7 +169,7 @@ describe('FuiField', () => {
     expect(control.getAttribute('aria-required')).toBe('true');
   });
 
-  it('sets aria-labelledby when controlId and child id differ, preserves user aria-labelledby, and supports grammar/spelling aria-invalid', async () => {
+  it('controlId と子 id が異なるとき aria-labelledby を設定し、ユーザー指定値と grammar/spelling の aria-invalid に対応すること', async () => {
     @Component({
       imports: [FuiField, FuiFieldControl],
       template: `
@@ -203,7 +203,7 @@ describe('FuiField', () => {
     expect(explicitControl.getAttribute('aria-labelledby')).toBe('custom-label-id');
   });
 
-  it('does not capture nested <fui-field> slots or inner controls on an outer field', async () => {
+  it('ネストされた <fui-field> のスロットや内部コントロールを外側のフィールドが取り込まないこと', async () => {
     @Component({
       imports: [FuiField, FuiFieldControl, FuiFieldLabel, FuiFieldHint],
       template: `
@@ -234,7 +234,7 @@ describe('FuiField', () => {
     );
   });
 
-  it('prefixes generated IDs with non-default APP_ID', async () => {
+  it('デフォルト以外の APP_ID を生成 ID のプレフィックスに付与すること', async () => {
     @Component({
       imports: [FuiField, FuiFieldControl],
       template: ` <fui-field label="Scoped"><input fuiFieldControl /></fui-field> `,
@@ -252,7 +252,7 @@ describe('FuiField', () => {
     expect(input.id).toMatch(/^portal-fui-field-\d+-control$/);
   });
 
-  it('integrates with Angular Signal Forms ([formField]) for required and validation error display', async () => {
+  it('Angular Signal Forms ([formField]) と連携して必須状態とバリデーションエラーを表示すること', async () => {
     @Component({
       imports: [FuiField, FuiFieldControl, FormField],
       template: `
@@ -293,7 +293,7 @@ describe('FuiField', () => {
     expect(input.getAttribute('aria-invalid')).toBeNull();
   });
 
-  it('keeps label[for] pointing to the first registered control when a secondary control is added and removed', async () => {
+  it('2 つ目のコントロールが追加・削除されても label[for] が最初の登録コントロールを指し続けること', async () => {
     @Component({
       imports: [FuiField, FuiFieldControl],
       template: `
@@ -324,7 +324,7 @@ describe('FuiField', () => {
     expect(label.getAttribute('for')).toBe('first-input');
   });
 
-  it('projects custom label, hint, validationMessage, and validationIcon slots', async () => {
+  it('カスタムの label・hint・validationMessage・validationIcon スロットを投影すること', async () => {
     @Component({
       imports: [
         FuiField,
@@ -362,7 +362,7 @@ describe('FuiField', () => {
     expect(input.getAttribute('aria-describedby')).toBe(`${validationEl.id} ${hintEl.id}`);
   });
 
-  it('provides reactive FUI_FIELD_CONTEXT to custom descendant form controls', async () => {
+  it('子孫のカスタムフォームコントロールへリアクティブな FUI_FIELD_CONTEXT を提供すること', async () => {
     @Component({
       selector: 'fui-test-control',
       template: `
@@ -407,7 +407,7 @@ describe('FuiField', () => {
     expect(fixture.nativeElement.querySelector('.ctx-size')?.textContent).toBe('large');
   });
 
-  it('hydrates SSR-rendered <fui-field> with deterministic matching IDs and updates ARIA reactively', async () => {
+  it('SSR 描画された <fui-field> を一致する決定論的 ID でハイドレーションし、ARIA をリアクティブに更新すること', async () => {
     const sharedMessage = signal<string | undefined>('Required field');
 
     @Component({

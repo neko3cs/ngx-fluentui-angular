@@ -104,7 +104,7 @@ describe('Drawer', () => {
     document.querySelectorAll('.cdk-overlay-container').forEach((el) => el.remove());
   });
 
-  it('overlay: opens as a named modal at the given edge and restores the focus', async () => {
+  it('overlay タイプで指定した端に名前付きモーダルとして開き、閉じた際にフォーカスを復元すること', async () => {
     const { fixture, host } = await render(OverlayHost);
     const trigger = document.getElementById('trigger')!;
     trigger.focus();
@@ -138,7 +138,7 @@ describe('Drawer', () => {
     expect(host.open()).toBe(false);
   });
 
-  it('dims the page again for dialogs and drawers inside a drawer', async () => {
+  it('Drawer 内でさらに Dialog や Drawer を開いたとき、ページ背景を再度暗くすること', async () => {
     @Component({
       imports: [FuiOverlayDrawer, FuiDrawerContent, FuiDialog, FuiDialogSurface],
       template: `
@@ -164,7 +164,7 @@ describe('Drawer', () => {
     );
   });
 
-  it('inline: renders in place without dialog semantics', async () => {
+  it('inline タイプでは dialog セマンティクスを持たずインラインに描画すること', async () => {
     const { fixture, host } = await render(InlineHost);
     expect((fixture.nativeElement as HTMLElement).contains(drawer())).toBe(true);
     for (const name of ['inline', 'bottom', 'full', 'separator']) {
@@ -179,7 +179,7 @@ describe('Drawer', () => {
     expect(drawer()).toBeNull();
   });
 
-  it('switches between overlay and inline with the same content', async () => {
+  it('同じコンテンツのまま overlay と inline を切り替えられること', async () => {
     const { fixture, host } = await render(SwitchHost);
     const overlay = drawer()!;
     expect(overlay.classList).toContain('fui-drawer--overlay');
@@ -225,30 +225,33 @@ describe('Drawer', () => {
       }
     }
 
-    it.each(['overlay', 'inline'] as const)('%s: keeps the content', async (type) => {
-      const { fixture, host } = await render(FullHost);
-      host.type.set(type);
-      await fixture.whenStable();
-      const element = drawer()!;
-      const input = document.getElementById('input') as HTMLInputElement;
-      const state = () => [
-        element.hasAttribute('inert'),
-        element.classList.contains('fui-drawer--closed'),
-        /--(enter|leave)/.exec(element.className)?.[1],
-      ];
-      expect(state()).toEqual([true, true, undefined]);
-      host.open.set(true);
-      await fixture.whenStable();
-      expect(state()).toEqual([false, false, 'enter']);
-      input.value = 'draft';
-      host.open.set(false);
-      await fixture.whenStable();
-      expect(state()).toEqual([true, true, 'leave']);
-      expect(drawer()).toBe(element);
-      expect((document.getElementById('input') as HTMLInputElement).value).toBe('draft');
-    });
+    it.each(['overlay', 'inline'] as const)(
+      '%s タイプで unmountOnClose: false のときコンテンツを保持すること',
+      async (type) => {
+        const { fixture, host } = await render(FullHost);
+        host.type.set(type);
+        await fixture.whenStable();
+        const element = drawer()!;
+        const input = document.getElementById('input') as HTMLInputElement;
+        const state = () => [
+          element.hasAttribute('inert'),
+          element.classList.contains('fui-drawer--closed'),
+          /--(enter|leave)/.exec(element.className)?.[1],
+        ];
+        expect(state()).toEqual([true, true, undefined]);
+        host.open.set(true);
+        await fixture.whenStable();
+        expect(state()).toEqual([false, false, 'enter']);
+        input.value = 'draft';
+        host.open.set(false);
+        await fixture.whenStable();
+        expect(state()).toEqual([true, true, 'leave']);
+        expect(drawer()).toBe(element);
+        expect((document.getElementById('input') as HTMLInputElement).value).toBe('draft');
+      },
+    );
 
-    it('passes on requests to close, which can be canceled', async () => {
+    it('閉じるリクエストを通知し、beforeOpenChange でキャンセルできること', async () => {
       const { fixture, host } = await render(FullHost);
       host.open.set(true);
       await fixture.whenStable();
@@ -258,7 +261,7 @@ describe('Drawer', () => {
       expect(host.open()).toBe(true);
     });
 
-    it('renders in the mountNode and follows its changes', async () => {
+    it('指定した mountNode 内に描画し、mountNode の変更にも追従すること', async () => {
       const { fixture, host } = await render(FullHost);
       const panel = document.getElementById('panel')!;
       const isInPanel = () => [
@@ -283,7 +286,7 @@ describe('Drawer', () => {
       expect(document.activeElement).toBe(document.getElementById('input'));
     });
 
-    it('unmounts from the mountNode when it closes', async () => {
+    it('閉じたときに mountNode からアンマウントすること', async () => {
       const { fixture, host } = await render(FullHost);
       host.unmount.set(true);
       host.isMounted.set(true);
@@ -295,7 +298,7 @@ describe('Drawer', () => {
       expect(drawer()).toBeNull();
     });
 
-    it('does not throw when switching a drawer with fuiDialogTrigger to inline', async () => {
+    it('fuiDialogTrigger を持つ Drawer を inline に切り替えてもエラーを投げないこと', async () => {
       @Component({
         imports: [FuiDrawer, FuiDrawerContent, FuiDialogTrigger],
         template: `
@@ -322,7 +325,7 @@ describe('Drawer', () => {
       }
     });
 
-    it('keeps the focus restore target when mountNode changes while open', async () => {
+    it('開いた状態で mountNode が変わってもフォーカス復元先を保持すること', async () => {
       @Component({
         imports: [FuiOverlayDrawer, ...PARTS],
         template: `
@@ -359,7 +362,7 @@ describe('Drawer', () => {
       }
     });
 
-    it('renders kept inline content on the server, but no overlay', async () => {
+    it('SSR 環境で保持された inline コンテンツを描画し、overlay は描画しないこと', async () => {
       @Component({
         selector: 'fui-ssr-root',
         imports: [FuiInlineDrawer, FuiDrawerContent],
@@ -375,7 +378,7 @@ describe('Drawer', () => {
     });
   });
 
-  it('separates the header and footer while content is scrolled out of view', async () => {
+  it('コンテンツがスクロールされて見切れている間、ヘッダーとフッターに区切りスタイルを適用すること', async () => {
     const { fixture } = await render(InlineHost);
     const body = document.querySelector('.fui-drawer-body')!;
     const separators = async (scrollTop: number, scrollHeight = 300) => {
@@ -397,7 +400,7 @@ describe('Drawer', () => {
     expect(await separators(0, 100)).toEqual([false, false]);
   });
 
-  it('renders on the server', async () => {
+  it('SSR 環境で正常にレンダリングすること', async () => {
     @Component({
       selector: 'fui-ssr-root',
       imports: [FuiInlineDrawer, FuiDrawerBody, FuiDrawerContent],

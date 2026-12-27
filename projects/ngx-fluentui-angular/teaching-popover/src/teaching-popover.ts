@@ -147,7 +147,7 @@ export class FuiTeachingPopover {
     effect(() => {
       const isOpen = this.open();
       if (this.wasOpen && !isOpen) {
-        this.triggerElement()?.focus?.();
+        this.triggerElement()?.focus();
       }
       this.wasOpen = isOpen;
     });

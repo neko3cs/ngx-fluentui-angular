@@ -46,7 +46,7 @@ export class FuiRadioGroup extends FuiFormControlBase implements FormValueContro
   protected override readonly labelable = false;
 
   /** Value of the selected radio (two-way bindable; synced by `[formField]`). */
-  readonly value = model<string>('');
+  readonly value = model('');
 
   /** Layout. Defaults to `'vertical'`. `'horizontal-stacked'` places labels below the radios. */
   readonly layout = input<FuiRadioGroupLayout>('vertical');
@@ -57,7 +57,7 @@ export class FuiRadioGroup extends FuiFormControlBase implements FormValueContro
   readonly radioRequired = this.resolvedRequired;
 
   /** Focuses the selected radio, or the first enabled one. */
-  focus(options?: FocusOptions): void {
+  override focus(options?: FocusOptions): void {
     const enabled = this.radios().filter((radio) => !radio.isDisabled());
     (enabled.find((radio) => radio.checked()) ?? enabled[0])?.focus(options);
   }
@@ -91,7 +91,7 @@ export class FuiRadio {
   readonly value = input.required<string>();
 
   /** Label text. Can be combined with projected content. */
-  readonly label = input<string>('');
+  readonly label = input('');
 
   /** Label placement. Defaults to `'below'` in the `horizontal-stacked` layout, else `'after'`. */
   readonly labelPosition = input<FuiRadioLabelPosition | undefined>(undefined);

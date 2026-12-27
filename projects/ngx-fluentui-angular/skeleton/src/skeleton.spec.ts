@@ -18,7 +18,7 @@ describe('FuiSkeleton', () => {
     readonly animation = signal<FuiSkeletonAnimation>('pulse');
   }
 
-  it('is a busy progressbar whose items inherit the animation and appearance', async () => {
+  it('busy な progressbar として機能し、子アイテムが animation と appearance を継承する', async () => {
     const fixture = TestBed.createComponent(HostComponent);
     await fixture.whenStable();
     const el = fixture.nativeElement as HTMLElement;
@@ -39,7 +39,7 @@ describe('FuiSkeleton', () => {
     expect(circle.className).not.toMatch(/pulse/);
   });
 
-  it('renders on the server', async () => {
+  it('SSR 環境でエラーなくレンダリングする', async () => {
     expect(await renderOnServer(HostComponent)).toContain('aria-busy="true"');
   });
 });

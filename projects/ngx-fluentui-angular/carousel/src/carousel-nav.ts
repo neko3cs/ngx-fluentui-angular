@@ -1,3 +1,4 @@
+import { isElementRtl } from '@neko3cs/ngx-fluentui-angular/core';
 import { Directionality } from '@angular/cdk/bidi';
 import {
   ChangeDetectionStrategy,
@@ -87,7 +88,7 @@ export class FuiCarouselNav {
       this.hostElement.querySelectorAll<HTMLButtonElement>('button[role="tab"]:not(:disabled)'),
     );
     const currentIndex = tabs.indexOf(event.target as HTMLButtonElement);
-    if (currentIndex === -1 || tabs.length === 0) {
+    if (currentIndex === -1) {
       return;
     }
 
@@ -110,10 +111,6 @@ export class FuiCarouselNav {
   }
 
   private isRtl(): boolean {
-    const dirAttr = this.hostElement.closest?.('[dir]')?.getAttribute('dir');
-    if (dirAttr === 'rtl' || dirAttr === 'ltr') {
-      return dirAttr === 'rtl';
-    }
-    return this.directionality?.value === 'rtl';
+    return isElementRtl(this.hostElement, this.directionality);
   }
 }
