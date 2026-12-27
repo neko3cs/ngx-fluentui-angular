@@ -324,6 +324,12 @@ export const routes: Routes = [
         loadComponent: () =>
           import('./pages/components/overflow-demo.page').then((m) => m.OverflowDemoPage),
       },
+      {
+        path: 'table',
+        title: 'Table — ngx-fluentui-angular',
+        loadComponent: () =>
+          import('./pages/components/table-demo.page').then((m) => m.TableDemoPage),
+      },
     ],
   },
   { path: '**', redirectTo: '' },

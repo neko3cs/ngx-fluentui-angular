@@ -1,0 +1,82 @@
+<section class="demo-card" aria-label="Table showcase">
+  <h3>DataGrid (Sorting, Selection, Resizable Columns &amp; 2D Keyboard Navigation)</h3>
+  <div class="demo-row">
+    <button fuiButton appearance="outline" type="button" (click)="toggleSelectionMode()">
+      Selection: {{ selectionMode() }}
+    </button>
+    <span class="demo-meta">
+      Selected: {{ selectedItems().join(', ') || '(none)' }} · Sort:
+      {{ sortState().sortColumn || 'none' }} ({{ sortState().sortDirection }})
+    </span>
+  </div>
+
+  <fui-data-grid
+    #grid="fuiDataGrid"
+    [items]="items"
+    [columns]="columns"
+    [getRowId]="getRowId"
+    sortable
+    [(sortState)]="sortState"
+    [selectionMode]="selectionMode()"
+    [(selectedItems)]="selectedItems"
+    resizableColumns
+    style="margin-top: 12px"
+    [attr.aria-label]="demoLocale.isJa() ? 'ファイル一覧データグリッド' : 'Files data grid'"
+  >
+    <fui-data-grid-header>
+      <fui-data-grid-row>
+        <fui-data-grid-selection-cell />
+        <fui-data-grid-header-cell columnId="file">
+          {{ demoLocale.isJa() ? 'ファイル' : 'File' }}
+        </fui-data-grid-header-cell>
+        <fui-data-grid-header-cell columnId="author">
+          {{ demoLocale.isJa() ? '作成者' : 'Author' }}
+        </fui-data-grid-header-cell>
+        <fui-data-grid-header-cell columnId="size">
+          {{ demoLocale.isJa() ? 'サイズ (KB)' : 'Size (KB)' }}
+        </fui-data-grid-header-cell>
+      </fui-data-grid-row>
+    </fui-data-grid-header>
+    <fui-data-grid-body>
+      @for (item of grid.sortedItems(); track item.id) {
+        <fui-data-grid-row [rowId]="item.id">
+          <fui-data-grid-selection-cell />
+          <fui-data-grid-cell columnId="file">
+            <fui-table-cell-layout appearance="primary" truncate>
+              <span fuiTableCellMedia>📄</span>
+              {{ item.file }}
+              <span fuiTableCellDescription>{{ item.updated }}</span>
+            </fui-table-cell-layout>
+          </fui-data-grid-cell>
+          <fui-data-grid-cell columnId="author">{{ item.author }}</fui-data-grid-cell>
+          <fui-data-grid-cell columnId="size">{{ item.sizeKb }}</fui-data-grid-cell>
+        </fui-data-grid-row>
+      }
+    </fui-data-grid-body>
+  </fui-data-grid>
+
+  <h3>Presentational Table (size="small" + Cell Actions)</h3>
+  <table fuiTable size="small" sortable aria-label="Compact table">
+    <thead fuiTableHeader>
+      <tr fuiTableRow>
+        <th fuiTableHeaderCell sortDirection="ascending">File</th>
+        <th fuiTableHeaderCell>Author</th>
+        <th fuiTableHeaderCell>Updated</th>
+      </tr>
+    </thead>
+    <tbody fuiTableBody>
+      @for (item of items; track item.id) {
+        <tr fuiTableRow>
+          <td fuiTableCell>
+            <fui-table-cell-layout truncate>{{ item.file }}</fui-table-cell-layout>
+            <fui-table-cell-actions>
+              <button fuiButton appearance="subtle" size="small" type="button">Edit</button>
+            </fui-table-cell-actions>
+          </td>
+          <td fuiTableCell>{{ item.author }}</td>
+          <td fuiTableCell>{{ item.updated }}</td>
+        </tr>
+      }
+    </tbody>
+  </table>
+</section>

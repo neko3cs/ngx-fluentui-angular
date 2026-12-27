@@ -1,0 +1,42 @@
+<fui-data-grid
+  #grid
+  [items]="items"
+  [columns]="columns"
+  [size]="size()"
+  [sortable]="sortable()"
+  [selectionMode]="resolvedSelectionMode()"
+  [subtleSelection]="subtleSelection()"
+  [getRowId]="getRowId"
+  [(selectedItems)]="selectedItems"
+  aria-label="Files data grid"
+>
+  <fui-data-grid-header>
+    <fui-data-grid-row>
+      @if (selectionMode() !== 'none') {
+        <fui-data-grid-selection-cell ariaLabel="Select all rows" />
+      }
+      <fui-data-grid-header-cell columnId="file">File</fui-data-grid-header-cell>
+      <fui-data-grid-header-cell columnId="author">Author</fui-data-grid-header-cell>
+      <fui-data-grid-header-cell columnId="size">Size</fui-data-grid-header-cell>
+    </fui-data-grid-row>
+  </fui-data-grid-header>
+
+  <fui-data-grid-body>
+    @for (item of grid.sortedItems(); track item.id) {
+      <fui-data-grid-row [rowId]="item.id">
+        @if (selectionMode() !== 'none') {
+          <fui-data-grid-selection-cell ariaLabel="Select row" />
+        }
+        <fui-data-grid-cell columnId="file">
+          <fui-table-cell-layout>{{ item.file }}</fui-table-cell-layout>
+        </fui-data-grid-cell>
+        <fui-data-grid-cell columnId="author">
+          <fui-table-cell-layout>{{ item.author }}</fui-table-cell-layout>
+        </fui-data-grid-cell>
+        <fui-data-grid-cell columnId="size">
+          <fui-table-cell-layout>{{ item.sizeKb }} KB</fui-table-cell-layout>
+        </fui-data-grid-cell>
+      </fui-data-grid-row>
+    }
+  </fui-data-grid-body>
+</fui-data-grid>

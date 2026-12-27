@@ -1,0 +1,27 @@
+<button
+  type="button"
+  class="fui-table-selection-cell__control"
+  [class.fui-table-selection-cell__control--radio]="type() === 'radio'"
+  [class.fui-table-selection-cell__control--checked]="checked() === true || checked() === 'mixed'"
+  [attr.role]="type()"
+  [attr.aria-checked]="checked() === 'mixed' ? 'mixed' : checked() ? 'true' : 'false'"
+  [attr.aria-label]="ariaLabel() ?? (type() === 'radio' ? 'Select row' : 'Toggle selection')"
+  [attr.tabindex]="invisible() ? -1 : 0"
+  (click)="onControlClick($event)"
+>
+  @if (type() === 'radio') {
+    @if (checked() === true) {
+      <span class="fui-table-selection-cell__radio-dot" aria-hidden="true"></span>
+    }
+  } @else if (checked() === 'mixed') {
+    <svg viewBox="0 0 12 12" width="12" height="12" fill="currentColor" aria-hidden="true">
+      <rect x="2" y="5.25" width="8" height="1.5" rx="0.75" />
+    </svg>
+  } @else if (checked() === true) {
+    <svg viewBox="0 0 12 12" width="12" height="12" fill="currentColor" aria-hidden="true">
+      <path
+        d="M9.76 3.2a.75.75 0 0 1 .04 1.06l-4.25 4.5a.75.75 0 0 1-1.08.02L2.22 6.53a.75.75 0 0 1 1.06-1.06l1.7 1.7L8.7 3.24a.75.75 0 0 1 1.06-.04Z"
+      />
+    </svg>
+  }
+</button>
