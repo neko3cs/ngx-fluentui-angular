@@ -1016,6 +1016,37 @@ export const COMPONENT_CATEGORIES: readonly ComponentCategory[] = [
         importCode: `import { FuiNavDrawer, FuiNavDrawerBody, FuiNavItem, FuiNavCategory, FuiNavCategoryItem, FuiNavSubItemGroup, FuiNavSubItem } from '@neko3cs/ngx-fluentui-angular/nav';`,
         templateCode: `<fui-nav-drawer [(open)]="open" [(selectedValue)]="selected">\n  <fui-nav-drawer-body>\n    <a fuiNavItem value="home" routerLink="/">Home</a>\n  </fui-nav-drawer-body>\n</fui-nav-drawer>`,
       },
+      {
+        path: 'toolbar',
+        label: 'Toolbar',
+        keywordsJa: ['ツールバー', 'アクションバー', 'トグル', 'ラジオ'],
+        entryPoint: '@neko3cs/ngx-fluentui-angular/toolbar',
+        summaryEn:
+          'Accessible action bar with role="toolbar", roving tabindex arrow-key navigation, toggle/radio groups synced via checkedValues, vertical mode, and disabledFocusable.',
+        summaryJa:
+          'role="toolbar" とロービングフォーカスによる矢印キー移動、checkedValues 連携のトグル・ラジオグループ、垂直表示、disabledFocusable に対応したツールバーです。',
+        selectors: [
+          'fui-toolbar',
+          'button[fuiToolbarButton]',
+          'a[fuiToolbarButton]',
+          'button[fuiToolbarToggleButton]',
+          'button[fuiToolbarRadioButton]',
+          'fui-toolbar-radio-group',
+          'fui-toolbar-group',
+          'fui-toolbar-divider',
+        ],
+        keyInputs: [
+          'size',
+          'vertical',
+          'checkedValues',
+          'appearance',
+          'name',
+          'value',
+          'disabledFocusable',
+        ],
+        importCode: `import { FuiToolbar, FuiToolbarButton, FuiToolbarToggleButton, FuiToolbarDivider } from '@neko3cs/ngx-fluentui-angular/toolbar';`,
+        templateCode: `<fui-toolbar [(checkedValues)]="checkedValues" aria-label="Formatting">\n  <button fuiToolbarButton type="button">Save</button>\n  <fui-toolbar-divider />\n  <button fuiToolbarToggleButton name="textOptions" value="bold">Bold</button>\n</fui-toolbar>`,
+      },
     ],
   },
 ];

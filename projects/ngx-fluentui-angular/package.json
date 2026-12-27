@@ -93,6 +93,7 @@
     "./textarea": "./textarea/public-api.ts",
     "./theme": "./theme/public-api.ts",
     "./toast": "./toast/public-api.ts",
+    "./toolbar": "./toolbar/public-api.ts",
     "./tooltip": "./tooltip/public-api.ts"
   }
 }

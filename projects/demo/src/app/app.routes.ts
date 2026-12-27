@@ -312,6 +312,12 @@ export const routes: Routes = [
         title: 'Nav — ngx-fluentui-angular',
         loadComponent: () => import('./pages/components/nav-demo.page').then((m) => m.NavDemoPage),
       },
+      {
+        path: 'toolbar',
+        title: 'Toolbar — ngx-fluentui-angular',
+        loadComponent: () =>
+          import('./pages/components/toolbar-demo.page').then((m) => m.ToolbarDemoPage),
+      },
     ],
   },
   { path: '**', redirectTo: '' },
