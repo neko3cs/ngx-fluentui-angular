@@ -1,0 +1,148 @@
+<section class="demo-card" aria-label="TeachingPopover showcase">
+  <h3>Default &amp; Brand TeachingPopover</h3>
+  <div class="demo-row">
+    <fui-teaching-popover [(open)]="basicOpen" positioning="below-start">
+      <button fuiButton type="button" fuiTeachingPopoverTrigger>
+        {{ demoLocale.isJa() ? '基本の案内を表示' : 'Open TeachingPopover' }}
+      </button>
+      <ng-template fuiTeachingPopoverSurface aria-label="Feature tip">
+        <fui-teaching-popover-header>
+          <span fuiTeachingPopoverHeaderIcon>✦</span>
+          {{ demoLocale.isJa() ? '新機能' : 'Tips' }}
+        </fui-teaching-popover-header>
+        <fui-teaching-popover-title>
+          {{ demoLocale.isJa() ? 'ワークスペースの整理' : 'Organize your workspace' }}
+        </fui-teaching-popover-title>
+        <fui-teaching-popover-body mediaLength="short">
+          <div
+            fuiTeachingPopoverMedia
+            style="
+              width: 100%;
+              height: 100%;
+              background: var(--colorBrandBackground2);
+              display: flex;
+              align-items: center;
+              justify-content: center;
+              font-weight: 600;
+            "
+          >
+            mediaLength="short"
+          </div>
+          {{
+            demoLocale.isJa()
+              ? 'ショートカットやタグを使って重要な項目に素早くアクセスできます。'
+              : 'Use shortcuts and tags to reach your most important items faster.'
+          }}
+        </fui-teaching-popover-body>
+        <fui-teaching-popover-footer
+          [primary]="demoLocale.isJa() ? '了解' : 'Got it'"
+          [secondary]="demoLocale.isJa() ? '詳細' : 'Learn more'"
+        />
+      </ng-template>
+    </fui-teaching-popover>
+
+    <fui-teaching-popover [(open)]="brandOpen" appearance="brand" positioning="below-start">
+      <button fuiButton appearance="primary" type="button" fuiTeachingPopoverTrigger>
+        {{ demoLocale.isJa() ? 'Brand 外観を表示' : 'Open Brand TeachingPopover' }}
+      </button>
+      <ng-template fuiTeachingPopoverSurface aria-label="Brand tip">
+        <fui-teaching-popover-header>
+          {{ demoLocale.isJa() ? '注目' : 'Spotlight' }}
+        </fui-teaching-popover-header>
+        <fui-teaching-popover-title>
+          {{ demoLocale.isJa() ? 'ブランドカラー案内' : 'Brand appearance' }}
+        </fui-teaching-popover-title>
+        <fui-teaching-popover-body>
+          {{
+            demoLocale.isJa()
+              ? '高コントラストなブランド背景で新機能を強調できます。'
+              : 'Highlight onboarding tips with the Fluent 2 brand surface.'
+          }}
+        </fui-teaching-popover-body>
+        <fui-teaching-popover-footer [primary]="demoLocale.isJa() ? '閉じる' : 'Got it'" />
+      </ng-template>
+    </fui-teaching-popover>
+  </div>
+
+  <h3>Multi-Step Carousel (Dots &amp; Page Count)</h3>
+  <div class="demo-row">
+    <fui-teaching-popover [(open)]="carouselOpen" positioning="below-start">
+      <button fuiButton type="button" fuiTeachingPopoverTrigger>
+        {{ demoLocale.isJa() ? 'ステップ案内（ドット）' : 'Multi-step (Dots)' }}
+      </button>
+      <ng-template fuiTeachingPopoverSurface aria-label="Onboarding walkthrough">
+        <fui-teaching-popover-header>
+          {{ demoLocale.isJa() ? 'オンボーディング' : 'Walkthrough' }}
+        </fui-teaching-popover-header>
+        <fui-teaching-popover-carousel [(value)]="carouselStep">
+          <fui-teaching-popover-carousel-card value="1">
+            <fui-teaching-popover-title>Step 1: Welcome</fui-teaching-popover-title>
+            <fui-teaching-popover-body>
+              {{
+                demoLocale.isJa()
+                  ? '最初のステップでは左ボタンが initialStepText になり、クリックで閉じます。'
+                  : 'On the first step, the left button shows initialStepText and closes the popover.'
+              }}
+            </fui-teaching-popover-body>
+          </fui-teaching-popover-carousel-card>
+          <fui-teaching-popover-carousel-card value="2">
+            <fui-teaching-popover-title>Step 2: Explore</fui-teaching-popover-title>
+            <fui-teaching-popover-body>
+              {{
+                demoLocale.isJa()
+                  ? 'ドットまたは矢印キーでステップを切り替えることもできます。'
+                  : 'Use the nav dots or arrow keys to jump between steps.'
+              }}
+            </fui-teaching-popover-body>
+          </fui-teaching-popover-carousel-card>
+          <fui-teaching-popover-carousel-card value="3">
+            <fui-teaching-popover-title>Step 3: Ready</fui-teaching-popover-title>
+            <fui-teaching-popover-body>
+              {{
+                demoLocale.isJa()
+                  ? '最後のステップでは右ボタンが finalStepText に切り替わり、完了時に閉じます。'
+                  : 'On the final step, the right button switches to finalStepText and closes on finish.'
+              }}
+            </fui-teaching-popover-body>
+          </fui-teaching-popover-carousel-card>
+
+          <fui-teaching-popover-carousel-footer
+            [initialStepText]="demoLocale.isJa() ? 'スキップ' : 'Close'"
+            [finalStepText]="demoLocale.isJa() ? '完了' : 'Finish'"
+            [previousText]="demoLocale.isJa() ? '戻る' : 'Previous'"
+            [nextText]="demoLocale.isJa() ? '次へ' : 'Next'"
+          >
+            <fui-teaching-popover-carousel-nav />
+          </fui-teaching-popover-carousel-footer>
+        </fui-teaching-popover-carousel>
+      </ng-template>
+    </fui-teaching-popover>
+
+    <fui-teaching-popover [(open)]="pageCountOpen" appearance="brand" positioning="below-start">
+      <button fuiButton appearance="outline" type="button" fuiTeachingPopoverTrigger>
+        {{ demoLocale.isJa() ? 'ステップ案内（ページ数）' : 'Multi-step (Page Count)' }}
+      </button>
+      <ng-template fuiTeachingPopoverSurface aria-label="Page count walkthrough">
+        <fui-teaching-popover-header>Tour</fui-teaching-popover-header>
+        <fui-teaching-popover-carousel [(value)]="pageCountStep">
+          <fui-teaching-popover-carousel-card value="1">
+            <fui-teaching-popover-title>Overview</fui-teaching-popover-title>
+            <fui-teaching-popover-body
+              >Step 1 of 2 with right-aligned page count.</fui-teaching-popover-body
+            >
+          </fui-teaching-popover-carousel-card>
+          <fui-teaching-popover-carousel-card value="2">
+            <fui-teaching-popover-title>Finish</fui-teaching-popover-title>
+            <fui-teaching-popover-body
+              >Step 2 of 2. Click Finish to close.</fui-teaching-popover-body
+            >
+          </fui-teaching-popover-carousel-card>
+
+          <fui-teaching-popover-carousel-footer layout="right-aligned">
+            <fui-teaching-popover-carousel-page-count />
+          </fui-teaching-popover-carousel-footer>
+        </fui-teaching-popover-carousel>
+      </ng-template>
+    </fui-teaching-popover>
+  </div>
+</section>

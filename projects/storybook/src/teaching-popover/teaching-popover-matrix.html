@@ -1,0 +1,41 @@
+<div class="sb-stack">
+  <div class="sb-section">
+    <span class="sb-section-label">Single-step (Brand)</span>
+    <fui-teaching-popover appearance="brand" positioning="below-start">
+      <button fuiButton appearance="primary" type="button" fuiTeachingPopoverTrigger>
+        Brand Tip
+      </button>
+      <ng-template fuiTeachingPopoverSurface aria-label="Brand tip">
+        <fui-teaching-popover-header>Spotlight</fui-teaching-popover-header>
+        <fui-teaching-popover-title>Brand appearance</fui-teaching-popover-title>
+        <fui-teaching-popover-body>
+          Highlight new capabilities with brand colors.
+        </fui-teaching-popover-body>
+        <fui-teaching-popover-footer primary="Got it" />
+      </ng-template>
+    </fui-teaching-popover>
+  </div>
+
+  <div class="sb-section">
+    <span class="sb-section-label">Multi-step Carousel</span>
+    <fui-teaching-popover positioning="below-start">
+      <button fuiButton type="button" fuiTeachingPopoverTrigger>Start Tour</button>
+      <ng-template fuiTeachingPopoverSurface aria-label="Walkthrough">
+        <fui-teaching-popover-header>Walkthrough</fui-teaching-popover-header>
+        <fui-teaching-popover-carousel value="1">
+          <fui-teaching-popover-carousel-card value="1">
+            <fui-teaching-popover-title>Step 1</fui-teaching-popover-title>
+            <fui-teaching-popover-body>First step instructions.</fui-teaching-popover-body>
+          </fui-teaching-popover-carousel-card>
+          <fui-teaching-popover-carousel-card value="2">
+            <fui-teaching-popover-title>Step 2</fui-teaching-popover-title>
+            <fui-teaching-popover-body>Second step instructions.</fui-teaching-popover-body>
+          </fui-teaching-popover-carousel-card>
+          <fui-teaching-popover-carousel-footer initialStepText="Close" finalStepText="Finish">
+            <fui-teaching-popover-carousel-nav />
+          </fui-teaching-popover-carousel-footer>
+        </fui-teaching-popover-carousel>
+      </ng-template>
+    </fui-teaching-popover>
+  </div>
+</div>

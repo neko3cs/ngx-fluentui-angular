@@ -41,6 +41,7 @@ export * from '@neko3cs/ngx-fluentui-angular/switch';
 export * from '@neko3cs/ngx-fluentui-angular/tabs';
 export * from '@neko3cs/ngx-fluentui-angular/tag-picker';
 export * from '@neko3cs/ngx-fluentui-angular/tags';
+export * from '@neko3cs/ngx-fluentui-angular/teaching-popover';
 export * from '@neko3cs/ngx-fluentui-angular/text';
 export * from '@neko3cs/ngx-fluentui-angular/textarea';
 export * from '@neko3cs/ngx-fluentui-angular/theme';

@@ -1,0 +1,33 @@
+<fui-teaching-popover
+  [appearance]="appearance()"
+  [withArrow]="withArrow()"
+  positioning="below-start"
+>
+  <button fuiButton type="button" fuiTeachingPopoverTrigger>Open TeachingPopover</button>
+  <ng-template fuiTeachingPopoverSurface aria-label="Tips">
+    <fui-teaching-popover-header>Tips</fui-teaching-popover-header>
+    <fui-teaching-popover-title>Organize your workspace</fui-teaching-popover-title>
+    <fui-teaching-popover-body [mediaLength]="mediaLength()">
+      <div
+        fuiTeachingPopoverMedia
+        style="
+          width: 100%;
+          height: 100%;
+          background: var(--colorBrandBackground2);
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          font-weight: 600;
+        "
+      >
+        Media ({{ mediaLength() }})
+      </div>
+      Use shortcuts and tags to reach your most important items faster.
+    </fui-teaching-popover-body>
+    <fui-teaching-popover-footer
+      [footerLayout]="footerLayout()"
+      primary="Got it"
+      secondary="Learn more"
+    />
+  </ng-template>
+</fui-teaching-popover>
