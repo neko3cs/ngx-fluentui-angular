@@ -3,7 +3,6 @@ import {
   ChangeDetectionStrategy,
   Component,
   Directive,
-  Injector,
   TemplateRef,
   ViewEncapsulation,
   booleanAttribute,
@@ -13,10 +12,13 @@ import {
   input,
   model,
   output,
+  viewChild,
 } from '@angular/core';
 import { createKeptMotion } from '@neko3cs/ngx-fluentui-angular/core';
 import {
+  FUI_MODAL_SURFACE_OWNER,
   type FuiDialogOpenChange,
+  type FuiDialogTriggerAction,
   FuiModalBase,
   type FuiModalType,
 } from '@neko3cs/ngx-fluentui-angular/dialog';
@@ -42,7 +44,15 @@ export type FuiDrawerType = 'overlay' | 'inline';
  * Content of a drawer, rendered while it is open, or always with `[unmountOnClose]="false"`:
  * `<ng-template fuiDrawerContent>...</ng-template>`.
  */
-@Directive({ selector: 'ng-template[fuiDrawerContent]' })
+@Directive({
+  selector: 'ng-template[fuiDrawerContent]',
+  providers: [
+    {
+      provide: FUI_MODAL_SURFACE_OWNER,
+      useFactory: () => inject(FuiModalBase, { optional: true }),
+    },
+  ],
+})
 export class FuiDrawerContent {
   /** @internal */
   readonly template = inject<TemplateRef<unknown>>(TemplateRef);
@@ -64,7 +74,13 @@ export class FuiDrawerContent {
   templateUrl: './overlay-drawer.html',
   providers: [
     FuiDrawerScroll,
-    { provide: DRAWER_TITLE_ID, useFactory: () => inject(FuiModalBase).titleId },
+    {
+      provide: DRAWER_TITLE_ID,
+      useFactory: () => {
+        const { titleId } = inject(FuiModalBase);
+        return () => titleId;
+      },
+    },
     { provide: FuiModalBase, useExisting: FuiOverlayDrawer },
   ],
 })
@@ -90,15 +106,6 @@ export class FuiOverlayDrawer extends FuiModalBase {
   protected override readonly alwaysDims = true;
   protected readonly backdropDuration = computed(() => BACKDROP_DURATIONS[this.size()]);
   protected readonly content = computed(() => this.contentInput() ?? this.ownContent());
-  /** Connects content that is declared in {@link FuiDrawer} to this drawer. */
-  protected readonly contentInjector = Injector.create({
-    parent: inject(Injector),
-    providers: [
-      { provide: DRAWER_TITLE_ID, useValue: this.titleId },
-      { provide: FuiModalBase, useValue: this },
-      this.surfaceOwnerProvider,
-    ],
-  });
 
   protected override getMountNode(): HTMLElement | null {
     return this.mountNode() ?? null;
@@ -156,10 +163,40 @@ export class FuiInlineDrawer {
   changeDetection: ChangeDetectionStrategy.OnPush,
   encapsulation: ViewEncapsulation.None,
   templateUrl: './drawer.html',
-  providers: [FuiDrawerScroll, { provide: DRAWER_TITLE_ID, useValue: null }],
+  providers: [
+    FuiDrawerScroll,
+    {
+      provide: DRAWER_TITLE_ID,
+      useFactory: () => {
+        const drawer = inject(FuiDrawer);
+        return computed(() =>
+          drawer.type() === 'overlay' ? (drawer.overlayDrawer()?.titleId ?? null) : null,
+        );
+      },
+    },
+    {
+      provide: FuiModalBase,
+      useFactory: () => {
+        const drawer = inject(FuiDrawer);
+        return {
+          alwaysDims: true,
+          onTrigger(
+            element: HTMLElement,
+            action: FuiDialogTriggerAction | undefined,
+            event: Event,
+            isInsideByDi?: boolean,
+          ) {
+            drawer.overlayDrawer()?.onTrigger(element, action, event, isInsideByDi);
+          },
+        } as unknown as FuiModalBase;
+      },
+    },
+  ],
 })
 export class FuiDrawer {
   protected readonly content = contentChild(FuiDrawerContent);
+  /** @internal */
+  readonly overlayDrawer = viewChild(FuiOverlayDrawer);
 
   /** Whether the drawer is open (two-way bindable). */
   readonly open = model(false);
