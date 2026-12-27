@@ -278,6 +278,7 @@ describe('App', () => {
       ['search', 'SearchBox'],
       ['infolabel', 'InfoLabel'],
       ['rating', 'Rating'],
+      ['color-picker', 'ColorPicker'],
       ['badge', 'Badge'],
       ['avatar', 'Avatar'],
       ['persona', 'Persona'],

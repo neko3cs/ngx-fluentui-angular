@@ -42,7 +42,7 @@
 | `react-search` | `SearchBox` | `/search` | `FuiSearchBox` `fui-search-box` | Implemented | `FormValueControl<string>` | 消去ボタンは値があり編集可能なときに表示（v9 はフォーカス時に表示）。`Escape` キーでも消去できる |
 | `react-infolabel` | `InfoLabel`, `InfoButton` | `/infolabel` | `FuiInfoLabel` `fui-info-label`<br>`FuiInfoButton` `fui-info-button` | Implemented | — | リッチコンテンツは `ng-template[fuiInfoContent]` で指定 |
 | `react-rating` | `Rating`, `RatingDisplay`, `RatingItem` | `/rating` | `FuiRating` `fui-rating`<br>`FuiRatingDisplay` `fui-rating-display`<br>`FuiRatingItem` `fui-rating-item` | Implemented | `FormValueControl<number>` | アイコン差し替えは `ng-template[fuiRatingIconFilled]` / `ng-template[fuiRatingIconOutline]` で指定 |
-| `react-color-picker` | `ColorPicker`, `ColorArea`, `ColorSlider`, `AlphaSlider` | — | — | Planned (Phase 3) | — | |
+| `react-color-picker` | `ColorPicker`, `ColorArea`, `ColorSlider`, `AlphaSlider` | `/color-picker` | `FuiColorPicker` `fui-color-picker`<br>`FuiColorArea` `fui-color-area`<br>`FuiColorSlider` `fui-color-slider`<br>`FuiAlphaSlider` `fui-alpha-slider` | Implemented | `FormValueControl<FuiHsvColor>` | `AlphaSlider` のチェッカーボード背景は外部画像を使わず CSS グラデーションで描画 |
 | `react-swatch-picker` | `SwatchPicker`, `ColorSwatch`, `ImageSwatch` | — | — | Planned (Phase 3) | — | |
 | `react-tag-picker` | `TagPicker` | — | — | Planned (Phase 3) | — | |
 

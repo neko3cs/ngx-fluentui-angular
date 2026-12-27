@@ -1,0 +1,20 @@
+<input
+  class="fui-color-slider__input"
+  type="range"
+  min="0"
+  [attr.id]="inputId"
+  [max]="max()"
+  [attr.aria-label]="resolvedAriaLabel()"
+  [attr.aria-orientation]="vertical() ? 'vertical' : 'horizontal'"
+  [disabled]="resolvedDisabled()"
+  [value]="numericValue()"
+  (input)="onInput($event)"
+  (change)="onInput($event)"
+  (keydown)="onKeyDown($event)"
+/>
+<div
+  class="fui-color-slider__rail"
+  [class.fui-color-slider__rail--hue]="channel() === 'hue'"
+  [class.fui-color-slider__rail--channel]="channel() !== 'hue'"
+></div>
+<div class="fui-color-slider__thumb"></div>

@@ -1,0 +1,16 @@
+<input
+  class="fui-color-slider__input"
+  type="range"
+  min="0"
+  max="100"
+  [attr.id]="inputId"
+  [attr.aria-label]="resolvedAriaLabel()"
+  [attr.aria-orientation]="vertical() ? 'vertical' : 'horizontal'"
+  [disabled]="resolvedDisabled()"
+  [value]="sliderValue()"
+  (input)="onInput($event)"
+  (change)="onInput($event)"
+  (keydown)="onKeyDown($event)"
+/>
+<div class="fui-color-slider__rail fui-alpha-slider__rail"></div>
+<div class="fui-color-slider__thumb fui-alpha-slider__thumb"></div>

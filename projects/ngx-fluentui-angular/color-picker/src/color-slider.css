@@ -1,0 +1,172 @@
+/* Fluent 2 ColorSlider & AlphaSlider shared styles based on @fluentui/react-color-picker v9 */
+
+:where(.fui-color-slider) {
+  position: relative;
+  display: inline-grid;
+  align-items: center;
+  justify-items: center;
+  touch-action: none;
+  min-height: 32px;
+  --fui-color-slider-thumb-size: 20px;
+  --fui-color-slider-rail-size: 20px;
+}
+
+:where(.fui-color-slider--horizontal) {
+  min-width: 200px;
+  width: 100%;
+  grid-template-rows: 1fr var(--fui-color-slider-thumb-size) 1fr;
+  grid-template-columns: 1fr 100% 1fr;
+}
+
+:where(.fui-color-slider--vertical) {
+  min-height: 280px;
+  grid-template-rows: 1fr 100% 1fr;
+  grid-template-columns: 1fr var(--fui-color-slider-thumb-size) 1fr;
+}
+
+:where(.fui-color-slider--disabled) {
+  opacity: 0.5;
+}
+
+:where(.fui-color-slider) .fui-color-slider__rail {
+  grid-row: 2;
+  grid-column: 2;
+  position: relative;
+  box-sizing: border-box;
+  border-radius: var(--borderRadiusMedium);
+  outline: 1px solid var(--colorTransparentStroke);
+  pointer-events: none;
+  forced-color-adjust: none;
+}
+
+:where(.fui-color-slider--square) .fui-color-slider__rail {
+  border-radius: var(--borderRadiusNone);
+}
+
+:where(.fui-color-slider--horizontal) .fui-color-slider__rail {
+  width: 100%;
+  height: var(--fui-color-slider-rail-size);
+}
+
+:where(.fui-color-slider--vertical) .fui-color-slider__rail {
+  width: var(--fui-color-slider-rail-size);
+  height: 100%;
+}
+
+:where(.fui-color-slider) .fui-color-slider__rail--hue {
+  background-image: linear-gradient(
+    var(--fui-color-slider-direction, 90deg),
+    red,
+    yellow,
+    lime,
+    aqua,
+    blue,
+    fuchsia,
+    red
+  );
+}
+
+:where(.fui-color-slider) .fui-color-slider__rail--channel {
+  background-image: linear-gradient(
+    var(--fui-color-slider-direction, 90deg),
+    var(--fui-color-slider-rail-low, #000),
+    var(--fui-color-slider-rail-high, #f00)
+  );
+}
+
+:where(.fui-color-slider) .fui-color-slider__thumb {
+  grid-row: 2;
+  grid-column: 2;
+  position: absolute;
+  width: var(--fui-color-slider-thumb-size);
+  height: var(--fui-color-slider-thumb-size);
+  border-radius: var(--borderRadiusCircular);
+  border: var(--strokeWidthThin) solid var(--colorNeutralForeground4);
+  box-shadow: var(--shadow4);
+  background-color: var(--fui-color-slider-thumb-color, red);
+  pointer-events: none;
+  outline: none;
+  forced-color-adjust: none;
+}
+
+:where(.fui-color-slider) .fui-color-slider__thumb::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  box-sizing: border-box;
+  border-radius: var(--borderRadiusCircular);
+  border: var(--strokeWidthThick) solid var(--colorNeutralBackground1);
+}
+
+:where(.fui-color-slider--horizontal) .fui-color-slider__thumb {
+  inset-inline-start: var(--fui-color-slider-progress, 0%);
+  transform: translateX(-50%);
+}
+
+:where(.fui-color-slider--horizontal.fui-color-slider--rtl) .fui-color-slider__thumb {
+  transform: translateX(50%);
+}
+
+:where(.fui-color-slider--vertical) .fui-color-slider__thumb {
+  bottom: var(--fui-color-slider-progress, 0%);
+  transform: translateY(50%);
+}
+
+:where(.fui-color-slider) .fui-color-slider__input {
+  grid-row: 1 / -1;
+  grid-column: 1 / -1;
+  margin: 0;
+  padding: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+
+:where(.fui-color-slider--disabled) .fui-color-slider__input {
+  cursor: not-allowed;
+}
+
+:where(.fui-color-slider--horizontal) .fui-color-slider__input {
+  width: 100%;
+  height: var(--fui-color-slider-thumb-size);
+}
+
+:where(.fui-color-slider--vertical) .fui-color-slider__input {
+  width: var(--fui-color-slider-thumb-size);
+  height: 100%;
+  writing-mode: vertical-lr;
+  direction: rtl;
+}
+
+:where(.fui-color-slider) .fui-color-slider__input:focus-visible ~ .fui-color-slider__thumb {
+  outline: var(--strokeWidthThick) solid var(--colorStrokeFocus2);
+  outline-offset: 1px;
+}
+
+/* AlphaSlider additions */
+
+:where(.fui-alpha-slider) .fui-alpha-slider__rail {
+  border: 1px solid var(--colorNeutralStroke1);
+  background:
+    linear-gradient(
+      var(--fui-color-slider-direction, 90deg),
+      transparent,
+      var(--fui-color-slider-rail-high, #f00)
+    ),
+    repeating-conic-gradient(
+        var(--colorNeutralBackground3) 0% 25%,
+        var(--colorNeutralBackground1) 0% 50%
+      )
+      50% / 10px 10px;
+}
+
+:where(.fui-alpha-slider) .fui-alpha-slider__thumb {
+  background: repeating-conic-gradient(
+      var(--colorNeutralBackground3) 0% 25%,
+      var(--colorNeutralBackground1) 0% 50%
+    )
+    50% / 8px 8px;
+}
+
+:where(.fui-alpha-slider) .fui-alpha-slider__thumb::before {
+  background-color: var(--fui-color-slider-thumb-color, rgba(255, 0, 0, 1));
+}

@@ -28,6 +28,7 @@ export const serverRoutes: ServerRoute[] = [
   { path: 'components/search', renderMode: RenderMode.Prerender },
   { path: 'components/infolabel', renderMode: RenderMode.Prerender },
   { path: 'components/rating', renderMode: RenderMode.Prerender },
+  { path: 'components/color-picker', renderMode: RenderMode.Prerender },
   { path: 'components/badge', renderMode: RenderMode.Prerender },
   { path: 'components/avatar', renderMode: RenderMode.Prerender },
   { path: 'components/persona', renderMode: RenderMode.Prerender },

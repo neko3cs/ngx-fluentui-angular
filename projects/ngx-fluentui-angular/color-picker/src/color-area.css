@@ -1,0 +1,82 @@
+/* Fluent 2 ColorArea styles based on @fluentui/react-color-picker v9 & @fluentui/tokens */
+
+:where(.fui-color-area) {
+  position: relative;
+  box-sizing: border-box;
+  display: inline-grid;
+  align-items: start;
+  justify-items: start;
+  min-width: 300px;
+  min-height: 300px;
+  margin-bottom: var(--spacingVerticalSNudge);
+  border: 1px solid var(--colorNeutralStroke1);
+  border-radius: var(--borderRadiusMedium);
+  background:
+    linear-gradient(to bottom, transparent, #000), linear-gradient(to right, #fff, transparent),
+    var(--fui-color-area-main-color, hsl(0, 100%, 50%));
+  forced-color-adjust: none;
+  touch-action: none;
+  cursor: crosshair;
+  --fui-color-area-thumb-size: 20px;
+}
+
+:where(.fui-color-area--rtl) {
+  background:
+    linear-gradient(to bottom, transparent, #000), linear-gradient(to left, #fff, transparent),
+    var(--fui-color-area-main-color, hsl(0, 100%, 50%));
+}
+
+:where(.fui-color-area--square) {
+  border-radius: var(--borderRadiusNone);
+}
+
+:where(.fui-color-area--disabled) {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+:where(.fui-color-area) .fui-color-area__thumb {
+  position: absolute;
+  inset-inline-start: var(--fui-color-area-x, 100%);
+  bottom: var(--fui-color-area-y, 100%);
+  width: var(--fui-color-area-thumb-size);
+  height: var(--fui-color-area-thumb-size);
+  border-radius: var(--borderRadiusCircular);
+  border: var(--strokeWidthThin) solid var(--colorNeutralForeground4);
+  box-shadow: var(--shadow4);
+  background-color: var(--fui-color-area-thumb-color, hsl(0, 100%, 50%));
+  transform: translate(-50%, 50%);
+  pointer-events: none;
+  outline: none;
+  forced-color-adjust: none;
+}
+
+:where(.fui-color-area--rtl) .fui-color-area__thumb {
+  transform: translate(50%, 50%);
+}
+
+:where(.fui-color-area) .fui-color-area__thumb::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  box-sizing: border-box;
+  border-radius: var(--borderRadiusCircular);
+  border: var(--strokeWidthThick) solid var(--colorNeutralBackground1);
+}
+
+:where(.fui-color-area) .fui-color-area__thumb:has(:focus-visible) {
+  outline: var(--strokeWidthThick) solid var(--colorStrokeFocus2);
+  outline-offset: 1px;
+}
+
+:where(.fui-color-area) .fui-color-area__input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  padding: 0;
+  opacity: 0;
+  overflow: hidden;
+  pointer-events: none;
+}

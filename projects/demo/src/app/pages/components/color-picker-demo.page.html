@@ -1,0 +1,54 @@
+<section class="demo-card" aria-label="ColorPicker showcase">
+  <h3>ColorPicker + ColorArea + ColorSlider + AlphaSlider</h3>
+  <div class="demo-row" style="align-items: flex-start; gap: 24px; flex-wrap: wrap">
+    <fui-field
+      [label]="demoLocale.isJa() ? 'ブランドカラー' : 'Brand color'"
+      [hint]="
+        demoLocale.isJa()
+          ? 'ドラッグまたは矢印キー（Shift で 10% 刻み）で色を選択できます。'
+          : 'Drag or use arrow keys (hold Shift for 10% steps) to pick a color.'
+      "
+    >
+      <fui-color-picker [formField]="f.brand" [shape]="shape()">
+        <fui-color-area
+          [saturationLabel]="demoLocale.isJa() ? '彩度' : 'Saturation'"
+          [brightnessLabel]="demoLocale.isJa() ? '明度' : 'Brightness'"
+        />
+        <fui-color-slider [aria-label]="demoLocale.isJa() ? '色相' : 'Hue'" />
+        <fui-alpha-slider [aria-label]="demoLocale.isJa() ? '不透明度' : 'Alpha'" />
+      </fui-color-picker>
+    </fui-field>
+
+    <div style="display: flex; flex-direction: column; gap: 8px">
+      <div
+        style="
+          width: 96px;
+          height: 96px;
+          border-radius: var(--borderRadiusMedium);
+          border: 1px solid var(--colorNeutralStroke1);
+        "
+        [style.background]="cssColor()"
+        aria-hidden="true"
+      ></div>
+      <span class="demo-meta">Hex: {{ hexColor() }}</span>
+      <span class="demo-meta">CSS: {{ cssColor() }}</span>
+      <span class="demo-meta">
+        HSV: h={{ model().brand.h }}, s={{ model().brand.s }}, v={{ model().brand.v }}, a={{
+          model().brand.a
+        }}
+      </span>
+    </div>
+  </div>
+
+  <h3>Square shape &amp; Transparency slider</h3>
+  <div class="demo-row">
+    <fui-color-picker
+      [value]="{ h: 320, s: 0.75, v: 0.9, a: 0.75 }"
+      shape="square"
+      aria-label="Square color picker"
+    >
+      <fui-color-slider channel="saturation" aria-label="Saturation" />
+      <fui-alpha-slider transparency aria-label="Transparency" />
+    </fui-color-picker>
+  </div>
+</section>

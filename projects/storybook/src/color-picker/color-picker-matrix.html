@@ -1,0 +1,24 @@
+<table class="sb-matrix">
+  <thead>
+    <tr>
+      <td></td>
+      @for (shape of shapes; track shape) {
+        <th scope="col">{{ shape }}</th>
+      }
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <th scope="row">Picker</th>
+      @for (shape of shapes; track shape) {
+        <td>
+          <fui-color-picker [shape]="shape" [value]="initial" [aria-label]="'Picker ' + shape">
+            <fui-color-area />
+            <fui-color-slider />
+            <fui-alpha-slider />
+          </fui-color-picker>
+        </td>
+      }
+    </tr>
+  </tbody>
+</table>

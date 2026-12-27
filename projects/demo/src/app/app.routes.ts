@@ -162,6 +162,12 @@ export const routes: Routes = [
           import('./pages/components/rating-demo.page').then((m) => m.RatingDemoPage),
       },
       {
+        path: 'color-picker',
+        title: 'ColorPicker — ngx-fluentui-angular',
+        loadComponent: () =>
+          import('./pages/components/color-picker-demo.page').then((m) => m.ColorPickerDemoPage),
+      },
+      {
         path: 'badge',
         title: 'Badge — ngx-fluentui-angular',
         loadComponent: () =>

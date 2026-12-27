@@ -371,6 +371,21 @@ export const COMPONENT_CATEGORIES: readonly ComponentCategory[] = [
         importCode: `import { FuiRating, FuiRatingDisplay } from '@neko3cs/ngx-fluentui-angular/rating';`,
         templateCode: `<fui-rating [(value)]="score" [step]="0.5" color="marigold" aria-label="Rating" />`,
       },
+      {
+        path: 'color-picker',
+        label: 'ColorPicker',
+        keywordsJa: ['カラーピッカー', '色選択', 'HSV', 'アルファ', 'スライダー'],
+        entryPoint: '@neko3cs/ngx-fluentui-angular/color-picker',
+        summaryEn:
+          'HSV ColorPicker implementing Signal Forms FormValueControl<FuiHsvColor> with ColorArea, ColorSlider, and AlphaSlider.',
+        summaryJa:
+          'Signal Forms の FormValueControl<FuiHsvColor> を実装したカラーピッカーです。ColorArea・ColorSlider・AlphaSlider と RTL に対応します。',
+        selectors: ['fui-color-picker', 'fui-color-area', 'fui-color-slider', 'fui-alpha-slider'],
+        signalForms: 'FormValueControl<FuiHsvColor>',
+        keyInputs: ['value', 'shape', 'channel', 'vertical', 'transparency', 'disabled'],
+        importCode: `import { FuiAlphaSlider, FuiColorArea, FuiColorPicker, FuiColorSlider } from '@neko3cs/ngx-fluentui-angular/color-picker';`,
+        templateCode: `<fui-color-picker [(value)]="color" aria-label="Color">\n  <fui-color-area />\n  <fui-color-slider />\n  <fui-alpha-slider />\n</fui-color-picker>`,
+      },
     ],
   },
   {
