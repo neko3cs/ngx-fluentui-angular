@@ -1,0 +1,107 @@
+<section class="demo-card" aria-label="Carousel showcase">
+  <h3>Default (Inline Navigation + Circular + Draggable)</h3>
+  <fui-carousel
+    [(activeIndex)]="basicIndex"
+    circular
+    draggable
+    [announcement]="announceSlide"
+    [attr.aria-label]="demoLocale.isJa() ? '基本カルーセル' : 'Basic carousel'"
+  >
+    <fui-carousel-viewport>
+      <fui-carousel-slider>
+        @for (slide of slides; track slide.id) {
+          <fui-carousel-card>
+            <div
+              [style.background]="slide.accent"
+              style="
+                padding: 40px 24px;
+                border-radius: var(--borderRadiusMedium);
+                text-align: center;
+                font-weight: 600;
+              "
+            >
+              {{ slide.title }} ({{ slide.id }} / {{ slides.length }})
+            </div>
+          </fui-carousel-card>
+        }
+      </fui-carousel-slider>
+    </fui-carousel-viewport>
+    <fui-carousel-nav-container layout="inline">
+      <button fuiCarouselButton navType="prev"></button>
+      <fui-carousel-nav appearance="brand" />
+      <button fuiCarouselButton navType="next"></button>
+    </fui-carousel-nav-container>
+  </fui-carousel>
+  <span class="demo-meta">Active index: {{ basicIndex() }}</span>
+
+  <h3>Overlay Expanded + Autoplay (Pauses on Hover / Focus / Reduced Motion)</h3>
+  <fui-carousel
+    [(activeIndex)]="autoplayIndex"
+    circular
+    [autoplayInterval]="3000"
+    [announcement]="announceSlide"
+    [attr.aria-label]="demoLocale.isJa() ? '自動再生カルーセル' : 'Autoplay carousel'"
+  >
+    <fui-carousel-viewport>
+      <fui-carousel-slider>
+        @for (slide of slides; track slide.id) {
+          <fui-carousel-card>
+            <div
+              [style.background]="slide.accent"
+              style="
+                padding: 64px 48px;
+                border-radius: var(--borderRadiusMedium);
+                text-align: center;
+                font-weight: 600;
+              "
+            >
+              {{ slide.title }}
+            </div>
+          </fui-carousel-card>
+        }
+      </fui-carousel-slider>
+    </fui-carousel-viewport>
+    <fui-carousel-nav-container layout="overlay-expanded">
+      <button fuiCarouselAutoplayButton [(checked)]="autoplayChecked"></button>
+      <button fuiCarouselButton navType="prev"></button>
+      <fui-carousel-nav />
+      <button fuiCarouselButton navType="next"></button>
+    </fui-carousel-nav-container>
+  </fui-carousel>
+  <span class="demo-meta">
+    Autoplay: {{ autoplayChecked() ? 'on' : 'off' }} · Active index: {{ autoplayIndex() }}
+  </span>
+
+  <h3>Grouped Slides (groupSize = 2)</h3>
+  <fui-carousel
+    [(activeIndex)]="groupedIndex"
+    [groupSize]="2"
+    [attr.aria-label]="demoLocale.isJa() ? 'グループ表示カルーセル' : 'Grouped carousel'"
+  >
+    <fui-carousel-viewport>
+      <fui-carousel-slider>
+        @for (slide of slides; track slide.id) {
+          <fui-carousel-card>
+            <div
+              [style.background]="slide.accent"
+              style="
+                margin: 0 6px;
+                padding: 32px 16px;
+                border-radius: var(--borderRadiusMedium);
+                text-align: center;
+                font-weight: 600;
+              "
+            >
+              {{ slide.title }}
+            </div>
+          </fui-carousel-card>
+        }
+      </fui-carousel-slider>
+    </fui-carousel-viewport>
+    <fui-carousel-nav-container layout="inline-wide">
+      <button fuiCarouselButton navType="prev"></button>
+      <fui-carousel-nav />
+      <button fuiCarouselButton navType="next"></button>
+    </fui-carousel-nav-container>
+  </fui-carousel>
+</section>

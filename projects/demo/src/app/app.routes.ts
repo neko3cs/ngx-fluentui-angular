@@ -240,6 +240,12 @@ export const routes: Routes = [
           import('./pages/components/accordion-demo.page').then((m) => m.AccordionDemoPage),
       },
       {
+        path: 'carousel',
+        title: 'Carousel — ngx-fluentui-angular',
+        loadComponent: () =>
+          import('./pages/components/carousel-demo.page').then((m) => m.CarouselDemoPage),
+      },
+      {
         path: 'message-bar',
         title: 'MessageBar — ngx-fluentui-angular',
         loadComponent: () =>

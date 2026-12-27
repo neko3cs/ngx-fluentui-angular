@@ -1,0 +1,10 @@
+<ng-content />
+@if (!hasCustomButtons()) {
+  @for (pageIndex of pageIndices(); track pageIndex) {
+    <button
+      fuiCarouselNavButton
+      [index]="pageIndex"
+      [attr.aria-label]="'Slide ' + (pageIndex + 1)"
+    ></button>
+  }
+}
