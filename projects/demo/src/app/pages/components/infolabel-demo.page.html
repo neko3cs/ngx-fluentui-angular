@@ -1,0 +1,82 @@
+<section class="demo-card" aria-label="InfoLabel showcase">
+  <h3>Default &amp; Input Association</h3>
+  <div class="demo-field-grid">
+    <div style="display: flex; flex-direction: column; gap: 4px; max-width: 320px">
+      <fui-info-label
+        for="demo-infolabel-api-key"
+        required
+        [info]="
+          demoLocale.isJa()
+            ? 'API キーは設定画面の「開発者」から発行できます。'
+            : 'Generate an API key from Settings > Developer.'
+        "
+        [infoButtonLabel]="demoLocale.isJa() ? '詳細情報' : 'Information'"
+      >
+        {{ demoLocale.isJa() ? 'API キー' : 'API key' }}
+      </fui-info-label>
+      <fui-input
+        id="demo-infolabel-api-key"
+        [placeholder]="demoLocale.isJa() ? 'sk-...' : 'sk-...'"
+      />
+    </div>
+  </div>
+
+  <h3>Size</h3>
+  <div class="demo-row">
+    <fui-info-label
+      size="small"
+      [info]="demoLocale.isJa() ? 'small サイズの説明です。' : 'Small size information.'"
+    >
+      Small
+    </fui-info-label>
+    <fui-info-label
+      size="medium"
+      [info]="demoLocale.isJa() ? 'medium サイズの説明です。' : 'Medium size information.'"
+    >
+      Medium
+    </fui-info-label>
+    <fui-info-label
+      size="large"
+      [info]="demoLocale.isJa() ? 'large サイズの説明です。' : 'Large size information.'"
+    >
+      Large
+    </fui-info-label>
+  </div>
+
+  <h3>Rich Content (fuiInfoContent) &amp; Standalone InfoButton</h3>
+  <div class="demo-row">
+    <fui-info-label weight="semibold" [(open)]="controlledOpen">
+      {{ demoLocale.isJa() ? 'ストレージ上限' : 'Storage quota' }}
+      <ng-template fuiInfoContent>
+        {{
+          demoLocale.isJa()
+            ? '上限の変更方法はドキュメントを参照してください。'
+            : 'See the documentation to adjust your quota.'
+        }}
+        <a
+          fuiLink
+          href="https://fluent2.microsoft.design"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          {{ demoLocale.isJa() ? '詳細を見る' : 'Learn more' }}
+        </a>
+      </ng-template>
+    </fui-info-label>
+    <span class="demo-meta">Open: {{ controlledOpen() }}</span>
+  </div>
+
+  <div class="demo-row" style="margin-top: 12px">
+    <fui-info-button
+      [info]="
+        demoLocale.isJa()
+          ? 'FuiInfoButton はラベルなしで単独利用できます。'
+          : 'FuiInfoButton can also be used standalone without a label.'
+      "
+      [aria-label]="demoLocale.isJa() ? '補足情報' : 'Additional information'"
+    />
+    <span class="demo-meta">
+      {{ demoLocale.isJa() ? '単独の FuiInfoButton' : 'Standalone FuiInfoButton' }}
+    </span>
+  </div>
+</section>

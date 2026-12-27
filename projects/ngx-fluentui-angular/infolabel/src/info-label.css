@@ -1,0 +1,20 @@
+/* Fluent 2 InfoLabel styles based on @fluentui/react-infolabel v9 & @fluentui/tokens */
+
+:where(.fui-info-label) {
+  display: inline;
+}
+
+:where(.fui-info-label) .fui-info-label__label {
+  vertical-align: top;
+  cursor: inherit;
+  color: inherit;
+}
+
+:where(.fui-info-label) .fui-info-label__info-button {
+  vertical-align: top;
+  margin-block: calc(0px - var(--spacingVerticalXXS));
+}
+
+:where(.fui-info-label) .fui-info-label__info-button--large {
+  margin-block: -1px;
+}

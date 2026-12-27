@@ -26,6 +26,7 @@ export const serverRoutes: ServerRoute[] = [
   { path: 'components/select', renderMode: RenderMode.Prerender },
   { path: 'components/combobox', renderMode: RenderMode.Prerender },
   { path: 'components/search', renderMode: RenderMode.Prerender },
+  { path: 'components/infolabel', renderMode: RenderMode.Prerender },
   { path: 'components/badge', renderMode: RenderMode.Prerender },
   { path: 'components/avatar', renderMode: RenderMode.Prerender },
   { path: 'components/persona', renderMode: RenderMode.Prerender },

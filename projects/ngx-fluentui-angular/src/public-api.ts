@@ -16,6 +16,7 @@ export * from '@neko3cs/ngx-fluentui-angular/drawer';
 export * from '@neko3cs/ngx-fluentui-angular/dropdown';
 export * from '@neko3cs/ngx-fluentui-angular/field';
 export * from '@neko3cs/ngx-fluentui-angular/image';
+export * from '@neko3cs/ngx-fluentui-angular/infolabel';
 export * from '@neko3cs/ngx-fluentui-angular/input';
 export * from '@neko3cs/ngx-fluentui-angular/label';
 export * from '@neko3cs/ngx-fluentui-angular/link';

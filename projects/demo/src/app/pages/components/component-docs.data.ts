@@ -336,6 +336,20 @@ export const COMPONENT_CATEGORIES: readonly ComponentCategory[] = [
         importCode: `import { FuiSearchBox } from '@neko3cs/ngx-fluentui-angular/search';`,
         templateCode: `<fui-search-box appearance="outline" placeholder="Search..." [(value)]="query" />`,
       },
+      {
+        path: 'infolabel',
+        label: 'InfoLabel',
+        keywordsJa: ['インフォラベル', '情報ラベル', 'ヘルプ', 'ツールチップ', 'ポップオーバー'],
+        entryPoint: '@neko3cs/ngx-fluentui-angular/infolabel',
+        summaryEn:
+          'Combines a Label with an InfoButton popover that displays contextual information and restores focus on close.',
+        summaryJa:
+          'Label と InfoButton を組み合わせ、補足説明をポップオーバーで表示するコンポーネントです。閉じた後はボタンへフォーカスが戻ります。',
+        selectors: ['fui-info-label', 'fui-info-button', 'ng-template[fuiInfoContent]'],
+        keyInputs: ['info', 'size', 'weight', 'required', 'disabled', 'inline', 'for', 'open'],
+        importCode: `import { FuiInfoLabel } from '@neko3cs/ngx-fluentui-angular/infolabel';`,
+        templateCode: `<fui-info-label for="api-key" info="Generate an API key from Settings.">\n  API key\n</fui-info-label>`,
+      },
     ],
   },
   {
