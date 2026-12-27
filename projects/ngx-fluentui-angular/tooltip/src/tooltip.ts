@@ -1,5 +1,4 @@
-import { InputModalityDetector } from '@angular/cdk/a11y';
-import { AriaDescriber } from '@angular/cdk/a11y';
+import { AriaDescriber, InputModalityDetector } from '@angular/cdk/a11y';
 import { Directionality } from '@angular/cdk/bidi';
 import {
   type OverlayRef,

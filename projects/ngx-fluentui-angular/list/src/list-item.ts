@@ -24,7 +24,7 @@ let nextListItemId = 0;
   encapsulation: ViewEncapsulation.None,
   host: {
     class: 'fui-list-item',
-    '[class.fui-list-item--interactive]': 'isInteractive()',
+    '[class.fui-list-item--interactive]': 'isNavigable()',
     '[class.fui-list-item--selected]': 'isSelected()',
     '[class.fui-list-item--disabled]': 'isDisabled()',
     '[attr.role]': 'resolvedRole()',
@@ -63,8 +63,6 @@ export class FuiListItem {
   protected readonly isNavigable = computed(
     () => this.isSelectable() || this.listContext?.navigationMode() !== undefined,
   );
-
-  protected readonly isInteractive = computed(() => this.isSelectable() || this.isNavigable());
 
   protected readonly isSelected = computed(
     () => this.listContext?.isSelected(this.resolvedValue()) ?? false,
@@ -157,11 +155,7 @@ export class FuiListItem {
     }
 
     if (this.isNavigable()) {
-      this.listContext?.handleItemKeydown(
-        this.resolvedValue(),
-        this.elementRef.nativeElement,
-        event,
-      );
+      this.listContext?.handleItemKeydown(this.elementRef.nativeElement, event);
     }
   }
 

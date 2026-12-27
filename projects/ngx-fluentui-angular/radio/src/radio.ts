@@ -57,7 +57,7 @@ export class FuiRadioGroup extends FuiFormControlBase implements FormValueContro
   readonly radioRequired = this.resolvedRequired;
 
   /** Focuses the selected radio, or the first enabled one. */
-  focus(options?: FocusOptions): void {
+  override focus(options?: FocusOptions): void {
     const enabled = this.radios().filter((radio) => !radio.isDisabled());
     (enabled.find((radio) => radio.checked()) ?? enabled[0])?.focus(options);
   }

@@ -14,7 +14,6 @@ export interface FuiColorPickerContext {
   readonly disabled: Signal<boolean>;
   readonly readonly: Signal<boolean>;
   updateColor(next: FuiHsvColor): void;
-  markTouched(): void;
 }
 
 /** @internal */

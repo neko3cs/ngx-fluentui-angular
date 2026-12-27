@@ -75,7 +75,7 @@ export class FuiTextarea extends FuiFormControlBase implements FormValueControl<
   );
 
   /** Focuses the inner native `<textarea>`. */
-  focus(options?: FocusOptions): void {
+  override focus(options?: FocusOptions): void {
     this.nativeTextarea().nativeElement.focus(options);
   }
 

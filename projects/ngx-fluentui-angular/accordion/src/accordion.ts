@@ -91,7 +91,7 @@ export class FuiAccordion {
 
     const headers = this.getDirectHeaderButtons();
     const currentIndex = headers.indexOf(headerButton);
-    if (currentIndex === -1 || headers.length === 0) {
+    if (currentIndex === -1) {
       return;
     }
 

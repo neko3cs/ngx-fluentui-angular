@@ -41,7 +41,6 @@ import { DEFAULT_HSV_COLOR, type FuiHsvColor, normalizeHsvColor } from './color-
           disabled: picker.disabled,
           readonly: picker.readonly,
           updateColor: (next) => picker.updateColor(next),
-          markTouched: () => picker.touch.emit(),
         };
       },
     },

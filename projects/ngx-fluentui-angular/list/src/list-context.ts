@@ -34,11 +34,7 @@ export interface FuiListContext {
   toggleItem(value: FuiListSelectionItemId, event: Event): void;
   setActiveValue(value: FuiListSelectionItemId): void;
   isFirstItem(value: FuiListSelectionItemId): boolean;
-  handleItemKeydown(
-    value: FuiListSelectionItemId,
-    itemElement: HTMLElement,
-    event: KeyboardEvent,
-  ): void;
+  handleItemKeydown(itemElement: HTMLElement, event: KeyboardEvent): void;
 }
 
 export const FUI_LIST_CONTEXT = new InjectionToken<FuiListContext>('FUI_LIST_CONTEXT');

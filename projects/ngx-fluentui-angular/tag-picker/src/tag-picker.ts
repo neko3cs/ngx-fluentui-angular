@@ -74,7 +74,6 @@ const FOCUSABLE_TAG_SELECTOR =
           selectActiveOption: () => picker.selectActiveOption(),
           focusTrigger: () => picker.focus(),
           focusLastTag: () => picker.focusLastTag(),
-          markTouched: () => picker.touch.emit(),
         };
       },
     },

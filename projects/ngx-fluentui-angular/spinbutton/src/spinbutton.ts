@@ -121,7 +121,7 @@ export class FuiSpinButton extends FuiFormControlBase implements FormValueContro
   }
 
   /** Focuses the inner native `<input>`. */
-  focus(options?: FocusOptions): void {
+  override focus(options?: FocusOptions): void {
     this.nativeInput().nativeElement.focus(options);
   }
 

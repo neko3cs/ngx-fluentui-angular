@@ -78,8 +78,7 @@ export class FuiList {
     toggleItem: (value, event) => this.toggleItem(value, event),
     setActiveValue: (value) => this.activeValueState.set(value),
     isFirstItem: (value) => this.items()[0]?.resolvedValue() === value,
-    handleItemKeydown: (value, itemElement, event) =>
-      this.handleItemKeydown(value, itemElement, event),
+    handleItemKeydown: (itemElement, event) => this.handleItemKeydown(itemElement, event),
   };
 
   private toggleItem(value: FuiListSelectionItemId, event: Event): void {
@@ -99,11 +98,7 @@ export class FuiList {
     this.selectionChange.emit({ event, selectedItems: next });
   }
 
-  private handleItemKeydown(
-    _value: FuiListSelectionItemId,
-    itemElement: HTMLElement,
-    event: KeyboardEvent,
-  ): void {
+  private handleItemKeydown(itemElement: HTMLElement, event: KeyboardEvent): void {
     const allItems = this.items();
     const currentIndex = allItems.findIndex(
       (item) => item.elementRef.nativeElement === itemElement,
@@ -139,20 +134,16 @@ export class FuiList {
     if (event.key === 'Home' && isDirectTarget) {
       event.preventDefault();
       const first = allItems[0];
-      if (first) {
-        this.activeValueState.set(first.resolvedValue());
-        first.elementRef.nativeElement.focus();
-      }
+      this.activeValueState.set(first.resolvedValue());
+      first.elementRef.nativeElement.focus();
       return;
     }
 
     if (event.key === 'End' && isDirectTarget) {
       event.preventDefault();
       const last = allItems[allItems.length - 1];
-      if (last) {
-        this.activeValueState.set(last.resolvedValue());
-        last.elementRef.nativeElement.focus();
-      }
+      this.activeValueState.set(last.resolvedValue());
+      last.elementRef.nativeElement.focus();
       return;
     }
 

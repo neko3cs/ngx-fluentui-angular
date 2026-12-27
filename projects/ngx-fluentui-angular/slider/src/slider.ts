@@ -104,7 +104,7 @@ export class FuiSlider extends FuiFormControlBase implements FormValueControl<nu
   }
 
   /** Focuses the inner native `<input>`. */
-  focus(options?: FocusOptions): void {
+  override focus(options?: FocusOptions): void {
     this.nativeInput().nativeElement.focus(options);
   }
 

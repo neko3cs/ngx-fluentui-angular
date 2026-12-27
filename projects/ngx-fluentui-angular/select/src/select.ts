@@ -87,7 +87,7 @@ export class FuiSelect
   }
 
   /** Focuses the inner native `<select>`. */
-  focus(options?: FocusOptions): void {
+  override focus(options?: FocusOptions): void {
     this.nativeSelect().nativeElement.focus(options);
   }
 

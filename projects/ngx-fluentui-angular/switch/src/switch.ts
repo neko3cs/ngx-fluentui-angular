@@ -60,7 +60,7 @@ export class FuiSwitch extends FuiFormControlBase implements FormCheckboxControl
   );
 
   /** Focuses the inner native `<input>`. */
-  focus(options?: FocusOptions): void {
+  override focus(options?: FocusOptions): void {
     this.nativeInput().nativeElement.focus(options);
   }
 

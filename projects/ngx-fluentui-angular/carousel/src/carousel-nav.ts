@@ -87,7 +87,7 @@ export class FuiCarouselNav {
       this.hostElement.querySelectorAll<HTMLButtonElement>('button[role="tab"]:not(:disabled)'),
     );
     const currentIndex = tabs.indexOf(event.target as HTMLButtonElement);
-    if (currentIndex === -1 || tabs.length === 0) {
+    if (currentIndex === -1) {
       return;
     }
 
