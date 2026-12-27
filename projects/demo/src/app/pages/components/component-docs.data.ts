@@ -1118,6 +1118,36 @@ export const COMPONENT_CATEGORIES: readonly ComponentCategory[] = [
         importCode: `import { FuiDataGrid, FuiDataGridHeader, FuiDataGridHeaderCell, FuiDataGridBody, FuiDataGridRow, FuiDataGridCell } from '@neko3cs/ngx-fluentui-angular/table';`,
         templateCode: `<fui-data-grid #grid="fuiDataGrid" [items]="items" [columns]="columns" sortable selectionMode="multiselect">\n  <fui-data-grid-header>\n    <fui-data-grid-row>\n      <fui-data-grid-header-cell columnId="name">Name</fui-data-grid-header-cell>\n    </fui-data-grid-row>\n  </fui-data-grid-header>\n  <fui-data-grid-body>\n    @for (item of grid.sortedItems(); track item.id) {\n      <fui-data-grid-row [rowId]="item.id">\n        <fui-data-grid-cell columnId="name">{{ item.name }}</fui-data-grid-cell>\n      </fui-data-grid-row>\n    }\n  </fui-data-grid-body>\n</fui-data-grid>`,
       },
+      {
+        path: 'tree',
+        label: 'Tree',
+        keywordsJa: ['ツリー', '階層', 'フラットツリー', 'ファイルツリー'],
+        entryPoint: '@neko3cs/ngx-fluentui-angular/tree',
+        summaryEn:
+          'Hierarchical Tree and flat-data FlatTree with createFuiHeadlessFlatTree helper, keyboard navigation, selection, and persona layouts.',
+        summaryJa:
+          'ネスト構造の Tree と平坦データ向けの FlatTree・createFuiHeadlessFlatTree を提供し、キーボード操作・選択・ペルソナレイアウトに対応します。',
+        selectors: [
+          'fui-tree',
+          'fui-flat-tree',
+          'fui-tree-item',
+          'fui-flat-tree-item',
+          'fui-tree-item-layout',
+          'fui-tree-item-persona-layout',
+        ],
+        keyInputs: [
+          'openItems',
+          'checkedItems',
+          'selectionMode',
+          'appearance',
+          'size',
+          'navigationMode',
+          'itemType',
+          'value',
+        ],
+        importCode: `import { FuiTree, FuiTreeItem, FuiTreeItemLayout, FuiFlatTree, FuiFlatTreeItem, createFuiHeadlessFlatTree } from '@neko3cs/ngx-fluentui-angular/tree';`,
+        templateCode: `<fui-tree [(openItems)]="openItems" aria-label="Files">\n  <fui-tree-item itemType="branch" value="src">\n    <fui-tree-item-layout>src</fui-tree-item-layout>\n    <fui-tree>\n      <fui-tree-item itemType="leaf" value="app">\n        <fui-tree-item-layout>app.ts</fui-tree-item-layout>\n      </fui-tree-item>\n    </fui-tree>\n  </fui-tree-item>\n</fui-tree>`,
+      },
     ],
   },
 ];

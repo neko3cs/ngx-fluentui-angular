@@ -51,3 +51,4 @@ export * from '@neko3cs/ngx-fluentui-angular/theme';
 export * from '@neko3cs/ngx-fluentui-angular/toast';
 export * from '@neko3cs/ngx-fluentui-angular/toolbar';
 export * from '@neko3cs/ngx-fluentui-angular/tooltip';
+export * from '@neko3cs/ngx-fluentui-angular/tree';

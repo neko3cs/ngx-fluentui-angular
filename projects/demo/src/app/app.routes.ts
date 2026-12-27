@@ -330,6 +330,12 @@ export const routes: Routes = [
         loadComponent: () =>
           import('./pages/components/table-demo.page').then((m) => m.TableDemoPage),
       },
+      {
+        path: 'tree',
+        title: 'Tree — ngx-fluentui-angular',
+        loadComponent: () =>
+          import('./pages/components/tree-demo.page').then((m) => m.TreeDemoPage),
+      },
     ],
   },
   { path: '**', redirectTo: '' },

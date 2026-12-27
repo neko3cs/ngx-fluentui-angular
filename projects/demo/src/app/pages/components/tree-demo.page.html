@@ -1,0 +1,102 @@
+<section class="demo-section" aria-label="Tree showcase">
+  <h1>Tree</h1>
+  @if (demoLocale.isJa()) {
+    <p class="demo-lead">
+      ネスト構造の <code>fui-tree</code> と平坦データ向けの <code>fui-flat-tree</code>・
+      <code>createFuiHeadlessFlatTree</code> を提供します。矢印キー、Home /
+      End、文字入力で項目間を移動できます。
+    </p>
+  } @else {
+    <p class="demo-lead">
+      Hierarchical <code>fui-tree</code> and flat-data <code>fui-flat-tree</code> with
+      <code>createFuiHeadlessFlatTree</code>, supporting arrow keys, Home/End, type-ahead, and
+      selection.
+    </p>
+  }
+
+  <div class="demo-subsection">
+    <h2>{{ demoLocale.isJa() ? 'ネストされた Tree' : 'Nested Tree' }}</h2>
+    <fui-tree [(openItems)]="nestedOpenItems" aria-label="Workspace files">
+      <fui-tree-item itemType="branch" value="projects">
+        <fui-tree-item-layout>projects</fui-tree-item-layout>
+        <fui-tree>
+          <fui-tree-item itemType="branch" value="lib">
+            <fui-tree-item-layout>ngx-fluentui-angular</fui-tree-item-layout>
+            <fui-tree>
+              <fui-tree-item itemType="leaf" value="tree-ts">
+                <fui-tree-item-layout>tree.ts</fui-tree-item-layout>
+              </fui-tree-item>
+              <fui-tree-item itemType="leaf" value="tree-css">
+                <fui-tree-item-layout>tree.css</fui-tree-item-layout>
+              </fui-tree-item>
+            </fui-tree>
+          </fui-tree-item>
+          <fui-tree-item itemType="leaf" value="demo">
+            <fui-tree-item-layout>demo</fui-tree-item-layout>
+          </fui-tree-item>
+        </fui-tree>
+      </fui-tree-item>
+      <fui-tree-item itemType="leaf" value="package">
+        <fui-tree-item-layout>package.json</fui-tree-item-layout>
+      </fui-tree-item>
+    </fui-tree>
+  </div>
+
+  <div class="demo-subsection">
+    <h2>
+      {{
+        demoLocale.isJa()
+          ? 'FlatTree（複数選択・PersonaLayout）'
+          : 'FlatTree (Multiselect & PersonaLayout)'
+      }}
+    </h2>
+    <fui-flat-tree
+      selectionMode="multiselect"
+      [openItems]="flatTree.openItems()"
+      [checkedItems]="flatTree.checkedItems()"
+      (openChange)="flatTree.setOpen($event.value, $event.open)"
+      (checkedChange)="flatTree.toggleChecked($event.value)"
+      aria-label="Organization directory"
+    >
+      @for (item of flatTree.visibleItems(); track item.value) {
+        <fui-flat-tree-item
+          [value]="item.value"
+          [parentValue]="item.parentValue"
+          [itemType]="item.itemType"
+          [level]="item.level"
+          [setSize]="item.setSize"
+          [posInSet]="item.posInSet"
+        >
+          @if (item.data.role) {
+            <fui-tree-item-persona-layout [description]="item.data.role">
+              <fui-avatar fuiTreeItemMedia [name]="item.data.label" [size]="32" />
+              {{ item.data.label }}
+            </fui-tree-item-persona-layout>
+          } @else {
+            <fui-tree-item-layout>{{ item.data.label }}</fui-tree-item-layout>
+          }
+        </fui-flat-tree-item>
+      }
+    </fui-flat-tree>
+  </div>
+
+  <div class="demo-subsection">
+    <h2>{{ demoLocale.isJa() ? '遅延読み込み（openChange）' : 'Lazy Loading (openChange)' }}</h2>
+    <fui-tree
+      [(openItems)]="lazyOpenItems"
+      (openChange)="onLazyOpenChange($event)"
+      aria-label="Remote repository"
+    >
+      <fui-tree-item itemType="branch" value="remote">
+        <fui-tree-item-layout>remote-folder</fui-tree-item-layout>
+        <fui-tree>
+          @for (child of lazyChildren(); track child) {
+            <fui-tree-item itemType="leaf" [value]="child">
+              <fui-tree-item-layout>{{ child }}</fui-tree-item-layout>
+            </fui-tree-item>
+          }
+        </fui-tree>
+      </fui-tree-item>
+    </fui-tree>
+  </div>
+</section>

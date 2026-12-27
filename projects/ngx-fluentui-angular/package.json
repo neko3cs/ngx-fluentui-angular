@@ -96,6 +96,7 @@
     "./theme": "./theme/public-api.ts",
     "./toast": "./toast/public-api.ts",
     "./toolbar": "./toolbar/public-api.ts",
-    "./tooltip": "./tooltip/public-api.ts"
+    "./tooltip": "./tooltip/public-api.ts",
+    "./tree": "./tree/public-api.ts"
   }
 }

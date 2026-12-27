@@ -1,0 +1,30 @@
+<fui-tree
+  aria-label="Tree playground"
+  [size]="size()"
+  [appearance]="appearance()"
+  [selectionMode]="resolvedSelectionMode()"
+  [(openItems)]="openItems"
+>
+  <fui-tree-item itemType="branch" value="src">
+    <fui-tree-item-layout>src</fui-tree-item-layout>
+    <fui-tree>
+      <fui-tree-item itemType="leaf" value="app">
+        <fui-tree-item-layout>app.ts</fui-tree-item-layout>
+      </fui-tree-item>
+      <fui-tree-item itemType="leaf" value="main">
+        <fui-tree-item-layout>main.ts</fui-tree-item-layout>
+      </fui-tree-item>
+    </fui-tree>
+  </fui-tree-item>
+  <fui-tree-item itemType="branch" value="docs">
+    <fui-tree-item-layout>docs</fui-tree-item-layout>
+    <fui-tree>
+      <fui-tree-item itemType="leaf" value="readme">
+        <fui-tree-item-layout>README.md</fui-tree-item-layout>
+      </fui-tree-item>
+    </fui-tree>
+  </fui-tree-item>
+  <fui-tree-item itemType="leaf" value="package">
+    <fui-tree-item-layout>package.json</fui-tree-item-layout>
+  </fui-tree-item>
+</fui-tree>
