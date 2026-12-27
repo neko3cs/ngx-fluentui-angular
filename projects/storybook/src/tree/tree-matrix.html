@@ -1,0 +1,42 @@
+<div class="sb-stack">
+  <div class="sb-section">
+    <span class="sb-section-label">Sizes (small / medium)</span>
+    <fui-tree size="small" [(openItems)]="smallOpen" aria-label="Small tree">
+      <fui-tree-item itemType="branch" value="small-root">
+        <fui-tree-item-layout>Small branch</fui-tree-item-layout>
+        <fui-tree>
+          <fui-tree-item itemType="leaf" value="small-leaf">
+            <fui-tree-item-layout>Small leaf</fui-tree-item-layout>
+          </fui-tree-item>
+        </fui-tree>
+      </fui-tree-item>
+    </fui-tree>
+    <fui-tree size="medium" [(openItems)]="mediumOpen" aria-label="Medium tree">
+      <fui-tree-item itemType="branch" value="med-root">
+        <fui-tree-item-layout>Medium branch</fui-tree-item-layout>
+        <fui-tree>
+          <fui-tree-item itemType="leaf" value="med-leaf">
+            <fui-tree-item-layout>Medium leaf</fui-tree-item-layout>
+          </fui-tree-item>
+        </fui-tree>
+      </fui-tree-item>
+    </fui-tree>
+  </div>
+
+  <div class="sb-section">
+    <span class="sb-section-label">Persona Layout</span>
+    <fui-tree [(openItems)]="personaOpen" aria-label="Persona tree">
+      <fui-tree-item itemType="branch" value="team">
+        <fui-tree-item-layout>Engineering</fui-tree-item-layout>
+        <fui-tree>
+          <fui-tree-item itemType="leaf" value="aoi">
+            <fui-tree-item-persona-layout description="Staff Engineer">
+              <fui-avatar fuiTreeItemMedia name="Aoi Sato" [size]="32" />
+              Aoi Sato
+            </fui-tree-item-persona-layout>
+          </fui-tree-item>
+        </fui-tree>
+      </fui-tree-item>
+    </fui-tree>
+  </div>
+</div>

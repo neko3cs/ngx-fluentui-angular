@@ -1,0 +1,64 @@
+@if (itemType() === 'branch') {
+  <span
+    class="fui-tree-item-layout__expand-icon fui-tree-item-persona-layout__expand-icon"
+    aria-hidden="true"
+    data-fui-tree-stop-click
+    (click)="onExpandIconClick($event)"
+  >
+    <ng-content select="[fuiTreeItemExpandIcon]">
+      <svg
+        class="fui-tree-item-layout__chevron"
+        [class.fui-tree-item-layout__chevron--open]="isOpen()"
+        width="12"
+        height="12"
+        viewBox="0 0 12 12"
+        fill="currentColor"
+        aria-hidden="true"
+      >
+        <path
+          d="M4.65 2.15a.5.5 0 0 0 0 .7L7.79 6 4.65 9.15a.5.5 0 1 0 .7.7l3.5-3.5a.5.5 0 0 0 0-.7l-3.5-3.5a.5.5 0 0 0-.7 0"
+        />
+      </svg>
+    </ng-content>
+  </span>
+}
+
+@if (selectionMode(); as mode) {
+  <span
+    class="fui-tree-item-layout__selector fui-tree-item-persona-layout__selector"
+    data-fui-tree-stop-click
+  >
+    <input
+      class="fui-tree-item-layout__checkbox"
+      [type]="mode === 'single' ? 'radio' : 'checkbox'"
+      [checked]="checked() === true"
+      [indeterminate]="checked() === 'mixed'"
+      tabindex="-1"
+      aria-hidden="true"
+      (click)="onSelectorClick($event)"
+    />
+  </span>
+}
+
+<span class="fui-tree-item-persona-layout__media"><ng-content select="[fuiTreeItemMedia]" /></span>
+<span
+  class="fui-tree-item-persona-layout__main"
+  [class.fui-tree-item-persona-layout__main--with-description]="!!description()"
+>
+  <ng-content />
+</span>
+<span class="fui-tree-item-persona-layout__description">
+  @if (description(); as desc) {
+    {{ desc }}
+  } @else {
+    <ng-content select="[fuiTreeItemDescription]" />
+  }
+</span>
+<span
+  class="fui-tree-item-persona-layout__aside"
+  data-fui-tree-stop-click
+  (click)="onActionsClick($event)"
+>
+  <ng-content select="[fuiTreeItemAside]" />
+  <ng-content select="[fuiTreeItemActions]" />
+</span>
