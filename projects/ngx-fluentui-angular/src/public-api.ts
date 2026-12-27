@@ -2,6 +2,7 @@
  * Public API Surface of @neko3cs/ngx-fluentui-angular
  */
 
+export * from '@neko3cs/ngx-fluentui-angular/accordion';
 export * from '@neko3cs/ngx-fluentui-angular/avatar';
 export * from '@neko3cs/ngx-fluentui-angular/badge';
 export * from '@neko3cs/ngx-fluentui-angular/breadcrumb';

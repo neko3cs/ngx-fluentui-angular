@@ -644,6 +644,38 @@ export const COMPONENT_CATEGORIES: readonly ComponentCategory[] = [
         importCode: `import { FuiTag, FuiTagGroup } from '@neko3cs/ngx-fluentui-angular/tags';`,
         templateCode: `<fui-tag-group dismissible (dismiss)="remove($event)" aria-label="Skills">\n  <fui-tag value="angular">Angular</fui-tag>\n  <fui-tag value="fluent">Fluent 2</fui-tag>\n</fui-tag-group>`,
       },
+      {
+        path: 'accordion',
+        label: 'Accordion',
+        keywordsJa: ['アコーディオン', '折りたたみ', '展開', '開閉'],
+        entryPoint: '@neko3cs/ngx-fluentui-angular/accordion',
+        summaryEn:
+          'Expandable and collapsible content sections supporting single or multiple open items, arrow-key header navigation, header sizes, icons, and end-aligned chevrons.',
+        summaryJa:
+          '単一/複数展開、全閉（collapsible）、ヘッダー間の矢印キー移動（linear / circular）、ヘッダーサイズ・アイコン・シェブロン位置に対応したアコーディオンです。',
+        selectors: [
+          'fui-accordion',
+          'fui-accordion-item',
+          'fui-accordion-header',
+          'fui-accordion-panel',
+          '[fuiAccordionHeaderIcon]',
+          '[fuiAccordionHeaderExpandIcon]',
+        ],
+        keyInputs: [
+          'openItems',
+          'multiple',
+          'collapsible',
+          'navigation',
+          'value',
+          'disabled',
+          'size',
+          'expandIconPosition',
+          'inline',
+          'hideExpandIcon',
+        ],
+        importCode: `import { FuiAccordion, FuiAccordionItem, FuiAccordionHeader, FuiAccordionPanel } from '@neko3cs/ngx-fluentui-angular/accordion';`,
+        templateCode: `<fui-accordion [(openItems)]="openItems" collapsible navigation="circular">\n  <fui-accordion-item value="1">\n    <fui-accordion-header>Header 1</fui-accordion-header>\n    <fui-accordion-panel>Panel 1</fui-accordion-panel>\n  </fui-accordion-item>\n</fui-accordion>`,
+      },
     ],
   },
   {

@@ -1,0 +1,83 @@
+<section class="demo-card" aria-label="Accordion showcase">
+  <h3>Default (Single Open, Collapsible)</h3>
+  <fui-accordion [(openItems)]="basicOpenItems" collapsible>
+    <fui-accordion-item value="1">
+      <fui-accordion-header>
+        {{ demoLocale.isJa() ? 'アコーディオン ヘッダー 1' : 'Accordion Header 1' }}
+      </fui-accordion-header>
+      <fui-accordion-panel>
+        {{
+          demoLocale.isJa()
+            ? 'パネル 1 のコンテンツです。同時に 1 つの項目だけが開きます。'
+            : 'Panel 1 content. Only one item stays open at a time.'
+        }}
+      </fui-accordion-panel>
+    </fui-accordion-item>
+    <fui-accordion-item value="2">
+      <fui-accordion-header>
+        {{ demoLocale.isJa() ? 'アコーディオン ヘッダー 2' : 'Accordion Header 2' }}
+      </fui-accordion-header>
+      <fui-accordion-panel>
+        {{ demoLocale.isJa() ? 'パネル 2 のコンテンツです。' : 'Panel 2 content.' }}
+      </fui-accordion-panel>
+    </fui-accordion-item>
+    <fui-accordion-item value="3" disabled>
+      <fui-accordion-header>
+        {{ demoLocale.isJa() ? '無効な項目 (disabled)' : 'Disabled Item' }}
+      </fui-accordion-header>
+      <fui-accordion-panel>Disabled panel</fui-accordion-panel>
+    </fui-accordion-item>
+  </fui-accordion>
+  <span class="demo-meta">Open items: {{ basicOpenItems().join(', ') || '(none)' }}</span>
+
+  <h3>Multiple + Circular Arrow Navigation</h3>
+  <fui-accordion [(openItems)]="multiOpenItems" multiple collapsible navigation="circular">
+    <fui-accordion-item value="1">
+      <fui-accordion-header expandIconPosition="end">
+        <span fuiAccordionHeaderIcon>★</span>
+        {{ demoLocale.isJa() ? 'アイコン付き・末尾シェブロン 1' : 'With Icon & End Chevron 1' }}
+      </fui-accordion-header>
+      <fui-accordion-panel>
+        {{
+          demoLocale.isJa()
+            ? '上下矢印・Home/End キーでヘッダー間を循環移動できます。'
+            : 'Use ArrowUp/ArrowDown/Home/End to navigate circularly across headers.'
+        }}
+      </fui-accordion-panel>
+    </fui-accordion-item>
+    <fui-accordion-item value="2">
+      <fui-accordion-header expandIconPosition="end">
+        <span fuiAccordionHeaderIcon>✦</span>
+        {{ demoLocale.isJa() ? 'アイコン付き・末尾シェブロン 2' : 'With Icon & End Chevron 2' }}
+      </fui-accordion-header>
+      <fui-accordion-panel>
+        {{
+          demoLocale.isJa()
+            ? '複数のパネルを同時に開いた状態にできます。'
+            : 'Multiple panels can remain expanded simultaneously.'
+        }}
+      </fui-accordion-panel>
+    </fui-accordion-item>
+  </fui-accordion>
+  <span class="demo-meta">Open items: {{ multiOpenItems().join(', ') || '(none)' }}</span>
+
+  <h3>Header Sizes &amp; Inline</h3>
+  <fui-accordion [(openItems)]="navOpenItems" collapsible navigation="linear">
+    <fui-accordion-item value="1">
+      <fui-accordion-header size="small">small</fui-accordion-header>
+      <fui-accordion-panel>Small header panel</fui-accordion-panel>
+    </fui-accordion-item>
+    <fui-accordion-item value="2">
+      <fui-accordion-header size="medium">medium</fui-accordion-header>
+      <fui-accordion-panel>Medium header panel</fui-accordion-panel>
+    </fui-accordion-item>
+    <fui-accordion-item value="3">
+      <fui-accordion-header size="large">large</fui-accordion-header>
+      <fui-accordion-panel>Large header panel</fui-accordion-panel>
+    </fui-accordion-item>
+    <fui-accordion-item value="4">
+      <fui-accordion-header size="extra-large" inline>extra-large (inline)</fui-accordion-header>
+      <fui-accordion-panel>Extra-large inline header panel</fui-accordion-panel>
+    </fui-accordion-item>
+  </fui-accordion>
+</section>

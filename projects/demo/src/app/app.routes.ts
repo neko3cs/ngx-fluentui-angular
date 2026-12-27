@@ -234,6 +234,12 @@ export const routes: Routes = [
           import('./pages/components/tags-demo.page').then((m) => m.TagsDemoPage),
       },
       {
+        path: 'accordion',
+        title: 'Accordion — ngx-fluentui-angular',
+        loadComponent: () =>
+          import('./pages/components/accordion-demo.page').then((m) => m.AccordionDemoPage),
+      },
+      {
         path: 'message-bar',
         title: 'MessageBar — ngx-fluentui-angular',
         loadComponent: () =>

@@ -61,7 +61,7 @@
 | `react-progress` | `ProgressBar` | `/progress` | `FuiProgressBar` `fui-progress-bar` | Implemented | |
 | `react-skeleton` | `Skeleton`, `SkeletonItem` | `/skeleton` | `FuiSkeleton` `fui-skeleton`<br>`FuiSkeletonItem` `fui-skeleton-item` | Implemented | |
 | `react-tags` | `Tag`, `TagGroup`, `InteractionTag`, `InteractionTagPrimary`, `InteractionTagSecondary` | `/tags` | `FuiTag` `fui-tag`<br>`FuiTagGroup` `fui-tag-group`<br>`FuiInteractionTag` `fui-interaction-tag`<br>`FuiInteractionTagPrimary` `button[fuiInteractionTagPrimary]`<br>`FuiInteractionTagSecondary` `button[fuiInteractionTagSecondary]` | Implemented | |
-| `react-accordion` | `Accordion` | — | — | Planned (Phase 3) | |
+| `react-accordion` | `Accordion`, `AccordionItem`, `AccordionHeader`, `AccordionPanel` | `/accordion` | `FuiAccordion` `fui-accordion`<br>`FuiAccordionItem` `fui-accordion-item`<br>`FuiAccordionHeader` `fui-accordion-header`<br>`FuiAccordionPanel` `fui-accordion-panel` | Implemented | |
 | `react-carousel` | `Carousel` | — | — | Planned (Phase 3) | |
 
 ## 通知・オーバーレイ

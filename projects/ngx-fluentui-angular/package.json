@@ -48,6 +48,7 @@
   "sideEffects": false,
   "exports": {
     ".": "./src/public-api.ts",
+    "./accordion": "./accordion/public-api.ts",
     "./avatar": "./avatar/public-api.ts",
     "./badge": "./badge/public-api.ts",
     "./breadcrumb": "./breadcrumb/public-api.ts",

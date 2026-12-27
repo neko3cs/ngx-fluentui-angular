@@ -1,0 +1,56 @@
+<ng-template #expandIconTemplate>
+  @if (!hideExpandIcon()) {
+    <span
+      class="fui-accordion-header__expand-icon"
+      [class.fui-accordion-header__expand-icon--start]="expandIconPosition() === 'start'"
+      [class.fui-accordion-header__expand-icon--end]="expandIconPosition() === 'end'"
+      aria-hidden="true"
+    >
+      <span class="fui-accordion-header__expand-icon-custom">
+        <ng-content select="[fuiAccordionHeaderExpandIcon]" />
+      </span>
+      <svg
+        class="fui-accordion-header__chevron"
+        [style.transform]="expandIconTransform()"
+        viewBox="0 0 20 20"
+        width="1em"
+        height="1em"
+        fill="currentColor"
+        focusable="false"
+      >
+        <path
+          d="M7.65 4.15c.2-.2.5-.2.7 0l5.49 5.46c.21.22.21.57 0 .78l-5.49 5.47a.5.5 0 0 1-.7-.71L12.8 10 7.65 4.85a.5.5 0 0 1 0-.7"
+        />
+      </svg>
+    </span>
+  }
+</ng-template>
+
+<button
+  type="button"
+  class="fui-accordion-header__button"
+  [class.fui-accordion-header__button--small]="size() === 'small'"
+  [class.fui-accordion-header__button--large]="size() === 'large'"
+  [class.fui-accordion-header__button--extra-large]="size() === 'extra-large'"
+  [class.fui-accordion-header__button--inline]="inline()"
+  [class.fui-accordion-header__button--expand-end]="expandIconPosition() === 'end'"
+  [class.fui-accordion-header__button--disabled]="disabled()"
+  [attr.id]="headerId()"
+  [attr.aria-expanded]="open() ? 'true' : 'false'"
+  [attr.aria-controls]="panelId()"
+  [attr.aria-disabled]="disabledFocusable() ? 'true' : null"
+  [disabled]="disabled()"
+  (click)="onClick($event)"
+  (keydown)="onKeyDown($event)"
+>
+  @if (expandIconPosition() === 'start') {
+    <ng-container [ngTemplateOutlet]="expandIconTemplate" />
+  }
+  <span class="fui-accordion-header__icon" aria-hidden="true">
+    <ng-content select="[fuiAccordionHeaderIcon]" />
+  </span>
+  <ng-content />
+  @if (expandIconPosition() === 'end') {
+    <ng-container [ngTemplateOutlet]="expandIconTemplate" />
+  }
+</button>

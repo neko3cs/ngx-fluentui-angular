@@ -1,0 +1,32 @@
+<fui-accordion [(openItems)]="openItems" [multiple]="multiple()" [collapsible]="collapsible()">
+  <fui-accordion-item value="1">
+    <fui-accordion-header
+      [size]="size()"
+      [expandIconPosition]="expandIconPosition()"
+      [inline]="inline()"
+    >
+      Accordion Header 1
+    </fui-accordion-header>
+    <fui-accordion-panel>Accordion Panel 1</fui-accordion-panel>
+  </fui-accordion-item>
+  <fui-accordion-item value="2" [disabled]="disabledSecond()">
+    <fui-accordion-header
+      [size]="size()"
+      [expandIconPosition]="expandIconPosition()"
+      [inline]="inline()"
+    >
+      Accordion Header 2
+    </fui-accordion-header>
+    <fui-accordion-panel>Accordion Panel 2</fui-accordion-panel>
+  </fui-accordion-item>
+  <fui-accordion-item value="3">
+    <fui-accordion-header
+      [size]="size()"
+      [expandIconPosition]="expandIconPosition()"
+      [inline]="inline()"
+    >
+      Accordion Header 3
+    </fui-accordion-header>
+    <fui-accordion-panel>Accordion Panel 3</fui-accordion-panel>
+  </fui-accordion-item>
+</fui-accordion>

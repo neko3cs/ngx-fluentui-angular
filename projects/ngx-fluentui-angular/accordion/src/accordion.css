@@ -1,0 +1,150 @@
+/* Fluent 2 Accordion styles based on @fluentui/react-accordion v9 & @fluentui/tokens */
+
+:where(.fui-accordion) {
+  display: block;
+}
+
+:where(.fui-accordion-item) {
+  display: block;
+}
+
+:where(.fui-accordion-header) {
+  display: block;
+  margin: 0;
+  color: var(--colorNeutralForeground1);
+  background-color: var(--colorTransparentBackground);
+  border-radius: var(--borderRadiusMedium);
+}
+
+:where(.fui-accordion-header--inline) {
+  display: inline-block;
+}
+
+:where(.fui-accordion-header--disabled) {
+  background-image: none;
+  color: var(--colorNeutralForegroundDisabled);
+}
+
+:where(.fui-accordion-header__button) {
+  position: relative;
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  width: 100%;
+  min-height: 44px;
+  margin: 0;
+  padding: 0 var(--spacingHorizontalM) 0 var(--spacingHorizontalMNudge);
+  border: 0;
+  border-radius: var(--borderRadiusMedium);
+  background-color: inherit;
+  color: inherit;
+  font-family: var(--fontFamilyBase);
+  font-size: var(--fontSizeBase300);
+  font-weight: var(--fontWeightRegular);
+  line-height: var(--lineHeightBase300);
+  text-align: start;
+  cursor: pointer;
+  overflow: visible;
+}
+
+:where(.fui-accordion-header__button):focus-visible {
+  outline: var(--strokeWidthThick) solid var(--colorStrokeFocus2);
+  outline-offset: 1px;
+  z-index: 1;
+}
+
+:where(.fui-accordion-header__button--small) {
+  min-height: 32px;
+  font-size: var(--fontSizeBase200);
+}
+
+:where(.fui-accordion-header__button--large) {
+  font-size: var(--fontSizeBase400);
+  line-height: var(--lineHeightBase400);
+}
+
+:where(.fui-accordion-header__button--extra-large) {
+  font-size: var(--fontSizeBase500);
+  line-height: var(--lineHeightBase500);
+}
+
+:where(.fui-accordion-header__button--inline) {
+  display: inline-flex;
+  width: auto;
+}
+
+:where(.fui-accordion-header__button--expand-end) {
+  padding-inline-end: var(--spacingHorizontalMNudge);
+}
+
+:where(.fui-accordion-header__button--expand-end):not(
+  :has(.fui-accordion-header__icon:not(:empty))
+) {
+  padding-inline-start: var(--spacingHorizontalM);
+}
+
+:where(.fui-accordion-header__button--disabled) {
+  cursor: not-allowed;
+}
+
+:where(.fui-accordion-header__expand-icon) {
+  display: flex;
+  align-items: center;
+  height: 100%;
+  font-size: var(--fontSizeBase500);
+  line-height: var(--lineHeightBase500);
+  flex-shrink: 0;
+}
+
+:where(.fui-accordion-header__expand-icon--start) {
+  padding-inline-end: var(--spacingHorizontalS);
+}
+
+:where(.fui-accordion-header__expand-icon--end) {
+  flex: 1 1 0%;
+  justify-content: flex-end;
+  padding-inline-start: var(--spacingHorizontalS);
+}
+
+:where(.fui-accordion-header__expand-icon-custom) {
+  display: inline-flex;
+  align-items: center;
+}
+
+:where(.fui-accordion-header__expand-icon-custom:empty) {
+  display: none;
+}
+
+:where(.fui-accordion-header__expand-icon-custom:not(:empty))
+  + :where(.fui-accordion-header__chevron) {
+  display: none;
+}
+
+:where(.fui-accordion-header__chevron) {
+  display: inline-block;
+  flex-shrink: 0;
+  transition: transform var(--durationNormal) ease-out;
+}
+
+:where(.fui-accordion-header__icon) {
+  display: flex;
+  align-items: center;
+  height: 100%;
+  padding-inline-end: var(--spacingHorizontalS);
+  font-size: var(--fontSizeBase500);
+  line-height: var(--lineHeightBase500);
+  flex-shrink: 0;
+}
+
+:where(.fui-accordion-header__icon:empty) {
+  display: none;
+}
+
+:where(.fui-accordion-panel) {
+  display: block;
+  margin: 0 var(--spacingHorizontalM);
+}
+
+:where(.fui-accordion-panel[hidden]) {
+  display: none;
+}
