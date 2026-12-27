@@ -1,0 +1,97 @@
+<section class="demo-card" aria-label="SwatchPicker showcase">
+  <h3>Row Layout &amp; Shapes</h3>
+  <div class="demo-field-grid">
+    <div class="demo-row">
+      <fui-swatch-picker
+        [(value)]="selectedRow"
+        shape="rounded"
+        [aria-label]="demoLocale.isJa() ? 'カラー選択' : 'Color selection'"
+      >
+        @for (item of palette; track item.value) {
+          <button
+            fuiColorSwatch
+            [color]="item.color"
+            [value]="item.value"
+            [aria-label]="demoLocale.isJa() ? item.labelJa : item.labelEn"
+          ></button>
+        }
+      </fui-swatch-picker>
+      <span class="demo-meta">Selected: {{ selectedRow() }}</span>
+    </div>
+
+    <div class="demo-row">
+      <fui-swatch-picker
+        [(value)]="selectedRow"
+        shape="circular"
+        size="large"
+        [aria-label]="demoLocale.isJa() ? '円形スウォッチ' : 'Circular swatches'"
+      >
+        @for (item of palette; track item.value) {
+          <button
+            fuiColorSwatch
+            [color]="item.color"
+            [value]="item.value"
+            [aria-label]="demoLocale.isJa() ? item.labelJa : item.labelEn"
+          ></button>
+        }
+      </fui-swatch-picker>
+    </div>
+  </div>
+
+  <h3>Grid Layout &amp; EmptySwatch</h3>
+  <div class="demo-row" style="align-items: flex-start; gap: 16px">
+    <fui-swatch-picker
+      layout="grid"
+      shape="rounded"
+      spacing="small"
+      [(value)]="selectedGrid"
+      [aria-label]="demoLocale.isJa() ? 'グリッドカラー選択' : 'Grid color selection'"
+    >
+      <fui-swatch-picker-row>
+        <button fuiColorSwatch color="#c50f1f" value="#c50f1f" aria-label="Red"></button>
+        <button fuiColorSwatch color="#da3b01" value="#da3b01" aria-label="Orange"></button>
+        <button fuiColorSwatch color="#ffb900" value="#ffb900" aria-label="Gold"></button>
+      </fui-swatch-picker-row>
+      <fui-swatch-picker-row>
+        <button fuiColorSwatch color="#107c10" value="#107c10" aria-label="Green"></button>
+        <button fuiColorSwatch color="#0078d4" value="#0078d4" aria-label="Blue"></button>
+        <button
+          fuiEmptySwatch
+          [aria-label]="demoLocale.isJa() ? '空きスロット' : 'Empty slot'"
+        ></button>
+      </fui-swatch-picker-row>
+    </fui-swatch-picker>
+    <span class="demo-meta">Grid value: {{ selectedGrid() }}</span>
+  </div>
+</section>
+
+<section class="demo-card" aria-label="SwatchPicker Signal Forms">
+  <h3>Signal Forms + &lt;fui-field&gt; validation</h3>
+  <form class="demo-field-grid" novalidate (submit)="$event.preventDefault(); submit()">
+    <fui-field
+      [label]="demoLocale.isJa() ? 'テーマカラー' : 'Theme color'"
+      required
+      [validationState]="showError(f.themeColor()) ? 'error' : 'none'"
+      [validationMessage]="
+        showError(f.themeColor()) ? f.themeColor().errors()[0]?.message : undefined
+      "
+    >
+      <fui-swatch-picker [formField]="f.themeColor" shape="rounded">
+        @for (item of palette; track item.value) {
+          <button
+            fuiColorSwatch
+            [color]="item.color"
+            [value]="item.value"
+            [aria-label]="demoLocale.isJa() ? item.labelJa : item.labelEn"
+          ></button>
+        }
+      </fui-swatch-picker>
+    </fui-field>
+    <div class="demo-row">
+      <button fuiButton type="submit" appearance="primary">
+        {{ demoLocale.isJa() ? '保存' : 'Save' }}
+      </button>
+      <span class="demo-meta">Model: {{ model() | json }} · Submitted: {{ submitted() }}</span>
+    </div>
+  </form>
+</section>

@@ -168,6 +168,12 @@ export const routes: Routes = [
           import('./pages/components/color-picker-demo.page').then((m) => m.ColorPickerDemoPage),
       },
       {
+        path: 'swatch-picker',
+        title: 'SwatchPicker — ngx-fluentui-angular',
+        loadComponent: () =>
+          import('./pages/components/swatch-picker-demo.page').then((m) => m.SwatchPickerDemoPage),
+      },
+      {
         path: 'badge',
         title: 'Badge — ngx-fluentui-angular',
         loadComponent: () =>

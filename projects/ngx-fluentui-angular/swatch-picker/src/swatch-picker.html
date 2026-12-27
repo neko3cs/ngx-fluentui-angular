@@ -1,0 +1,18 @@
+<div
+  class="fui-swatch-picker__group"
+  [class.fui-swatch-picker__group--grid]="isGrid()"
+  [class.fui-swatch-picker__group--spacing-small]="spacing() === 'small'"
+  [attr.role]="isGrid() ? 'grid' : 'radiogroup'"
+  [attr.id]="resolvedId()"
+  [attr.aria-label]="ariaLabel()"
+  [attr.aria-labelledby]="resolvedAriaLabelledBy()"
+  [attr.aria-describedby]="resolvedAriaDescribedBy()"
+  [attr.aria-invalid]="resolvedInvalid() ? 'true' : null"
+  [attr.aria-required]="resolvedRequired() ? 'true' : null"
+  [attr.aria-disabled]="disabled() ? 'true' : null"
+  [attr.aria-readonly]="readonly() ? 'true' : null"
+  (keydown)="onKeyDown($event)"
+  (focusout)="onFocusOut($event)"
+>
+  <ng-content />
+</div>

@@ -1,0 +1,36 @@
+<table class="sb-matrix">
+  <thead>
+    <tr>
+      <td></td>
+      @for (size of sizes; track size) {
+        <th scope="col">{{ size }}</th>
+      }
+    </tr>
+  </thead>
+  <tbody>
+    @for (shape of shapes; track shape) {
+      <tr>
+        <th scope="row">{{ shape }}</th>
+        @for (size of sizes; track size) {
+          <td>
+            <fui-swatch-picker
+              [size]="size"
+              [shape]="shape"
+              value="blue"
+              [aria-label]="shape + ' ' + size"
+            >
+              @for (item of colors; track item.value) {
+                <button
+                  fuiColorSwatch
+                  [color]="item.color"
+                  [value]="item.value"
+                  [aria-label]="item.label"
+                ></button>
+              }
+            </fui-swatch-picker>
+          </td>
+        }
+      </tr>
+    }
+  </tbody>
+</table>
