@@ -8,6 +8,7 @@ export * from '@neko3cs/ngx-fluentui-angular/badge';
 export * from '@neko3cs/ngx-fluentui-angular/breadcrumb';
 export * from '@neko3cs/ngx-fluentui-angular/button';
 export * from '@neko3cs/ngx-fluentui-angular/card';
+export * from '@neko3cs/ngx-fluentui-angular/carousel';
 export * from '@neko3cs/ngx-fluentui-angular/checkbox';
 export * from '@neko3cs/ngx-fluentui-angular/color-picker';
 export * from '@neko3cs/ngx-fluentui-angular/combobox';

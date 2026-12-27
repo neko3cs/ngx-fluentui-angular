@@ -62,7 +62,7 @@
 | `react-skeleton` | `Skeleton`, `SkeletonItem` | `/skeleton` | `FuiSkeleton` `fui-skeleton`<br>`FuiSkeletonItem` `fui-skeleton-item` | Implemented | |
 | `react-tags` | `Tag`, `TagGroup`, `InteractionTag`, `InteractionTagPrimary`, `InteractionTagSecondary` | `/tags` | `FuiTag` `fui-tag`<br>`FuiTagGroup` `fui-tag-group`<br>`FuiInteractionTag` `fui-interaction-tag`<br>`FuiInteractionTagPrimary` `button[fuiInteractionTagPrimary]`<br>`FuiInteractionTagSecondary` `button[fuiInteractionTagSecondary]` | Implemented | |
 | `react-accordion` | `Accordion`, `AccordionItem`, `AccordionHeader`, `AccordionPanel` | `/accordion` | `FuiAccordion` `fui-accordion`<br>`FuiAccordionItem` `fui-accordion-item`<br>`FuiAccordionHeader` `fui-accordion-header`<br>`FuiAccordionPanel` `fui-accordion-panel` | Implemented | |
-| `react-carousel` | `Carousel` | — | — | Planned (Phase 3) | |
+| `react-carousel` | `Carousel`, `CarouselViewport`, `CarouselSlider`, `CarouselCard`, `CarouselNav`, `CarouselNavContainer`, `CarouselNavButton`, `CarouselNavImageButton`, `CarouselButton`, `CarouselAutoplayButton` | `/carousel` | `FuiCarousel` `fui-carousel`<br>`FuiCarouselViewport` `fui-carousel-viewport`<br>`FuiCarouselSlider` `fui-carousel-slider`<br>`FuiCarouselCard` `fui-carousel-card`<br>`FuiCarouselNavContainer` `fui-carousel-nav-container`<br>`FuiCarouselNav` `fui-carousel-nav`<br>`FuiCarouselNavButton` `button[fuiCarouselNavButton]`<br>`FuiCarouselNavImageButton` `button[fuiCarouselNavImageButton]`<br>`FuiCarouselButton` `button[fuiCarouselButton]`<br>`FuiCarouselAutoplayButton` `button[fuiCarouselAutoplayButton]` | Implemented | 外部カルーセルライブラリ非依存の Angular ネイティブ実装 |
 
 ## 通知・オーバーレイ
 

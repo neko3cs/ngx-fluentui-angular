@@ -41,6 +41,7 @@ export const serverRoutes: ServerRoute[] = [
   { path: 'components/skeleton', renderMode: RenderMode.Prerender },
   { path: 'components/tags', renderMode: RenderMode.Prerender },
   { path: 'components/accordion', renderMode: RenderMode.Prerender },
+  { path: 'components/carousel', renderMode: RenderMode.Prerender },
   { path: 'components/message-bar', renderMode: RenderMode.Prerender },
   { path: 'components/toast', renderMode: RenderMode.Prerender },
   { path: 'components/tooltip', renderMode: RenderMode.Prerender },

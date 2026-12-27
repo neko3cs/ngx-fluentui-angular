@@ -1,0 +1,52 @@
+<div class="sb-stack">
+  <div class="sb-section">
+    <span class="sb-section-label">Inline + Brand Nav</span>
+    <fui-carousel [(activeIndex)]="inlineIndex" circular>
+      <fui-carousel-viewport>
+        <fui-carousel-slider>
+          @for (slide of slides; track slide.id) {
+            <fui-carousel-card>
+              <div
+                [style.background]="slide.background"
+                style="padding: 32px 16px; text-align: center; border-radius: 8px"
+              >
+                {{ slide.label }}
+              </div>
+            </fui-carousel-card>
+          }
+        </fui-carousel-slider>
+      </fui-carousel-viewport>
+      <fui-carousel-nav-container layout="inline">
+        <button fuiCarouselAutoplayButton></button>
+        <button fuiCarouselButton navType="prev"></button>
+        <fui-carousel-nav appearance="brand" />
+        <button fuiCarouselButton navType="next"></button>
+      </fui-carousel-nav-container>
+    </fui-carousel>
+  </div>
+
+  <div class="sb-section">
+    <span class="sb-section-label">Overlay Expanded</span>
+    <fui-carousel [(activeIndex)]="overlayIndex" circular>
+      <fui-carousel-viewport>
+        <fui-carousel-slider>
+          @for (slide of slides; track slide.id) {
+            <fui-carousel-card>
+              <div
+                [style.background]="slide.background"
+                style="padding: 56px 40px; text-align: center; border-radius: 8px"
+              >
+                {{ slide.label }}
+              </div>
+            </fui-carousel-card>
+          }
+        </fui-carousel-slider>
+      </fui-carousel-viewport>
+      <fui-carousel-nav-container layout="overlay-expanded">
+        <button fuiCarouselButton navType="prev"></button>
+        <fui-carousel-nav />
+        <button fuiCarouselButton navType="next"></button>
+      </fui-carousel-nav-container>
+    </fui-carousel>
+  </div>
+</div>

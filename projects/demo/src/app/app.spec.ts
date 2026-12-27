@@ -291,6 +291,7 @@ describe('App', () => {
       ['skeleton', 'Skeleton'],
       ['tags', 'Tag'],
       ['accordion', 'Accordion'],
+      ['carousel', 'Carousel'],
       ['message-bar', 'MessageBar'],
       ['toast', 'Toast'],
       ['tooltip', 'Tooltip'],
