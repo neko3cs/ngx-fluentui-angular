@@ -42,6 +42,10 @@ import {
     '[class.fui-carousel-slider--elevated]': "carousel.appearance() === 'elevated'",
     '[class.fui-carousel-slider--fade]': "carousel.motion() === 'fade'",
     '[class.fui-carousel-slider--dragging]': 'carousel.isDragging()',
+    '[class.fui-carousel-slider--align-start]': "carousel.align() === 'start'",
+    '[class.fui-carousel-slider--align-center]': "carousel.align() === 'center'",
+    '[class.fui-carousel-slider--align-end]': "carousel.align() === 'end'",
+    '[class.fui-carousel-slider--whitespace]': 'carousel.whitespace()',
     '[style.--fui-carousel-group-size]': 'groupSizeCss()',
     '[style.transform]': 'trackTransform()',
   },
@@ -65,8 +69,34 @@ export class FuiCarouselSlider {
   protected readonly trackTransform = computed(() => {
     const index = this.carousel.activeIndex();
     const dragPx = this.carousel.dragOffsetPx();
+    const groups = this.carousel.groupIndexList();
+    const groupSize = this.groupSizeCss();
+    const totalSlides = this.carousel.totalSlides();
+    const cardWidthPct = 100 / groupSize;
+    const totalWidthPct = totalSlides * cardWidthPct;
+
+    let offset = 0;
+    if (totalWidthPct > 100 && groups.length > 0) {
+      const page = groups[Math.min(index, groups.length - 1)] ?? [];
+      const pageStartPct = (page[0] ?? index * groupSize) * cardWidthPct;
+      const pageWidthPct = page.length * cardWidthPct;
+      const align = this.carousel.align();
+
+      let rawOffset = pageStartPct;
+      if (align === 'center') {
+        rawOffset = pageStartPct - (100 - pageWidthPct) / 2;
+      } else if (align === 'end') {
+        rawOffset = pageStartPct - (100 - pageWidthPct);
+      }
+
+      const maxOffset = Math.max(0, totalWidthPct - 100);
+      offset = this.carousel.whitespace()
+        ? Math.max(0, rawOffset)
+        : Math.min(Math.max(0, rawOffset), maxOffset);
+    }
+
     const sign = this.isRtl() ? 1 : -1;
-    const offsetPct = sign * index * 100;
+    const offsetPct = offset === 0 ? 0 : sign * offset;
     if (dragPx !== 0) {
       return `translateX(calc(${offsetPct}% + ${dragPx}px))`;
     }

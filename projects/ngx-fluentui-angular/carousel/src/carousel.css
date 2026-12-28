@@ -40,6 +40,22 @@
   transition: none;
 }
 
+:where(.fui-carousel-slider--align-start) {
+  justify-content: flex-start;
+}
+
+:where(.fui-carousel-slider--align-center) {
+  justify-content: safe center;
+}
+
+:where(.fui-carousel-slider--align-end) {
+  justify-content: safe flex-end;
+}
+
+:where(.fui-carousel-slider--whitespace) {
+  gap: var(--spacingHorizontalM);
+}
+
 :where(.fui-carousel-slider--elevated) {
   gap: var(--spacingHorizontalXXL);
 }
