@@ -8,6 +8,7 @@ import {
   input,
   ViewEncapsulation,
 } from '@angular/core';
+import { FuiIdGenerator } from '@neko3cs/ngx-fluentui-angular/core';
 import {
   FUI_TREE_ITEM_CONTEXT,
   FUI_TREE_LEVEL_CONTEXT,
@@ -18,8 +19,6 @@ import {
   type FuiTreeItemValue,
   type FuiTreeOpenChangeType,
 } from './tree-context';
-
-let nextTreeItemId = 0;
 
 @Component({
   selector: 'fui-tree-item',
@@ -60,7 +59,7 @@ export class FuiTreeItem {
   private readonly elementRef = inject<ElementRef<HTMLElement>>(ElementRef);
   private readonly rootContext = inject(FUI_TREE_ROOT_CONTEXT, { optional: true });
   private readonly levelContext = inject(FUI_TREE_LEVEL_CONTEXT, { optional: true });
-  private readonly fallbackValue = `fui-tree-item-${++nextTreeItemId}`;
+  private readonly fallbackValue = inject(FuiIdGenerator).next('tree-item');
 
   readonly itemType = input<FuiTreeItemType>('leaf');
   readonly value = input<FuiTreeItemValue | undefined>(undefined);

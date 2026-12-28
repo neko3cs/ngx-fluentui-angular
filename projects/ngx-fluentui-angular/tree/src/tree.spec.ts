@@ -137,6 +137,23 @@ class FlatTreeHost {
 })
 class TreeSsrRoot {}
 
+@Component({
+  selector: 'test-tree-fallback-ssr-root',
+  imports: [FuiTree, FuiTreeItem, FuiTreeItemLayout],
+  changeDetection: ChangeDetectionStrategy.OnPush,
+  template: `
+    <fui-tree aria-label="SSR fallback tree">
+      <fui-tree-item itemType="leaf">
+        <fui-tree-item-layout>First</fui-tree-item-layout>
+      </fui-tree-item>
+      <fui-tree-item itemType="leaf">
+        <fui-tree-item-layout>Second</fui-tree-item-layout>
+      </fui-tree-item>
+    </fui-tree>
+  `,
+})
+class TreeFallbackSsrRoot {}
+
 describe('FuiTree', () => {
   it('ネストされたツリーに ARIA role・aria-level・aria-setsize・aria-posinset が設定される', () => {
     const fixture = TestBed.createComponent(NestedTreeHost);
@@ -297,5 +314,29 @@ describe('FuiTree', () => {
     expect(html).toContain('aria-expanded="true"');
     expect(html).toContain('Root');
     expect(html).toContain('Child');
+  });
+
+  it('SSR リクエスト間で value 未指定時のフォールバック ID が決定的に一致すること', async () => {
+    const render = () =>
+      renderApplication(
+        (context) =>
+          bootstrapApplication(
+            TreeFallbackSsrRoot,
+            { providers: [provideServerRendering()] },
+            context,
+          ),
+        {
+          document:
+            '<!doctype html><html><body><test-tree-fallback-ssr-root></test-tree-fallback-ssr-root></body></html>',
+        },
+      );
+
+    const firstHtml = await render();
+    const secondHtml = await render();
+
+    expect(firstHtml).toContain('data-fui-tree-item-value="fui-tree-item-1"');
+    expect(firstHtml).toContain('data-fui-tree-item-value="fui-tree-item-2"');
+    expect(secondHtml).toContain('data-fui-tree-item-value="fui-tree-item-1"');
+    expect(secondHtml).toContain('data-fui-tree-item-value="fui-tree-item-2"');
   });
 });

@@ -9,13 +9,12 @@ import {
   output,
   ViewEncapsulation,
 } from '@angular/core';
+import { FuiIdGenerator } from '@neko3cs/ngx-fluentui-angular/core';
 import {
   FUI_LIST_CONTEXT,
   type FuiListItemActionData,
   type FuiListSelectionItemId,
 } from './list-context';
-
-let nextListItemId = 0;
 
 @Component({
   selector: 'li[fuiListItem], fui-list-item',
@@ -45,7 +44,7 @@ let nextListItemId = 0;
 export class FuiListItem {
   readonly elementRef = inject<ElementRef<HTMLElement>>(ElementRef);
   private readonly listContext = inject(FUI_LIST_CONTEXT, { optional: true });
-  private readonly fallbackValue = `fui-list-item-${++nextListItemId}`;
+  private readonly fallbackValue = inject(FuiIdGenerator).next('list-item');
 
   readonly value = input<FuiListSelectionItemId | undefined>(undefined);
   readonly disabledSelection = input(false, { transform: booleanAttribute });
