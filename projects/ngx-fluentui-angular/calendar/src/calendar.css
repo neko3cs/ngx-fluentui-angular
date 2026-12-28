@@ -16,11 +16,16 @@
 .fui-calendar__root {
   display: flex;
   align-items: flex-start;
-  column-gap: var(--spacingHorizontalL);
+  column-gap: var(--spacingHorizontalM);
 }
 
 .fui-calendar__pane {
   width: 196px;
+}
+
+.fui-calendar__pane + .fui-calendar__pane {
+  padding-inline-start: var(--spacingHorizontalM);
+  border-inline-start: var(--strokeWidthThin) solid var(--colorNeutralStroke2);
 }
 
 .fui-calendar__header {
@@ -82,6 +87,10 @@
   color: var(--colorNeutralForeground3);
 }
 
+.fui-calendar__week-number {
+  border-inline-end: var(--strokeWidthThin) solid var(--colorNeutralStroke2);
+}
+
 .fui-calendar__cell {
   padding: 0;
 }
@@ -98,6 +107,7 @@
 
 .fui-calendar__cell--selected {
   background-color: var(--colorBrandBackground2);
+  box-shadow: inset 0 0 0 var(--strokeWidthThin) var(--colorBrandStroke1);
 }
 
 .fui-calendar__cell--range-start {

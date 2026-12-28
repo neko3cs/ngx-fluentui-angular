@@ -2,7 +2,6 @@
 
 .fui-datepicker {
   display: inline-flex;
-  min-width: 250px;
 }
 
 .fui-datepicker .fui-datepicker__input {

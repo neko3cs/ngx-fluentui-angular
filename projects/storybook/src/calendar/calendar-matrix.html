@@ -1,0 +1,19 @@
+<table class="sb-matrix">
+  <tbody>
+    @for (item of cases; track item.name) {
+      <tr>
+        <th scope="row">{{ item.name }}</th>
+        <td>
+          <fui-calendar
+            [today]="today"
+            [value]="item.value"
+            [dateRangeType]="item.dateRangeType"
+            [showMonthPickerAsOverlay]="item.showMonthPickerAsOverlay"
+            [showWeekNumbers]="item.showWeekNumbers"
+            [showGoToToday]="item.showGoToToday"
+          />
+        </td>
+      </tr>
+    }
+  </tbody>
+</table>
