@@ -33,8 +33,8 @@ export type FuiBreadcrumbFocusMode = 'tab' | 'arrow';
 export class FuiBreadcrumb {
   private readonly directionality = inject(Directionality);
   private readonly hostElement = inject<ElementRef<HTMLElement>>(ElementRef).nativeElement;
-  private readonly buttons = signal<readonly HTMLElement[]>([]);
-  private readonly current = signal<HTMLElement | null>(null);
+  private readonly buttons = signal<readonly FuiBreadcrumbButton[]>([]);
+  private readonly current = signal<FuiBreadcrumbButton | null>(null);
 
   /** Size. Defaults to `'medium'`. */
   readonly size = input<FuiBreadcrumbSize>('medium');
@@ -46,7 +46,7 @@ export class FuiBreadcrumb {
   readonly ariaLabel = input('breadcrumb', { alias: 'aria-label' });
 
   /** @internal */
-  register(button: HTMLElement): () => void {
+  register(button: FuiBreadcrumbButton): () => void {
     this.buttons.update((buttons) => [...buttons, button]);
     return () => {
       this.buttons.update((buttons) => buttons.filter((item) => item !== button));
@@ -55,15 +55,25 @@ export class FuiBreadcrumb {
   }
 
   /** @internal */
-  tabIndexOf(button: HTMLElement): '0' | '-1' | null {
+  tabIndexOf(button: FuiBreadcrumbButton): '0' | '-1' | null {
     if (this.focusMode() === 'tab') {
       return null;
     }
-    return (this.current() ?? this.buttons()[0]) === button ? '0' : '-1';
+    if (!button.isKeyboardFocusable()) {
+      return '-1';
+    }
+    const active = this.current();
+    const target =
+      active && active.isKeyboardFocusable()
+        ? active
+        : (this.buttons().find((item) => item.isKeyboardFocusable()) ?? null);
+    return target === button ? '0' : '-1';
   }
 
   protected onFocusIn(event: FocusEvent): void {
-    const button = this.buttons().find((item) => item.contains(event.target as Node));
+    const button = this.buttons().find(
+      (item) => item.isKeyboardFocusable() && item.element.contains(event.target as Node),
+    );
     if (button) {
       this.current.set(button);
     }
@@ -73,9 +83,14 @@ export class FuiBreadcrumb {
     if (this.focusMode() === 'tab' || event.altKey || event.ctrlKey || event.metaKey) {
       return;
     }
-    const buttons = Array.from(
-      this.hostElement.querySelectorAll<HTMLElement>('.fui-breadcrumb-button:not([disabled])'),
+    const focusableElements = new Set(
+      this.buttons()
+        .filter((button) => button.isKeyboardFocusable())
+        .map((button) => button.element),
     );
+    const buttons = Array.from(
+      this.hostElement.querySelectorAll<HTMLElement>('.fui-breadcrumb-button'),
+    ).filter((element) => focusableElements.has(element) && !element.hasAttribute('disabled'));
     const index = buttons.indexOf(event.target as HTMLElement);
     const isRtl = this.directionality.valueSignal() === 'rtl';
     const targets: Record<string, number> = {
@@ -137,9 +152,19 @@ export class FuiBreadcrumbButton extends FuiButton {
   /** Marks the current page: sets `aria-current="page"` and suppresses interaction. */
   readonly current = input(false, { transform: booleanAttribute });
 
+  /** @internal */
+  get element(): HTMLElement {
+    return this.hostElement;
+  }
+
   constructor() {
     super();
-    inject(DestroyRef).onDestroy(this.breadcrumb.register(this.hostElement));
+    inject(DestroyRef).onDestroy(this.breadcrumb.register(this));
+  }
+
+  /** @internal */
+  isKeyboardFocusable(): boolean {
+    return !(this.disabled() && !this.disabledFocusable());
   }
 
   protected override isInert(): boolean {
@@ -147,6 +172,6 @@ export class FuiBreadcrumbButton extends FuiButton {
   }
 
   protected override groupTabIndex(): '0' | '-1' | null {
-    return this.breadcrumb.tabIndexOf(this.hostElement);
+    return this.breadcrumb.tabIndexOf(this);
   }
 }
