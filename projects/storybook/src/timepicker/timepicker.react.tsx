@@ -54,6 +54,7 @@ export function ReactTimePickerMatrix() {
                     placeholder="Select a time..."
                     dateAnchor={TIMEPICKER_ANCHOR}
                     defaultSelectedTime={value ?? undefined}
+                    defaultValue={value ? '09:30' : undefined}
                     disabled={disabled}
                   />
                 </td>

@@ -38,6 +38,7 @@ export type FuiDividerAlignContent = 'start' | 'center' | 'end';
     '[class.fui-divider--end]': "alignContent() === 'end'",
     '[class.fui-divider--inset]': 'inset()',
     '[class.fui-divider--vertical]': 'vertical()',
+    '[class.fui-divider--has-content]': 'hasContent()',
     '[attr.aria-orientation]': "vertical() ? 'vertical' : 'horizontal'",
     '[attr.aria-labelledby]': 'hasContent() ? contentId : null',
   },

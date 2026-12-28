@@ -27,7 +27,11 @@
       />
     </svg>
     <svg class="fui-checkbox__icon fui-checkbox__icon--mixed" viewBox="0 0 12 12" fill="none">
-      <rect x="2" y="2" width="8" height="8" rx="1.5" fill="currentColor" />
+      @if (shape() === 'circular') {
+        <circle cx="6" cy="6" r="4" fill="currentColor" />
+      } @else {
+        <rect x="2" y="2" width="8" height="8" rx="1.5" fill="currentColor" />
+      }
     </svg>
   </span>
   <span class="fui-checkbox__label">{{ label() }}<ng-content /></span>

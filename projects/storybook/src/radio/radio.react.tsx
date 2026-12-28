@@ -16,7 +16,7 @@ export function ReactRadioPlayground({ layout, disabled }: ReactRadioPlaygroundP
           key={option.value}
           value={option.value}
           label={option.label}
-          disabled={option.disabled}
+          disabled={option.disabled || undefined}
         />
       ))}
     </RadioGroup>
@@ -53,7 +53,7 @@ export function ReactRadioMatrix() {
                       key={option.value}
                       value={option.value}
                       label={option.label}
-                      disabled={option.disabled}
+                      disabled={option.disabled || undefined}
                     />
                   ))}
                 </RadioGroup>

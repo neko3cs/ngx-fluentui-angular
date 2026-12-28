@@ -7,7 +7,7 @@
 :where(.fui-swatch-picker) .fui-swatch-picker__group {
   display: inline-flex;
   flex-direction: row;
-  flex-wrap: wrap;
+  flex-wrap: nowrap;
   gap: 4px;
 }
 

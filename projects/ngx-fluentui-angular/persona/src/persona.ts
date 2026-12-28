@@ -78,8 +78,8 @@ export class FuiPersona {
   /** Avatar image URL. */
   readonly image = input<string | null | undefined>(undefined);
 
-  /** Avatar color. Defaults to `'colorful'`. */
-  readonly avatarColor = input<FuiAvatarColor>('colorful');
+  /** Avatar color. Defaults to `'neutral'`. */
+  readonly avatarColor = input<FuiAvatarColor>('neutral');
 
   /** Avatar shape. Defaults to `'circular'`. */
   readonly avatarShape = input<FuiAvatarShape>('circular');

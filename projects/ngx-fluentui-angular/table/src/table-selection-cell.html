@@ -2,7 +2,8 @@
   type="button"
   class="fui-table-selection-cell__control"
   [class.fui-table-selection-cell__control--radio]="type() === 'radio'"
-  [class.fui-table-selection-cell__control--checked]="checked() === true || checked() === 'mixed'"
+  [class.fui-table-selection-cell__control--checked]="checked() === true"
+  [class.fui-table-selection-cell__control--mixed]="checked() === 'mixed'"
   [attr.role]="type()"
   [attr.aria-checked]="checked() === 'mixed' ? 'mixed' : checked() ? 'true' : 'false'"
   [attr.aria-label]="ariaLabel() ?? (type() === 'radio' ? 'Select row' : 'Toggle selection')"
@@ -15,7 +16,7 @@
     }
   } @else if (checked() === 'mixed') {
     <svg viewBox="0 0 12 12" width="12" height="12" fill="currentColor" aria-hidden="true">
-      <rect x="2" y="5.25" width="8" height="1.5" rx="0.75" />
+      <rect x="2" y="2" width="8" height="8" rx="1.5" />
     </svg>
   } @else if (checked() === true) {
     <svg viewBox="0 0 12 12" width="12" height="12" fill="currentColor" aria-hidden="true">

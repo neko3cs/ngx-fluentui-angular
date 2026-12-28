@@ -215,7 +215,7 @@
   <button
     type="button"
     class="fui-calendar__button fui-calendar__today"
-    [disabled]="disabled()"
+    [disabled]="disabled() || !canGoToToday()"
     (click)="goToToday()"
   >
     {{ strings().goToToday }}

@@ -39,6 +39,7 @@ const day = (month: number, date: number, year = 2025) => new Date(year, month -
       [showSixWeeksByDefault]="sixWeeks()"
       [showMonthPickerAsOverlay]="overlay()"
       [isDayPickerVisible]="dayPicker()"
+      [highlightSelectedMonth]="highlightSelectedMonth()"
       [getMarkedDays]="markedDays()"
       [animationDirection]="animationDirection()"
       (selectDate)="events.push($event)"
@@ -58,6 +59,7 @@ class HostComponent {
   readonly sixWeeks = signal(false);
   readonly overlay = signal(false);
   readonly dayPicker = signal(true);
+  readonly highlightSelectedMonth = signal(false);
   readonly markedDays = signal<FuiCalendarGetMarkedDays | null>(null);
   readonly animationDirection = signal<FuiCalendarAnimationDirection>('vertical');
   readonly events: FuiCalendarSelectDateEvent[] = [];
@@ -403,6 +405,27 @@ describe('FuiCalendar', () => {
     active.blur();
     await fixture.whenStable();
     expect(touched).toBe(1);
+  });
+
+  it('当日と同じ年月を表示中は Go to today を無効化し、別月へ移動すると有効化する', async () => {
+    const { el, click } = await setup();
+    const todayBtn = el.querySelector<HTMLButtonElement>('.fui-calendar__today')!;
+    expect(todayBtn.disabled).toBe(true);
+
+    await click('.fui-calendar__day-pane .fui-calendar__next');
+    expect(todayBtn.disabled).toBe(false);
+
+    await click('.fui-calendar__today');
+    expect(todayBtn.disabled).toBe(true);
+  });
+
+  it('highlightSelectedMonth が false の既定時は月ピッカーに選択枠を付けず、true で付与する', async () => {
+    const { el, host, fixture } = await setup((h) => h.value.set(day(1, 15)));
+    expect(el.querySelector('.fui-calendar__option--selected')).toBeNull();
+
+    host.highlightSelectedMonth.set(true);
+    await fixture.whenStable();
+    expect(el.querySelector('.fui-calendar__option--selected')?.textContent?.trim()).toBe('Jan');
   });
 
   it('SSR 実行時、エラーなく描画される', async () => {

@@ -105,9 +105,15 @@
   color: var(--colorNeutralForeground1);
 }
 
-:where(.fui-checkbox--checked, .fui-checkbox--indeterminate) .fui-checkbox__indicator {
+:where(.fui-checkbox--checked) .fui-checkbox__indicator {
   border-color: var(--colorCompoundBrandBackground);
   background-color: var(--colorCompoundBrandBackground);
+}
+
+:where(.fui-checkbox--indeterminate) .fui-checkbox__indicator {
+  border-color: var(--colorCompoundBrandStroke);
+  background-color: var(--colorNeutralBackground1);
+  color: var(--colorCompoundBrandForeground1);
 }
 
 :where(.fui-checkbox--checked) .fui-checkbox__icon--check,
@@ -156,10 +162,11 @@
 }
 
 :where(
-    .fui-checkbox:not(.fui-checkbox--disabled, .fui-checkbox--invalid, .fui-checkbox--readonly):is(
-        .fui-checkbox--checked,
-        .fui-checkbox--indeterminate
-      )
+    .fui-checkbox:not(
+        .fui-checkbox--disabled,
+        .fui-checkbox--invalid,
+        .fui-checkbox--readonly
+      ).fui-checkbox--checked
   ):hover
   .fui-checkbox__indicator {
   border-color: var(--colorCompoundBrandBackgroundHover);
@@ -167,14 +174,39 @@
 }
 
 :where(
-    .fui-checkbox:not(.fui-checkbox--disabled, .fui-checkbox--invalid, .fui-checkbox--readonly):is(
-        .fui-checkbox--checked,
-        .fui-checkbox--indeterminate
-      )
+    .fui-checkbox:not(
+        .fui-checkbox--disabled,
+        .fui-checkbox--invalid,
+        .fui-checkbox--readonly
+      ).fui-checkbox--checked
   ):active
   .fui-checkbox__indicator {
   border-color: var(--colorCompoundBrandBackgroundPressed);
   background-color: var(--colorCompoundBrandBackgroundPressed);
+}
+
+:where(
+    .fui-checkbox:not(
+        .fui-checkbox--disabled,
+        .fui-checkbox--invalid,
+        .fui-checkbox--readonly
+      ).fui-checkbox--indeterminate
+  ):hover
+  .fui-checkbox__indicator {
+  border-color: var(--colorCompoundBrandStrokeHover);
+  color: var(--colorCompoundBrandForeground1Hover);
+}
+
+:where(
+    .fui-checkbox:not(
+        .fui-checkbox--disabled,
+        .fui-checkbox--invalid,
+        .fui-checkbox--readonly
+      ).fui-checkbox--indeterminate
+  ):active
+  .fui-checkbox__indicator {
+  border-color: var(--colorCompoundBrandStrokePressed);
+  color: var(--colorCompoundBrandForeground1Pressed);
 }
 
 /* Focus ring (keyboard only) */
@@ -190,13 +222,14 @@
   border-color: var(--colorPaletteRedBorder2);
 }
 
-:where(
-    .fui-checkbox--invalid.fui-checkbox--checked,
-    .fui-checkbox--invalid.fui-checkbox--indeterminate
-  )
-  .fui-checkbox__indicator {
+:where(.fui-checkbox--invalid.fui-checkbox--checked) .fui-checkbox__indicator {
   background-color: var(--colorPaletteRedBackground3);
   border-color: var(--colorPaletteRedBackground3);
+}
+
+:where(.fui-checkbox--invalid.fui-checkbox--indeterminate) .fui-checkbox__indicator {
+  border-color: var(--colorPaletteRedBorder2);
+  color: var(--colorPaletteRedForeground1);
 }
 
 /* Readonly */
