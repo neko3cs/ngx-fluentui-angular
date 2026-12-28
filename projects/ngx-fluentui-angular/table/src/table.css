@@ -58,8 +58,21 @@
 :where(.fui-data-grid--extra-small .fui-data-grid-row) {
   height: 24px;
   min-height: 24px;
+  border-bottom: none;
   font-size: var(--fontSizeBase200);
   line-height: var(--lineHeightBase200);
+}
+
+:where(.fui-table-header .fui-table-row),
+:where(.fui-data-grid-header .fui-data-grid-row) {
+  height: 32px;
+  min-height: 32px;
+}
+
+:where(.fui-table--extra-small .fui-table-header .fui-table-row),
+:where(.fui-data-grid--extra-small .fui-data-grid-header .fui-data-grid-row) {
+  height: 24px;
+  min-height: 24px;
 }
 
 :where(.fui-table--flex.fui-table--small .fui-table-row),
