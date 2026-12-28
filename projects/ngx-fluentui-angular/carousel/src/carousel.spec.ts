@@ -6,6 +6,7 @@ import { FuiAnnouncer } from '@neko3cs/ngx-fluentui-angular/core';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import {
   FuiCarousel,
+  type FuiCarouselAlign,
   type FuiCarouselAnnouncement,
   FuiCarouselAutoplayButton,
   FuiCarouselButton,
@@ -367,6 +368,68 @@ describe('FuiCarousel', () => {
     fixture.detectChanges();
     expect(fixture.componentInstance.activeIndex()).toBe(1);
     expect(imgBtns[1].getAttribute('aria-selected')).toBe('true');
+  });
+
+  it('align と whitespace に応じてスライダーのクラスとオフセット計算が反映される', () => {
+    @Component({
+      imports: [FuiCarousel, FuiCarouselViewport, FuiCarouselSlider, FuiCarouselCard],
+      template: `
+        <fui-carousel
+          [(activeIndex)]="activeIndex"
+          [align]="align()"
+          [whitespace]="whitespace()"
+          [groupSize]="2"
+        >
+          <fui-carousel-viewport>
+            <fui-carousel-slider>
+              <fui-carousel-card>Slide 1</fui-carousel-card>
+              <fui-carousel-card>Slide 2</fui-carousel-card>
+              <fui-carousel-card>Slide 3</fui-carousel-card>
+              <fui-carousel-card>Slide 4</fui-carousel-card>
+              <fui-carousel-card>Slide 5</fui-carousel-card>
+            </fui-carousel-slider>
+          </fui-carousel-viewport>
+        </fui-carousel>
+      `,
+    })
+    class AlignWhitespaceHost {
+      readonly activeIndex = signal(2);
+      readonly align = signal<FuiCarouselAlign>('center');
+      readonly whitespace = signal(false);
+    }
+
+    TestBed.configureTestingModule({
+      providers: [provideZonelessChangeDetection()],
+    });
+    const fixture = TestBed.createComponent(AlignWhitespaceHost);
+    fixture.detectChanges();
+
+    const host = fixture.componentInstance;
+    const slider = fixture.nativeElement.querySelector('fui-carousel-slider') as HTMLElement;
+
+    // Default: align='center', whitespace=false -> clamped to maxOffset (150%)
+    expect(slider.classList.contains('fui-carousel-slider--align-center')).toBe(true);
+    expect(slider.classList.contains('fui-carousel-slider--whitespace')).toBe(false);
+    expect(slider.style.transform).toBe('translateX(-150%)');
+
+    // whitespace=true: partial last page (width 50%) is centered at 175%
+    host.whitespace.set(true);
+    fixture.detectChanges();
+    expect(slider.classList.contains('fui-carousel-slider--whitespace')).toBe(true);
+    expect(slider.style.transform).toBe('translateX(-175%)');
+
+    // align='start' with whitespace=true -> aligned to start edge (200%)
+    host.align.set('start');
+    fixture.detectChanges();
+    expect(slider.classList.contains('fui-carousel-slider--align-start')).toBe(true);
+    expect(slider.classList.contains('fui-carousel-slider--align-center')).toBe(false);
+    expect(slider.style.transform).toBe('translateX(-200%)');
+
+    // align='end' with whitespace=true -> aligned to end edge (150%)
+    host.align.set('end');
+    fixture.detectChanges();
+    expect(slider.classList.contains('fui-carousel-slider--align-end')).toBe(true);
+    expect(slider.style.transform).toBe('translateX(-150%)');
   });
 
   it('SSR 実行時、初期スライドがエラーなく描画される', async () => {
