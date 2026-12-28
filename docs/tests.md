@@ -31,7 +31,7 @@ UI コンポーネントライブラリとして、実装詳細（プライベ�
 | **スケマティックテスト（Vitest）** | `ng add`（ビルド済みの `dist/ngx-fluentui-angular/schematics`） | 依存バージョンの決定、`provideFluentTheme()` の登録、再実行時の冪等性、対象プロジェクトの判定（事前に `npm run build:lib` が必要） |
 | **SSR / ビルド検証** | ライブラリ（`@angular/build:library`）＋ `projects/demo` | セカンダリエントリーポイントのビルド成功、Tree-shaking / 型定義出力確認、SSR / Prerendering ビルドの非クラッシュ確認 |
 | **静的解析** | ワークスペース全体 | TypeScript 厳格型チェック（`strict` / `strictTemplates`）、Oxlint、Oxfmt |
-| **実ブラウザ E2E テスト（Playwright）** | `e2e/`（ビルド済み `projects/demo` SSR サーバー） | SSR ハイドレーション、主要ルートスモーク、オーバーレイ座標・ビューポート収まり、実キーボードフォーカス遷移、テーマ切替・RTL・`forced-colors` 描画（事前に `npm run build:lib && npm run build:demo` が必要。`npm run test:e2e` で実行） |
+| **実ブラウザ E2E テスト（Playwright）** | `e2e/`（ビルド済み `projects/demo` SSR サーバー、Chromium / Firefox / WebKit） | SSR ハイドレーション、主要ルートスモーク、オーバーレイ座標・ビューポート収まり、Popover API / `inlinePopup` / 重ね合わせ順、実キーボードフォーカス遷移、テーマ切替・RTL・`forced-colors` 描画（事前に `npm run build:lib && npm run build:demo` が必要。`npm run test:e2e` で実行） |
 | **React v9 との見比べ（手動）** | `projects/storybook` | React v9 版と Angular 版を左右に並べ、外観・状態・キーボード操作・フォーカス・ホバーの差を人が確認（手順は次節） |
 | **視覚・手動確認** | `projects/demo` | Light / Dark テーマ、High Contrast（`forced-colors`）、フォーカスリング、実ブラウザ上での操作感 |
 
