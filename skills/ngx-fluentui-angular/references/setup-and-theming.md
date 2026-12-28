@@ -5,11 +5,11 @@
 | Entry point | Key exports | Selectors |
 | --- | --- | --- |
 | `@neko3cs/ngx-fluentui-angular/theme` | `provideFluentTheme`, `FluentThemeService`, `FluentProvider`, `FluentOverlayTheme`, `bindFluentOverlayTheme`, `FLUENT_THEME_SCOPE`, `FLUENT_SUBTREE_THEME`, `createThemeStyleRules`, `getThemeScopeId`, `themeToCssVariables`, plus re-exports from `@fluentui/tokens` (`webLightTheme`, `webDarkTheme`, `teamsLightTheme`, `teamsDarkTheme`, `teamsHighContrastTheme`, `createLightTheme`, `createDarkTheme`, `createTeamsDarkTheme`, `createHighContrastTheme`, `tokens`, `Theme`, `PartialTheme`, `BrandVariants`) | `fui-fluent-provider`, `[fuiFluentProvider]`, `[fuiOverlayTheme]` |
-| `@neko3cs/ngx-fluentui-angular/core` | `FUI_VERSION`, `FuiPositioning`, `FuiIdGenerator` | — |
+| `@neko3cs/ngx-fluentui-angular/core` | `FUI_VERSION`, `FuiPositioning` | — |
 
 ## Installation
 
-Prefer the Angular schematic:
+Requires Angular `^22.3.0`, `@angular/cdk` `^22.3.0`, and `@angular/aria` `^22.3.0`. Prefer the Angular schematic:
 
 ```bash
 ng add @neko3cs/ngx-fluentui-angular
@@ -24,7 +24,7 @@ npm install @neko3cs/ngx-fluentui-angular @angular/cdk @angular/aria
 
 Note: `@fluentui/tokens` is a direct dependency of `@neko3cs/ngx-fluentui-angular` and is re-exported from `/theme`, so consumers do not need to install it separately.
 
-## Global Theme Registration
+## Global Theme Registration & Dark Mode
 
 ```ts
 import { ApplicationConfig, provideZonelessChangeDetection } from '@angular/core';
@@ -33,6 +33,14 @@ import { provideFluentTheme, webLightTheme } from '@neko3cs/ngx-fluentui-angular
 export const appConfig: ApplicationConfig = {
   providers: [provideZonelessChangeDetection(), provideFluentTheme(webLightTheme)],
 };
+```
+
+`provideFluentTheme()` emits CSS custom properties onto `:root`, but does **not** style `<body>` automatically. Wrap your root template in `<fui-fluent-provider>` (or set `background-color: var(--colorNeutralBackground1); color: var(--colorNeutralForeground1);` on `body`) so switching to `webDarkTheme` updates page background and text colors:
+
+```html
+<fui-fluent-provider>
+  <router-outlet />
+</fui-fluent-provider>
 ```
 
 ## Runtime Theme Switching
@@ -69,7 +77,7 @@ Do **not** combine CDK's `[dir]` directive (`BidiModule`) on the same element as
 
 ## Custom CDK Overlays (`[fuiOverlayTheme]` / `bindFluentOverlayTheme`)
 
-Built-in library overlays (`FuiDialog`, `FuiDrawer`, `FuiPopover`, `FuiMenu`, `FuiTooltip`, `FuiDropdown`, `FuiCombobox`, `FuiDatePicker`, `FuiTimePicker`, `FuiTagPicker`) already propagate subtree theme and `dir`. For custom `cdkConnectedOverlay` instances:
+Built-in library overlays (`FuiDialog`, `FuiDrawer`, `FuiPopover`, `FuiTeachingPopover`, `FuiMenu`, `FuiTooltip`, `FuiDropdown`, `FuiCombobox`, `FuiDatePicker`, `FuiTimePicker`, `FuiTagPicker`) already propagate subtree theme and `dir`. For custom `cdkConnectedOverlay` instances:
 
 ```html
 <ng-template
