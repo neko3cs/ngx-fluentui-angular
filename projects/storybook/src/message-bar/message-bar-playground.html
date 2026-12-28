@@ -1,0 +1,13 @@
+<fui-message-bar [intent]="intent()" [layout]="layout()" [shape]="shape()">
+  <fui-message-bar-body>
+    @if (title()) {
+      <fui-message-bar-title>{{ title() }}</fui-message-bar-title>
+    }
+    {{ body() }}
+  </fui-message-bar-body>
+  @if (showActions()) {
+    <fui-message-bar-actions>
+      <button fuiButton type="button" size="small">Action</button>
+    </fui-message-bar-actions>
+  }
+</fui-message-bar>

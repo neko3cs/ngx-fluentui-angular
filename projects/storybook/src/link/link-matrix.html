@@ -1,0 +1,43 @@
+<table class="sb-matrix">
+  <thead>
+    <tr>
+      <td></td>
+      <th scope="col">anchor</th>
+      <th scope="col">button</th>
+    </tr>
+  </thead>
+  <tbody>
+    @for (appearance of appearances; track appearance) {
+      @for (state of states; track state.name) {
+        <tr>
+          <th scope="row">{{ appearance }} / {{ state.name }}</th>
+          <td>
+            <a
+              fuiLink
+              href="#link"
+              [appearance]="appearance"
+              [inline]="state.inline"
+              [disabled]="state.disabled"
+              [disabledFocusable]="state.disabledFocusable"
+              (click)="$event.preventDefault()"
+            >
+              Link text
+            </a>
+          </td>
+          <td>
+            <button
+              fuiLink
+              type="button"
+              [appearance]="appearance"
+              [inline]="state.inline"
+              [disabled]="state.disabled"
+              [disabledFocusable]="state.disabledFocusable"
+            >
+              Button link
+            </button>
+          </td>
+        </tr>
+      }
+    }
+  </tbody>
+</table>

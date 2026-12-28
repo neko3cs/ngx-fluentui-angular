@@ -1,0 +1,28 @@
+<table class="sb-matrix">
+  <thead>
+    <tr>
+      <td></td>
+      @for (textPosition of textPositions; track textPosition) {
+        <th scope="col">{{ textPosition }}</th>
+      }
+    </tr>
+  </thead>
+  <tbody>
+    @for (size of sizes; track size) {
+      <tr>
+        <th scope="row">{{ size }}</th>
+        @for (textPosition of textPositions; track textPosition) {
+          <td>
+            <fui-persona
+              name="Kevin Sturgis"
+              secondaryText="Available"
+              [size]="size"
+              [textPosition]="textPosition"
+              presence="available"
+            />
+          </td>
+        }
+      </tr>
+    }
+  </tbody>
+</table>

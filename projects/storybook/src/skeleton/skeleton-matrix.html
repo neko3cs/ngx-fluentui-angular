@@ -1,0 +1,38 @@
+<table class="sb-matrix">
+  <thead>
+    <tr>
+      <td></td>
+      @for (shape of shapes; track shape) {
+        <th scope="col">{{ shape }}</th>
+      }
+    </tr>
+  </thead>
+  <tbody>
+    @for (animation of animations; track animation) {
+      @for (appearance of appearances; track appearance) {
+        <tr>
+          <th scope="row">{{ animation }} / {{ appearance }}</th>
+          @for (shape of shapes; track shape) {
+            <td style="min-width: 120px">
+              <fui-skeleton [animation]="animation" [appearance]="appearance">
+                <fui-skeleton-item [shape]="shape" [size]="32" />
+              </fui-skeleton>
+            </td>
+          }
+        </tr>
+      }
+    }
+    @for (size of sizes; track size) {
+      <tr>
+        <th scope="row">size: {{ size }}</th>
+        @for (shape of shapes; track shape) {
+          <td style="min-width: 120px">
+            <fui-skeleton>
+              <fui-skeleton-item [shape]="shape" [size]="size" />
+            </fui-skeleton>
+          </td>
+        }
+      </tr>
+    }
+  </tbody>
+</table>

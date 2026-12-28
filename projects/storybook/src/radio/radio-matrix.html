@@ -1,0 +1,35 @@
+<table class="sb-matrix">
+  <thead>
+    <tr>
+      <td></td>
+      @for (state of states; track state.name) {
+        <th scope="col">{{ state.name }}</th>
+      }
+    </tr>
+  </thead>
+  <tbody>
+    @for (layout of layouts; track layout) {
+      <tr>
+        <th scope="row">{{ layout }}</th>
+        @for (state of states; track state.name) {
+          <td>
+            <fui-radio-group
+              [aria-label]="layout + ' ' + state.name"
+              [layout]="layout"
+              [disabled]="state.disabled"
+              value="apple"
+            >
+              @for (option of options; track option.value) {
+                <fui-radio
+                  [value]="option.value"
+                  [label]="option.label"
+                  [disabled]="option.disabled"
+                />
+              }
+            </fui-radio-group>
+          </td>
+        }
+      </tr>
+    }
+  </tbody>
+</table>

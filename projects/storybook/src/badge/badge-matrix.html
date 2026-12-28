@@ -1,0 +1,32 @@
+<table class="sb-matrix">
+  <thead>
+    <tr>
+      <td></td>
+      @for (appearance of appearances; track appearance) {
+        <th scope="col">{{ appearance }}</th>
+      }
+    </tr>
+  </thead>
+  <tbody>
+    @for (color of colors; track color) {
+      <tr>
+        <th scope="row">{{ color }}</th>
+        @for (appearance of appearances; track appearance) {
+          <td>
+            <fui-badge [appearance]="appearance" [color]="color">99+</fui-badge>
+          </td>
+        }
+      </tr>
+    }
+    @for (shape of shapes; track shape) {
+      <tr>
+        <th scope="row">shape: {{ shape }}</th>
+        @for (size of textSizes; track size) {
+          <td>
+            <fui-badge [shape]="shape" [size]="size">{{ size }}</fui-badge>
+          </td>
+        }
+      </tr>
+    }
+  </tbody>
+</table>

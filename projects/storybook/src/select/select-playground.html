@@ -1,0 +1,12 @@
+<fui-select
+  aria-label="Select"
+  value="Red"
+  [appearance]="appearance()"
+  [size]="size()"
+  [disabled]="disabled()"
+  [invalid]="invalid()"
+>
+  @for (option of options; track option) {
+    <option [value]="option">{{ option }}</option>
+  }
+</fui-select>

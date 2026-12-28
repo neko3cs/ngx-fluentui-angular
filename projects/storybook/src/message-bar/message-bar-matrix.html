@@ -1,0 +1,30 @@
+<table class="sb-matrix">
+  <thead>
+    <tr>
+      <td></td>
+      @for (shape of shapes; track shape) {
+        <th scope="col">{{ shape }}</th>
+      }
+    </tr>
+  </thead>
+  <tbody>
+    @for (intent of intents; track intent) {
+      <tr>
+        <th scope="row">{{ intent }}</th>
+        @for (shape of shapes; track shape) {
+          <td style="min-width: 280px">
+            <fui-message-bar [intent]="intent" [shape]="shape">
+              <fui-message-bar-body>
+                <fui-message-bar-title>Descriptive title</fui-message-bar-title> Message providing
+                information to the user.
+              </fui-message-bar-body>
+              <fui-message-bar-actions>
+                <button fuiButton type="button" size="small">Action</button>
+              </fui-message-bar-actions>
+            </fui-message-bar>
+          </td>
+        }
+      </tr>
+    }
+  </tbody>
+</table>

@@ -1,0 +1,31 @@
+<table class="sb-matrix">
+  <thead>
+    <tr>
+      <td></td>
+      @for (size of sizes; track size) {
+        <th scope="col">{{ size }}</th>
+      }
+    </tr>
+  </thead>
+  <tbody>
+    @for (shape of shapes; track shape) {
+      @for (state of states; track state.name) {
+        <tr>
+          <th scope="row">{{ shape }} / {{ state.name }}</th>
+          @for (size of sizes; track size) {
+            <td>
+              <fui-checkbox
+                label="Checkbox"
+                [shape]="shape"
+                [size]="size"
+                [checked]="state.checked"
+                [indeterminate]="state.indeterminate"
+                [disabled]="state.disabled"
+              />
+            </td>
+          }
+        </tr>
+      }
+    }
+  </tbody>
+</table>

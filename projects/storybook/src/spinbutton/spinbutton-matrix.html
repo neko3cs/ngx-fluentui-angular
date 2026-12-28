@@ -1,0 +1,31 @@
+<table class="sb-matrix">
+  <thead>
+    <tr>
+      <td></td>
+      @for (size of sizes; track size) {
+        <th scope="col">{{ size }}</th>
+      }
+    </tr>
+  </thead>
+  <tbody>
+    @for (appearance of appearances; track appearance) {
+      @for (state of states; track state.name) {
+        <tr>
+          <th scope="row">{{ appearance }} / {{ state.name }}</th>
+          @for (size of sizes; track size) {
+            <td>
+              <fui-spin-button
+                [aria-label]="appearance + ' ' + state.name + ' ' + size"
+                [appearance]="appearance"
+                [size]="size"
+                [value]="state.value"
+                [disabled]="state.disabled"
+                [invalid]="state.invalid"
+              />
+            </td>
+          }
+        </tr>
+      }
+    }
+  </tbody>
+</table>

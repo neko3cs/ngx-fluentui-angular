@@ -1,0 +1,32 @@
+<table class="sb-matrix">
+  <thead>
+    <tr>
+      <td></td>
+      @for (size of sizes; track size) {
+        <th scope="col">{{ size }}</th>
+      }
+    </tr>
+  </thead>
+  <tbody>
+    @for (weight of weights; track weight) {
+      @for (state of states; track state.name) {
+        <tr>
+          <th scope="row">{{ weight }} / {{ state.name }}</th>
+          @for (size of sizes; track size) {
+            <td>
+              <label
+                fuiLabel
+                [size]="size"
+                [weight]="weight"
+                [required]="state.required"
+                [disabled]="state.disabled"
+              >
+                Label text
+              </label>
+            </td>
+          }
+        </tr>
+      }
+    }
+  </tbody>
+</table>
