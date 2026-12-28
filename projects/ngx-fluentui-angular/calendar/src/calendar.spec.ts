@@ -4,7 +4,11 @@ import { FormField, disabled, form, readonly, required } from '@angular/forms/si
 import { FuiField } from '@neko3cs/ngx-fluentui-angular/field';
 import { FluentProvider, webLightTheme } from '@neko3cs/ngx-fluentui-angular/theme';
 import { press, renderOnServer } from '../../testing/test-utils';
-import { FuiCalendar } from './calendar';
+import {
+  FuiCalendar,
+  type FuiCalendarAnimationDirection,
+  type FuiCalendarGetMarkedDays,
+} from './calendar';
 import type { FuiCalendarSelectDateEvent } from './calendar-strings';
 import {
   type FuiDateRangeType,
@@ -35,6 +39,8 @@ const day = (month: number, date: number, year = 2025) => new Date(year, month -
       [showSixWeeksByDefault]="sixWeeks()"
       [showMonthPickerAsOverlay]="overlay()"
       [isDayPickerVisible]="dayPicker()"
+      [getMarkedDays]="markedDays()"
+      [animationDirection]="animationDirection()"
       (selectDate)="events.push($event)"
       (dismiss)="dismissed = dismissed + 1"
     />
@@ -52,6 +58,8 @@ class HostComponent {
   readonly sixWeeks = signal(false);
   readonly overlay = signal(false);
   readonly dayPicker = signal(true);
+  readonly markedDays = signal<FuiCalendarGetMarkedDays | null>(null);
+  readonly animationDirection = signal<FuiCalendarAnimationDirection>('vertical');
   readonly events: FuiCalendarSelectDateEvent[] = [];
   dismissed = 0;
 }
@@ -246,6 +254,60 @@ describe('FuiCalendar', () => {
     expect(el.querySelector('.fui-calendar__week-number')!.getAttribute('aria-label')).toBe(
       'Week number 1',
     );
+  });
+
+  it('getMarkedDays で返された日付にマーカーを描画し、表示月変更時に再計算する', async () => {
+    const calls: [Date, Date][] = [];
+    const { dayButton, click } = await setup((h) => {
+      h.markedDays.set((start, end) => {
+        calls.push([start, end]);
+        return [day(1, 15), day(1, 20), day(2, 10)];
+      });
+    });
+
+    expect(calls.length).toBeGreaterThanOrEqual(1);
+    const [firstStart, firstEnd] = calls[0];
+    expect(compareDates(firstStart, day(12, 29, 2024))).toBe(true);
+    expect(compareDates(firstEnd, day(2, 1, 2025))).toBe(true);
+    expect(dayButton('January 15, 2025').querySelector('.fui-calendar__day-marker')).not.toBeNull();
+    expect(dayButton('January 20, 2025').querySelector('.fui-calendar__day-marker')).not.toBeNull();
+    expect(dayButton('January 21, 2025').querySelector('.fui-calendar__day-marker')).toBeNull();
+
+    await click('.fui-calendar__day-pane .fui-calendar__next');
+    expect(
+      dayButton('February 10, 2025').querySelector('.fui-calendar__day-marker'),
+    ).not.toBeNull();
+  });
+
+  it('月・年移動時に方向と animationDirection に応じたアニメーションクラスを切り替える', async () => {
+    const { host, el, click, fixture } = await setup();
+    const tbody = el.querySelector<HTMLElement>('.fui-calendar__days tbody')!;
+    const picker = el.querySelector<HTMLElement>('.fui-calendar__picker')!;
+
+    // No animation on initial render.
+    expect(tbody.className).not.toMatch(/fui-calendar__grid--(forward|backward|anim-[ab])/);
+    expect(picker.className).not.toMatch(/fui-calendar__grid--(forward|backward|anim-[ab])/);
+
+    await click('.fui-calendar__day-pane .fui-calendar__next');
+    expect(tbody.classList).toContain('fui-calendar__grid--forward');
+    expect(tbody.classList).toContain('fui-calendar__grid--anim-a');
+
+    await click('.fui-calendar__day-pane .fui-calendar__next');
+    expect(tbody.classList).toContain('fui-calendar__grid--forward');
+    expect(tbody.classList).toContain('fui-calendar__grid--anim-b');
+
+    await click('.fui-calendar__day-pane .fui-calendar__previous');
+    expect(tbody.classList).toContain('fui-calendar__grid--backward');
+    expect(tbody.classList).toContain('fui-calendar__grid--anim-a');
+
+    host.animationDirection.set('horizontal');
+    await fixture.whenStable();
+    expect(tbody.classList).toContain('fui-calendar__grid--horizontal');
+
+    await click('.fui-calendar__month-pane .fui-calendar__next');
+    expect(picker.classList).toContain('fui-calendar__grid--forward');
+    expect(picker.classList).toContain('fui-calendar__grid--horizontal');
+    expect(picker.classList).toContain('fui-calendar__grid--anim-a');
   });
 
   it('RTL では左右矢印の向きが反転する', async () => {

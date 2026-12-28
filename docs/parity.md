@@ -102,7 +102,7 @@
 | React v9 パッケージ | 主要コンポーネント | エントリーポイント | Angular クラス / セレクタ | Signal Forms | ステータス | 備考 |
 | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
 | `react-datepicker-compat` | `DatePicker` | `/datepicker` | `FuiDatePicker` `fui-datepicker` | `FormValueControl<Date \| null>` | Implemented | `allowTextInput` の入力は Enter とフォーカス離脱で検証し、`validationResult` で通知 |
-| `react-calendar-compat` | `Calendar` | `/calendar` | `FuiCalendar` `fui-calendar` | `FormValueControl<Date \| null>` | Implemented | `dateRangeType`（日・週・稼働週・月）の選択範囲は `range` で取得。日付の印（marked days）と移動アニメーションは未対応 |
+| `react-calendar-compat` | `Calendar` | `/calendar` | `FuiCalendar` `fui-calendar` | `FormValueControl<Date \| null>` | Implemented | `dateRangeType`（日・週・稼働週・月）の選択範囲は `range` で取得 |
 | `react-timepicker-compat` | `TimePicker` | `/timepicker` | `FuiTimePicker` `fui-timepicker` | `FormValueControl<Date \| null>` | Implemented | 既定の表記はロケールに依存しない。`formatDateToTimeString` / `parseTimeStringToDate` で差し替え |
 
 ## 基盤パッケージ

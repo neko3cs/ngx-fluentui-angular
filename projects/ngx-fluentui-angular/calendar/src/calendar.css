@@ -96,9 +96,26 @@
 }
 
 .fui-calendar__day {
+  position: relative;
   width: 28px;
   height: 28px;
   padding: 0;
+}
+
+.fui-calendar__day-marker {
+  position: absolute;
+  inset-inline: 0;
+  bottom: 1px;
+  width: 4px;
+  height: 4px;
+  margin-inline: auto;
+  border-radius: var(--borderRadiusCircular);
+  background-color: var(--colorBrandForeground2);
+  pointer-events: none;
+}
+
+.fui-calendar__day--today .fui-calendar__day-marker {
+  background-color: var(--colorNeutralForegroundOnBrand);
 }
 
 .fui-calendar__day--outside {
@@ -168,7 +185,82 @@
   outline: var(--strokeWidthThin) solid var(--colorPaletteRedBorder2);
 }
 
+/* Navigation slide animation */
+
+.fui-calendar__grid--forward {
+  --fui-calendar-slide-x: 0px;
+  --fui-calendar-slide-y: 20px;
+}
+
+.fui-calendar__grid--backward {
+  --fui-calendar-slide-x: 0px;
+  --fui-calendar-slide-y: -20px;
+}
+
+.fui-calendar__grid--horizontal.fui-calendar__grid--forward {
+  --fui-calendar-slide-x: 20px;
+  --fui-calendar-slide-y: 0px;
+}
+
+.fui-calendar__grid--horizontal.fui-calendar__grid--backward {
+  --fui-calendar-slide-x: -20px;
+  --fui-calendar-slide-y: 0px;
+}
+
+[dir='rtl'] .fui-calendar__grid--horizontal.fui-calendar__grid--forward {
+  --fui-calendar-slide-x: -20px;
+}
+
+[dir='rtl'] .fui-calendar__grid--horizontal.fui-calendar__grid--backward {
+  --fui-calendar-slide-x: 20px;
+}
+
+.fui-calendar__grid--anim-a {
+  animation: fui-calendar-slide-a var(--durationSlower) var(--curveDecelerateMax);
+}
+
+.fui-calendar__grid--anim-b {
+  animation: fui-calendar-slide-b var(--durationSlower) var(--curveDecelerateMax);
+}
+
+@keyframes fui-calendar-slide-a {
+  from {
+    opacity: 0;
+    transform: translate3d(var(--fui-calendar-slide-x, 0px), var(--fui-calendar-slide-y, 0px), 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes fui-calendar-slide-b {
+  from {
+    opacity: 0;
+    transform: translate3d(var(--fui-calendar-slide-x, 0px), var(--fui-calendar-slide-y, 0px), 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .fui-calendar__grid--anim-a,
+  .fui-calendar__grid--anim-b {
+    animation: none;
+  }
+}
+
 @media (forced-colors: active) {
+  .fui-calendar__day-marker {
+    forced-color-adjust: none;
+    background-color: CanvasText;
+  }
+
+  .fui-calendar__cell--selected .fui-calendar__day-marker {
+    background-color: HighlightText;
+  }
   .fui-calendar__cell--selected,
   .fui-calendar__option--selected {
     forced-color-adjust: none;

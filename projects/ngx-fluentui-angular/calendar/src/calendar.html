@@ -67,7 +67,17 @@
             }
           </tr>
         </thead>
-        <tbody>
+        <tbody
+          [class.fui-calendar__grid--forward]="dayMotion().direction === 'forward'"
+          [class.fui-calendar__grid--backward]="dayMotion().direction === 'backward'"
+          [class.fui-calendar__grid--horizontal]="animationDirection() === 'horizontal'"
+          [class.fui-calendar__grid--anim-a]="
+            dayMotion().direction !== null && dayMotion().tick % 2 === 1
+          "
+          [class.fui-calendar__grid--anim-b]="
+            dayMotion().direction !== null && dayMotion().tick % 2 === 0
+          "
+        >
           @for (week of weeks(); track week.key) {
             <tr role="row">
               @if (showWeekNumbers()) {
@@ -106,6 +116,9 @@
                     (click)="selectDay(day.date)"
                   >
                     {{ day.text }}
+                    @if (day.marked) {
+                      <span class="fui-calendar__day-marker" aria-hidden="true"></span>
+                    }
                   </button>
                 </td>
               }
@@ -160,6 +173,15 @@
         class="fui-calendar__picker"
         role="grid"
         tabindex="-1"
+        [class.fui-calendar__grid--forward]="pickerMotion().direction === 'forward'"
+        [class.fui-calendar__grid--backward]="pickerMotion().direction === 'backward'"
+        [class.fui-calendar__grid--horizontal]="animationDirection() === 'horizontal'"
+        [class.fui-calendar__grid--anim-a]="
+          pickerMotion().direction !== null && pickerMotion().tick % 2 === 1
+        "
+        [class.fui-calendar__grid--anim-b]="
+          pickerMotion().direction !== null && pickerMotion().tick % 2 === 0
+        "
         [attr.aria-label]="yearMode() ? yearHeader() : monthHeader()"
         (keydown)="onPickerKeyDown($event)"
       >

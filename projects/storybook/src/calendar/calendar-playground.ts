@@ -1,6 +1,10 @@
 import { ChangeDetectionStrategy, Component, input } from '@angular/core';
-import { FuiCalendar, type FuiDateRangeType } from '@neko3cs/ngx-fluentui-angular/calendar';
-import { CALENDAR_TODAY } from './calendar-options';
+import {
+  FuiCalendar,
+  type FuiCalendarAnimationDirection,
+  type FuiDateRangeType,
+} from '@neko3cs/ngx-fluentui-angular/calendar';
+import { CALENDAR_MARKED_DAYS, CALENDAR_TODAY } from './calendar-options';
 
 @Component({
   selector: 'sb-calendar-playground',
@@ -10,6 +14,7 @@ import { CALENDAR_TODAY } from './calendar-options';
 })
 export class CalendarPlayground {
   protected readonly today = CALENDAR_TODAY;
+  protected readonly markedDays = CALENDAR_MARKED_DAYS;
 
   readonly dateRangeType = input<FuiDateRangeType>('day');
   readonly isMonthPickerVisible = input(true);
@@ -19,4 +24,6 @@ export class CalendarPlayground {
   readonly showSixWeeksByDefault = input(false);
   readonly highlightCurrentMonth = input(false);
   readonly highlightSelectedMonth = input(false);
+  readonly showMarkedDays = input(false);
+  readonly animationDirection = input<FuiCalendarAnimationDirection>('vertical');
 }
