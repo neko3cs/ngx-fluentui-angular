@@ -5,6 +5,8 @@ import {
   Directive,
   ElementRef,
   HostAttributeToken,
+  InjectionToken,
+  type Signal,
   ViewEncapsulation,
   booleanAttribute,
   computed,
@@ -31,6 +33,21 @@ export class FuiInputContentBefore {}
 /** Marks an element to be projected after the text field (React v9 `contentAfter`). */
 @Directive({ selector: '[fuiInputContentAfter]' })
 export class FuiInputContentAfter {}
+
+/**
+ * Popup that a composite control such as a date picker attaches to the native `<input>`, which is
+ * then exposed as a combobox.
+ * @internal
+ */
+export interface FuiInputPopup {
+  readonly expanded: Signal<boolean>;
+  /** `id` of the popup while it is open. */
+  readonly controls: Signal<string | null>;
+  readonly hasPopup: 'dialog' | 'listbox';
+}
+
+/** @internal */
+export const FUI_INPUT_POPUP = new InjectionToken<FuiInputPopup>('FUI_INPUT_POPUP');
 
 /**
  * Fluent 2 Input following `@fluentui/react-components` v9, implementing the Signal Forms
@@ -68,6 +85,7 @@ export class FuiInputContentAfter {}
 })
 export class FuiInput implements FormValueControl<string> {
   private readonly fieldContext = inject(FUI_FIELD_CONTEXT, { optional: true });
+  protected readonly popup = inject(FUI_INPUT_POPUP, { self: true, optional: true });
   private readonly hasFormField = inject(FormField, { self: true, optional: true }) !== null;
   private readonly nativeInput = viewChild.required<ElementRef<HTMLInputElement>>('nativeInput');
 

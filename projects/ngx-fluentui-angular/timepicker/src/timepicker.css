@@ -1,0 +1,79 @@
+/* Fluent 2 TimePicker styles, layered on top of input.css */
+
+.fui-timepicker {
+  min-width: 250px;
+}
+
+.fui-timepicker__button {
+  display: inline-flex;
+  flex-shrink: 0;
+  margin: 0;
+  padding: 0;
+  border: none;
+  border-radius: var(--borderRadiusMedium);
+  background: transparent;
+  color: var(--colorNeutralStrokeAccessible);
+  font-size: var(--fontSizeBase500);
+  line-height: 0;
+  cursor: pointer;
+}
+
+.fui-timepicker__button:focus-visible {
+  outline: var(--strokeWidthThick) solid var(--colorStrokeFocus2);
+}
+
+.fui-timepicker.fui-input--disabled .fui-timepicker__button {
+  color: var(--colorNeutralForegroundDisabled);
+  cursor: not-allowed;
+}
+
+.fui-timepicker__listbox {
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  row-gap: var(--spacingHorizontalXXS);
+  width: 100%;
+  max-height: 80vh;
+  padding: var(--spacingHorizontalXS);
+  overflow-y: auto;
+  border: var(--strokeWidthThin) solid var(--colorTransparentStroke);
+  border-radius: var(--borderRadiusMedium);
+  background-color: var(--colorNeutralBackground1);
+  box-shadow: var(--shadow16);
+  color: var(--colorNeutralForeground1);
+  font-family: var(--fontFamilyBase);
+  font-size: var(--fontSizeBase300);
+  line-height: var(--lineHeightBase300);
+}
+
+.fui-timepicker__option {
+  flex-shrink: 0;
+  padding: var(--spacingVerticalSNudge) var(--spacingHorizontalS);
+  border-radius: var(--borderRadiusMedium);
+  cursor: pointer;
+  user-select: none;
+}
+
+.fui-timepicker__option:hover {
+  background-color: var(--colorNeutralBackground1Hover);
+  color: var(--colorNeutralForeground1Hover);
+}
+
+.fui-timepicker__option--selected {
+  font-weight: var(--fontWeightSemibold);
+}
+
+.fui-timepicker__listbox--keyboard .fui-timepicker__option--active {
+  outline: var(--strokeWidthThick) solid var(--colorStrokeFocus2);
+  outline-offset: calc(var(--strokeWidthThick) * -1);
+}
+
+@media (forced-colors: active) {
+  .fui-timepicker__listbox {
+    border-color: CanvasText;
+  }
+
+  .fui-timepicker__listbox--keyboard .fui-timepicker__option--active {
+    outline-color: Highlight;
+  }
+}

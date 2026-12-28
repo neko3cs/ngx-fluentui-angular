@@ -144,6 +144,24 @@ export const routes: Routes = [
           import('./pages/components/combobox-demo.page').then((m) => m.ComboboxDemoPage),
       },
       {
+        path: 'calendar',
+        title: 'Calendar — ngx-fluentui-angular',
+        loadComponent: () =>
+          import('./pages/components/calendar-demo.page').then((m) => m.CalendarDemoPage),
+      },
+      {
+        path: 'datepicker',
+        title: 'DatePicker — ngx-fluentui-angular',
+        loadComponent: () =>
+          import('./pages/components/datepicker-demo.page').then((m) => m.DatePickerDemoPage),
+      },
+      {
+        path: 'timepicker',
+        title: 'TimePicker — ngx-fluentui-angular',
+        loadComponent: () =>
+          import('./pages/components/timepicker-demo.page').then((m) => m.TimePickerDemoPage),
+      },
+      {
         path: 'search',
         title: 'SearchBox — ngx-fluentui-angular',
         loadComponent: () =>

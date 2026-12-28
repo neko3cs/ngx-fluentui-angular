@@ -148,6 +148,8 @@ export class ThemedOverlay {
 
 以下のセカンダリエントリーポイントから個別にインポートできます。ルートの `@neko3cs/ngx-fluentui-angular` からもすべてインポートできます。`v0.4.0` では `/search`・`/infolabel`・`/rating`・`/color-picker`・`/swatch-picker`・`/tags`・`/tag-picker`・`/accordion`・`/carousel`・`/teaching-popover`・`/nav`・`/toolbar`・`/overflow`・`/table`・`/tree`・`/list` を追加し、`@fluentui/react-components` v9 の安定版 UI パッケージ 48 種すべてに対応しました（詳細は [`docs/parity.md`](./docs/parity.md#v040-%E3%81%AE%E5%A4%89%E6%9B%B4%E7%82%B9) を参照してください）。
 
+`/calendar`・`/datepicker`・`/timepicker` は、React v9 の compat パッケージ（`react-calendar-compat`・`react-datepicker-compat`・`react-timepicker-compat`）の Angular 版です。
+
 **v0.2.0 からの移行**
 
 `@fluentui/react-components` v9 に合わせたため、既存の画面では次の見た目が変わります。
@@ -215,6 +217,9 @@ export class ThemedOverlay {
 | `/table`           | `FuiTable`, `FuiTableHeader`, `FuiTableBody`, `FuiTableRow`, `FuiTableHeaderCell`, `FuiTableCell`, `FuiTableCellLayout`, `FuiTableCellActions`, `FuiTableSelectionCell`, `FuiTableResizeHandle`, `FuiDataGrid`, `FuiDataGridHeader`, `FuiDataGridHeaderCell`, `FuiDataGridBody`, `FuiDataGridRow`, `FuiDataGridCell`, `FuiDataGridSelectionCell`                                                               | `table[fuiTable]`, `fui-table`, `fui-data-grid`, `fui-data-grid-header`, `fui-data-grid-header-cell`, `fui-data-grid-body`, `fui-data-grid-row`, `fui-data-grid-cell`, `fui-data-grid-selection-cell`, `fui-table-resize-handle`                                                        | —                                                       |
 | `/tree`            | `FuiTree`, `FuiFlatTree`, `FuiTreeItem`, `FuiFlatTreeItem`, `FuiTreeItemLayout`, `FuiTreeItemPersonaLayout`, `createFuiHeadlessFlatTree`                                                                                                                                                                                                                                                                       | `fui-tree`, `fui-flat-tree`, `fui-tree-item`, `fui-flat-tree-item`, `fui-tree-item-layout`, `fui-tree-item-persona-layout`                                                                                                                                                              | —                                                       |
 | `/list`            | `FuiList`, `FuiListItem`, `calculateFuiListRole`, `calculateFuiListItemRole`                                                                                                                                                                                                                                                                                                                                   | `ul[fuiList]`, `fui-list`, `li[fuiListItem]`, `fui-list-item`                                                                                                                                                                                                                           | —                                                       |
+| `/calendar` | `FuiCalendar`, `FuiCalendarStrings`, `FuiDateRangeType`, `FuiDayOfWeek`, `FuiDateFormatting`, 日付ユーティリティ | `fui-calendar` | `FormValueControl<Date \| null>` |
+| `/datepicker` | `FuiDatePicker`, `FuiDatePickerStrings`, `FuiDatePickerValidationError`, `FuiDatePickerValidationResult` | `fui-datepicker` | `FormValueControl<Date \| null>` |
+| `/timepicker` | `FuiTimePicker`, `FuiTimePickerHourCycle`, `FuiTimeSelectionData`, `FuiTimeOption` | `fui-timepicker` | `FormValueControl<Date \| null>` |
 | `/core`            | `FUI_VERSION`                                                                                                                                                                                                                                                                                                                                                                                                  | —                                                                                                                                                                                                                                                                                       | —                                                       |
 
 `/theme` は `@fluentui/tokens` の以下のシンボルも再エクスポートするため、個別にインストールする必要はありません。
@@ -225,7 +230,7 @@ export class ThemedOverlay {
 
 ## Signal Forms 連携例
 
-`<fui-input>` / `<fui-textarea>` / `<fui-search-box>` / `<fui-select>` / `<fui-dropdown>` / `<fui-combobox>` / `<fui-listbox>` / `<fui-radio-group>` / `<fui-slider>` / `<fui-spin-button>` / `<fui-rating>` / `<fui-color-picker>` / `<fui-swatch-picker>` / `<fui-tag-picker>` / `<fui-switch>` / `<fui-checkbox>` は `@angular/forms/signals` の `[formField]` で直接バインドでき、`<fui-field>` でラベル・必須表示・検証メッセージを表示できます。
+`<fui-input>` / `<fui-textarea>` / `<fui-search-box>` / `<fui-select>` / `<fui-dropdown>` / `<fui-combobox>` / `<fui-calendar>` / `<fui-datepicker>` / `<fui-timepicker>` / `<fui-listbox>` / `<fui-radio-group>` / `<fui-slider>` / `<fui-spin-button>` / `<fui-rating>` / `<fui-color-picker>` / `<fui-swatch-picker>` / `<fui-tag-picker>` / `<fui-switch>` / `<fui-checkbox>` は `@angular/forms/signals` の `[formField]` で直接バインドでき、`<fui-field>` でラベル・必須表示・検証メッセージを表示できます。
 
 ```ts
 import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
