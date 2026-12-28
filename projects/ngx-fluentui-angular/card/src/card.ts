@@ -121,8 +121,10 @@ export class FuiCardFooter {}
 /**
  * Fluent 2 Card following `@fluentui/react-components` v9.
  *
- * - `interactive` makes the whole card clickable and focusable; handle `(click)` on it. Enter also
- *   clicks it. Unlike React v9, it is not inferred from the presence of event handlers.
+ * - `interactive` makes the whole card clickable and focusable; handle `(click)` on it. Its
+ *   `focusMode` defaults to `'no-tab'` (matching React v9), so Enter moves focus into the card when
+ *   it has tabbable descendants, or clicks the card otherwise. Unlike React v9, `interactive` is
+ *   not inferred from the presence of event handlers.
  * - `selectable` toggles `selected` when the card is clicked. A visually hidden checkbox, named by
  *   the card header or `selectLabel`, provides keyboard and assistive technology support.
  */
@@ -170,8 +172,9 @@ export class FuiCard {
 
   /**
    * How the focus moves between the card and the elements inside it. Ignored by `selectable` cards.
-   * By default, only `interactive` cards can be focused, and Enter clicks them. With a mode other
-   * than `'off'`, Enter only does so if there is no element to move to.
+   * Defaults to `'no-tab'` when `interactive` is `true`, and `'off'` otherwise (matching React v9).
+   * With a mode other than `'off'`, Enter moves focus into the card when it has tabbable
+   * descendants, or clicks an `interactive` card otherwise.
    */
   readonly focusMode = input<FuiCardFocusMode | undefined>(undefined);
 
@@ -187,14 +190,13 @@ export class FuiCard {
   /** Disables the card and suppresses clicks on it. */
   readonly disabled = input(false, { transform: booleanAttribute });
 
-  /** Focus mode in effect, or `null` for the default behavior. */
-  private readonly activeFocusMode = computed(() =>
-    this.disabled() || this.selectable() ? null : (this.focusMode() ?? null),
+  /** Focus mode in effect: defaults to `'no-tab'` for `interactive` cards, `'off'` otherwise. */
+  private readonly activeFocusMode = computed<FuiCardFocusMode>(() =>
+    this.disabled() || this.selectable()
+      ? 'off'
+      : (this.focusMode() ?? (this.interactive() ? 'no-tab' : 'off')),
   );
-  protected readonly isFocusable = computed(() => {
-    const mode = this.activeFocusMode();
-    return mode ? mode !== 'off' : this.interactive() && !this.selectable() && !this.disabled();
-  });
+  protected readonly isFocusable = computed(() => this.activeFocusMode() !== 'off');
 
   protected readonly labelledBy = computed(() =>
     this.selectLabel() ? null : (this.headerTitleIds()[0] ?? null),
@@ -222,7 +224,7 @@ export class FuiCard {
       this.hostElement.addEventListener('click', blockWhenDisabled, true);
       const unregisterTab = this.tabKey.register(this.hostElement, (event, active) => {
         const mode = this.activeFocusMode();
-        if (mode && mode !== 'off') {
+        if (mode !== 'off') {
           this.onTab(event, active === this.hostElement, mode, active);
         }
       });
@@ -248,14 +250,14 @@ export class FuiCard {
     const hasModifier = event.ctrlKey || event.altKey || event.shiftKey || event.metaKey;
     const mode = this.activeFocusMode();
     if (event.key === 'Enter' && isOnCard && !hasModifier) {
-      const first = mode && mode !== 'off' ? this.tabbableElements()[0] : undefined;
+      const first = mode !== 'off' ? this.tabbableElements()[0] : undefined;
       if (first) {
         event.preventDefault();
         first.focus();
       } else if (this.interactive()) {
         this.hostElement.click();
       }
-    } else if (!mode || mode === 'off') {
+    } else if (mode === 'off') {
       return;
     } else if (event.key === 'Escape' && !isOnCard && !hasModifier) {
       // Keep Escape from also closing an enclosing dialog, popover, etc.
@@ -315,7 +317,6 @@ export class FuiCard {
   protected onFocusIn(event: FocusEvent): void {
     const mode = this.activeFocusMode();
     if (
-      mode &&
       mode !== 'off' &&
       event.target !== this.hostElement &&
       this.tabKey.isMovingFocus &&

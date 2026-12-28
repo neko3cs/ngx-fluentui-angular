@@ -93,14 +93,23 @@ describe('FuiCard', () => {
     expect(card.querySelector('.fui-card-footer__action i')).not.toBeNull();
   });
 
-  it('インタラクティブカードではフォーカス可能になり Enter キーでクリックされる', async () => {
-    const { host, card } = await setup({ interactive: true });
-    expect(card.tabIndex).toBe(0);
-    press(card, 'Enter');
-    expect(host.clicks()).toBe(1);
-    // Enter on a nested button belongs to the button.
-    press(card.querySelector('button')!, 'Enter');
-    expect(host.clicks()).toBe(1);
+  it('インタラクティブカードでは既定 focusMode が no-tab になり、Enter で内部へフォーカス移動し Escape で戻る', async () => {
+    vi.spyOn(TestBed.inject(InteractivityChecker), 'isVisible').mockReturnValue(true);
+    const { fixture, host, card } = await setup({ interactive: true });
+    document.body.appendChild(fixture.nativeElement);
+    try {
+      expect(card.tabIndex).toBe(0);
+      card.focus();
+      press(card, 'Enter');
+      const nestedButton = card.querySelector('button')!;
+      expect(document.activeElement).toBe(nestedButton);
+      expect(host.clicks()).toBe(0);
+      // Escape returns focus to the card.
+      press(nestedButton, 'Escape');
+      expect(document.activeElement).toBe(card);
+    } finally {
+      fixture.nativeElement.remove();
+    }
   });
 
   it('選択可能カードではクリックやチェックボックスでトグルされるが、ネストされたボタンではトグルされない', async () => {
@@ -243,7 +252,10 @@ describe('FuiCard', () => {
     });
 
     it('修飾キー付き Enter 押下時、クリックが発火しない', async () => {
-      const { host, pressOn } = await setupFocus(undefined, { interactive: true });
+      const { host, pressOn } = await setupFocus(undefined, {
+        interactive: true,
+        hasButtons: false,
+      });
       for (const init of [
         { ctrlKey: true },
         { altKey: true },
@@ -303,7 +315,8 @@ describe('FuiCard', () => {
       ['no-tab', true, 'card'],
       ['tab-exit', true, 'card'],
       ['tab-only', false, 'card'],
-      [undefined, false, 'last'],
+      [undefined, true, 'card'],
+      ['off', false, 'last'],
     ] as const)(
       'focusMode=%s のとき、Tab によるコンテンツスキップが %s になる',
       async (mode, skips, reached) => {

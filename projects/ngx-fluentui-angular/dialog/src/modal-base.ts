@@ -117,6 +117,7 @@ export abstract class FuiModalBase {
   private overlayRef: OverlayRef | null = null;
   /** Element that contains the overlay instead of `<body>`. */
   private overlayParent: HTMLElement | null = null;
+  private mountClasses: string[] = [];
   private unbindTheme: (() => void) | undefined;
   private detachTimer: ReturnType<typeof setTimeout> | undefined;
   private triggerElement: HTMLElement | null = null;
@@ -175,6 +176,11 @@ export abstract class FuiModalBase {
       }
     });
 
+    afterRenderEffect(() => {
+      const mountClassName = this.getMountClassName();
+      untracked(() => this.syncMountClasses(mountClassName));
+    });
+
     afterRenderEffect((onCleanup) => {
       if (this.open() && this.isModal()) {
         onCleanup(scrollBlock.acquire());
@@ -225,6 +231,11 @@ export abstract class FuiModalBase {
     return null;
   }
 
+  /** Optional space-separated CSS class names applied to the overlay mount host element. */
+  protected getMountClassName(): string | undefined {
+    return undefined;
+  }
+
   /** @internal */
   requestOpenChange(open: boolean, type: FuiDialogOpenChangeType, event: Event): void {
     const change = new FuiDialogOpenChange(open, type, event);
@@ -273,6 +284,7 @@ export abstract class FuiModalBase {
     } else {
       this.attach(parent);
     }
+    this.syncMountClasses(this.getMountClassName());
     this.unbindTheme?.();
     this.unbindTheme = bindFluentOverlayTheme(this.overlayRef!, this.injector);
   }
@@ -283,9 +295,24 @@ export abstract class FuiModalBase {
     if (!this.isAttachedTo(parent)) {
       this.attach(parent);
     }
+    this.syncMountClasses(this.getMountClassName());
     this.keyboard.remove(this.overlayRef!);
     // An enclosing popover would otherwise consider it open.
     this.unbindTheme?.();
+  }
+
+  private syncMountClasses(className: string | undefined): void {
+    const host = this.overlayRef?.hostElement;
+    if (!host) {
+      return;
+    }
+    if (this.mountClasses.length > 0) {
+      host.classList.remove(...this.mountClasses);
+    }
+    this.mountClasses = className ? className.trim().split(/\s+/).filter(Boolean) : [];
+    if (this.mountClasses.length > 0) {
+      host.classList.add(...this.mountClasses);
+    }
   }
 
   private isAttachedTo(parent: HTMLElement | null): boolean {
@@ -313,6 +340,7 @@ export abstract class FuiModalBase {
   private attach(parent: HTMLElement | null): void {
     // The last overlay may still show its exit animation below others that were opened since.
     this.overlayRef?.dispose();
+    this.mountClasses = [];
     this.overlayRef = createOverlayRef(this.injector, {
       panelClass: 'fui-modal-pane',
       positionStrategy: createGlobalPositionStrategy(this.injector),

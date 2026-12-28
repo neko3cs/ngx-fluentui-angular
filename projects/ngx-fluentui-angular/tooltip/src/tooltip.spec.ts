@@ -242,6 +242,46 @@ describe('FuiTooltip', () => {
     expect(pane.getAttribute('dir')).toBe('rtl');
   });
 
+  it('fuiTooltipVisible による外部制御と双方向バインディングに対応する', async () => {
+    @Component({
+      imports: [FuiTooltip],
+      template: `
+        <button
+          id="ctrl"
+          type="button"
+          fuiTooltip="Controlled"
+          fuiTooltipRelationship="label"
+          [(fuiTooltipVisible)]="visible"
+        ></button>
+      `,
+    })
+    class ControlledHost {
+      readonly visible = signal(true);
+    }
+
+    vi.useFakeTimers({ toFake: ['setTimeout', 'clearTimeout'] });
+    const fixture = TestBed.createComponent(ControlledHost);
+    document.body.appendChild(fixture.nativeElement);
+    fixture.detectChanges();
+    expect(texts()).toEqual(['Controlled']);
+
+    fixture.componentInstance.visible.set(false);
+    fixture.detectChanges();
+    expect(texts()).toEqual([]);
+
+    const btn = document.getElementById('ctrl')!;
+    btn.dispatchEvent(new MouseEvent('pointerenter'));
+    vi.advanceTimersByTime(250);
+    fixture.detectChanges();
+    expect(texts()).toEqual(['Controlled']);
+    expect(fixture.componentInstance.visible()).toBe(true);
+
+    press(btn, 'Escape');
+    fixture.detectChanges();
+    expect(texts()).toEqual([]);
+    expect(fixture.componentInstance.visible()).toBe(false);
+  });
+
   it('SSR 環境でラベル属性をレンダリングする', async () => {
     expect(await renderOnServer(HostComponent)).toContain('aria-label="Second"');
   });

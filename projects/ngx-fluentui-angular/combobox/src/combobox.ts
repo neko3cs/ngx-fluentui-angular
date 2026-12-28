@@ -27,6 +27,11 @@ export type FuiComboboxFilter = (text: string, query: string) => boolean;
 const startsWith: FuiComboboxFilter = (text, query) =>
   text.toLowerCase().startsWith(query.trim().toLowerCase());
 
+const contains: FuiComboboxFilter = (text, query) => {
+  const trimmed = query.trim().toLowerCase();
+  return trimmed === '' || text.toLowerCase().includes(trimmed);
+};
+
 /**
  * Fluent 2 Combobox following `@fluentui/react-components` v9: a text input with a popup of
  * `<fui-option>` elements (from `/dropdown`), implementing the Signal Forms `FormValueControl`
@@ -83,12 +88,12 @@ export class FuiCombobox<T extends FuiListboxValue = string>
   readonly freeform = input(false, { transform: booleanAttribute });
 
   /**
-   * Shows only the options matching the typed text: `true` matches the start of the label, ignoring
-   * case. Pass a function for custom matching.
+   * Shows only the options matching the typed text: `true` matches any substring of the label,
+   * ignoring case (matching React v9 `useComboboxFilter`). Pass a function for custom matching.
    */
   readonly filter = input<FuiComboboxFilter | null, FuiComboboxFilter | boolean | '' | null>(null, {
     transform: (value) =>
-      typeof value === 'function' ? value : booleanAttribute(value) ? startsWith : null,
+      typeof value === 'function' ? value : booleanAttribute(value) ? contains : null,
   });
 
   /** Message shown when the filter matches no option. Set it to `''` to show nothing. */
@@ -135,7 +140,10 @@ export class FuiCombobox<T extends FuiListboxValue = string>
     const options = this.navigableOptions();
     const query = this.query();
     if (query?.trim()) {
-      return options.find((option) => startsWith(option.label(), query));
+      return (
+        options.find((option) => startsWith(option.label(), query)) ??
+        (this.filter() ? options[0] : undefined)
+      );
     }
     const selected = options.find((option) => this.isSelected(option));
     // Do not highlight an option that Enter would replace the free text with.

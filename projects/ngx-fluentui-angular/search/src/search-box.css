@@ -94,6 +94,13 @@
   column-gap: var(--spacingHorizontalXS);
 }
 
+:where(.fui-search-box:not(.fui-search-box--focused)) .fui-search-box__content--after {
+  width: 0;
+  height: 0;
+  padding: 0;
+  overflow: hidden;
+}
+
 :where(.fui-search-box) .fui-search-box__content:empty {
   display: none;
 }
@@ -217,6 +224,11 @@
 
 :where(.fui-search-box--readonly) .fui-search-box__input {
   cursor: default;
+}
+
+:where(.fui-search-box--readonly) .fui-search-box__dismiss {
+  color: var(--colorNeutralForegroundDisabled);
+  cursor: not-allowed;
 }
 
 /* Underline keeps top/left/right transparent; only the bottom border carries state color. */

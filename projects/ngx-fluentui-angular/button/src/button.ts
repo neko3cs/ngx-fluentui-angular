@@ -29,6 +29,8 @@ export interface FuiButtonGroup {
   readonly appearance: Signal<FuiButtonAppearance>;
   readonly size: Signal<FuiButtonSize>;
   readonly shape: Signal<FuiButtonShape>;
+  readonly disabled: Signal<boolean>;
+  readonly disabledFocusable: Signal<boolean>;
 }
 
 /** @internal */
@@ -103,4 +105,12 @@ export class FuiButton extends FuiActionElement {
   );
   protected readonly resolvedSize = computed(() => this.group?.size() ?? this.size());
   protected readonly resolvedShape = computed(() => this.group?.shape() ?? this.shape());
+
+  protected override isDisabledByGroup(): boolean {
+    return this.group?.disabled() ?? false;
+  }
+
+  protected override isDisabledFocusableByGroup(): boolean {
+    return this.group?.disabledFocusable() ?? false;
+  }
 }

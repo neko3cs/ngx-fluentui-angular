@@ -3,6 +3,7 @@ import {
   Component,
   ElementRef,
   ViewEncapsulation,
+  booleanAttribute,
   computed,
   input,
   model,
@@ -36,7 +37,7 @@ export type FuiSwitchSize = 'small' | 'medium';
     '[class.fui-switch--label-before]': "labelPosition() === 'before'",
     '[class.fui-switch--label-above]': "labelPosition() === 'above'",
     '[class.fui-switch--checked]': 'checked()',
-    '[class.fui-switch--disabled]': 'disabled()',
+    '[class.fui-switch--disabled]': 'isDisabled()',
     '[class.fui-switch--readonly]': 'readonly()',
   },
 })
@@ -55,8 +56,18 @@ export class FuiSwitch extends FuiFormControlBase implements FormCheckboxControl
   /** Size. Falls back to `'small'` when the enclosing `<fui-field>` is `'small'`, else `'medium'`. */
   readonly size = input<FuiSwitchSize | undefined>(undefined);
 
+  /**
+   * Disables user interaction while keeping the switch focusable for keyboard and assistive
+   * technology users, setting `aria-disabled="true"` instead of the native `disabled` attribute.
+   */
+  readonly disabledFocusable = input(false, { transform: booleanAttribute });
+
   protected readonly resolvedSize = computed<FuiSwitchSize>(
     () => this.size() ?? (this.fieldContext?.size() === 'small' ? 'small' : 'medium'),
+  );
+  protected readonly isDisabled = computed(() => this.disabled() || this.disabledFocusable());
+  protected readonly isNativeDisabled = computed(
+    () => this.disabled() && !this.disabledFocusable(),
   );
 
   /** Focuses the inner native `<input>`. */
@@ -64,14 +75,25 @@ export class FuiSwitch extends FuiFormControlBase implements FormCheckboxControl
     this.nativeInput().nativeElement.focus(options);
   }
 
-  /** Native `readonly` is not honored by checkboxes, so cancel the toggle (click and Space). */
+  /** Native `readonly` and `disabledFocusable` do not block clicks on checkboxes, so cancel them. */
   protected onClick(event: Event): void {
-    if (this.readonly()) {
+    if (this.readonly() || this.disabledFocusable()) {
+      event.preventDefault();
+    }
+  }
+
+  protected onKeyDown(event: KeyboardEvent): void {
+    if (this.disabledFocusable() && (event.key === ' ' || event.key === 'Enter')) {
       event.preventDefault();
     }
   }
 
   protected onChange(event: Event): void {
-    this.checked.set((event.target as HTMLInputElement).checked);
+    const input = event.target as HTMLInputElement;
+    if (this.readonly() || this.disabledFocusable()) {
+      input.checked = this.checked();
+      return;
+    }
+    this.checked.set(input.checked);
   }
 }

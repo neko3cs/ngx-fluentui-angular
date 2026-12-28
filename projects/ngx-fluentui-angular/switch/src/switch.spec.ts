@@ -85,6 +85,78 @@ describe('FuiSwitch', () => {
     expect([input.disabled, input.checked]).toEqual([true, false]);
   });
 
+  it('disabledFocusable=true のとき、フォーカス可能かつ aria-disabled="true" で状態変更を抑止する', async () => {
+    @Component({
+      imports: [FuiSwitch],
+      template: `
+        <fui-switch
+          label="Alerts"
+          [disabled]="disabled()"
+          [disabledFocusable]="disabledFocusable()"
+          [(checked)]="on"
+        />
+      `,
+    })
+    class DisabledFocusableHost {
+      readonly on = signal(false);
+      readonly disabled = signal(false);
+      readonly disabledFocusable = signal(true);
+    }
+
+    const fixture = TestBed.createComponent(DisabledFocusableHost);
+    document.body.appendChild(fixture.nativeElement);
+    await fixture.whenStable();
+    try {
+      const host = (fixture.nativeElement as HTMLElement).querySelector('fui-switch')!;
+      const input = host.querySelector('input')!;
+
+      expect(input.disabled).toBe(false);
+      expect(input.getAttribute('aria-disabled')).toBe('true');
+      expect(host.classList).toContain('fui-switch--disabled');
+
+      input.focus();
+      expect(document.activeElement).toBe(input);
+
+      input.click();
+      await fixture.whenStable();
+      expect([fixture.componentInstance.on(), input.checked]).toEqual([false, false]);
+
+      const spaceEvent = new KeyboardEvent('keydown', {
+        key: ' ',
+        bubbles: true,
+        cancelable: true,
+      });
+      input.dispatchEvent(spaceEvent);
+      expect(spaceEvent.defaultPrevented).toBe(true);
+
+      const enterEvent = new KeyboardEvent('keydown', {
+        key: 'Enter',
+        bubbles: true,
+        cancelable: true,
+      });
+      input.dispatchEvent(enterEvent);
+      expect(enterEvent.defaultPrevented).toBe(true);
+
+      // disabled + disabledFocusable stays focusable without native disabled attribute.
+      fixture.componentInstance.disabled.set(true);
+      await fixture.whenStable();
+      expect(input.disabled).toBe(false);
+      expect(input.getAttribute('aria-disabled')).toBe('true');
+
+      fixture.componentInstance.disabled.set(false);
+      fixture.componentInstance.disabledFocusable.set(false);
+      await fixture.whenStable();
+      expect(input.hasAttribute('aria-disabled')).toBe(false);
+      expect(host.classList).not.toContain('fui-switch--disabled');
+
+      input.click();
+      await fixture.whenStable();
+      expect([fixture.componentInstance.on(), input.checked]).toEqual([true, true]);
+    } finally {
+      fixture.nativeElement.remove();
+    }
+  });
+
   it('SSR 環境で正常にレンダリングされる', async () => {
     @Component({
       selector: 'fui-ssr-root',
