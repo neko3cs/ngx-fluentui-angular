@@ -114,6 +114,77 @@ describe('FuiBreadcrumb', () => {
     expect(document.activeElement).toBe(docs);
   });
 
+  it('focusMode="arrow" のとき、無効な <a> をスキップしつつ disabledFocusable と current にはフォーカスできる', async () => {
+    @Component({
+      imports: [FuiBreadcrumb, FuiBreadcrumbButton, FuiBreadcrumbDivider, FuiBreadcrumbItem],
+      template: `
+        <fui-breadcrumb aria-label="Disabled Path" focusMode="arrow">
+          <li fuiBreadcrumbItem>
+            <a id="first-disabled" fuiBreadcrumbButton href="#first" disabled>First</a>
+          </li>
+          <li fuiBreadcrumbDivider></li>
+          <li fuiBreadcrumbItem>
+            <a id="enabled-link" fuiBreadcrumbButton href="#enabled">Enabled</a>
+          </li>
+          <li fuiBreadcrumbDivider></li>
+          <li fuiBreadcrumbItem>
+            <a id="mid-disabled" fuiBreadcrumbButton href="#mid" disabled>Mid</a>
+          </li>
+          <li fuiBreadcrumbDivider></li>
+          <li fuiBreadcrumbItem>
+            <a id="focusable-disabled" fuiBreadcrumbButton href="#focusable" disabledFocusable>
+              FocusableDisabled
+            </a>
+          </li>
+          <li fuiBreadcrumbDivider></li>
+          <li fuiBreadcrumbItem>
+            <a id="current-link" fuiBreadcrumbButton href="#current" current>Current</a>
+          </li>
+        </fui-breadcrumb>
+      `,
+    })
+    class DisabledAnchorHost {}
+
+    const fixture = TestBed.createComponent(DisabledAnchorHost);
+    document.body.appendChild(fixture.nativeElement);
+    await fixture.whenStable();
+
+    const firstDisabled = document.getElementById('first-disabled')!;
+    const enabledLink = document.getElementById('enabled-link')!;
+    const midDisabled = document.getElementById('mid-disabled')!;
+    const focusableDisabled = document.getElementById('focusable-disabled')!;
+    const currentLink = document.getElementById('current-link')!;
+
+    // First disabled anchor should not take the initial tab stop
+    expect(firstDisabled.getAttribute('tabindex')).toBe('-1');
+    expect(enabledLink.getAttribute('tabindex')).toBe('0');
+    expect(midDisabled.getAttribute('tabindex')).toBe('-1');
+
+    // ArrowRight from enabledLink skips midDisabled and lands on focusableDisabled
+    enabledLink.focus();
+    press(enabledLink, 'ArrowRight');
+    await fixture.whenStable();
+    expect(document.activeElement).toBe(focusableDisabled);
+
+    // ArrowRight moves to currentLink
+    press(focusableDisabled, 'ArrowRight');
+    await fixture.whenStable();
+    expect(document.activeElement).toBe(currentLink);
+
+    // ArrowRight wraps around, skipping firstDisabled and landing on enabledLink
+    press(currentLink, 'ArrowRight');
+    await fixture.whenStable();
+    expect(document.activeElement).toBe(enabledLink);
+
+    // Home/End also respect focusable items only
+    press(enabledLink, 'End');
+    expect(document.activeElement).toBe(currentLink);
+    press(currentLink, 'Home');
+    expect(document.activeElement).toBe(enabledLink);
+
+    fixture.destroy();
+  });
+
   it('SSR 実行時、エラーなく描画される', async () => {
     const html = await renderOnServer(HostComponent);
     expect(html).toContain('aria-label="Path"');
