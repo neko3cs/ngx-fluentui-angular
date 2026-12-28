@@ -68,6 +68,19 @@ class ListTestHost {
 })
 class ListSsrRoot {}
 
+@Component({
+  selector: 'test-list-fallback-ssr-root',
+  imports: [FuiList, FuiListItem],
+  changeDetection: ChangeDetectionStrategy.OnPush,
+  template: `
+    <fui-list aria-label="SSR fallback list">
+      <fui-list-item>First</fui-list-item>
+      <fui-list-item>Second</fui-list-item>
+    </fui-list>
+  `,
+})
+class ListFallbackSsrRoot {}
+
 describe('FuiList', () => {
   it('selectionMode と navigationMode に応じて ARIA ロールを切り替えること', () => {
     const fixture = TestBed.createComponent(ListTestHost);
@@ -211,5 +224,29 @@ describe('FuiList', () => {
     expect(html).toContain('aria-selected="true"');
     expect(html).toContain('One');
     expect(html).toContain('Two');
+  });
+
+  it('SSR リクエスト間で value 未指定時のフォールバック ID が決定的に一致すること', async () => {
+    const render = () =>
+      renderApplication(
+        (context) =>
+          bootstrapApplication(
+            ListFallbackSsrRoot,
+            { providers: [provideServerRendering()] },
+            context,
+          ),
+        {
+          document:
+            '<!doctype html><html><body><test-list-fallback-ssr-root></test-list-fallback-ssr-root></body></html>',
+        },
+      );
+
+    const firstHtml = await render();
+    const secondHtml = await render();
+
+    expect(firstHtml).toContain('data-fui-list-item-value="fui-list-item-1"');
+    expect(firstHtml).toContain('data-fui-list-item-value="fui-list-item-2"');
+    expect(secondHtml).toContain('data-fui-list-item-value="fui-list-item-1"');
+    expect(secondHtml).toContain('data-fui-list-item-value="fui-list-item-2"');
   });
 });
