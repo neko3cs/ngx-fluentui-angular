@@ -1,0 +1,54 @@
+/* Fluent 2 DatePicker styles based on @fluentui/react-datepicker-compat & @fluentui/tokens */
+
+.fui-datepicker {
+  display: inline-flex;
+  min-width: 250px;
+}
+
+.fui-datepicker .fui-datepicker__input {
+  flex: 1 1 auto;
+}
+
+.fui-datepicker .fui-input--readonly:not(.fui-input--disabled) .fui-input__input {
+  cursor: pointer;
+}
+
+.fui-datepicker__actions {
+  column-gap: var(--spacingHorizontalXXS);
+}
+
+.fui-datepicker__button {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  border: none;
+  border-radius: var(--borderRadiusMedium);
+  background: transparent;
+  color: var(--colorNeutralStrokeAccessible);
+  font-size: var(--fontSizeBase500);
+  line-height: 0;
+  cursor: pointer;
+}
+
+.fui-datepicker__button:focus-visible {
+  outline: var(--strokeWidthThick) solid var(--colorStrokeFocus2);
+}
+
+.fui-datepicker__button:disabled {
+  color: var(--colorNeutralForegroundDisabled);
+  cursor: not-allowed;
+}
+
+.fui-datepicker__popup {
+  overflow: auto;
+  border: var(--strokeWidthThin) solid var(--colorTransparentStroke);
+  border-radius: var(--borderRadiusMedium);
+  background-color: var(--colorNeutralBackground1);
+  box-shadow: var(--shadow16);
+}
+
+@media (forced-colors: active) {
+  .fui-datepicker__popup {
+    border-color: CanvasText;
+  }
+}

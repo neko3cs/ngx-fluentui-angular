@@ -1,0 +1,68 @@
+<section class="demo-card" aria-label="DatePicker showcase">
+  <h3>{{ demoLocale.t('Basic &amp; clearable', '基本と clearable') }}</h3>
+  <div class="demo-field-grid">
+    <fui-datepicker
+      aria-label="Basic"
+      [placeholder]="demoLocale.t('Select a date...', '日付を選択...')"
+      [(value)]="basic"
+    />
+    <fui-datepicker aria-label="Clearable" clearable placeholder="clearable" [(value)]="basic" />
+  </div>
+  <p class="demo-meta">value: {{ (basic() | date: 'mediumDate') ?? '(none)' }}</p>
+  <h3>allowTextInput + minDate / maxDate</h3>
+  <p class="demo-meta">{{ minDate | date: 'yyyy-MM-dd' }} - {{ maxDate | date: 'yyyy-MM-dd' }}</p>
+  <div class="demo-field-grid">
+    <fui-datepicker
+      aria-label="Text input"
+      allowTextInput
+      clearable
+      disableAutoFocus
+      placeholder="yyyy-mm-dd"
+      [minDate]="minDate"
+      [maxDate]="maxDate"
+      [(value)]="typed"
+      (validationResult)="validation.set($event)"
+    />
+  </div>
+  <p class="demo-meta">validationResult: {{ validation()?.error ?? '(ok)' }}</p>
+  <h3>Appearance &amp; size</h3>
+  <div class="demo-field-grid">
+    <fui-datepicker appearance="outline" size="small" aria-label="outline" placeholder="outline" />
+    <fui-datepicker appearance="underline" aria-label="underline" placeholder="underline" />
+    <fui-datepicker
+      appearance="filled-darker"
+      size="large"
+      aria-label="filled-darker"
+      placeholder="filled-darker"
+    />
+    <fui-datepicker
+      appearance="filled-lighter"
+      aria-label="filled-lighter"
+      placeholder="filled-lighter"
+    />
+  </div>
+  <h3>Disabled</h3>
+  <div class="demo-field-grid">
+    <fui-datepicker disabled aria-label="disabled" placeholder="disabled" />
+  </div>
+</section>
+<section class="demo-card" aria-label="DatePicker Signal Forms">
+  <h3>Signal Forms + &lt;fui-field&gt;</h3>
+  <form class="demo-field-grid" novalidate (submit)="$event.preventDefault(); f().markAsTouched()">
+    <fui-field
+      [label]="demoLocale.t('Due date', '期限')"
+      [required]="f.date().required()"
+      [validationMessage]="
+        f.date().touched() && f.date().invalid() ? f.date().errors()[0].message : undefined
+      "
+    >
+      <fui-datepicker [formField]="f.date" />
+    </fui-field>
+    <div class="demo-row">
+      <button fuiButton type="submit" appearance="primary">
+        {{ demoLocale.t('Submit', '送信') }}
+      </button>
+      <span class="demo-meta"> Model: {{ (model().date | date: 'mediumDate') ?? '(none)' }} </span>
+    </div>
+  </form>
+</section>

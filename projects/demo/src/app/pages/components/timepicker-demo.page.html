@@ -1,0 +1,93 @@
+<section class="demo-card" aria-label="TimePicker showcase">
+  <h3>{{ demoLocale.t('30 minute intervals', '30 分間隔（既定）') }}</h3>
+  <div class="demo-field-grid">
+    <fui-timepicker
+      aria-label="Default"
+      placeholder="HH:mm"
+      clearable
+      [(value)]="basic"
+      [clearLabel]="demoLocale.t('Clear time', '時刻を消去')"
+      [toggleLabel]="demoLocale.t('Open time picker', '時刻の一覧を開く')"
+    />
+  </div>
+  <p class="demo-meta">value: {{ (basic() | date: 'HH:mm') ?? '(none)' }}</p>
+  <h3>increment / startHour / endHour</h3>
+  <div class="demo-field-grid">
+    <fui-timepicker
+      aria-label="Business hours"
+      placeholder="09:00 - 18:00"
+      [increment]="15"
+      [startHour]="9"
+      [endHour]="18"
+      [clearLabel]="demoLocale.t('Clear time', '時刻を消去')"
+      [toggleLabel]="demoLocale.t('Open time picker', '時刻の一覧を開く')"
+    />
+  </div>
+  <h3>hourCycle</h3>
+  <div class="demo-field-grid">
+    <fui-timepicker
+      aria-label="h12"
+      hourCycle="h12"
+      placeholder="h12"
+      [clearLabel]="demoLocale.t('Clear time', '時刻を消去')"
+      [toggleLabel]="demoLocale.t('Open time picker', '時刻の一覧を開く')"
+    />
+    <fui-timepicker
+      aria-label="h23"
+      hourCycle="h23"
+      placeholder="h23"
+      [clearLabel]="demoLocale.t('Clear time', '時刻を消去')"
+      [toggleLabel]="demoLocale.t('Open time picker', '時刻の一覧を開く')"
+    />
+  </div>
+  <h3>freeform</h3>
+  <div class="demo-field-grid">
+    <fui-timepicker
+      aria-label="Freeform"
+      freeform
+      clearable
+      placeholder="9:15 AM"
+      [(value)]="freeform"
+      (timeChange)="lastChange.set($event)"
+      [clearLabel]="demoLocale.t('Clear time', '時刻を消去')"
+      [toggleLabel]="demoLocale.t('Open time picker', '時刻の一覧を開く')"
+    />
+  </div>
+  <p class="demo-meta">
+    timeChange: {{ lastChange()?.selectedTimeText || '(none)' }}
+    {{ lastChange()?.errorType ?? '' }}
+  </p>
+  <h3>Disabled</h3>
+  <div class="demo-field-grid">
+    <fui-timepicker
+      aria-label="disabled"
+      disabled
+      placeholder="disabled"
+      [clearLabel]="demoLocale.t('Clear time', '時刻を消去')"
+      [toggleLabel]="demoLocale.t('Open time picker', '時刻の一覧を開く')"
+    />
+  </div>
+</section>
+<section class="demo-card" aria-label="TimePicker Signal Forms">
+  <h3>Signal Forms + &lt;fui-field&gt;</h3>
+  <form class="demo-field-grid" novalidate (submit)="$event.preventDefault(); f().markAsTouched()">
+    <fui-field
+      [label]="demoLocale.t('Start time', '開始時刻')"
+      [required]="f.time().required()"
+      [validationMessage]="
+        f.time().touched() && f.time().invalid() ? f.time().errors()[0].message : undefined
+      "
+    >
+      <fui-timepicker
+        [formField]="f.time"
+        [toggleLabel]="demoLocale.t('Open time picker', '時刻の一覧を開く')"
+      />
+    </fui-field>
+    <div class="demo-row">
+      <button fuiButton type="submit" appearance="primary">
+        {{ demoLocale.t('Submit', '送信') }}
+      </button>
+      <span class="demo-meta">Model: {{ (model().time | date: 'HH:mm') ?? '(none)' }}</span>
+    </div>
+  </form>
+</section>

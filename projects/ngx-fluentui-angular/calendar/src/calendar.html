@@ -1,0 +1,201 @@
+<div
+  class="fui-calendar__root"
+  role="group"
+  [attr.id]="resolvedId()"
+  [attr.aria-label]="ariaLabel()"
+  [attr.aria-labelledby]="resolvedAriaLabelledBy()"
+  [attr.aria-describedby]="resolvedAriaDescribedBy()"
+  [attr.aria-invalid]="resolvedInvalid() ? 'true' : null"
+>
+  @if (showDayPane()) {
+    <div class="fui-calendar__pane fui-calendar__day-pane">
+      <div class="fui-calendar__header">
+        @if (isOverlayMode()) {
+          <button
+            type="button"
+            class="fui-calendar__button fui-calendar__title"
+            aria-live="polite"
+            [disabled]="disabled()"
+            (click)="openMonthPicker()"
+          >
+            {{ dayHeader() }}
+          </button>
+        } @else {
+          <span class="fui-calendar__title" aria-live="polite">{{ dayHeader() }}</span>
+        }
+        <button
+          type="button"
+          class="fui-calendar__button fui-calendar__previous"
+          [attr.aria-label]="strings().prevMonthAriaLabel"
+          [disabled]="disabled() || !canShowMonth(-1)"
+          (click)="showMonth(-1)"
+        >
+          <span aria-hidden="true">↑</span>
+        </button>
+        <button
+          type="button"
+          class="fui-calendar__button fui-calendar__next"
+          [attr.aria-label]="strings().nextMonthAriaLabel"
+          [disabled]="disabled() || !canShowMonth(1)"
+          (click)="showMonth(1)"
+        >
+          <span aria-hidden="true">↓</span>
+        </button>
+      </div>
+      <table
+        class="fui-calendar__days"
+        role="grid"
+        [attr.aria-label]="dayHeader()"
+        [attr.aria-multiselectable]="dateRangeType() === 'day' ? null : 'true'"
+        [attr.aria-readonly]="readonly() ? 'true' : null"
+        (keydown)="onDayKeyDown($event)"
+      >
+        <thead>
+          <tr role="row">
+            @if (showWeekNumbers()) {
+              <td></td>
+            }
+            @for (weekday of weekdays(); track weekday.day) {
+              <th
+                class="fui-calendar__weekday"
+                scope="col"
+                role="columnheader"
+                [attr.aria-label]="weekday.name"
+              >
+                {{ weekday.shortName }}
+              </th>
+            }
+          </tr>
+        </thead>
+        <tbody>
+          @for (week of weeks(); track week.key) {
+            <tr role="row">
+              @if (showWeekNumbers()) {
+                <th
+                  class="fui-calendar__week-number"
+                  scope="row"
+                  role="rowheader"
+                  [attr.aria-label]="
+                    strings().weekNumberFormatString.replace('{0}', '' + week.weekNumber)
+                  "
+                >
+                  {{ week.weekNumber }}
+                </th>
+              }
+              @for (day of week.days; track day.key) {
+                <td
+                  class="fui-calendar__cell"
+                  role="gridcell"
+                  [class.fui-calendar__cell--selected]="day.selected"
+                  [class.fui-calendar__cell--range-start]="day.rangeStart"
+                  [class.fui-calendar__cell--range-end]="day.rangeEnd"
+                  [attr.aria-selected]="day.selected"
+                  [attr.aria-disabled]="day.disabled ? 'true' : null"
+                >
+                  <button
+                    type="button"
+                    class="fui-calendar__day"
+                    [class.fui-calendar__day--outside]="day.outside"
+                    [class.fui-calendar__day--today]="day.today"
+                    [class.fui-calendar__day--disabled]="day.disabled"
+                    [attr.tabindex]="day.active ? 0 : -1"
+                    [attr.aria-label]="day.label"
+                    [attr.aria-current]="day.today ? 'date' : null"
+                    [attr.aria-disabled]="day.disabled ? 'true' : null"
+                    [disabled]="disabled()"
+                    (click)="selectDay(day.date)"
+                  >
+                    {{ day.text }}
+                  </button>
+                </td>
+              }
+            </tr>
+          }
+        </tbody>
+      </table>
+    </div>
+  }
+  @if (showMonthPane()) {
+    <div class="fui-calendar__pane fui-calendar__month-pane">
+      <div class="fui-calendar__header">
+        <button
+          type="button"
+          class="fui-calendar__button fui-calendar__title"
+          aria-live="polite"
+          [attr.aria-label]="
+            (yearMode()
+              ? strings().yearPickerHeaderAriaLabel
+              : strings().monthPickerHeaderAriaLabel
+            ).replace('{0}', yearMode() ? yearHeader() : monthHeader())
+          "
+          [disabled]="disabled()"
+          (click)="toggleYearMode()"
+        >
+          {{ yearMode() ? yearHeader() : monthHeader() }}
+        </button>
+        <button
+          type="button"
+          class="fui-calendar__button fui-calendar__previous"
+          [attr.aria-label]="
+            yearMode() ? strings().prevYearRangeAriaLabel : strings().prevYearAriaLabel
+          "
+          [disabled]="disabled() || !canShowPicker(-1)"
+          (click)="showPickerPage(-1)"
+        >
+          <span aria-hidden="true">↑</span>
+        </button>
+        <button
+          type="button"
+          class="fui-calendar__button fui-calendar__next"
+          [attr.aria-label]="
+            yearMode() ? strings().nextYearRangeAriaLabel : strings().nextYearAriaLabel
+          "
+          [disabled]="disabled() || !canShowPicker(1)"
+          (click)="showPickerPage(1)"
+        >
+          <span aria-hidden="true">↓</span>
+        </button>
+      </div>
+      <div
+        class="fui-calendar__picker"
+        role="grid"
+        tabindex="-1"
+        [attr.aria-label]="yearMode() ? yearHeader() : monthHeader()"
+        (keydown)="onPickerKeyDown($event)"
+      >
+        @for (row of pickerRows(); track $index) {
+          <div class="fui-calendar__picker-row" role="row">
+            @for (cell of row; track cell.key) {
+              <div role="gridcell" [attr.aria-selected]="cell.selected">
+                <button
+                  type="button"
+                  class="fui-calendar__option"
+                  [class.fui-calendar__option--selected]="cell.selected"
+                  [class.fui-calendar__option--current]="cell.current"
+                  [class.fui-calendar__option--disabled]="cell.disabled"
+                  [attr.tabindex]="cell.active ? 0 : -1"
+                  [attr.aria-label]="cell.label"
+                  [attr.aria-disabled]="cell.disabled ? 'true' : null"
+                  [disabled]="disabled()"
+                  (click)="selectPickerCell(cell)"
+                >
+                  {{ cell.text }}
+                </button>
+              </div>
+            }
+          </div>
+        }
+      </div>
+    </div>
+  }
+</div>
+@if (showGoToToday()) {
+  <button
+    type="button"
+    class="fui-calendar__button fui-calendar__today"
+    [disabled]="disabled()"
+    (click)="goToToday()"
+  >
+    {{ strings().goToToday }}
+  </button>
+}

@@ -3,8 +3,10 @@
  */
 
 export {
+  FUI_INPUT_POPUP,
   FuiInput,
   type FuiInputAppearance,
+  type FuiInputPopup,
   FuiInputContentAfter,
   FuiInputContentBefore,
   type FuiInputSize,
