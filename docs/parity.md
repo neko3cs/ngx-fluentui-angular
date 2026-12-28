@@ -118,6 +118,17 @@ UI パッケージ 48 種には数えません。
 | `react-utilities`, `react-shared-contexts` | Out of Scope（React 固有） |
 | `react-alert`, `react-infobutton`, `react-virtualizer` | Out of Scope（安定版ではない） |
 
+## v0.5.0 の変更点
+
+`v0.4.0` からの追加機能・改善です。
+
+- compat パッケージ 3 種（`/calendar`, `/datepicker`, `/timepicker`）を追加し、Signal Forms（`FormValueControl<Date | null>`）および Storybook 比較ストーリーに対応
+- 実装済みコンポーネントと `@fluentui/react-components` v9 間の既知の差分を解消:
+  - `FuiSplitButton` の全体 `disabled` / `disabledFocusable` 伝播、`FuiSwitch` の `disabledFocusable`、`FuiTooltip` の `[(fuiTooltipVisible)]` 外部制御、`FuiRadio` の単独使用
+  - `FuiCombobox` の `filter=true` 部分一致化、`FuiSearchBox` のフォーカス時消去ボタン表示、`FuiCard` の `interactive` 時既定 `focusMode='no-tab'`、`FuiDrawer` の `mountNode` オブジェクト（`FuiDrawerMountNode`）対応
+  - `FuiCalendar` / `FuiDatePicker` の `getMarkedDays`（日付マーカー）と `animationDirection`（移動アニメーション）対応
+- Playwright による実ブラウザ E2E テスト（全 58 ルートスモーク＋重点インタラクション計 26 件）と CI 実行を導入
+
 ## v0.4.0 の変更点
 
 `v0.3.0` からの追加機能・主な改善です。安定版 UI パッケージ 48 種すべてが `Implemented` になりました。
