@@ -257,7 +257,15 @@ describe('FuiColorPicker', () => {
     expect(hsvToHsl(red)).toEqual({ h: 0, s: 1, l: 0.5, a: 1 });
     expect(hsvToCssString(red)).toBe('hsla(0, 100%, 50%, 1)');
     expect(hexToHsv('#00ff00')).toEqual({ h: 120, s: 1, v: 1, a: 1 });
+    expect(hexToHsv('  #0f0  ')).toEqual({ h: 120, s: 1, v: 1, a: 1 });
+    expect(hexToHsv('00ff0080')).toEqual({ h: 120, s: 1, v: 1, a: 0.5 });
     expect(hexToHsv('invalid')).toBeNull();
+    expect(hexToHsv('#1z2z3z')).toBeNull();
+    expect(hexToHsv('#12g')).toBeNull();
+    expect(hexToHsv('#1234567z')).toBeNull();
+    expect(hexToHsv('##00ff00')).toBeNull();
+    expect(hexToHsv('#1234')).toBeNull();
+    expect(hexToHsv('')).toBeNull();
   });
 
   it('SSR 実行時、安全に描画される', async () => {
