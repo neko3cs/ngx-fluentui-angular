@@ -1,6 +1,7 @@
 import {
   ChangeDetectionStrategy,
   Component,
+  DestroyRef,
   ElementRef,
   ViewEncapsulation,
   inject,
@@ -29,9 +30,6 @@ const KEYBOARD_RESIZE_STEP_PX = 10;
     tabindex: '0',
     '[attr.aria-label]': "ariaLabel() ?? 'Resize column'",
     '(pointerdown)': 'onPointerDown($event)',
-    '(pointermove)': 'onPointerMove($event)',
-    '(pointerup)': 'onPointerEnd($event)',
-    '(pointercancel)': 'onPointerEnd($event)',
     '(keydown)': 'onKeyDown($event)',
     '(click)': '$event.stopPropagation()',
   },
@@ -39,6 +37,7 @@ const KEYBOARD_RESIZE_STEP_PX = 10;
 export class FuiTableResizeHandle {
   private readonly hostElement = inject<ElementRef<HTMLElement>>(ElementRef).nativeElement;
   private readonly grid = inject(FUI_DATA_GRID_CONTEXT, { optional: true });
+  private readonly destroyRef = inject(DestroyRef);
 
   /** Column ID to resize when used inside a `FuiDataGrid`. */
   readonly columnId = input<string | undefined>(undefined);
@@ -55,6 +54,11 @@ export class FuiTableResizeHandle {
   private activePointerId: number | null = null;
   private startX = 0;
   private startWidth = 0;
+  private removeDragListeners: (() => void) | null = null;
+
+  constructor() {
+    this.destroyRef.onDestroy(() => this.stopDragging());
+  }
 
   /** @internal */
   protected onPointerDown(event: PointerEvent): void {
@@ -63,15 +67,31 @@ export class FuiTableResizeHandle {
     }
     event.preventDefault();
     event.stopPropagation();
+    this.stopDragging();
+
     const cell = this.hostElement.parentElement;
     this.activePointerId = event.pointerId;
     this.startX = event.clientX;
     this.startWidth = cell?.getBoundingClientRect().width || this.getCurrentWidth();
-    this.hostElement.setPointerCapture?.(event.pointerId);
+    try {
+      this.hostElement.setPointerCapture?.(event.pointerId);
+    } catch {
+      // Synthetic events or environments without active pointer state may reject capture.
+    }
+
+    const onPointerMove = (moveEvent: PointerEvent) => this.handlePointerMove(moveEvent);
+    const onPointerEnd = (endEvent: PointerEvent) => this.handlePointerEnd(endEvent);
+    this.hostElement.addEventListener('pointermove', onPointerMove);
+    this.hostElement.addEventListener('pointerup', onPointerEnd);
+    this.hostElement.addEventListener('pointercancel', onPointerEnd);
+    this.removeDragListeners = () => {
+      this.hostElement.removeEventListener('pointermove', onPointerMove);
+      this.hostElement.removeEventListener('pointerup', onPointerEnd);
+      this.hostElement.removeEventListener('pointercancel', onPointerEnd);
+    };
   }
 
-  /** @internal */
-  protected onPointerMove(event: PointerEvent): void {
+  private handlePointerMove(event: PointerEvent): void {
     if (this.activePointerId !== event.pointerId) {
       return;
     }
@@ -82,13 +102,25 @@ export class FuiTableResizeHandle {
     this.applyWidth(nextWidth);
   }
 
-  /** @internal */
-  protected onPointerEnd(event: PointerEvent): void {
+  private handlePointerEnd(event: PointerEvent): void {
     if (this.activePointerId !== event.pointerId) {
       return;
     }
-    this.activePointerId = null;
-    this.hostElement.releasePointerCapture?.(event.pointerId);
+    this.stopDragging();
+  }
+
+  private stopDragging(): void {
+    this.removeDragListeners?.();
+    this.removeDragListeners = null;
+    if (this.activePointerId !== null) {
+      const pointerId = this.activePointerId;
+      this.activePointerId = null;
+      try {
+        this.hostElement.releasePointerCapture?.(pointerId);
+      } catch {
+        // Capture may already have been released by the browser.
+      }
+    }
   }
 
   /** @internal */

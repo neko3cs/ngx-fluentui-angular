@@ -2,7 +2,7 @@ import { Component, provideZonelessChangeDetection, signal } from '@angular/core
 import { TestBed } from '@angular/core/testing';
 import { bootstrapApplication } from '@angular/platform-browser';
 import { provideServerRendering, renderApplication } from '@angular/platform-server';
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
 import {
   FuiDataGrid,
   FuiDataGridBody,
@@ -183,6 +183,15 @@ class SsrTableApp {
   readonly columns = SAMPLE_COLUMNS;
 }
 
+function pointerEvent(type: string, init: PointerEventInit = {}): PointerEvent {
+  if (typeof PointerEvent !== 'undefined') {
+    return new PointerEvent(type, { bubbles: true, cancelable: true, ...init });
+  }
+  const event = new MouseEvent(type, { bubbles: true, cancelable: true, ...init }) as PointerEvent;
+  Object.defineProperty(event, 'pointerId', { value: init.pointerId ?? 0 });
+  return event;
+}
+
 describe('FuiTable & FuiDataGrid', () => {
   it('FuiTable に size・appearance・aria-sort・セルレイアウトが反映されてレンダリングされる', () => {
     TestBed.configureTestingModule({
@@ -327,6 +336,75 @@ describe('FuiTable & FuiDataGrid', () => {
     resizeHandle.dispatchEvent(new KeyboardEvent('keydown', { key: 'ArrowRight', bubbles: true }));
     fixture.detectChanges();
     expect(nameHeader.style.width).toBe('170px');
+  });
+
+  it('ポインタードラッグで列幅をリサイズし、ドラッグ終了時および破棄時にネイティブリスナーを解除する', () => {
+    TestBed.configureTestingModule({
+      providers: [provideZonelessChangeDetection()],
+    });
+    const fixture = TestBed.createComponent(DataGridHost);
+    fixture.detectChanges();
+    const root = fixture.nativeElement as HTMLElement;
+
+    const nameHeader = root.querySelector<HTMLElement>('fui-data-grid-header-cell')!;
+    const resizeHandle = nameHeader.querySelector<HTMLElement>('fui-table-resize-handle')!;
+    const addSpy = vi.spyOn(resizeHandle, 'addEventListener');
+    const removeSpy = vi.spyOn(resizeHandle, 'removeEventListener');
+
+    // Non-dragging pointermove should not change width or attach listeners
+    resizeHandle.dispatchEvent(pointerEvent('pointermove', { pointerId: 1, clientX: 220 }));
+    fixture.detectChanges();
+    expect(nameHeader.style.width).toBe('160px');
+    expect(addSpy).not.toHaveBeenCalled();
+
+    // Start drag with pointerdown -> registers native pointermove/pointerup/pointercancel
+    resizeHandle.dispatchEvent(
+      pointerEvent('pointerdown', { button: 0, pointerId: 1, clientX: 160 }),
+    );
+    expect(addSpy).toHaveBeenCalledWith('pointermove', expect.any(Function));
+    expect(addSpy).toHaveBeenCalledWith('pointerup', expect.any(Function));
+    expect(addSpy).toHaveBeenCalledWith('pointercancel', expect.any(Function));
+
+    // Move with matching pointerId resizes column (160 + 40 = 200)
+    resizeHandle.dispatchEvent(pointerEvent('pointermove', { pointerId: 1, clientX: 200 }));
+    fixture.detectChanges();
+    expect(nameHeader.style.width).toBe('200px');
+
+    // Move with different pointerId is ignored
+    resizeHandle.dispatchEvent(pointerEvent('pointermove', { pointerId: 2, clientX: 260 }));
+    fixture.detectChanges();
+    expect(nameHeader.style.width).toBe('200px');
+
+    // End drag with pointerup -> removes all drag listeners
+    resizeHandle.dispatchEvent(pointerEvent('pointerup', { pointerId: 1, clientX: 200 }));
+    expect(removeSpy).toHaveBeenCalledWith('pointermove', expect.any(Function));
+    expect(removeSpy).toHaveBeenCalledWith('pointerup', expect.any(Function));
+    expect(removeSpy).toHaveBeenCalledWith('pointercancel', expect.any(Function));
+
+    // Subsequent pointermove does not resize
+    resizeHandle.dispatchEvent(pointerEvent('pointermove', { pointerId: 1, clientX: 280 }));
+    fixture.detectChanges();
+    expect(nameHeader.style.width).toBe('200px');
+
+    // pointercancel also removes listeners
+    removeSpy.mockClear();
+    resizeHandle.dispatchEvent(
+      pointerEvent('pointerdown', { button: 0, pointerId: 3, clientX: 200 }),
+    );
+    resizeHandle.dispatchEvent(pointerEvent('pointercancel', { pointerId: 3, clientX: 210 }));
+    expect(removeSpy).toHaveBeenCalledWith('pointermove', expect.any(Function));
+    expect(removeSpy).toHaveBeenCalledWith('pointerup', expect.any(Function));
+    expect(removeSpy).toHaveBeenCalledWith('pointercancel', expect.any(Function));
+
+    // Destroying mid-drag removes listeners via DestroyRef
+    removeSpy.mockClear();
+    resizeHandle.dispatchEvent(
+      pointerEvent('pointerdown', { button: 0, pointerId: 4, clientX: 200 }),
+    );
+    fixture.destroy();
+    expect(removeSpy).toHaveBeenCalledWith('pointermove', expect.any(Function));
+    expect(removeSpy).toHaveBeenCalledWith('pointerup', expect.any(Function));
+    expect(removeSpy).toHaveBeenCalledWith('pointercancel', expect.any(Function));
   });
 
   it('SSR 環境でエラーなくレンダリングされる', async () => {
