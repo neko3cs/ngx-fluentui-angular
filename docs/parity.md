@@ -118,6 +118,18 @@ UI パッケージ 48 種には数えません。
 | `react-utilities`, `react-shared-contexts` | Out of Scope（React 固有） |
 | `react-alert`, `react-infobutton`, `react-virtualizer` | Out of Scope（安定版ではない） |
 
+## v0.5.1 の変更点
+
+`v0.5.0` からの不具合修正・視覚パリティ改善・検証基盤の拡充です。
+
+- Storybook の React v9 比較ストーリー（Playground / Matrix）を未作成の 20 コンポーネントへ追加し、全コンポーネントの比較に対応（#168）
+- Playwright 実ブラウザ E2E テストに Firefox / WebKit を追加し、3 ブラウザ並列マトリクス CI を導入（#169）
+- Storybook 見比べで確認された React v9 との視覚・レイアウト差分を修正（#172, #174, #176）:
+  - `FuiCalendar`: 外部テーブルスタイル干渉防止、当日丸・選択枠の余白、週範囲選択の連続帯、週番号表示時のペイン幅、`highlightSelectedMonth` 既定値、`Go to today` の当日月無効化
+  - `FuiSwatchPicker` の意図しない折り返し解消、`FuiCarousel`（`Overlay Expanded`）のナビゲーション下部配置、`FuiCheckbox` の `indeterminate`（`mixed`）表現、`FuiDivider` の空テキスト投影時の隙間解消
+  - `FuiNavDrawer` のデフォルト幅 `260px`・`FuiNavDrawerBody` の上下 padding、`FuiTable` / `FuiDataGrid` の行高・`extra-small` 下線・混合チェックボックス、`FuiToolbar` のボタンサイズ・水平ディバイダー余白、`FuiPersona` の既定 `avatarColor: 'neutral'`
+  - `FuiSelect` / `FuiTagPicker` / `FuiColorPicker` の全幅展開、`FuiSlider` つまみ中央揃え（横・縦）、`FuiTag` の垂直中央揃え・余白調整
+
 ## v0.5.0 の変更点
 
 `v0.4.0` からの追加機能・改善です。
