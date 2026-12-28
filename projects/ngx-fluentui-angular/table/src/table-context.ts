@@ -2,9 +2,15 @@ import { InjectionToken, type Signal } from '@angular/core';
 
 export type FuiTableSize = 'extra-small' | 'small' | 'medium';
 export type FuiTableRowAppearance = 'none' | 'brand' | 'neutral';
+export type FuiTableSelectionAppearance = 'brand' | 'neutral';
 export type FuiTableSortDirection = 'ascending' | 'descending';
 export type FuiTableSelectionMode = 'single' | 'multiselect';
 export type FuiDataGridFocusMode = 'cell' | 'row_unstable' | 'composite' | 'none';
+
+export interface FuiTableColumnResizeEvent {
+  readonly columnId: string;
+  readonly width: number;
+}
 
 export interface FuiTableSortState {
   readonly sortColumn: string | undefined;
@@ -15,6 +21,7 @@ export interface FuiTableColumnDefinition<TItem = unknown> {
   readonly columnId: string;
   readonly compare?: (a: TItem, b: TItem) => number;
   readonly minWidth?: number;
+  readonly maxWidth?: number;
   readonly defaultWidth?: number;
   readonly idealWidth?: number;
 }
@@ -30,6 +37,7 @@ export interface FuiDataGridContext {
   readonly sortable: Signal<boolean>;
   readonly sortState: Signal<FuiTableSortState>;
   readonly selectionMode: Signal<FuiTableSelectionMode | undefined>;
+  readonly selectionAppearance: Signal<FuiTableSelectionAppearance>;
   readonly selectedItems: Signal<readonly string[]>;
   readonly subtleSelection: Signal<boolean>;
   readonly resizableColumns: Signal<boolean>;

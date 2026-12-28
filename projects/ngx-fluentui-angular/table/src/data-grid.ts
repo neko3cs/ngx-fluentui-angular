@@ -18,6 +18,8 @@ import {
   type FuiDataGridContext,
   type FuiDataGridFocusMode,
   type FuiTableColumnDefinition,
+  type FuiTableColumnResizeEvent,
+  type FuiTableSelectionAppearance,
   type FuiTableSelectionMode,
   type FuiTableSize,
   type FuiTableSortState,
@@ -48,6 +50,7 @@ const GRID_CELL_SELECTOR = '[role="columnheader"], [role="gridcell"]';
           sortable: grid.sortable,
           sortState: grid.sortState,
           selectionMode: grid.selectionMode,
+          selectionAppearance: grid.selectionAppearance,
           selectedItems: grid.selectedItems,
           subtleSelection: grid.subtleSelection,
           resizableColumns: grid.resizableColumns,
@@ -105,6 +108,9 @@ export class FuiDataGrid<TItem = unknown> {
   /** Row selection mode (`'single' | 'multiselect'`). Omit to disable selection. */
   readonly selectionMode = input<FuiTableSelectionMode | undefined>(undefined);
 
+  /** Visual highlight appearance for selected rows (`'brand' | 'neutral'`). Defaults to `'brand'`. */
+  readonly selectionAppearance = input<FuiTableSelectionAppearance>('brand');
+
   /** Selected row IDs. Supports two-way binding via `[(selectedItems)]`. */
   readonly selectedItems = model<readonly string[]>([]);
 
@@ -116,6 +122,9 @@ export class FuiDataGrid<TItem = unknown> {
 
   /** Enables interactive column resize handles on `FuiDataGridHeaderCell`. */
   readonly resizableColumns = input(false, { transform: booleanAttribute });
+
+  /** Emits whenever a resizable column's width changes. */
+  readonly columnResize = output<FuiTableColumnResizeEvent>();
 
   /** Keyboard focus mode (`'cell' | 'row_unstable' | 'composite' | 'none'`). Defaults to `'cell'`. */
   readonly focusMode = input<FuiDataGridFocusMode>('cell');
@@ -227,13 +236,20 @@ export class FuiDataGrid<TItem = unknown> {
   /** Updates the pixel width of a resizable column. */
   setColumnWidth(columnId: string, width: number): void {
     const min = this.getColumnMinWidth(columnId);
-    const clamped = Math.max(min, width);
+    const max = this.getColumnMaxWidth(columnId);
+    const clamped = max !== undefined ? Math.min(max, Math.max(min, width)) : Math.max(min, width);
     this.customColumnWidths.update((prev) => ({ ...prev, [columnId]: clamped }));
+    this.columnResize.emit({ columnId, width: clamped });
   }
 
   /** Returns the minimum pixel width for a column (defaults to `60`). */
   getColumnMinWidth(columnId: string): number {
     return this.columns().find((c) => c.columnId === columnId)?.minWidth ?? 60;
+  }
+
+  /** Returns the optional maximum pixel width for a column. */
+  getColumnMaxWidth(columnId: string): number | undefined {
+    return this.columns().find((c) => c.columnId === columnId)?.maxWidth;
   }
 
   /** @internal */
