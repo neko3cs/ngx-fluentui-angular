@@ -2,8 +2,8 @@ import {
   DestroyRef,
   Directive,
   ElementRef,
+  afterRenderEffect,
   booleanAttribute,
-  effect,
   inject,
   input,
   numberAttribute,
@@ -41,7 +41,7 @@ export class FuiOverflowItem {
 
   constructor() {
     let registeredId: string | null = null;
-    effect(() => {
+    afterRenderEffect(() => {
       const currentId = this.id();
       if (registeredId && registeredId !== currentId) {
         this.overflow.unregisterItem(registeredId);
@@ -84,7 +84,7 @@ export class FuiOverflowDivider {
   readonly groupId = input.required<string>({ alias: 'fuiOverflowDivider' });
 
   constructor() {
-    effect(() => {
+    afterRenderEffect(() => {
       this.overflow.registerDivider({
         element: this.element,
         groupId: this.groupId(),
