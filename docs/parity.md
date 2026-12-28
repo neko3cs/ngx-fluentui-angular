@@ -10,10 +10,10 @@
 | :--- | :--- |
 | Implemented | 主要なコンポーネントと機能を実装済み。細かな差分は備考に記載 |
 | Partial | 一部のサブコンポーネントまたは主要機能が未対応 |
-| Planned (Phase 3) | `v0.4.0` 以降で実装予定 |
+| Planned (Phase 3) | `v0.5.0` 以降で実装予定 |
 | Out of Scope | 実装しない |
 
-`v0.1.1` の UI は `/theme`・`/button`（`FuiButton`）・`/field`・`/input`・`/checkbox`・`/dropdown`（単一選択）です。`v0.2.0` と `v0.3.0` でこれらを拡張し、下表の Implemented の範囲に対応しています（[v0.3.0 の変更点](#v030-の変更点)）。
+`v0.1.1` の UI は `/theme`・`/button`（`FuiButton`）・`/field`・`/input`・`/checkbox`・`/dropdown`（単一選択）です。`v0.2.0`・`v0.3.0`・`v0.4.0` で段階的に拡張し、`v0.4.0` で安定版 UI パッケージ 48 種すべてを実装しました（[v0.4.0 の変更点](#v040-の変更点)）。
 
 パッケージ名の `@fluentui/`、エントリーポイントの `@neko3cs/ngx-fluentui-angular` は省略しています。
 
@@ -117,6 +117,14 @@ UI パッケージ 48 種には数えません。
 | `react-motion` | Out of Scope（CSS アニメーションで代替） |
 | `react-utilities`, `react-shared-contexts` | Out of Scope（React 固有） |
 | `react-alert`, `react-infobutton`, `react-virtualizer` | Out of Scope（安定版ではない） |
+
+## v0.4.0 の変更点
+
+`v0.3.0` からの追加機能・主な改善です。安定版 UI パッケージ 48 種すべてが `Implemented` になりました。
+
+- 新規セカンダリエントリーポイント（16 種）を追加: `/search`, `/infolabel`, `/rating`, `/color-picker`, `/swatch-picker`, `/tags`, `/tag-picker`, `/accordion`, `/carousel`, `/teaching-popover`, `/nav`, `/toolbar`, `/overflow`, `/table`, `/tree`, `/list`
+- `FuiDataGrid` に `selectionAppearance`・列の `maxWidth` クランプ・`columnResize` 出力を追加、`FuiTreeItem` に `openChange` 出力を追加、`FuiCarousel` の `align`・`whitespace` および `FuiCarouselViewport.dragThreshold` に対応
+- SSR ID の決定性修正（`FuiListItem` / `FuiTreeItem`）、`FuiIdGenerator` の重複 `fui-` プレフィックス除去、`FuiOverlayDrawer` のフォーム連携修正、`FuiTableResizeHandle` / `FuiCarouselViewport` のネイティブポインターリスナー化、`FuiOverflow` の破棄後ガード、`FuiBreadcrumb` の無効アンカー除外、`hexToHsv()` の厳密検証などの品質改善
 
 ## v0.3.0 の変更点
 
