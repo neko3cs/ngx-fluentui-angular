@@ -31,6 +31,7 @@ UI コンポーネントライブラリとして、実装詳細（プライベ�
 | **スケマティックテスト（Vitest）** | `ng add`（ビルド済みの `dist/ngx-fluentui-angular/schematics`） | 依存バージョンの決定、`provideFluentTheme()` の登録、再実行時の冪等性、対象プロジェクトの判定（事前に `npm run build:lib` が必要） |
 | **SSR / ビルド検証** | ライブラリ（`@angular/build:library`）＋ `projects/demo` | セカンダリエントリーポイントのビルド成功、Tree-shaking / 型定義出力確認、SSR / Prerendering ビルドの非クラッシュ確認 |
 | **静的解析** | ワークスペース全体 | TypeScript 厳格型チェック（`strict` / `strictTemplates`）、Oxlint、Oxfmt |
+| **実ブラウザ E2E テスト（Playwright）** | `e2e/`（ビルド済み `projects/demo` SSR サーバー） | SSR ハイドレーション、主要ルートスモーク、オーバーレイ座標・ビューポート収まり、実キーボードフォーカス遷移、テーマ切替・RTL・`forced-colors` 描画（事前に `npm run build:lib && npm run build:demo` が必要。`npm run test:e2e` で実行） |
 | **React v9 との見比べ（手動）** | `projects/storybook` | React v9 版と Angular 版を左右に並べ、外観・状態・キーボード操作・フォーカス・ホバーの差を人が確認（手順は次節） |
 | **視覚・手動確認** | `projects/demo` | Light / Dark テーマ、High Contrast（`forced-colors`）、フォーカスリング、実ブラウザ上での操作感 |
 
@@ -78,5 +79,5 @@ Quality ワークフローでは、ビルド前に以下のチェックを実行
 
 ## 4. 重点リスクと検証限界
 
-* **JSDOM / 仮想ブラウザの限界**: CSS の視覚的な崩れ、オーバーレイの正確な座標計算、`:focus-visible` や `forced-colors`（High Contrast Mode）の描画は単体テストだけでは完全に検出できないため、`projects/demo` を実ブラウザで確認し、必要に応じて E2E / ブラウザテスト（Playwright 等）を段階的に導入する。
+* **JSDOM / 仮想ブラウザの限界**: CSS の視覚的な崩れや細かな描画差は JSDOM 単体テストだけでは検出できないため、オーバーレイ座標・実フォーカス遷移・SSR ハイドレーション・`forced-colors` 等は `e2e/` の Playwright E2E テスト（`npm run test:e2e`）で自動検証し、視覚的な見比べは `projects/storybook` / `projects/demo` で確認する。
 * **React v9 との仕様差分**: `@fluentui/react-components` v9 側のマイナー更新に伴うスタイル・挙動変更は自動検知されないため、コンポーネント移植・更新時に `projects/storybook` での見比べに加え、React v9 の Storybook / テスト仕様をリファレンスとして照合する。
