@@ -1,7 +1,7 @@
 /* Fluent 2 TagPicker styles based on @fluentui/react-tag-picker v9 & @fluentui/tokens */
 
 :where(.fui-tag-picker) {
-  display: inline-block;
+  display: block;
 }
 
 :where(.fui-tag-picker-control) {

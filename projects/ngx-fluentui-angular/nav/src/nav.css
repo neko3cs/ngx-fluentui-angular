@@ -46,6 +46,14 @@
   padding: 0 var(--spacingHorizontalXS) 0 var(--spacingHorizontalMNudge);
 }
 
+:where(.fui-nav-drawer-body:first-child) {
+  padding-top: calc(var(--spacingHorizontalXXL) + 1px);
+}
+
+:where(.fui-nav-drawer-body:last-child) {
+  padding-bottom: calc(var(--spacingHorizontalXXL) + 1px);
+}
+
 :where(.fui-nav-drawer-footer) {
   display: flex;
   flex-direction: column;

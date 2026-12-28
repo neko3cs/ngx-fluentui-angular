@@ -187,6 +187,10 @@
   white-space: nowrap;
 }
 
+:where(.fui-tag__surface:not(.fui-tag__surface--has-secondary)) .fui-tag__primary-text {
+  grid-row: 1 / -1;
+}
+
 :where(.fui-tag__surface--has-secondary) .fui-tag__primary-text {
   grid-row: 1;
   font-size: var(--fontSizeBase200);
@@ -206,7 +210,7 @@
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  margin-inline-start: var(--spacingHorizontalXXS);
+  margin-inline-start: var(--spacingHorizontalSNudge);
   font-size: 20px;
 }
 

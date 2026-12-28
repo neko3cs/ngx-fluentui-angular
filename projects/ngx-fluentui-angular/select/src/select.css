@@ -3,8 +3,9 @@
 .fui-select {
   position: relative;
   box-sizing: border-box;
-  display: inline-flex;
+  display: flex;
   align-items: center;
+  width: 100%;
   font-family: var(--fontFamilyBase);
   vertical-align: middle;
 }
