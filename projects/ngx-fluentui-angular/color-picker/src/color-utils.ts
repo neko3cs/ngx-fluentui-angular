@@ -86,9 +86,16 @@ export function hsvToHex(color: FuiHsvColor, includeAlpha = false): string {
   return includeAlpha ? `${rgb}${toHex(color.a ?? 1)}` : rgb;
 }
 
+const HEX_COLOR_PATTERN = /^#?(?:[0-9a-fA-F]{3}|[0-9a-fA-F]{6}|[0-9a-fA-F]{8})$/;
+
 /** Parses a `#rgb`, `#rrggbb`, or `#rrggbbaa` hex string into an HSV color. */
 export function hexToHsv(hex: string): FuiHsvColor | null {
-  const cleaned = hex.trim().replace(/^#/, '');
+  const trimmed = hex.trim();
+  if (!HEX_COLOR_PATTERN.test(trimmed)) {
+    return null;
+  }
+
+  const cleaned = trimmed.replace(/^#/, '');
   let rHex: string;
   let gHex: string;
   let bHex: string;
@@ -102,22 +109,17 @@ export function hexToHsv(hex: string): FuiHsvColor | null {
     rHex = cleaned.slice(0, 2);
     gHex = cleaned.slice(2, 4);
     bHex = cleaned.slice(4, 6);
-  } else if (cleaned.length === 8) {
+  } else {
     rHex = cleaned.slice(0, 2);
     gHex = cleaned.slice(2, 4);
     bHex = cleaned.slice(4, 6);
     aHex = cleaned.slice(6, 8);
-  } else {
-    return null;
   }
 
   const r = parseInt(rHex, 16) / 255;
   const g = parseInt(gHex, 16) / 255;
   const b = parseInt(bHex, 16) / 255;
   const a = parseInt(aHex, 16) / 255;
-  if ([r, g, b, a].some((n) => Number.isNaN(n))) {
-    return null;
-  }
 
   const max = Math.max(r, g, b);
   const min = Math.min(r, g, b);
