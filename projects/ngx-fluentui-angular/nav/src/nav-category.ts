@@ -44,7 +44,7 @@ import {
 export class FuiNavCategory {
   private readonly nav = inject(FUI_NAV_CONTEXT);
   private readonly idGenerator = inject(FuiIdGenerator);
-  private readonly generatedGroupId = this.idGenerator.next('fui-nav-sub-group');
+  private readonly generatedGroupId = this.idGenerator.next('nav-sub-group');
 
   /** Unique value identifying this category within its parent `FuiNav` / `FuiNavDrawer`. */
   readonly value = input.required<string>();

@@ -37,7 +37,7 @@ import { FUI_TAG_PICKER_CONTEXT } from './tag-picker-context';
 export class FuiTagPickerOption {
   private readonly element = inject<ElementRef<HTMLElement>>(ElementRef).nativeElement;
   private readonly ctx = inject(FUI_TAG_PICKER_CONTEXT);
-  protected readonly id = inject(FuiIdGenerator).next('fui-tag-picker-option');
+  protected readonly id = inject(FuiIdGenerator).next('tag-picker-option');
 
   /** Unique value added to {@link FuiTagPicker.value} when selected. */
   readonly value = input.required<string>();

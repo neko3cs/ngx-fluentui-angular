@@ -68,7 +68,7 @@ import { FuiRatingItem } from './rating-item';
 })
 export class FuiRatingDisplay {
   private readonly ids = inject(FuiIdGenerator);
-  private readonly baseId = this.ids.next('fui-rating-display');
+  private readonly baseId = this.ids.next('rating-display');
   private readonly staticAriaLabel = inject(new HostAttributeToken('aria-label'), {
     optional: true,
   });

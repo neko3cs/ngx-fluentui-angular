@@ -95,7 +95,7 @@ export class FuiTagPicker
   private readonly options = signal<readonly FuiTagPickerOptionEntry[]>([]);
 
   /** @internal */
-  readonly listboxId = this.ids.next('fui-tag-picker-listbox');
+  readonly listboxId = this.ids.next('tag-picker-listbox');
   /** @internal */
   readonly controlOrigin = signal<ElementRef<HTMLElement> | null>(null);
   /** @internal */

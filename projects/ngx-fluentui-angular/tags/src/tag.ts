@@ -41,7 +41,7 @@ import {
 })
 export class FuiTag {
   private readonly ids = inject(FuiIdGenerator);
-  private readonly defaultValue = this.ids.next('fui-tag');
+  private readonly defaultValue = this.ids.next('tag');
   private readonly group = inject(FUI_TAG_GROUP_CONTEXT, { optional: true });
 
   private readonly mediaSlot = contentChild(FuiTagMedia);

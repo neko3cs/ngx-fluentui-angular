@@ -59,7 +59,7 @@ export class FuiAlphaSlider {
     optional: true,
   });
 
-  protected readonly inputId = this.ids.next('fui-alpha-slider');
+  protected readonly inputId = this.ids.next('alpha-slider');
 
   /** Standalone HSV color (ignored when inside `<fui-color-picker>`). */
   readonly color = model<FuiHsvColor>(DEFAULT_HSV_COLOR);
