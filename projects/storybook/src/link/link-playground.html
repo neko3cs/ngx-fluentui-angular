@@ -1,0 +1,53 @@
+@if (inline()) {
+  <p>
+    This is an
+    @if (asButton()) {
+      <button
+        fuiLink
+        type="button"
+        [appearance]="appearance()"
+        [inline]="inline()"
+        [disabled]="disabled()"
+        [disabledFocusable]="disabledFocusable()"
+      >
+        {{ text() }}
+      </button>
+    } @else {
+      <a
+        fuiLink
+        href="#link"
+        [appearance]="appearance()"
+        [inline]="inline()"
+        [disabled]="disabled()"
+        [disabledFocusable]="disabledFocusable()"
+        (click)="$event.preventDefault()"
+      >
+        {{ text() }}
+      </a>
+    }
+    inside a paragraph.
+  </p>
+} @else if (asButton()) {
+  <button
+    fuiLink
+    type="button"
+    [appearance]="appearance()"
+    [inline]="inline()"
+    [disabled]="disabled()"
+    [disabledFocusable]="disabledFocusable()"
+  >
+    {{ text() }}
+  </button>
+} @else {
+  <a
+    fuiLink
+    href="#link"
+    [appearance]="appearance()"
+    [inline]="inline()"
+    [disabled]="disabled()"
+    [disabledFocusable]="disabledFocusable()"
+    (click)="$event.preventDefault()"
+  >
+    {{ text() }}
+  </a>
+}

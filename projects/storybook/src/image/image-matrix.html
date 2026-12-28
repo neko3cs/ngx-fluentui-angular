@@ -1,0 +1,32 @@
+<table class="sb-matrix">
+  <thead>
+    <tr>
+      <td></td>
+      @for (shape of shapes; track shape) {
+        <th scope="col">{{ shape }}</th>
+      }
+    </tr>
+  </thead>
+  <tbody>
+    @for (fit of fits; track fit) {
+      <tr>
+        <th scope="row">fit: {{ fit }}</th>
+        @for (shape of shapes; track shape) {
+          <td>
+            <div style="width: 96px; height: 96px; overflow: hidden">
+              <img
+                fuiImage
+                [src]="src"
+                [alt]="fit + ' ' + shape"
+                [fit]="fit"
+                [shape]="shape"
+                bordered
+                shadow
+              />
+            </div>
+          </td>
+        }
+      </tr>
+    }
+  </tbody>
+</table>

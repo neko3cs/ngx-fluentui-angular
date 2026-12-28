@@ -1,0 +1,27 @@
+<table class="sb-matrix">
+  <thead>
+    <tr>
+      <td></td>
+      @for (labelPosition of labelPositions; track labelPosition) {
+        <th scope="col">{{ labelPosition }}</th>
+      }
+    </tr>
+  </thead>
+  <tbody>
+    @for (state of states; track state.name) {
+      <tr>
+        <th scope="row">{{ state.name }}</th>
+        @for (labelPosition of labelPositions; track labelPosition) {
+          <td>
+            <fui-switch
+              label="Switch"
+              [labelPosition]="labelPosition"
+              [checked]="state.checked"
+              [disabled]="state.disabled"
+            />
+          </td>
+        }
+      </tr>
+    }
+  </tbody>
+</table>

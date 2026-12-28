@@ -1,0 +1,38 @@
+<table class="sb-matrix">
+  <thead>
+    <tr>
+      <td></td>
+      @for (alignContent of alignContents; track alignContent) {
+        <th scope="col">{{ alignContent }}</th>
+      }
+    </tr>
+  </thead>
+  <tbody>
+    @for (appearance of appearances; track appearance) {
+      @for (state of states; track state.name) {
+        <tr>
+          <th scope="row">{{ appearance }} / {{ state.name }}</th>
+          @for (alignContent of alignContents; track alignContent) {
+            <td>
+              <div
+                [style.display]="state.vertical ? 'flex' : null"
+                [style.height]="state.vertical ? '64px' : null"
+                [style.justify-content]="state.vertical ? 'center' : null"
+                [style.width]="state.vertical ? null : '160px'"
+              >
+                <fui-divider
+                  [appearance]="appearance"
+                  [alignContent]="alignContent"
+                  [inset]="state.inset"
+                  [vertical]="state.vertical"
+                >
+                  {{ state.label }}
+                </fui-divider>
+              </div>
+            </td>
+          }
+        </tr>
+      }
+    }
+  </tbody>
+</table>

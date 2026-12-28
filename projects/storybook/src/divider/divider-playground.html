@@ -1,0 +1,14 @@
+<div
+  [style.display]="vertical() ? 'flex' : null"
+  [style.height]="vertical() ? '120px' : null"
+  [style.width]="vertical() ? null : '100%'"
+>
+  <fui-divider
+    [appearance]="appearance()"
+    [alignContent]="alignContent()"
+    [inset]="inset()"
+    [vertical]="vertical()"
+  >
+    {{ label() }}
+  </fui-divider>
+</div>

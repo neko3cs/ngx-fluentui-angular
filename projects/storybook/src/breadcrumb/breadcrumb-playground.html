@@ -1,0 +1,12 @@
+<fui-breadcrumb aria-label="Breadcrumb" [size]="size()" [focusMode]="focusMode()">
+  @for (item of items; track item.id; let last = $last) {
+    <li fuiBreadcrumbItem>
+      <button fuiBreadcrumbButton type="button" [current]="item.current" [disabled]="item.disabled">
+        {{ item.label }}
+      </button>
+    </li>
+    @if (!last) {
+      <li fuiBreadcrumbDivider></li>
+    }
+  }
+</fui-breadcrumb>

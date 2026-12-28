@@ -1,0 +1,29 @@
+<table class="sb-matrix">
+  <thead>
+    <tr>
+      <td></td>
+      @for (size of sizes; track size) {
+        <th scope="col">{{ size }}</th>
+      }
+    </tr>
+  </thead>
+  <tbody>
+    @for (state of states; track state.name) {
+      <tr>
+        <th scope="row">{{ state.name }}</th>
+        @for (size of sizes; track size) {
+          <td>
+            <fui-slider
+              [aria-label]="state.name + ' ' + size"
+              [size]="size"
+              [value]="state.value"
+              [step]="state.step"
+              [vertical]="state.vertical"
+              [disabled]="state.disabled"
+            />
+          </td>
+        }
+      </tr>
+    }
+  </tbody>
+</table>

@@ -1,0 +1,44 @@
+<table class="sb-matrix">
+  <thead>
+    <tr>
+      <td></td>
+      @for (thickness of thicknesses; track thickness) {
+        <th scope="col">{{ thickness }}</th>
+      }
+    </tr>
+  </thead>
+  <tbody>
+    @for (color of colors; track color) {
+      @for (state of states; track state.name) {
+        <tr>
+          <th scope="row">{{ color }} / {{ state.name }}</th>
+          @for (thickness of thicknesses; track thickness) {
+            <td style="min-width: 160px">
+              <fui-progress-bar
+                [aria-label]="color + ' ' + state.name + ' ' + thickness"
+                [color]="color"
+                [thickness]="thickness"
+                [value]="state.value"
+              />
+            </td>
+          }
+        </tr>
+      }
+    }
+    @for (shape of shapes; track shape) {
+      <tr>
+        <th scope="row">shape: {{ shape }}</th>
+        @for (thickness of thicknesses; track thickness) {
+          <td style="min-width: 160px">
+            <fui-progress-bar
+              [aria-label]="shape + ' ' + thickness"
+              [shape]="shape"
+              [thickness]="thickness"
+              [value]="0.6"
+            />
+          </td>
+        }
+      </tr>
+    }
+  </tbody>
+</table>

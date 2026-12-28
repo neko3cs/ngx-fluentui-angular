@@ -1,0 +1,35 @@
+<table class="sb-matrix">
+  <thead>
+    <tr>
+      <td></td>
+      @for (positioning of positions; track positioning) {
+        <th scope="col">{{ positioning }}</th>
+      }
+    </tr>
+  </thead>
+  <tbody>
+    @for (appearance of appearances; track appearance) {
+      @for (withArrow of arrows; track withArrow) {
+        <tr>
+          <th scope="row">{{ appearance }} / {{ withArrow ? 'with arrow' : 'no arrow' }}</th>
+          @for (positioning of positions; track positioning) {
+            <td>
+              <button
+                fuiButton
+                type="button"
+                size="small"
+                [fuiTooltip]="appearance + ' (' + positioning + ')'"
+                fuiTooltipRelationship="description"
+                [fuiTooltipAppearance]="appearance"
+                [fuiTooltipPositioning]="positioning"
+                [fuiTooltipWithArrow]="withArrow"
+              >
+                {{ positioning }}
+              </button>
+            </td>
+          }
+        </tr>
+      }
+    }
+  </tbody>
+</table>

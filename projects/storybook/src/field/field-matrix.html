@@ -1,0 +1,34 @@
+<table class="sb-matrix">
+  <thead>
+    <tr>
+      <td></td>
+      @for (size of sizes; track size) {
+        <th scope="col">{{ size }}</th>
+      }
+    </tr>
+  </thead>
+  <tbody>
+    @for (orientation of orientations; track orientation) {
+      @for (state of states; track state.name) {
+        <tr>
+          <th scope="row">{{ orientation }} / {{ state.name }}</th>
+          @for (size of sizes; track size) {
+            <td>
+              <fui-field
+                label="Example field"
+                [size]="size"
+                [orientation]="orientation"
+                [required]="state.required"
+                [validationState]="state.validationState"
+                [validationMessage]="state.validationMessage || undefined"
+                [hint]="state.hint || undefined"
+              >
+                <fui-input placeholder="Placeholder" />
+              </fui-field>
+            </td>
+          }
+        </tr>
+      }
+    }
+  </tbody>
+</table>

@@ -1,0 +1,30 @@
+<table class="sb-matrix">
+  <thead>
+    <tr>
+      <td></td>
+      @for (weight of weights; track weight) {
+        <th scope="col">{{ weight }}</th>
+      }
+    </tr>
+  </thead>
+  <tbody>
+    @for (size of sizes; track size) {
+      <tr>
+        <th scope="row">{{ size }}</th>
+        @for (weight of weights; track weight) {
+          <td>
+            <span fuiText [size]="size" [weight]="weight">Ag 123</span>
+          </td>
+        }
+      </tr>
+    }
+    @for (font of fonts; track font) {
+      <tr>
+        <th scope="row">font: {{ font }}</th>
+        <td [attr.colspan]="weights.length">
+          <span fuiText [font]="font">The quick brown fox 0123456789</span>
+        </td>
+      </tr>
+    }
+  </tbody>
+</table>
