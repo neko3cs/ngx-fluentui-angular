@@ -295,6 +295,108 @@ describe('FuiTeachingPopover', () => {
     expect(tabs[2].getAttribute('aria-selected')).toBe('true');
   });
 
+  it('開いた状態で動的 @for のカルーセルカードを増減しても NG0950 なく遷移できる', async () => {
+    @Component({
+      imports: [
+        FuiTeachingPopover,
+        FuiTeachingPopoverTrigger,
+        FuiTeachingPopoverSurface,
+        FuiTeachingPopoverTitle,
+        FuiTeachingPopoverBody,
+        FuiTeachingPopoverCarousel,
+        FuiTeachingPopoverCarouselCard,
+        FuiTeachingPopoverCarouselFooter,
+        FuiTeachingPopoverCarouselNav,
+      ],
+      template: `
+        <fui-teaching-popover [(open)]="open">
+          <button type="button" fuiTeachingPopoverTrigger class="dynamic-carousel-trigger">
+            Open
+          </button>
+          <ng-template fuiTeachingPopoverSurface aria-label="Dynamic tour">
+            <fui-teaching-popover-carousel [(value)]="step">
+              @for (item of steps(); track item) {
+                <fui-teaching-popover-carousel-card [value]="item">
+                  <fui-teaching-popover-title>{{ item }}</fui-teaching-popover-title>
+                  <fui-teaching-popover-body>Body for {{ item }}</fui-teaching-popover-body>
+                </fui-teaching-popover-carousel-card>
+              }
+              <fui-teaching-popover-carousel-footer
+                initialStepText="Skip"
+                finalStepText="Done"
+                previousText="Back"
+                nextText="Next"
+              >
+                <fui-teaching-popover-carousel-nav />
+              </fui-teaching-popover-carousel-footer>
+            </fui-teaching-popover-carousel>
+          </ng-template>
+        </fui-teaching-popover>
+      `,
+    })
+    class DynamicCarouselHost {
+      readonly open = signal(false);
+      readonly step = signal<string | undefined>(undefined);
+      readonly steps = signal<readonly string[]>([]);
+    }
+
+    TestBed.configureTestingModule({
+      providers: [provideZonelessChangeDetection()],
+    });
+    const fixture = TestBed.createComponent(DynamicCarouselHost);
+    await fixture.whenStable();
+
+    const host = fixture.componentInstance;
+    const trigger = (fixture.nativeElement as HTMLElement).querySelector<HTMLButtonElement>(
+      '.dynamic-carousel-trigger',
+    )!;
+
+    trigger.click();
+    await fixture.whenStable();
+    expect(document.querySelectorAll('fui-teaching-popover-carousel-card').length).toBe(0);
+
+    // 開いた状態でカードを動的に追加
+    host.steps.set(['step-1', 'step-2', 'step-3']);
+    await fixture.whenStable();
+
+    const getCards = () =>
+      Array.from(document.querySelectorAll<HTMLElement>('fui-teaching-popover-carousel-card'));
+    const getNavButtons = () =>
+      Array.from(
+        document.querySelectorAll<HTMLButtonElement>('.fui-teaching-popover-carousel-nav-button'),
+      );
+    const getFooterButtons = () =>
+      Array.from(
+        document.querySelectorAll<HTMLButtonElement>(
+          '.fui-teaching-popover-carousel-footer-button',
+        ),
+      );
+
+    expect(getCards().length).toBe(3);
+    expect(getNavButtons().length).toBe(3);
+    expect(getCards()[0].hidden).toBe(false);
+    expect(getCards()[1].hidden).toBe(true);
+
+    // 次へ遷移
+    getFooterButtons()[1].click();
+    await fixture.whenStable();
+    expect(host.step()).toBe('step-2');
+    expect(getCards()[1].hidden).toBe(false);
+
+    // カードを動的に差し替え・削減
+    host.steps.set(['step-2', 'step-4']);
+    await fixture.whenStable();
+
+    expect(getCards().length).toBe(2);
+    expect(getNavButtons().length).toBe(2);
+    expect(getCards()[0].hidden).toBe(false);
+
+    getFooterButtons()[1].click();
+    await fixture.whenStable();
+    expect(host.step()).toBe('step-4');
+    expect(getCards()[1].hidden).toBe(false);
+  });
+
   it('SSR 環境でエラーなくレンダリングされる', async () => {
     const html = await renderApplication(
       (context) =>

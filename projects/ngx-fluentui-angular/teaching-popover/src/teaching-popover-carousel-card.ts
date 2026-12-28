@@ -3,8 +3,8 @@ import {
   Component,
   DestroyRef,
   ViewEncapsulation,
+  afterRenderEffect,
   computed,
-  effect,
   inject,
   input,
 } from '@angular/core';
@@ -40,7 +40,7 @@ export class FuiTeachingPopoverCarouselCard {
 
   constructor() {
     let registeredValue: string | null = null;
-    effect(() => {
+    afterRenderEffect(() => {
       const current = this.value();
       if (registeredValue && registeredValue !== current) {
         this.carousel.unregisterCard(registeredValue);

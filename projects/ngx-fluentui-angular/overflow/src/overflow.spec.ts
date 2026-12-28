@@ -191,6 +191,79 @@ describe('FuiOverflow', () => {
     expect(host.overflow().isItemVisible('d')).toBe(false);
   });
 
+  it('動的 @for でアイテムや区切り線を増減しても NG0950 なくオーバーフロー状態が更新される', async () => {
+    @Component({
+      imports: [FuiOverflow, FuiOverflowItem, FuiOverflowDivider, FuiOverflowMenu],
+      template: `
+        <div fuiOverflow #overflow="fuiOverflow" [padding]="0">
+          @for (group of groups(); track group.id; let last = $last) {
+            @for (item of group.items; track item) {
+              <button type="button" [fuiOverflowItem]="item" [groupId]="group.id">
+                {{ item }}
+              </button>
+            }
+            @if (!last) {
+              <span [fuiOverflowDivider]="group.id" class="dynamic-divider">|</span>
+            }
+          }
+          <button type="button" fuiOverflowMenu class="dynamic-overflow-btn">More</button>
+        </div>
+      `,
+    })
+    class DynamicOverflowHost {
+      readonly overflow = viewChild.required(FuiOverflow);
+      readonly groups = signal<readonly { id: string; items: readonly string[] }[]>([]);
+    }
+
+    TestBed.configureTestingModule({
+      providers: [provideZonelessChangeDetection()],
+    });
+    const fixture = TestBed.createComponent(DynamicOverflowHost);
+    await fixture.whenStable();
+
+    const root = fixture.nativeElement as HTMLElement;
+    const container = root.querySelector<HTMLElement>('.fui-overflow')!;
+    const menuBtn = root.querySelector<HTMLButtonElement>('.dynamic-overflow-btn')!;
+    mockSize(container, 260, 40);
+    mockSize(menuBtn, 50, 40);
+
+    // 動的にグループ・アイテム・区切り線を追加
+    fixture.componentInstance.groups.set([
+      { id: 'g1', items: ['a', 'b'] },
+      { id: 'g2', items: ['c', 'd'] },
+    ]);
+    await fixture.whenStable();
+
+    root.querySelectorAll<HTMLElement>('[data-overflow-item]').forEach((el) => mockSize(el, 100));
+    root.querySelectorAll<HTMLElement>('.dynamic-divider').forEach((el) => mockSize(el, 10, 10));
+
+    const ov = fixture.componentInstance.overflow();
+    ov.update();
+    await fixture.whenStable();
+
+    // 260px: menu(50) + divider(10) + 2 items(200) = 260px -> a, b が表示され c, d がオーバーフロー
+    expect(ov.overflowCount()).toBe(2);
+    expect(ov.isItemVisible('a')).toBe(true);
+    expect(ov.isItemVisible('b')).toBe(true);
+    expect(ov.isItemVisible('c')).toBe(false);
+    expect(ov.isItemVisible('d')).toBe(false);
+    expect(ov.isGroupVisible('g1')).toBe('visible');
+    expect(ov.isGroupVisible('g2')).toBe('hidden');
+
+    // 動的に削減して全項目が収まる状態にする
+    fixture.componentInstance.groups.set([{ id: 'g1', items: ['a', 'e'] }]);
+    await fixture.whenStable();
+
+    root.querySelectorAll<HTMLElement>('[data-overflow-item]').forEach((el) => mockSize(el, 100));
+    ov.update();
+    await fixture.whenStable();
+
+    expect(ov.overflowCount()).toBe(0);
+    expect(ov.isItemVisible('a')).toBe(true);
+    expect(ov.isItemVisible('e')).toBe(true);
+    expect(menuBtn.hidden).toBe(true);
+  });
+
   it('SSR 環境で全項目を表示したままエラーなくレンダリングする', async () => {
     const html = await renderApplication(
       (context) =>
