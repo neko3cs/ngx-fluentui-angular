@@ -1,11 +1,13 @@
 import {
   ChangeDetectionStrategy,
   Component,
+  DestroyRef,
   computed,
   ElementRef,
   forwardRef,
   inject,
   input,
+  output,
   ViewEncapsulation,
 } from '@angular/core';
 import { FuiIdGenerator } from '@neko3cs/ngx-fluentui-angular/core';
@@ -17,6 +19,7 @@ import {
   type FuiTreeItemContext,
   type FuiTreeItemType,
   type FuiTreeItemValue,
+  type FuiTreeOpenChangeData,
   type FuiTreeOpenChangeType,
 } from './tree-context';
 
@@ -59,6 +62,7 @@ export class FuiTreeItem {
   private readonly elementRef = inject<ElementRef<HTMLElement>>(ElementRef);
   private readonly rootContext = inject(FUI_TREE_ROOT_CONTEXT, { optional: true });
   private readonly levelContext = inject(FUI_TREE_LEVEL_CONTEXT, { optional: true });
+  private readonly destroyRef = inject(DestroyRef);
   private readonly fallbackValue = inject(FuiIdGenerator).next('tree-item');
 
   readonly itemType = input<FuiTreeItemType>('leaf');
@@ -68,6 +72,20 @@ export class FuiTreeItem {
   readonly level = input<number | undefined>(undefined);
   readonly setSize = input<number | undefined>(undefined);
   readonly posInSet = input<number | undefined>(undefined);
+
+  /** Emits whenever this branch item opens or closes (supports per-branch lazy loading). */
+  readonly openChange = output<FuiTreeOpenChangeData>();
+
+  constructor() {
+    if (this.rootContext) {
+      const unsubscribe = this.rootContext.registerOpenChangeListener((data) => {
+        if (data.value === this.resolvedValue()) {
+          this.openChange.emit(data);
+        }
+      });
+      this.destroyRef.onDestroy(unsubscribe);
+    }
+  }
 
   readonly resolvedValue = computed<FuiTreeItemValue>(() => this.value() ?? this.fallbackValue);
 

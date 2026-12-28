@@ -73,6 +73,7 @@ export class FuiFlatTree {
   readonly navigation = output<FuiTreeNavigationData>();
 
   private readonly activeValueState = signal<FuiTreeItemValue | null>(null);
+  private readonly openChangeListeners = new Set<(data: FuiTreeOpenChangeData) => void>();
 
   protected readonly hostRole = computed(() =>
     this.navigationMode() === 'treegrid' ? 'treegrid' : 'tree',
@@ -99,6 +100,10 @@ export class FuiFlatTree {
         setActiveValue: (v) => this.activeValueState.set(v),
         onNavigate: (v, type, ev) => this.navigation.emit({ value: v, type, event: ev }),
       }),
+    registerOpenChangeListener: (listener) => {
+      this.openChangeListeners.add(listener);
+      return () => this.openChangeListeners.delete(listener);
+    },
   };
 
   private handleOpenChange(
@@ -108,8 +113,12 @@ export class FuiFlatTree {
     event: Event,
   ): void {
     const next = computeNextOpenItems(this.openItems(), value, open);
+    const data: FuiTreeOpenChangeData = { value, open, openItems: next, type, event };
     this.openItems.set(next);
-    this.openChange.emit({ value, open, openItems: next, type, event });
+    this.openChange.emit(data);
+    for (const listener of this.openChangeListeners) {
+      listener(data);
+    }
   }
 
   private handleCheckedChange(value: FuiTreeItemValue, event: Event): void {

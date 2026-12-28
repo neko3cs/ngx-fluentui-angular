@@ -17,9 +17,11 @@ import {
   FuiTableCellActions,
   FuiTableCellLayout,
   type FuiTableColumnDefinition,
+  type FuiTableColumnResizeEvent,
   FuiTableHeader,
   FuiTableHeaderCell,
   FuiTableRow,
+  type FuiTableSelectionAppearance,
   type FuiTableSelectionMode,
   type FuiTableSize,
   type FuiTableSortState,
@@ -43,6 +45,7 @@ const SAMPLE_COLUMNS: readonly FuiTableColumnDefinition<SampleItem>[] = [
     compare: (a, b) => a.name.localeCompare(b.name),
     defaultWidth: 160,
     minWidth: 100,
+    maxWidth: 220,
   },
   {
     columnId: 'score',
@@ -112,8 +115,10 @@ class BasicTableHost {
       sortable
       [(sortState)]="sortState"
       [selectionMode]="selectionMode()"
+      [selectionAppearance]="selectionAppearance()"
       [(selectedItems)]="selectedItems"
       [resizableColumns]="resizable()"
+      (columnResize)="resizeEvents.push($event)"
     >
       <fui-data-grid-header>
         <fui-data-grid-row>
@@ -147,8 +152,10 @@ class DataGridHost {
     sortDirection: 'ascending',
   });
   readonly selectionMode = signal<FuiTableSelectionMode | undefined>('multiselect');
+  readonly selectionAppearance = signal<FuiTableSelectionAppearance>('brand');
   readonly selectedItems = signal<readonly string[]>([]);
   readonly resizable = signal(true);
+  readonly resizeEvents: FuiTableColumnResizeEvent[] = [];
 }
 
 @Component({
@@ -405,6 +412,36 @@ describe('FuiTable & FuiDataGrid', () => {
     expect(removeSpy).toHaveBeenCalledWith('pointermove', expect.any(Function));
     expect(removeSpy).toHaveBeenCalledWith('pointerup', expect.any(Function));
     expect(removeSpy).toHaveBeenCalledWith('pointercancel', expect.any(Function));
+  });
+
+  it('selectionAppearance="neutral"・列幅 maxWidth クランプ・columnResize 出力が動作する', () => {
+    TestBed.configureTestingModule({
+      providers: [provideZonelessChangeDetection()],
+    });
+    const fixture = TestBed.createComponent(DataGridHost);
+    fixture.detectChanges();
+    const host = fixture.componentInstance;
+    const root = fixture.nativeElement as HTMLElement;
+
+    const firstBodyRow = root.querySelector<HTMLElement>('fui-data-grid-body fui-data-grid-row')!;
+    host.selectionAppearance.set('neutral');
+    firstBodyRow.click();
+    fixture.detectChanges();
+    expect(firstBodyRow.classList.contains('fui-data-grid-row--neutral')).toBe(true);
+    expect(firstBodyRow.classList.contains('fui-data-grid-row--brand')).toBe(false);
+
+    // Resize beyond maxWidth (220) clamps to 220 and emits columnResize
+    const nameHeader = root.querySelector<HTMLElement>('fui-data-grid-header-cell')!;
+    const resizeHandle = nameHeader.querySelector<HTMLElement>('fui-table-resize-handle')!;
+    resizeHandle.dispatchEvent(
+      pointerEvent('pointerdown', { button: 0, pointerId: 10, clientX: 160 }),
+    );
+    resizeHandle.dispatchEvent(pointerEvent('pointermove', { pointerId: 10, clientX: 400 }));
+    resizeHandle.dispatchEvent(pointerEvent('pointerup', { pointerId: 10, clientX: 400 }));
+    fixture.detectChanges();
+
+    expect(nameHeader.style.width).toBe('220px');
+    expect(host.resizeEvents.at(-1)).toEqual({ columnId: 'name', width: 220 });
   });
 
   it('SSR 環境でエラーなくレンダリングされる', async () => {

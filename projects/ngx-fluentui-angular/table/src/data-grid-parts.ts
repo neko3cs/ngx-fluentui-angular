@@ -87,7 +87,7 @@ export class FuiDataGridRow {
     if (explicit !== undefined) {
       return explicit;
     }
-    return this.selected() ? 'brand' : 'none';
+    return this.selected() ? this.grid.selectionAppearance() : 'none';
   });
 
   /** @internal */

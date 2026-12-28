@@ -56,6 +56,7 @@ export interface FuiTreeRootContext {
   requestCheckedChange(value: FuiTreeItemValue, event: Event): void;
   setActiveValue(value: FuiTreeItemValue): void;
   handleItemKeydown(value: FuiTreeItemValue, itemElement: HTMLElement, event: KeyboardEvent): void;
+  registerOpenChangeListener(listener: (data: FuiTreeOpenChangeData) => void): () => void;
 }
 
 export interface FuiTreeLevelContext {

@@ -432,6 +432,70 @@ describe('FuiCarousel', () => {
     expect(slider.style.transform).toBe('translateX(-150%)');
   });
 
+  it('FuiCarouselViewport はドラッグ中のみネイティブリスナーを登録し、終了・キャンセル・破棄時に解除する', () => {
+    const pointerEvent = (type: string, init: PointerEventInit = {}): PointerEvent => {
+      if (typeof PointerEvent !== 'undefined') {
+        return new PointerEvent(type, { bubbles: true, cancelable: true, ...init });
+      }
+      const event = new MouseEvent(type, {
+        bubbles: true,
+        cancelable: true,
+        ...init,
+      }) as PointerEvent;
+      Object.defineProperty(event, 'pointerId', { value: init.pointerId ?? 0 });
+      return event;
+    };
+
+    const { fixture, host, root } = setup();
+    host.draggable.set(true);
+    fixture.detectChanges();
+
+    const viewport = root.querySelector<HTMLElement>('fui-carousel-viewport')!;
+    const addSpy = vi.spyOn(viewport, 'addEventListener');
+    const removeSpy = vi.spyOn(viewport, 'removeEventListener');
+
+    // Non-dragging pointermove does not attach listeners or move slides
+    viewport.dispatchEvent(pointerEvent('pointermove', { pointerId: 1, clientX: 50 }));
+    expect(addSpy).not.toHaveBeenCalled();
+    expect(host.activeIndex()).toBe(0);
+
+    // Drag left by 60px (>= default 40px threshold) -> advances to slide 1 and removes listeners
+    viewport.dispatchEvent(pointerEvent('pointerdown', { button: 0, pointerId: 1, clientX: 200 }));
+    expect(addSpy).toHaveBeenCalledWith('pointermove', expect.any(Function));
+    expect(addSpy).toHaveBeenCalledWith('pointerup', expect.any(Function));
+    expect(addSpy).toHaveBeenCalledWith('pointercancel', expect.any(Function));
+
+    viewport.dispatchEvent(pointerEvent('pointermove', { pointerId: 1, clientX: 140 }));
+    fixture.detectChanges();
+    expect(viewport.classList.contains('fui-carousel-viewport--dragging')).toBe(true);
+
+    viewport.dispatchEvent(pointerEvent('pointerup', { pointerId: 1, clientX: 140 }));
+    fixture.detectChanges();
+    expect(host.activeIndex()).toBe(1);
+    expect(viewport.classList.contains('fui-carousel-viewport--dragging')).toBe(false);
+    expect(removeSpy).toHaveBeenCalledWith('pointermove', expect.any(Function));
+    expect(removeSpy).toHaveBeenCalledWith('pointerup', expect.any(Function));
+    expect(removeSpy).toHaveBeenCalledWith('pointercancel', expect.any(Function));
+
+    // pointercancel cancels drag without changing slide and removes listeners
+    removeSpy.mockClear();
+    viewport.dispatchEvent(pointerEvent('pointerdown', { button: 0, pointerId: 2, clientX: 200 }));
+    viewport.dispatchEvent(pointerEvent('pointercancel', { pointerId: 2, clientX: 100 }));
+    fixture.detectChanges();
+    expect(host.activeIndex()).toBe(1);
+    expect(removeSpy).toHaveBeenCalledWith('pointermove', expect.any(Function));
+    expect(removeSpy).toHaveBeenCalledWith('pointerup', expect.any(Function));
+    expect(removeSpy).toHaveBeenCalledWith('pointercancel', expect.any(Function));
+
+    // Destroying mid-drag removes listeners via DestroyRef
+    removeSpy.mockClear();
+    viewport.dispatchEvent(pointerEvent('pointerdown', { button: 0, pointerId: 3, clientX: 200 }));
+    fixture.destroy();
+    expect(removeSpy).toHaveBeenCalledWith('pointermove', expect.any(Function));
+    expect(removeSpy).toHaveBeenCalledWith('pointerup', expect.any(Function));
+    expect(removeSpy).toHaveBeenCalledWith('pointercancel', expect.any(Function));
+  });
+
   it('SSR 実行時、初期スライドがエラーなく描画される', async () => {
     const html = await renderApplication(
       (context) =>

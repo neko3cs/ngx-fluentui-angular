@@ -26,7 +26,9 @@ export { FuiDataGridSelectionCell } from './src/data-grid-selection-cell';
 export type {
   FuiDataGridFocusMode,
   FuiTableColumnDefinition,
+  FuiTableColumnResizeEvent,
   FuiTableRowAppearance,
+  FuiTableSelectionAppearance,
   FuiTableSelectionMode,
   FuiTableSize,
   FuiTableSortDirection,

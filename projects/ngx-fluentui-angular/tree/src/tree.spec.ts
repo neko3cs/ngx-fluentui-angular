@@ -30,7 +30,7 @@ import { FuiTreeItemPersonaLayout } from './tree-item-persona-layout';
       (openChange)="openEvents.push($event)"
       aria-label="Project files"
     >
-      <fui-tree-item itemType="branch" value="src">
+      <fui-tree-item itemType="branch" value="src" (openChange)="srcItemOpenEvents.push($event)">
         <fui-tree-item-layout>src</fui-tree-item-layout>
         <fui-tree>
           <fui-tree-item itemType="leaf" value="app">
@@ -62,6 +62,7 @@ class NestedTreeHost {
   readonly navigationMode = signal<FuiTreeNavigationMode>('tree');
   readonly openItems = signal<readonly (string | number)[]>([]);
   readonly openEvents: FuiTreeOpenChangeData[] = [];
+  readonly srcItemOpenEvents: FuiTreeOpenChangeData[] = [];
 }
 
 interface FlatNode {
@@ -297,6 +298,26 @@ describe('FuiTree', () => {
     fixture.detectChanges();
     const afterCollapse = fixture.nativeElement.querySelectorAll('fui-flat-tree-item');
     expect(afterCollapse.length).toBe(2);
+  });
+
+  it('FuiTreeItem の openChange 出力がクリックおよびキーボード展開で発火する', () => {
+    const fixture = TestBed.createComponent(NestedTreeHost);
+    fixture.detectChanges();
+
+    const src = fixture.nativeElement.querySelector(
+      '[data-fui-tree-item-value="src"]',
+    ) as HTMLElement;
+    src.click();
+    fixture.detectChanges();
+    expect(fixture.componentInstance.srcItemOpenEvents.length).toBe(1);
+    expect(fixture.componentInstance.srcItemOpenEvents[0].open).toBe(true);
+    expect(fixture.componentInstance.srcItemOpenEvents[0].type).toBe('Click');
+
+    src.dispatchEvent(new KeyboardEvent('keydown', { key: 'ArrowLeft', bubbles: true }));
+    fixture.detectChanges();
+    expect(fixture.componentInstance.srcItemOpenEvents.length).toBe(2);
+    expect(fixture.componentInstance.srcItemOpenEvents[1].open).toBe(false);
+    expect(fixture.componentInstance.srcItemOpenEvents[1].type).toBe('ArrowLeft');
   });
 
   it('SSR 環境でエラーなくレンダリングされる', async () => {
