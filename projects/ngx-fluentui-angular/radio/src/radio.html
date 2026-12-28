@@ -3,13 +3,13 @@
     #nativeInput
     class="fui-radio__input"
     type="radio"
-    [attr.name]="group.radioName()"
+    [attr.name]="resolvedName()"
     [attr.value]="value()"
-    [required]="group.radioRequired()"
+    [required]="resolvedRequired()"
     [disabled]="isDisabled()"
-    [checked]="checked()"
+    [checked]="isChecked()"
     (click)="onClick($event)"
-    (change)="onChange()"
+    (change)="onChange($event)"
   />
   <span class="fui-radio__indicator" aria-hidden="true"></span>
   <span class="fui-radio__label">{{ label() }}<ng-content /></span>

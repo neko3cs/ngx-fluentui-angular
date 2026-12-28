@@ -64,6 +64,65 @@ describe('FuiMenuButton and FuiSplitButton', () => {
     expect(menu.classList).not.toContain('fui-button--primary');
   });
 
+  it('SplitButton の disabled と disabledFocusable が両方のボタンに伝播し操作を抑止する', async () => {
+    @Component({
+      imports: [FuiButton, FuiMenuButton, FuiSplitButton],
+      template: `
+        <fui-split-button [disabled]="disabled()" [disabledFocusable]="disabledFocusable()">
+          <button id="primary" fuiButton type="button" (click)="clicks.set(clicks() + 1)">
+            Save
+          </button>
+          <button
+            id="menu"
+            fuiMenuButton
+            type="button"
+            iconOnly
+            (click)="clicks.set(clicks() + 1)"
+          ></button>
+        </fui-split-button>
+      `,
+    })
+    class DisabledSplitHost {
+      readonly disabled = signal(true);
+      readonly disabledFocusable = signal(false);
+      readonly clicks = signal(0);
+    }
+
+    const fixture = TestBed.createComponent(DisabledSplitHost);
+    await fixture.whenStable();
+    const el = fixture.nativeElement as HTMLElement;
+    const primary = el.querySelector<HTMLButtonElement>('#primary')!;
+    const menu = el.querySelector<HTMLButtonElement>('#menu')!;
+
+    for (const btn of [primary, menu]) {
+      expect(btn.disabled).toBe(true);
+      expect(btn.classList).toContain('fui-button--disabled');
+      btn.click();
+    }
+    expect(fixture.componentInstance.clicks()).toBe(0);
+
+    fixture.componentInstance.disabled.set(false);
+    fixture.componentInstance.disabledFocusable.set(true);
+    await fixture.whenStable();
+    for (const btn of [primary, menu]) {
+      expect(btn.disabled).toBe(false);
+      expect(btn.getAttribute('aria-disabled')).toBe('true');
+      expect(btn.classList).toContain('fui-button--disabled');
+      btn.click();
+    }
+    expect(fixture.componentInstance.clicks()).toBe(0);
+
+    fixture.componentInstance.disabledFocusable.set(false);
+    await fixture.whenStable();
+    for (const btn of [primary, menu]) {
+      expect(btn.disabled).toBe(false);
+      expect(btn.hasAttribute('aria-disabled')).toBe(false);
+      expect(btn.classList).not.toContain('fui-button--disabled');
+      btn.click();
+    }
+    expect(fixture.componentInstance.clicks()).toBe(2);
+  });
+
   it('SSR 実行時、エラーなく描画される', async () => {
     expect(await renderOnServer(HostComponent)).toContain('fui-menu-button__icon');
   });

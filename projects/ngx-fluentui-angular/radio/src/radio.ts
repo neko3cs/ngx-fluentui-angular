@@ -1,7 +1,9 @@
 import {
   ChangeDetectionStrategy,
   Component,
+  DestroyRef,
   ElementRef,
+  Injectable,
   ViewEncapsulation,
   booleanAttribute,
   computed,
@@ -59,7 +61,7 @@ export class FuiRadioGroup extends FuiFormControlBase implements FormValueContro
   /** Focuses the selected radio, or the first enabled one. */
   override focus(options?: FocusOptions): void {
     const enabled = this.radios().filter((radio) => !radio.isDisabled());
-    (enabled.find((radio) => radio.checked()) ?? enabled[0])?.focus(options);
+    (enabled.find((radio) => radio.isChecked()) ?? enabled[0])?.focus(options);
   }
 
   protected onFocusOut(event: FocusEvent): void {
@@ -69,26 +71,70 @@ export class FuiRadioGroup extends FuiFormControlBase implements FormValueContro
   }
 }
 
-/** Fluent 2 Radio following `@fluentui/react-components` v9. Place it in `<fui-radio-group>`. */
+/** Keeps standalone `<fui-radio>` instances sharing the same `name` in sync when one is selected. */
+@Injectable({ providedIn: 'root' })
+class FuiStandaloneRadioRegistry {
+  private readonly radios = new Set<FuiRadio>();
+
+  register(radio: FuiRadio): void {
+    this.radios.add(radio);
+  }
+
+  unregister(radio: FuiRadio): void {
+    this.radios.delete(radio);
+  }
+
+  uncheckSiblings(selected: FuiRadio): void {
+    const name = selected.name();
+    if (!name) {
+      return;
+    }
+    const input = selected.inputElement();
+    const form = input.form;
+    const root = input.getRootNode();
+    for (const other of this.radios) {
+      if (other === selected || other.name() !== name || !other.checked()) {
+        continue;
+      }
+      const otherInput = other.inputElement();
+      if (otherInput.form === form && otherInput.getRootNode() === root) {
+        other.checked.set(false);
+      }
+    }
+  }
+}
+
+/**
+ * Fluent 2 Radio following `@fluentui/react-components` v9.
+ * Can be placed inside `<fui-radio-group>` or used standalone with `name` and `[(checked)]`.
+ */
 @Component({
   selector: 'fui-radio',
   changeDetection: ChangeDetectionStrategy.OnPush,
   encapsulation: ViewEncapsulation.None,
+  styleUrl: './radio.css',
   templateUrl: './radio.html',
   host: {
     class: 'fui-radio',
-    '[class.fui-radio--checked]': 'checked()',
+    '[class.fui-radio--checked]': 'isChecked()',
     '[class.fui-radio--disabled]': 'isDisabled()',
-    '[class.fui-radio--readonly]': 'group.readonly()',
+    '[class.fui-radio--readonly]': 'isReadonly()',
     '[class.fui-radio--label-below]': "resolvedLabelPosition() === 'below'",
   },
 })
 export class FuiRadio {
-  protected readonly group = inject(FuiRadioGroup);
+  protected readonly group = inject(FuiRadioGroup, { optional: true });
+  private readonly registry = inject(FuiStandaloneRadioRegistry);
   private readonly nativeInput = viewChild.required<ElementRef<HTMLInputElement>>('nativeInput');
 
-  /** Value written to the group's `value` when selected. */
-  readonly value = input.required<string>();
+  /** Value written to the group's `value` when selected (or native input `value` when standalone). */
+  readonly value = input('');
+
+  /** Native `name` attribute when used standalone (falls back to the enclosing group's `name`). */
+  readonly name = input('');
+
+  /** Checked state when used standalone (two-way bindable via `[(checked)]`). */
+  readonly checked = model(false);
 
   /** Label text. Can be combined with projected content. */
   readonly label = input('');
@@ -98,14 +144,42 @@ export class FuiRadio {
 
   readonly disabled = input(false, { transform: booleanAttribute });
 
-  readonly checked = computed(() => this.group.value() === this.value());
+  /** Prevents changing the selection when used standalone. */
+  readonly readonly = input(false, { transform: booleanAttribute });
+
+  /** Marks the radio as required when used standalone. */
+  readonly required = input(false, { transform: booleanAttribute });
+
+  /** Effective checked state (from the enclosing group when present, otherwise `checked`). */
+  readonly isChecked = computed(() =>
+    this.group ? this.group.value() === this.value() : this.checked(),
+  );
   /** Whether this radio or the whole group is disabled. */
-  readonly isDisabled = computed(() => this.disabled() || this.group.disabled());
+  readonly isDisabled = computed(() => this.disabled() || (this.group?.disabled() ?? false));
+  protected readonly isReadonly = computed(
+    () => this.readonly() || (this.group?.readonly() ?? false),
+  );
+  protected readonly resolvedName = computed(() => this.name() || this.group?.radioName() || null);
+  protected readonly resolvedRequired = computed(
+    () => this.required() || (this.group?.radioRequired() ?? false),
+  );
 
   protected readonly resolvedLabelPosition = computed<FuiRadioLabelPosition>(
     () =>
-      this.labelPosition() ?? (this.group.layout() === 'horizontal-stacked' ? 'below' : 'after'),
+      this.labelPosition() ?? (this.group?.layout() === 'horizontal-stacked' ? 'below' : 'after'),
   );
+
+  constructor() {
+    if (!this.group) {
+      this.registry.register(this);
+      inject(DestroyRef).onDestroy(() => this.registry.unregister(this));
+    }
+  }
+
+  /** @internal */
+  inputElement(): HTMLInputElement {
+    return this.nativeInput().nativeElement;
+  }
 
   /** Focuses the inner native `<input>`. */
   focus(options?: FocusOptions): void {
@@ -114,12 +188,24 @@ export class FuiRadio {
 
   /** Native `readonly` is not honored by radios, so cancel the selection. */
   protected onClick(event: Event): void {
-    if (this.group.readonly()) {
+    if (this.isReadonly()) {
       event.preventDefault();
     }
   }
 
-  protected onChange(): void {
-    this.group.value.set(this.value());
+  protected onChange(event: Event): void {
+    const input = event.target as HTMLInputElement;
+    if (this.isReadonly()) {
+      input.checked = this.isChecked();
+      return;
+    }
+    if (this.group) {
+      this.group.value.set(this.value());
+    } else {
+      this.checked.set(input.checked);
+      if (input.checked) {
+        this.registry.uncheckSiblings(this);
+      }
+    }
   }
 }

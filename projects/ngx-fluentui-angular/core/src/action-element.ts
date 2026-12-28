@@ -103,8 +103,14 @@ export abstract class FuiActionElement implements AfterViewChecked {
     return value === true || value === 'true' || this.isInert();
   });
 
+  private readonly effectiveDisabled = computed(() => this.disabled() || this.isDisabledByGroup());
+  private readonly effectiveDisabledFocusable = computed(
+    () => this.disabledFocusable() || this.isDisabledFocusableByGroup(),
+  );
+
   protected readonly isDisabled = computed(
-    () => this.disabled() || this.disabledFocusable() || this.isAriaDisabledByUser(),
+    () =>
+      this.effectiveDisabled() || this.effectiveDisabledFocusable() || this.isAriaDisabledByUser(),
   );
 
   private readonly hasActiveRouterLink = computed(() => {
@@ -135,8 +141,8 @@ export abstract class FuiActionElement implements AfterViewChecked {
   protected readonly isNativeDisabled = computed(
     () =>
       !this.isAnchor &&
-      ((this.disabled() && !this.disabledFocusable()) ||
-        ((this.disabledFocusable() || this.isAriaDisabledByUser()) && !this.isHydrated())),
+      ((this.effectiveDisabled() && !this.effectiveDisabledFocusable()) ||
+        ((this.effectiveDisabledFocusable() || this.isAriaDisabledByUser()) && !this.isHydrated())),
   );
 
   /**
@@ -148,8 +154,8 @@ export abstract class FuiActionElement implements AfterViewChecked {
 
   private readonly resolvedAriaDisabled = computed<'true' | 'false' | null>(() => {
     if (
-      this.disabledFocusable() ||
-      (this.isAnchor && this.disabled()) ||
+      this.effectiveDisabledFocusable() ||
+      (this.isAnchor && this.effectiveDisabled()) ||
       this.isAriaDisabledByUser()
     ) {
       return 'true';
@@ -166,7 +172,7 @@ export abstract class FuiActionElement implements AfterViewChecked {
     if (groupTabIndex !== null) {
       return groupTabIndex;
     }
-    if (this.isAnchor && this.disabled() && !this.disabledFocusable()) {
+    if (this.isAnchor && this.effectiveDisabled() && !this.effectiveDisabledFocusable()) {
       return '-1';
     }
     const bound = this.tabIndexInput();
@@ -178,7 +184,7 @@ export abstract class FuiActionElement implements AfterViewChecked {
     }
     if (
       this.isAnchor &&
-      (!this.anchorHasLinkTarget() || this.disabledFocusable() || this.isInert())
+      (!this.anchorHasLinkTarget() || this.effectiveDisabledFocusable() || this.isInert())
     ) {
       return '0';
     }
@@ -206,6 +212,16 @@ export abstract class FuiActionElement implements AfterViewChecked {
 
   /** Hook for subclasses with a state that disables interaction, but not the focus. */
   protected isInert(): boolean {
+    return false;
+  }
+
+  /** Hook for subclasses whose `disabled` state can also be supplied by an enclosing group. */
+  protected isDisabledByGroup(): boolean {
+    return false;
+  }
+
+  /** Hook for subclasses whose `disabledFocusable` state can also be supplied by an enclosing group. */
+  protected isDisabledFocusableByGroup(): boolean {
     return false;
   }
 

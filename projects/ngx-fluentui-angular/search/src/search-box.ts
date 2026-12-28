@@ -7,8 +7,10 @@ import {
   ViewEncapsulation,
   computed,
   contentChild,
+  inject,
   input,
   model,
+  signal,
   viewChild,
 } from '@angular/core';
 import type { FormValueControl } from '@angular/forms/signals';
@@ -34,8 +36,8 @@ export class FuiSearchBoxContentAfter {}
  *
  * Renders a leading search icon (replaceable via `[fuiSearchBoxContentBefore]`), an inner native
  * `<input type="search">`, an optional `[fuiSearchBoxContentAfter]` slot, and a dismiss button
- * whenever a non-empty value can be cleared. Clicking the dismiss button or pressing `Escape`
- * clears the value and keeps focus on the inner `<input>`.
+ * revealed while the search box is focused (matching `@fluentui/react-components` v9). Clicking the
+ * dismiss button or pressing `Escape` clears the value and keeps focus on the inner `<input>`.
  */
 @Component({
   selector: 'fui-search-box',
@@ -50,14 +52,19 @@ export class FuiSearchBoxContentAfter {}
     '[class.fui-search-box--filled-lighter]': "appearance() === 'filled-lighter'",
     '[class.fui-search-box--small]': "resolvedSize() === 'small'",
     '[class.fui-search-box--large]': "resolvedSize() === 'large'",
+    '[class.fui-search-box--focused]': 'isFocused()',
     '[class.fui-search-box--disabled]': 'disabled()',
     '[class.fui-search-box--readonly]': 'readonly()',
     '[class.fui-search-box--invalid]': 'resolvedInvalid()',
+    '(focusin)': 'onFocusIn()',
+    '(focusout)': 'onFocusOut($event)',
   },
 })
 export class FuiSearchBox extends FuiFormControlBase implements FormValueControl<string> {
+  private readonly hostElement = inject<ElementRef<HTMLElement>>(ElementRef).nativeElement;
   private readonly nativeInput = viewChild.required<ElementRef<HTMLInputElement>>('nativeInput');
   private readonly customBefore = contentChild(FuiSearchBoxContentBefore);
+  private readonly focused = signal(false);
 
   /** Current search query (two-way bindable; synced by `[formField]`). */
   readonly value = model('');
@@ -86,13 +93,24 @@ export class FuiSearchBox extends FuiFormControlBase implements FormValueControl
     () => this.size() ?? this.fieldContext?.size() ?? 'medium',
   );
   protected readonly hasCustomBefore = computed(() => this.customBefore() !== undefined);
-  protected readonly showDismiss = computed(
-    () => this.value().length > 0 && !this.disabled() && !this.readonly(),
-  );
+  protected readonly isFocused = computed(() => this.focused() && !this.disabled());
+  protected readonly canClear = computed(() => !this.disabled() && !this.readonly());
 
   /** Focuses the inner native `<input>`. */
   override focus(options?: FocusOptions): void {
     this.nativeInput().nativeElement.focus(options);
+  }
+
+  protected onFocusIn(): void {
+    if (!this.disabled()) {
+      this.focused.set(true);
+    }
+  }
+
+  protected onFocusOut(event: FocusEvent): void {
+    if (!this.hostElement.contains(event.relatedTarget as Node | null)) {
+      this.focused.set(false);
+    }
   }
 
   protected onInput(event: Event): void {
@@ -100,14 +118,14 @@ export class FuiSearchBox extends FuiFormControlBase implements FormValueControl
   }
 
   protected onKeyDown(event: KeyboardEvent): void {
-    if (event.key === 'Escape' && this.showDismiss()) {
+    if (event.key === 'Escape' && this.canClear() && this.value().length > 0) {
       event.preventDefault();
       this.value.set('');
     }
   }
 
   protected onDismiss(): void {
-    if (!this.showDismiss()) {
+    if (!this.canClear()) {
       return;
     }
     this.value.set('');

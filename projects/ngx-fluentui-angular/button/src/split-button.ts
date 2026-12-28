@@ -4,6 +4,7 @@ import {
   ElementRef,
   ViewEncapsulation,
   afterNextRender,
+  booleanAttribute,
   inject,
   input,
 } from '@angular/core';
@@ -22,8 +23,8 @@ import {
  * `<fui-split-button><button fuiButton>Save</button><button fuiMenuButton iconOnly fuiMenuTrigger>
  * </button></fui-split-button>`
  *
- * The menu button is named by the primary button unless it has its own `aria-label`. Set `disabled`
- * on both buttons.
+ * The menu button is named by the primary button unless it has its own `aria-label`. Setting
+ * `disabled` or `disabledFocusable` on `<fui-split-button>` propagates to both buttons.
  */
 @Component({
   selector: 'fui-split-button',
@@ -43,6 +44,12 @@ export class FuiSplitButton {
 
   /** Corner shape of the outer corners. Defaults to `'rounded'`. */
   readonly shape = input<FuiButtonShape>('rounded');
+
+  /** Disables both buttons and prevents user interaction. */
+  readonly disabled = input(false, { transform: booleanAttribute });
+
+  /** Disables both buttons while keeping them focusable (`aria-disabled="true"`). */
+  readonly disabledFocusable = input(false, { transform: booleanAttribute });
 
   constructor() {
     const host = inject<ElementRef<HTMLElement>>(ElementRef).nativeElement;

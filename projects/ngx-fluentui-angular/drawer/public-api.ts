@@ -6,6 +6,7 @@ export { FuiDialogTrigger } from '@neko3cs/ngx-fluentui-angular/dialog';
 export {
   FuiDrawer,
   FuiDrawerContent,
+  type FuiDrawerMountNode,
   type FuiDrawerPosition,
   type FuiDrawerSize,
   type FuiDrawerType,

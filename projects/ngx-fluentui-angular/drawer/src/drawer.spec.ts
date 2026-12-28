@@ -14,6 +14,7 @@ import { press, renderOnServer } from '../../testing/test-utils';
 import {
   FuiDrawer,
   FuiDrawerContent,
+  type FuiDrawerMountNode,
   type FuiDrawerPosition,
   type FuiDrawerSize,
   type FuiDrawerType,
@@ -286,6 +287,45 @@ describe('Drawer', () => {
       expect(isInPanel()).toEqual([false, false]);
       expect(document.querySelectorAll('.fui-drawer').length).toBe(1);
       expect(document.activeElement).toBe(document.getElementById('input'));
+    });
+
+    it('mountNode に { element, className } オブジェクトを指定してマウント先とクラスを制御できること', async () => {
+      @Component({
+        imports: [FuiDrawer, FuiDrawerContent],
+        template: `
+          <div #panel id="obj-panel"></div>
+          <fui-drawer [mountNode]="mountNode()" [open]="true">
+            <ng-template fuiDrawerContent aria-label="ObjDrawer">Body</ng-template>
+          </fui-drawer>
+        `,
+      })
+      class MountObjectHost {
+        readonly mountNode = signal<FuiDrawerMountNode>({ className: 'custom-mount extra' });
+      }
+
+      const { fixture, host } = await render(MountObjectHost);
+      try {
+        const panel = document.getElementById('obj-panel')!;
+        let overlayHost = drawer()!.closest('.cdk-overlay-pane')!.parentElement!;
+        expect(panel.contains(drawer())).toBe(false);
+        expect(overlayHost.classList).toContain('custom-mount');
+        expect(overlayHost.classList).toContain('extra');
+
+        host.mountNode.set({ element: panel, className: 'in-panel' });
+        await fixture.whenStable();
+        overlayHost = drawer()!.closest('.cdk-overlay-pane')!.parentElement!;
+        expect(panel.contains(drawer())).toBe(true);
+        expect(overlayHost.classList).toContain('fui-modal-mount');
+        expect(overlayHost.classList).toContain('in-panel');
+        expect(overlayHost.classList).not.toContain('custom-mount');
+
+        host.mountNode.set({ element: panel, className: 'updated-class' });
+        await fixture.whenStable();
+        expect(overlayHost.classList).toContain('updated-class');
+        expect(overlayHost.classList).not.toContain('in-panel');
+      } finally {
+        fixture.nativeElement.remove();
+      }
     });
 
     it('閉じたときに mountNode からアンマウントすること', async () => {

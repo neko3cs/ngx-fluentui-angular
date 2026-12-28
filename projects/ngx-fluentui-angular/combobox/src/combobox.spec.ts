@@ -169,8 +169,8 @@ describe('FuiCombobox', () => {
     expect(input.value).toBe('Apple');
   });
 
-  it('フィルタ有効時、オプションとグループを絞り込み一致なしメッセージを表示する', async () => {
-    const { fixture, input, type, host } = await setup({ filter: true });
+  it('フィルタ有効時、既定で部分一致によりオプションとグループを絞り込み一致なしメッセージを表示する', async () => {
+    const { fixture, input, type, key, host, active } = await setup({ filter: true });
     expect(input.getAttribute('aria-autocomplete')).toBe('list');
     await type('AP');
     expect(visibleOptions().map((o) => o.textContent)).toEqual(['Apple', 'Apricot']);
@@ -178,14 +178,23 @@ describe('FuiCombobox', () => {
       document.querySelectorAll('.cdk-overlay-container fui-option-group:not([hidden])').length,
     ).toBe(1);
 
+    await type('RIC');
+    expect(visibleOptions().map((o) => o.textContent)).toEqual(['Apricot']);
+    expect(active()).toBe('Apricot');
+    await key('Enter');
+    expect(host.value()).toBe('2');
+
     await type('zzz');
     expect(visibleOptions()).toEqual([]);
     expect(document.querySelector('.cdk-overlay-container')?.textContent).toContain(
       "We couldn't find any matches",
     );
 
-    host.filter.set((text, query) => text.includes(query));
+    host.filter.set((text, query) => text.toLowerCase().startsWith(query.toLowerCase()));
     await type('ana');
+    await fixture.whenStable();
+    expect(visibleOptions()).toEqual([]);
+    await type('ban');
     await fixture.whenStable();
     expect(visibleOptions().map((o) => o.textContent)).toEqual(['Banana']);
   });

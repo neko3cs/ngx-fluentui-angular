@@ -152,4 +152,89 @@ describe('FuiRadioGroup', () => {
   it('SSR 環境でエラーなくレンダリングする', async () => {
     expect(await renderOnServer(HostComponent)).toContain('role="radiogroup"');
   });
+
+  describe('FuiRadio (standalone)', () => {
+    @Component({
+      selector: 'fui-ssr-root',
+      imports: [FuiRadio],
+      template: `
+        <fui-radio
+          id="r1"
+          name="standalone"
+          value="a"
+          label="Alpha"
+          [labelPosition]="labelPosition()"
+          [readonly]="isReadonly()"
+          [required]="isRequired()"
+          [(checked)]="firstChecked"
+        />
+        <fui-radio
+          id="r2"
+          name="standalone"
+          value="b"
+          label="Beta"
+          [disabled]="secondDisabled()"
+          [(checked)]="secondChecked"
+        />
+      `,
+    })
+    class StandaloneHost {
+      readonly firstChecked = signal(true);
+      readonly secondChecked = signal(false);
+      readonly secondDisabled = signal(false);
+      readonly isReadonly = signal(false);
+      readonly isRequired = signal(false);
+      readonly labelPosition = signal<'after' | 'below'>('after');
+    }
+
+    it('FuiRadioGroup 外で単独使用でき、同じ name のラジオ間で選択状態が同期する', async () => {
+      const fixture = TestBed.createComponent(StandaloneHost);
+      document.body.appendChild(fixture.nativeElement);
+      await fixture.whenStable();
+      try {
+        const el = fixture.nativeElement as HTMLElement;
+        const [r1Host, r2Host] = Array.from(el.querySelectorAll('fui-radio'));
+        const [r1, r2] = inputs(el);
+
+        expect(r1.name).toBe('standalone');
+        expect(r2.name).toBe('standalone');
+        expect(r1.checked).toBe(true);
+        expect(r2.checked).toBe(false);
+        expect(r1Host.classList).toContain('fui-radio--checked');
+        expect(r2Host.classList).not.toContain('fui-radio--checked');
+
+        r2.click();
+        await fixture.whenStable();
+        expect(fixture.componentInstance.secondChecked()).toBe(true);
+        expect(fixture.componentInstance.firstChecked()).toBe(false);
+        expect(r1Host.classList).not.toContain('fui-radio--checked');
+        expect(r2Host.classList).toContain('fui-radio--checked');
+
+        // readonly prevents changing selection.
+        fixture.componentInstance.isReadonly.set(true);
+        await fixture.whenStable();
+        expect(r1Host.classList).toContain('fui-radio--readonly');
+        r1.click();
+        await fixture.whenStable();
+        expect(fixture.componentInstance.firstChecked()).toBe(false);
+        expect(fixture.componentInstance.secondChecked()).toBe(true);
+
+        // disabled, required, and labelPosition work standalone.
+        fixture.componentInstance.secondDisabled.set(true);
+        fixture.componentInstance.isRequired.set(true);
+        fixture.componentInstance.labelPosition.set('below');
+        await fixture.whenStable();
+        expect(r2.disabled).toBe(true);
+        expect(r2Host.classList).toContain('fui-radio--disabled');
+        expect(r1.required).toBe(true);
+        expect(r1Host.classList).toContain('fui-radio--label-below');
+      } finally {
+        fixture.nativeElement.remove();
+      }
+    });
+
+    it('単独使用でも SSR 環境でエラーなくレンダリングする', async () => {
+      expect(await renderOnServer(StandaloneHost)).toContain('name="standalone"');
+    });
+  });
 });

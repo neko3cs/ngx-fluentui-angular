@@ -40,6 +40,28 @@ const BACKDROP_DURATIONS: Record<FuiDrawerSize, string> = {
 /** How {@link FuiDrawer} is displayed. */
 export type FuiDrawerType = 'overlay' | 'inline';
 
+/** Mount target for {@link FuiOverlayDrawer} / {@link FuiDrawer}, matching `@fluentui/react-components` v9. */
+export type FuiDrawerMountNode =
+  | HTMLElement
+  | {
+      element?: HTMLElement | null;
+      className?: string;
+    }
+  | null;
+
+function resolveMountNode(mountNode: FuiDrawerMountNode | undefined): {
+  element: HTMLElement | null;
+  className: string | undefined;
+} {
+  if (!mountNode) {
+    return { element: null, className: undefined };
+  }
+  if ('nodeType' in mountNode) {
+    return { element: mountNode, className: undefined };
+  }
+  return { element: mountNode.element ?? null, className: mountNode.className };
+}
+
 /**
  * Content of a drawer, rendered while it is open, or always with `[unmountOnClose]="false"`:
  * `<ng-template fuiDrawerContent>...</ng-template>`.
@@ -94,10 +116,11 @@ export class FuiOverlayDrawer extends FuiModalBase {
   readonly size = input<FuiDrawerSize>('small');
 
   /**
-   * Element that contains the drawer, instead of `<body>`. The drawer and its backdrop cover the
-   * closest positioned element, so give it e.g. `position: relative` and `overflow: hidden`.
+   * Element (or `{ element, className }` object) that contains the drawer, instead of `<body>`.
+   * The drawer and its backdrop cover the closest positioned element, so give it e.g.
+   * `position: relative` and `overflow: hidden`.
    */
-  readonly mountNode = input<HTMLElement | null | undefined>(undefined);
+  readonly mountNode = input<FuiDrawerMountNode | undefined>(undefined);
 
   /** Content passed on by {@link FuiDrawer}. @internal */
   readonly contentInput = input<FuiDrawerContent | undefined>(undefined, { alias: 'content' });
@@ -106,9 +129,15 @@ export class FuiOverlayDrawer extends FuiModalBase {
   protected override readonly alwaysDims = true;
   protected readonly backdropDuration = computed(() => BACKDROP_DURATIONS[this.size()]);
   protected readonly content = computed(() => this.contentInput() ?? this.ownContent());
+  private readonly mountElement = computed(() => resolveMountNode(this.mountNode()).element);
+  private readonly mountClassName = computed(() => resolveMountNode(this.mountNode()).className);
 
   protected override getMountNode(): HTMLElement | null {
-    return this.mountNode() ?? null;
+    return this.mountElement();
+  }
+
+  protected override getMountClassName(): string | undefined {
+    return this.mountClassName();
   }
 }
 
@@ -223,10 +252,11 @@ export class FuiDrawer {
   readonly unmountOnClose = input(true, { transform: booleanAttribute });
 
   /**
-   * Element that contains the overlay drawer, instead of `<body>`. The drawer and its backdrop cover
-   * the closest positioned element, so give it e.g. `position: relative` and `overflow: hidden`.
+   * Element (or `{ element, className }` object) that contains the overlay drawer, instead of
+   * `<body>`. The drawer and its backdrop cover the closest positioned element, so give it e.g.
+   * `position: relative` and `overflow: hidden`.
    */
-  readonly mountNode = input<HTMLElement | null | undefined>(undefined);
+  readonly mountNode = input<FuiDrawerMountNode | undefined>(undefined);
 
   /**
    * Emits before a trigger, the backdrop or Escape closes an overlay drawer. Call

@@ -40,9 +40,9 @@ describe('FuiSearchBox', () => {
     const input = host.querySelector('input') as HTMLInputElement;
 
     expect(host.classList.contains('fui-search-box')).toBe(true);
-    expect(host.className).not.toMatch(/--(underline|filled|small|large)/);
+    expect(host.className).not.toMatch(/--(underline|filled|small|large|focused)/);
     expect(host.querySelector('.fui-search-box__icon')).not.toBeNull();
-    expect(host.querySelector('.fui-search-box__dismiss')).toBeNull();
+    expect(host.querySelector('.fui-search-box__dismiss')).not.toBeNull();
     expect(input.type).toBe('search');
     expect(input.value).toBe('');
     expect(input.getAttribute('placeholder')).toBe('Search...');
@@ -50,10 +50,17 @@ describe('FuiSearchBox', () => {
     expect(input.getAttribute('autocomplete')).toBe('off');
     expect(input.getAttribute('inputmode')).toBe('search');
 
+    input.dispatchEvent(new FocusEvent('focusin', { bubbles: true }));
+    await fixture.whenStable();
+    expect(host.classList.contains('fui-search-box--focused')).toBe(true);
+
     typeInto(input, 'fluent');
     await fixture.whenStable();
     expect(fixture.componentInstance.query()).toBe('fluent');
-    expect(host.querySelector('.fui-search-box__dismiss')).not.toBeNull();
+
+    input.dispatchEvent(new FocusEvent('focusout', { bubbles: true, relatedTarget: null }));
+    await fixture.whenStable();
+    expect(host.classList.contains('fui-search-box--focused')).toBe(false);
 
     fixture.componentInstance.query.set('angular');
     await fixture.whenStable();
@@ -154,18 +161,25 @@ describe('FuiSearchBox', () => {
     expect(fixture.componentInstance.query()).toBe('');
     expect(input.value).toBe('');
     expect(document.activeElement).toBe(input);
-    expect(host.querySelector('.fui-search-box__dismiss')).toBeNull();
+    expect(host.classList.contains('fui-search-box--focused')).toBe(true);
 
-    // Hidden when disabled or readonly even if a value is present.
+    // Disabled / readonly marks dismiss as aria-disabled and prevents clearing.
     fixture.componentInstance.query.set('locked');
     fixture.componentInstance.isDisabled.set(true);
     await fixture.whenStable();
-    expect(host.querySelector('.fui-search-box__dismiss')).toBeNull();
+    expect(host.classList.contains('fui-search-box--focused')).toBe(false);
+    expect(dismiss.getAttribute('aria-disabled')).toBe('true');
+    dismiss.click();
+    await fixture.whenStable();
+    expect(fixture.componentInstance.query()).toBe('locked');
 
     fixture.componentInstance.isDisabled.set(false);
     fixture.componentInstance.isReadonly.set(true);
     await fixture.whenStable();
-    expect(host.querySelector('.fui-search-box__dismiss')).toBeNull();
+    expect(dismiss.getAttribute('aria-disabled')).toBe('true');
+    dismiss.click();
+    await fixture.whenStable();
+    expect(fixture.componentInstance.query()).toBe('locked');
   });
 
   it('編集可能かつ値があるときに Escape で値をクリアし、空のときは Escape をバブリングする', async () => {

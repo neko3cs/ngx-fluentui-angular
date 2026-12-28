@@ -17,13 +17,15 @@ import {
   Injector,
   PLATFORM_ID,
   type TemplateRef,
+  afterRenderEffect,
   booleanAttribute,
   effect,
   inject,
-  untracked,
   input,
+  model,
   numberAttribute,
   signal,
+  untracked,
 } from '@angular/core';
 import {
   FuiIdGenerator,
@@ -125,9 +127,10 @@ export class FuiTooltip {
     transform: numberAttribute,
   });
 
-  private readonly isVisible = signal(false);
-  /** Whether the tooltip is currently shown. */
-  readonly visible = this.isVisible.asReadonly();
+  /** Whether the tooltip is currently shown (two-way bindable via `[(fuiTooltipVisible)]`). */
+  readonly visible = model(false, { alias: 'fuiTooltipVisible' });
+
+  private readonly isOverlayOpen = signal(false);
 
   constructor() {
     const describer = inject(AriaDescriber);
@@ -146,7 +149,7 @@ export class FuiTooltip {
           describer.describe(this.hostElement, content);
           onCleanup(() => describer.removeDescription(this.hostElement, content));
         }
-      } else if (this.isVisible()) {
+      } else if (this.isOverlayOpen()) {
         const attribute = relationship === 'label' ? 'aria-labelledby' : 'aria-describedby';
         const previous = this.hostElement.getAttribute(attribute);
         const ids = relationship === 'label' || !previous ? [] : [previous];
@@ -161,6 +164,17 @@ export class FuiTooltip {
       }
     });
 
+    afterRenderEffect(() => {
+      const shouldShow = this.visible() && !!this.content();
+      untracked(() => {
+        if (shouldShow) {
+          this.showOverlay();
+        } else {
+          this.hideOverlay();
+        }
+      });
+    });
+
     effect(() => {
       if (!this.content()) {
         this.hide();
@@ -168,18 +182,24 @@ export class FuiTooltip {
     });
 
     inject(DestroyRef).onDestroy(() => {
-      this.hide();
+      this.hideOverlay();
       this.overlayRef?.dispose();
     });
   }
 
   /** Shows the tooltip immediately. */
   show(): void {
-    untracked(() => this.showOverlay());
+    untracked(() => {
+      if (!this.isBrowser || !this.content()) {
+        return;
+      }
+      this.showOverlay();
+      this.visible.set(true);
+    });
   }
   private showOverlay(): void {
     clearTimeout(this.timer);
-    if (!this.isBrowser || !this.content() || this.isVisible()) {
+    if (!this.isBrowser || !this.content() || this.isOverlayOpen()) {
       return;
     }
     this.visibleTooltip.current?.hide();
@@ -213,12 +233,15 @@ export class FuiTooltip {
     this.overlayRef.attach(new ComponentPortal(FuiTooltipSurface, null, injector));
     bindFluentOverlayTheme(this.overlayRef, this.injector);
     this.document.addEventListener('keydown', this.onDocumentKeyDown, true);
-    this.isVisible.set(true);
+    this.isOverlayOpen.set(true);
   }
 
   /** Hides the tooltip immediately. */
   hide(): void {
-    untracked(() => this.hideOverlay());
+    untracked(() => {
+      this.hideOverlay();
+      this.visible.set(false);
+    });
   }
   private hideOverlay(): void {
     clearTimeout(this.timer);
@@ -226,7 +249,7 @@ export class FuiTooltip {
       this.visibleTooltip.current = null;
       this.document.removeEventListener('keydown', this.onDocumentKeyDown, true);
       this.overlayRef?.detach();
-      this.isVisible.set(false);
+      this.isOverlayOpen.set(false);
     }
   }
 
@@ -243,7 +266,7 @@ export class FuiTooltip {
 
   protected scheduleShow(): void {
     clearTimeout(this.timer);
-    if (this.isBrowser && !this.isVisible()) {
+    if (this.isBrowser && !this.isOverlayOpen()) {
       const delay = this.visibleTooltip.current ? 0 : this.showDelay();
       this.timer = setTimeout(() => this.show(), delay);
     }
