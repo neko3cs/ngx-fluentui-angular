@@ -49,7 +49,7 @@ import {
 export class FuiAccordionItem {
   private readonly accordion = inject(FUI_ACCORDION_CONTEXT);
   private readonly idGenerator = inject(FuiIdGenerator);
-  private readonly baseId = this.idGenerator.next('fui-accordion');
+  private readonly baseId = this.idGenerator.next('accordion');
 
   /** Unique identifier for this accordion item within its parent `FuiAccordion`. */
   readonly value = input.required<unknown>();

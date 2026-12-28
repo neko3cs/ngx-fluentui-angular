@@ -45,7 +45,7 @@ export class FuiInteractionTagSecondary {
     optional: true,
   });
 
-  protected readonly secondaryId = this.ids.next('fui-interaction-tag-secondary');
+  protected readonly secondaryId = this.ids.next('interaction-tag-secondary');
   protected readonly ariaLabelledBy = `${this.ctx.primaryId} ${this.secondaryId}`;
 
   /** Button type attribute. Defaults to `'button'`. */

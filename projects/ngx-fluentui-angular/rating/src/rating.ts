@@ -77,7 +77,7 @@ export class FuiRating extends FuiFormControlBase implements FormValueControl<nu
   private readonly hostElement = inject<ElementRef<HTMLElement>>(ElementRef).nativeElement;
   private readonly ids = inject(FuiIdGenerator);
   private readonly directionality = inject(Directionality, { optional: true });
-  private readonly defaultName = this.ids.next('fui-rating');
+  private readonly defaultName = this.ids.next('rating');
 
   private readonly customIconFilled = contentChild(FuiRatingIconFilled);
   private readonly customIconOutline = contentChild(FuiRatingIconOutline);

@@ -62,7 +62,7 @@ import { FuiInteractionTagSecondary } from './interaction-tag-secondary';
 })
 export class FuiInteractionTag {
   private readonly ids = inject(FuiIdGenerator);
-  private readonly baseId = this.ids.next('fui-interaction-tag');
+  private readonly baseId = this.ids.next('interaction-tag');
   private readonly group = inject(FUI_TAG_GROUP_CONTEXT, { optional: true });
   private readonly secondary = contentChild(forwardRef(() => FuiInteractionTagSecondary));
 

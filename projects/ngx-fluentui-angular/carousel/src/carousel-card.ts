@@ -43,7 +43,7 @@ export class FuiCarouselCard {
   private readonly slider = inject(FUI_CAROUSEL_SLIDER_CONTEXT, { optional: true });
   private readonly idGenerator = inject(FuiIdGenerator);
   private readonly destroyRef = inject(DestroyRef);
-  private readonly generatedId = this.idGenerator.next('fui-carousel-card');
+  private readonly generatedId = this.idGenerator.next('carousel-card');
 
   private isPointerFocus = false;
 

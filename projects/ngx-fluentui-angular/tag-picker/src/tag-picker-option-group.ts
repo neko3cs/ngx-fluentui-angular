@@ -23,7 +23,7 @@ import { FuiIdGenerator } from '@neko3cs/ngx-fluentui-angular/core';
   },
 })
 export class FuiTagPickerOptionGroup {
-  protected readonly labelId = inject(FuiIdGenerator).next('fui-tag-picker-group-label');
+  protected readonly labelId = inject(FuiIdGenerator).next('tag-picker-group-label');
 
   /** Visible heading for this group of options. */
   readonly label = input.required<string>();

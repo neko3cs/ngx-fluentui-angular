@@ -41,7 +41,7 @@ import { FuiInfoContent } from './info-content';
 })
 export class FuiInfoLabel {
   private readonly ids = inject(FuiIdGenerator);
-  private readonly baseId = this.ids.next('fui-info-label');
+  private readonly baseId = this.ids.next('info-label');
   private readonly staticFor = inject(new HostAttributeToken('for'), { optional: true });
 
   protected readonly infoContent = contentChild(FuiInfoContent);

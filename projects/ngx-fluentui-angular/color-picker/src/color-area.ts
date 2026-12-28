@@ -70,8 +70,8 @@ export class FuiColorArea {
 
   private stopDraggingFn: (() => void) | null = null;
 
-  protected readonly inputXId = this.ids.next('fui-color-area-x');
-  protected readonly inputYId = this.ids.next('fui-color-area-y');
+  protected readonly inputXId = this.ids.next('color-area-x');
+  protected readonly inputYId = this.ids.next('color-area-y');
   protected readonly activeAxis = signal<'x' | 'y' | null>(null);
 
   /** Standalone HSV color (ignored when inside `<fui-color-picker>`). */

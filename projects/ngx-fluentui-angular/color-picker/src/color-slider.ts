@@ -64,7 +64,7 @@ export class FuiColorSlider {
     optional: true,
   });
 
-  protected readonly inputId = this.ids.next('fui-color-slider');
+  protected readonly inputId = this.ids.next('color-slider');
 
   /** Standalone HSV color (ignored when inside `<fui-color-picker>`). */
   readonly color = model<FuiHsvColor>(DEFAULT_HSV_COLOR);

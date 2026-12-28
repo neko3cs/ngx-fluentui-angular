@@ -49,7 +49,7 @@ export type FuiInfoButtonSize = 'small' | 'medium' | 'large';
 })
 export class FuiInfoButton {
   private readonly ids = inject(FuiIdGenerator);
-  private readonly defaultId = this.ids.next('fui-info-button');
+  private readonly defaultId = this.ids.next('info-button');
   private readonly defaultInfoId = `${this.defaultId}__info`;
 
   private readonly staticAriaLabel = inject(new HostAttributeToken('aria-label'), {
