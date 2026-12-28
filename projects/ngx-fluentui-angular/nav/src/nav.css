@@ -15,16 +15,17 @@
 :where(.fui-nav-drawer__container) {
   display: flex;
   flex-direction: column;
+  width: 100%;
   height: 100%;
   background-color: var(--colorNeutralBackground4);
   font-family: var(--fontFamilyBase);
 }
 
-:where(.fui-nav-drawer--default-width .fui-drawer-surface) {
-  width: 260px;
+.fui-nav-drawer--default-width .fui-drawer {
+  --fui-drawer-size: 260px;
 }
 
-:where(.fui-nav-drawer .fui-drawer-surface) {
+.fui-nav-drawer .fui-drawer {
   background-color: var(--colorNeutralBackground4);
   padding: 0;
 }

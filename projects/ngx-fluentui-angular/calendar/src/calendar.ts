@@ -213,6 +213,17 @@ export class FuiCalendar extends FuiFormControlBase implements FormValueControl<
   protected readonly showMonthPane = computed(
     () => this.isMonthPickerVisible() && (!this.isOverlayMode() || this.monthPickerOpen()),
   );
+  protected readonly canGoToToday = computed(() => {
+    const today = this.today();
+    const day = this.viewDate();
+    const month = this.monthCursor();
+    return (
+      day.getFullYear() !== today.getFullYear() ||
+      day.getMonth() !== today.getMonth() ||
+      month.getFullYear() !== today.getFullYear() ||
+      month.getMonth() !== today.getMonth()
+    );
+  });
 
   private readonly selectedDates = computed(() => {
     const value = this.value();
@@ -609,9 +620,10 @@ export class FuiCalendar extends FuiFormControlBase implements FormValueControl<
       key: month,
       text,
       label: `${months[month]} ${year}`,
-      selected: this.highlightSelectedMonth()
-        ? value?.getFullYear() === year && value.getMonth() === month
-        : this.viewDate().getFullYear() === year && this.viewDate().getMonth() === month,
+      selected:
+        this.highlightSelectedMonth() &&
+        (value ?? this.viewDate()).getFullYear() === year &&
+        (value ?? this.viewDate()).getMonth() === month,
       current:
         this.highlightCurrentMonth() && today.getFullYear() === year && today.getMonth() === month,
       disabled:

@@ -9,9 +9,14 @@ export type ReactInfoLabelPlaygroundProps = Pick<
   info: string;
 };
 
-export function ReactInfoLabelPlayground({ label, info, ...props }: ReactInfoLabelPlaygroundProps) {
+export function ReactInfoLabelPlayground({
+  label,
+  info,
+  disabled,
+  ...props
+}: ReactInfoLabelPlaygroundProps) {
   return (
-    <InfoLabel {...props} info={info || undefined}>
+    <InfoLabel {...props} label={{ disabled }} info={info || undefined}>
       {label}
     </InfoLabel>
   );
@@ -43,7 +48,7 @@ export function ReactInfoLabelMatrix() {
                     size={size}
                     weight={weight}
                     required={required}
-                    disabled={disabled}
+                    label={{ disabled }}
                     info="This is example information for an InfoLabel."
                   >
                     Example label

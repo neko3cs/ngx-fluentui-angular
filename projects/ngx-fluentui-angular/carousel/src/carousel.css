@@ -184,7 +184,7 @@
   justify-content: center;
   pointer-events: all;
   border-radius: var(--borderRadiusXLarge);
-  margin: auto var(--spacingHorizontalS);
+  margin: 0 var(--spacingHorizontalS);
   background-color: var(--colorNeutralBackgroundAlpha);
 }
 

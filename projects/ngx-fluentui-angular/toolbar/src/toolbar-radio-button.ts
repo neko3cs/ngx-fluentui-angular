@@ -73,9 +73,7 @@ export class FuiToolbarRadioButton extends FuiActionElement {
   readonly iconOnly = input(false, { transform: booleanAttribute });
 
   /** @internal */
-  protected readonly resolvedSize = computed<FuiButtonSize>(
-    () => this.size() ?? this.toolbar.size(),
-  );
+  protected readonly resolvedSize = computed<FuiButtonSize>(() => this.size() ?? 'medium');
 
   /** Whether this radio button is currently selected. */
   readonly checked = computed(() => this.toolbar.isChecked(this.name(), this.value()));

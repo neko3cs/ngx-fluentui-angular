@@ -63,9 +63,7 @@ export class FuiToolbarButton extends FuiActionElement {
   readonly iconOnly = input(false, { transform: booleanAttribute });
 
   /** @internal */
-  protected readonly resolvedSize = computed<FuiButtonSize>(
-    () => this.size() ?? this.toolbar?.size() ?? 'medium',
-  );
+  protected readonly resolvedSize = computed<FuiButtonSize>(() => this.size() ?? 'medium');
 
   constructor() {
     super();
