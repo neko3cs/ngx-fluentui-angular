@@ -2,7 +2,7 @@ import { Component, provideZonelessChangeDetection, signal, viewChild } from '@a
 import { TestBed } from '@angular/core/testing';
 import { bootstrapApplication } from '@angular/platform-browser';
 import { provideServerRendering, renderApplication } from '@angular/platform-server';
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
 import {
   FuiOverflow,
   type FuiOverflowAxis,
@@ -262,6 +262,23 @@ describe('FuiOverflow', () => {
     expect(ov.isItemVisible('a')).toBe(true);
     expect(ov.isItemVisible('e')).toBe(true);
     expect(menuBtn.hidden).toBe(true);
+  });
+
+  it('破棄後にスケジュール済みの microtask が update() を実行しない', async () => {
+    const { fixture, host } = setup();
+    const ov = host.overflow();
+
+    // Flush any pending microtask from initial setup before spying
+    await Promise.resolve();
+
+    const updateSpy = vi.spyOn(ov, 'update');
+
+    // Queue a microtask via unregisterItem and immediately destroy before it flushes
+    ov.unregisterItem('a');
+    fixture.destroy();
+    await Promise.resolve();
+
+    expect(updateSpy).not.toHaveBeenCalled();
   });
 
   it('SSR 環境で全項目を表示したままエラーなくレンダリングする', async () => {

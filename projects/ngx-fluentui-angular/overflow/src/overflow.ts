@@ -86,6 +86,7 @@ export class FuiOverflow {
   private overflowMenuSize = 0;
   private resizeObserver: ResizeObserver | null = null;
   private scheduled = false;
+  private destroyed = false;
 
   private readonly itemVisibilityState = signal<Readonly<Record<string, boolean>>>({});
   private readonly groupVisibilityState = signal<Readonly<Record<string, FuiOverflowGroupState>>>(
@@ -124,6 +125,9 @@ export class FuiOverflow {
 
     if (isPlatformBrowser(this.platformId)) {
       afterNextRender(() => {
+        if (this.destroyed) {
+          return;
+        }
         this.update();
         if (typeof ResizeObserver !== 'undefined') {
           this.resizeObserver = new ResizeObserver(() => {
@@ -132,12 +136,13 @@ export class FuiOverflow {
           this.resizeObserver.observe(this.hostElement);
         }
       });
-
-      this.destroyRef.onDestroy(() => {
-        this.resizeObserver?.disconnect();
-        this.resizeObserver = null;
-      });
     }
+
+    this.destroyRef.onDestroy(() => {
+      this.destroyed = true;
+      this.resizeObserver?.disconnect();
+      this.resizeObserver = null;
+    });
   }
 
   /** Returns whether the item with the given ID is currently visible. */
@@ -195,7 +200,7 @@ export class FuiOverflow {
 
   /** Synchronously recalculates item and group overflow visibility from current DOM dimensions. */
   update(): void {
-    if (!isPlatformBrowser(this.platformId)) {
+    if (!isPlatformBrowser(this.platformId) || this.destroyed) {
       return;
     }
 
@@ -349,12 +354,15 @@ export class FuiOverflow {
   }
 
   private scheduleUpdate(): void {
-    if (!isPlatformBrowser(this.platformId) || this.scheduled) {
+    if (!isPlatformBrowser(this.platformId) || this.scheduled || this.destroyed) {
       return;
     }
     this.scheduled = true;
     queueMicrotask(() => {
       this.scheduled = false;
+      if (this.destroyed) {
+        return;
+      }
       this.update();
     });
   }
