@@ -1,0 +1,48 @@
+<table class="sb-matrix">
+  <thead>
+    <tr>
+      <td></td>
+      <th scope="col">neutral</th>
+      <th scope="col">brand</th>
+      <th scope="col">colorful (square)</th>
+      <th scope="col">presence</th>
+      <th scope="col">active (ring)</th>
+      <th scope="col">active (ring-shadow)</th>
+      <th scope="col">inactive</th>
+      <th scope="col">icon</th>
+    </tr>
+  </thead>
+  <tbody>
+    @for (size of sizes; track size) {
+      <tr>
+        <th scope="row">{{ size }}</th>
+        <td><fui-avatar name="Katri Athokas" color="neutral" [size]="size" /></td>
+        <td><fui-avatar name="Katri Athokas" color="brand" [size]="size" /></td>
+        <td><fui-avatar name="Katri Athokas" color="colorful" shape="square" [size]="size" /></td>
+        <td>
+          <fui-avatar name="Katri Athokas" color="colorful" presence="available" [size]="size" />
+        </td>
+        <td>
+          <fui-avatar
+            name="Katri Athokas"
+            color="brand"
+            active="active"
+            activeAppearance="ring"
+            [size]="size"
+          />
+        </td>
+        <td>
+          <fui-avatar
+            name="Katri Athokas"
+            color="brand"
+            active="active"
+            activeAppearance="ring-shadow"
+            [size]="size"
+          />
+        </td>
+        <td><fui-avatar name="Katri Athokas" color="brand" active="inactive" [size]="size" /></td>
+        <td><fui-avatar color="neutral" [size]="size" /></td>
+      </tr>
+    }
+  </tbody>
+</table>
