@@ -1,11 +1,10 @@
 /* Fluent 2 ColorPicker styles based on @fluentui/react-color-picker v9 */
 
 :where(.fui-color-picker) {
-  display: inline-block;
+  display: block;
 }
 
 :where(.fui-color-picker) .fui-color-picker__group {
   display: flex;
   flex-direction: column;
-  width: fit-content;
 }

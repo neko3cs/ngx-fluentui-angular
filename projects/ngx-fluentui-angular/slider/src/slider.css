@@ -129,7 +129,7 @@
 
 .fui-slider__thumb {
   position: absolute;
-  grid-area: 2 / 2;
+  grid-area: 2 / 2 / 3 / 3;
   top: 50%;
   inset-inline-start: calc(var(--fui-slider-position) - var(--fui-slider-thumb-size) / 2);
   transform: translateY(-50%);
