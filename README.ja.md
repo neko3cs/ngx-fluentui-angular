@@ -313,6 +313,14 @@ export class Signup {
 - **Zoneless & SSR 対応**: `provideZonelessChangeDetection()` および Angular SSR / Hydration を標準サポート
 - **Tree-shaking 最適化**: コンポーネントごとのセカンダリエントリーポイント（`@neko3cs/ngx-fluentui-angular/button` 等）を提供
 
+## Agent Skill（AI コーディングエージェント向け）
+
+Claude Code・Antigravity・Codex・Cursor などの AI コーディングエージェントが、`fui-*` / `[fui*]` セレクタ、セカンダリエントリーポイント、Signal Forms 連携、Fluent 2 デザイントークンを正しく扱えるようにする Agent Skill を [`skills/ngx-fluentui-angular/SKILL.md`](./skills/ngx-fluentui-angular/SKILL.md) に同梱しています。
+
+```bash
+npx skills add neko3cs/ngx-fluentui-angular
+```
+
 ## ドキュメント・ロードマップ
 
 - ライブデモ: [https://ngx-fluentui-angular.neko3cs.net/](https://ngx-fluentui-angular.neko3cs.net/)

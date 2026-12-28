@@ -313,6 +313,14 @@ export class Signup {
 - **Zoneless & SSR Ready**: Designed for `provideZonelessChangeDetection()` and Angular SSR / Hydration out of the box.
 - **Tree-Shakeable Entry Points**: Distributed with per-component secondary entry points (e.g., `@neko3cs/ngx-fluentui-angular/button`).
 
+## Agent Skill (AI Coding Assistants)
+
+An Agent Skill is included in [`skills/ngx-fluentui-angular/SKILL.md`](./skills/ngx-fluentui-angular/SKILL.md) so AI coding agents (Claude Code, Antigravity, Codex, Cursor, etc.) use the right `fui-*` / `[fui*]` selectors, secondary entry points, Signal Forms patterns, and Fluent 2 design tokens automatically:
+
+```bash
+npx skills add neko3cs/ngx-fluentui-angular
+```
+
 ## Documentation & Roadmap
 
 - Live Demo: [https://ngx-fluentui-angular.neko3cs.net/](https://ngx-fluentui-angular.neko3cs.net/)
