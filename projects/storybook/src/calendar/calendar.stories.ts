@@ -1,7 +1,7 @@
 import preview from '../../.storybook/preview';
 import { renderComparison } from '../comparison/render-comparison';
 import { CalendarMatrix } from './calendar-matrix';
-import { CALENDAR_DATE_RANGE_TYPES } from './calendar-options';
+import { CALENDAR_ANIMATION_DIRECTIONS, CALENDAR_DATE_RANGE_TYPES } from './calendar-options';
 import { CalendarPlayground } from './calendar-playground';
 import {
   ReactCalendarMatrix,
@@ -21,6 +21,8 @@ const meta = preview.type<{ args: ReactCalendarPlaygroundProps }>().meta({
     showSixWeeksByDefault: false,
     highlightCurrentMonth: false,
     highlightSelectedMonth: false,
+    showMarkedDays: false,
+    animationDirection: 'vertical',
   },
   argTypes: {
     dateRangeType: { control: 'select', options: CALENDAR_DATE_RANGE_TYPES },
@@ -31,6 +33,8 @@ const meta = preview.type<{ args: ReactCalendarPlaygroundProps }>().meta({
     showSixWeeksByDefault: { control: 'boolean' },
     highlightCurrentMonth: { control: 'boolean' },
     highlightSelectedMonth: { control: 'boolean' },
+    showMarkedDays: { control: 'boolean' },
+    animationDirection: { control: 'select', options: CALENDAR_ANIMATION_DIRECTIONS },
   },
 });
 

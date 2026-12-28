@@ -1,7 +1,9 @@
-import { Calendar, DateRangeType } from '@fluentui/react-calendar-compat';
+import { AnimationDirection, Calendar, DateRangeType } from '@fluentui/react-calendar-compat';
 import {
+  CALENDAR_MARKED_DAYS,
   CALENDAR_MATRIX_CASES,
   CALENDAR_TODAY,
+  type CalendarAnimationDirectionOption,
   type CalendarDateRangeTypeOption,
 } from './calendar-options';
 
@@ -10,6 +12,11 @@ const RANGE_TYPE_MAP: Record<CalendarDateRangeTypeOption, DateRangeType> = {
   week: DateRangeType.Week,
   'work-week': DateRangeType.WorkWeek,
   month: DateRangeType.Month,
+};
+
+const ANIMATION_DIRECTION_MAP: Record<CalendarAnimationDirectionOption, AnimationDirection> = {
+  vertical: AnimationDirection.Vertical,
+  horizontal: AnimationDirection.Horizontal,
 };
 
 export interface ReactCalendarPlaygroundProps {
@@ -21,6 +28,8 @@ export interface ReactCalendarPlaygroundProps {
   showSixWeeksByDefault: boolean;
   highlightCurrentMonth: boolean;
   highlightSelectedMonth: boolean;
+  showMarkedDays: boolean;
+  animationDirection: CalendarAnimationDirectionOption;
 }
 
 export function ReactCalendarPlayground({
@@ -32,6 +41,8 @@ export function ReactCalendarPlayground({
   showSixWeeksByDefault,
   highlightCurrentMonth,
   highlightSelectedMonth,
+  showMarkedDays,
+  animationDirection,
 }: ReactCalendarPlaygroundProps) {
   return (
     <Calendar
@@ -44,6 +55,13 @@ export function ReactCalendarPlayground({
       showSixWeeksByDefault={showSixWeeksByDefault}
       highlightCurrentMonth={highlightCurrentMonth}
       highlightSelectedMonth={highlightSelectedMonth}
+      calendarDayProps={{
+        animationDirection: ANIMATION_DIRECTION_MAP[animationDirection],
+        ...(showMarkedDays ? { getMarkedDays: CALENDAR_MARKED_DAYS } : {}),
+      }}
+      calendarMonthProps={{
+        animationDirection: ANIMATION_DIRECTION_MAP[animationDirection],
+      }}
     />
   );
 }
@@ -63,6 +81,9 @@ export function ReactCalendarMatrix() {
                 showMonthPickerAsOverlay={item.showMonthPickerAsOverlay}
                 showWeekNumbers={item.showWeekNumbers}
                 showGoToToday={item.showGoToToday}
+                calendarDayProps={
+                  item.markedDays ? { getMarkedDays: CALENDAR_MARKED_DAYS } : undefined
+                }
               />
             </td>
           </tr>

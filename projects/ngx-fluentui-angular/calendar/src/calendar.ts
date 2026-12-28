@@ -49,7 +49,19 @@ const PICKER_COLUMNS = 4;
 /** Months and years shown in one picker grid. */
 const PICKER_CELLS = 12;
 
+/** Direction of the slide animation when navigating months or years in {@link FuiCalendar}. */
+export type FuiCalendarAnimationDirection = 'vertical' | 'horizontal';
+
+/** Returns the dates within `[startingDate, endingDate]` that should show a marker dot. */
+export type FuiCalendarGetMarkedDays = (startingDate: Date, endingDate: Date) => readonly Date[];
+
 type Pane = 'day' | 'month';
+type MotionDirection = 'forward' | 'backward' | null;
+
+interface GridMotion {
+  readonly direction: MotionDirection;
+  readonly tick: number;
+}
 
 interface PickerCell {
   readonly key: number;
@@ -121,6 +133,10 @@ export class FuiCalendar extends FuiFormControlBase implements FormValueControl<
   readonly highlightSelectedMonth = input(false, { transform: booleanAttribute });
   /** Lets the focus reach days that cannot be selected. */
   readonly allFocusable = input(false, { transform: booleanAttribute });
+  /** Returns dates in the visible range that display a marker dot. */
+  readonly getMarkedDays = input<FuiCalendarGetMarkedDays | null>(null);
+  /** Direction of the slide animation when navigating months or years. Defaults to `'vertical'`. */
+  readonly animationDirection = input<FuiCalendarAnimationDirection>('vertical');
   readonly strings = input<FuiCalendarStrings>(DEFAULT_FUI_CALENDAR_STRINGS);
   readonly dateTimeFormatter = input<FuiDateFormatting>(DEFAULT_FUI_DATE_FORMATTING);
 
@@ -145,6 +161,47 @@ export class FuiCalendar extends FuiFormControlBase implements FormValueControl<
   });
   private readonly yearCursor = linkedSignal(() => this.monthCursor().getFullYear());
   private readonly focusRequest = signal<{ readonly pane: Pane } | null>(null);
+
+  private readonly dayMonthKey = computed(
+    () => this.viewDate().getFullYear() * 12 + this.viewDate().getMonth(),
+  );
+  protected readonly dayMotion = linkedSignal<number, GridMotion>({
+    source: this.dayMonthKey,
+    computation: (monthKey, previous) => {
+      if (!previous) {
+        return { direction: null, tick: 0 };
+      }
+      if (monthKey === previous.source) {
+        return previous.value;
+      }
+      return {
+        direction: monthKey > previous.source ? 'forward' : 'backward',
+        tick: previous.value.tick + 1,
+      };
+    },
+  });
+
+  private readonly pickerPageKey = computed(() =>
+    this.yearMode() ? this.yearRangeStart() : this.monthCursor().getFullYear(),
+  );
+  protected readonly pickerMotion = linkedSignal<
+    { readonly yearMode: boolean; readonly key: number },
+    GridMotion
+  >({
+    source: computed(() => ({ yearMode: this.yearMode(), key: this.pickerPageKey() })),
+    computation: (current, previous) => {
+      if (!previous || current.yearMode !== previous.source.yearMode) {
+        return { direction: null, tick: 0 };
+      }
+      if (current.key === previous.source.key) {
+        return previous.value;
+      }
+      return {
+        direction: current.key > previous.source.key ? 'forward' : 'backward',
+        tick: previous.value.tick + 1,
+      };
+    },
+  });
 
   protected readonly isOverlayMode = computed(
     () =>
@@ -201,6 +258,11 @@ export class FuiCalendar extends FuiFormControlBase implements FormValueControl<
       (this.showSixWeeksByDefault() && weeks.length < 6)
     );
 
+    const firstVisibleDay = weeks[0][0];
+    const lastVisibleDay = weeks[weeks.length - 1][6];
+    const markedDays = this.getMarkedDays()?.(firstVisibleDay, lastVisibleDay) ?? [];
+    const isMarked = (date: Date) => markedDays.some((other) => compareDates(date, other));
+
     const active = this.activeDay(view);
     return weeks.map((dates) => ({
       key: dates[0].getTime(),
@@ -214,6 +276,7 @@ export class FuiCalendar extends FuiFormControlBase implements FormValueControl<
           label: formatter.formatMonthDayYear(date, strings),
           outside: date.getMonth() !== month,
           today: compareDates(date, this.today()),
+          marked: isMarked(date),
           selected: isDaySelected,
           rangeStart: isDaySelected && (i === 0 || !isSelected(dates[i - 1])),
           rangeEnd: isDaySelected && (i === 6 || !isSelected(dates[i + 1])),

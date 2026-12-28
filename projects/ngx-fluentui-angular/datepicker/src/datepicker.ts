@@ -22,6 +22,8 @@ import {
 import type { FormValueControl } from '@angular/forms/signals';
 import {
   FuiCalendar,
+  type FuiCalendarAnimationDirection,
+  type FuiCalendarGetMarkedDays,
   type FuiCalendarSelectDateEvent,
   type FuiDateRangeType,
   type FuiDayOfWeek,
@@ -134,6 +136,8 @@ export class FuiDatePicker extends FuiFormControlBase implements FormValueContro
   readonly highlightCurrentMonth = input(false, { transform: booleanAttribute });
   readonly highlightSelectedMonth = input(false, { transform: booleanAttribute });
   readonly allFocusable = input(false, { transform: booleanAttribute });
+  readonly getMarkedDays = input<FuiCalendarGetMarkedDays | null>(null);
+  readonly animationDirection = input<FuiCalendarAnimationDirection>('vertical');
   readonly strings = input<FuiDatePickerStrings>(DEFAULT_FUI_DATEPICKER_STRINGS);
 
   /** Emitted when the user picks, types or clears the date. */
